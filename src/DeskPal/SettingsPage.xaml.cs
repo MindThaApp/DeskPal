@@ -299,11 +299,22 @@ public sealed partial class SettingsPage : Page
         content.Children.Add(list);
         var skipped = Secondary("");
         content.Children.Add(skipped);
-        var installed = AutomationPortalLink.IsInstalled();
-        var link = new HyperlinkButton { Content = Loc.Get(installed ? "Settings_OpenPortal" : "Settings_GetPortal"), Padding = new Thickness(0) };
+        // Package and registry detection can be slow: the row stays hidden until the background check has the answer.
+        var link = new HyperlinkButton { Padding = new Thickness(0), Visibility = Visibility.Collapsed };
         link.Click += (_, _) => TickGuard.Run("open-automation-portal", AutomationPortalLink.OpenOrGet);
         content.Children.Add(link);
         Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
+
+        var dq = DispatcherQueue;
+        _ = Task.Run(() =>
+        {
+            var installed = AutomationPortalLink.IsInstalled();
+            dq.TryEnqueue(() =>
+            {
+                link.Content = Loc.Get(installed ? "Settings_OpenPortal" : "Settings_GetPortal");
+                link.Visibility = Visibility.Visible;
+            });
+        });
 
         _syncs.Add(() =>
         {
