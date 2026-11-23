@@ -895,6 +895,10 @@
   <data name="Pro_Msg_TrialStarted" xml:space="preserve">
     <value>Twój 7-dniowy okres próbny Pro już trwa. Miłego korzystania!</value>
   </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>Couldn't save your trial start. Please try again.</value>
+    <comment>Shown when starting the Pro trial fails because settings could not be saved. English placeholder until translated.</comment>
+  </data>
   <data name="Pro_Msg_Thanks" xml:space="preserve">
     <value>Dziękujemy! Pro jest odblokowane.</value>
   </data>

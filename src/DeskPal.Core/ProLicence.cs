@@ -91,9 +91,9 @@ public interface IProStore
 }
 
 // Live licence state: evaluates the record, refreshes it from the Store, starts the trial and buys the add-on.
-// save is called whenever the record changes (the app saves settings.json through it); Changed fires when the state
+// save is called whenever the record changes (the app saves settings.json through it) and returns false when the write failed; Changed fires when the state
 // the user sees changes.
-public sealed class ProLicence(ProLicenceRecord record, IProStore store, TimeProvider time, Action save, bool forceOwned = false)
+public sealed class ProLicence(ProLicenceRecord record, IProStore store, TimeProvider time, Func<bool> save, bool forceOwned = false)
 {
     // Window activations closer together than this reuse the last Store answer.
     public static readonly TimeSpan RefreshThrottle = TimeSpan.FromMinutes(1);
@@ -162,10 +162,21 @@ public sealed class ProLicence(ProLicenceRecord record, IProStore store, TimePro
         }
         Reevaluate();
     }
-    public bool TryStartTrial()
+    // False when the trial was already used, Pro is owned, or the save failed. A failed save puts the record back as
+    // it was and is reported through saveFailed, so the user is never told the trial runs when a restart would lose it.
+    public bool TryStartTrial() => TryStartTrial(out _);
+
+    public bool TryStartTrial(out bool saveFailed)
     {
+        saveFailed = false;
+        var before = record.TrialStartedAt;
         if (!ProRules.TryStartTrial(record, time.GetUtcNow())) return false;
-        save();
+        if (!save())
+        {
+            record.TrialStartedAt = before;
+            saveFailed = true;
+            return false;
+        }
         Reevaluate();
         return true;
     }

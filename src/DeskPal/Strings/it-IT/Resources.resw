@@ -873,6 +873,10 @@
   <data name="Pro_Msg_TrialStarted" xml:space="preserve">
     <value>La tua prova Pro di 7 giorni è iniziata. Buon divertimento!</value>
   </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>Couldn't save your trial start. Please try again.</value>
+    <comment>Shown when starting the Pro trial fails because settings could not be saved. English placeholder until translated.</comment>
+  </data>
   <data name="Pro_Msg_Thanks" xml:space="preserve">
     <value>Grazie! Pro è sbloccato.</value>
   </data>

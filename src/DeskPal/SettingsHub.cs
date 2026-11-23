@@ -30,11 +30,14 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
     // Tells every view to refresh without saving anything.
     public void RaiseChanged() => Changed?.Invoke();
 
-    public void Commit(bool reminders)
+    // False when the settings file could not be written.
+    public bool Commit(bool reminders)
     {
+        var saved = true;
         try { JsonFileStore.Save(AppData.SettingsPath, Settings); }
-        catch (Exception ex) { Logger.Log("settings save failed: " + ex.Message); }
+        catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); }
         if (reminders) scheduler.ApplySettings();
         Changed?.Invoke();
+        return saved;
     }
 }

@@ -33,7 +33,7 @@ public class ProLicenceTests
         var store = new FakeStore();
         var time = new FakeTime(Start);
         var saves = 0;
-        var licence = new ProLicence(r, store, time, () => saves++, forceOwned);
+        var licence = new ProLicence(r, store, time, () => { saves++; return true; }, forceOwned);
         return (licence, r, store, time, () => saves);
     }
 
@@ -295,4 +295,14 @@ public class ProLicenceTests
         await Task.WhenAll(first, second);
         Assert.Equal(1, store.Queries);
     }
-}
+
+    [Fact]
+    public void Trial_is_not_started_when_the_save_fails()
+    {
+        var record = new ProLicenceRecord();
+        var licence = new ProLicence(record, new FakeStore(), new FakeTime(Start), () => false);
+        Assert.False(licence.TryStartTrial(out var saveFailed));
+        Assert.True(saveFailed);
+        Assert.Null(record.TrialStartedAt);
+        Assert.True(licence.Current.CanStartTrial);
+    }}
