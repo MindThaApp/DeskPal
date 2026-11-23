@@ -815,8 +815,42 @@ public partial class App : Application
     }
     private void ExitApp() => Shutdown(false, []);
 
+    // Quitting looks instant: every window of this process is hidden before the work that has to finish (the camera
+    // release below can take up to 2 s on this thread).
+    private static void HideAllWindows()
+    {
+        var pid = Environment.ProcessId;
+        EnumWindows((hwnd, _) =>
+        {
+            if (IsWindowVisible(hwnd))
+            {
+                GetWindowThreadProcessId(hwnd, out var owner);
+                if (owner == pid) ShowWindow(hwnd, 0);
+            }
+            return true;
+        }, 0);
+    }
+
+    private delegate bool EnumWindowsProc(nint hwnd, nint lParam);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool EnumWindows(EnumWindowsProc callback, nint lParam);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool IsWindowVisible(nint hwnd);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(nint hwnd, out uint processId);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool ShowWindow(nint hwnd, int command);
+
     private void Shutdown(bool restart, string[] restartArgs)
     {
+        HideAllWindows();
         _tickTimer?.Stop();
         _busyTimer?.Stop();
         _debugEyeTimer?.Stop();
