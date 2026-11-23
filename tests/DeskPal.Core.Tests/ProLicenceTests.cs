@@ -13,12 +13,12 @@ public class ProLicenceTests
         public StoreOwnership Answer { get; set; } = StoreOwnership.NotOwned;
         public ProPurchaseOutcome PurchaseResult { get; set; } = ProPurchaseOutcome.NotPurchased;
         public string? Price { get; set; } = "£3.99";
-        public int Queries { get; private set; }
+        public int Queries { get; private set; } public Queue<TaskCompletionSource<StoreOwnership>> Gates { get; } = new();
 
         public Task<StoreOwnership> QueryOwnershipAsync(CancellationToken cancellationToken)
         {
             Queries++;
-            return Task.FromResult(Answer);
+            if (Gates.Count > 0) return Gates.Dequeue().Task; return Task.FromResult(Answer);
         }
 
         public Task<ProPurchaseOutcome> PurchaseAsync(CancellationToken cancellationToken) => Task.FromResult(PurchaseResult);
@@ -247,5 +247,52 @@ public class ProLicenceTests
         Assert.Equal(saved, new ProState(ProTier.Trial, 3, true).Pick(saved, "standard"));
         Assert.Equal(saved, new ProState(ProTier.Owned, 0, false).Pick(saved, "standard"));
         Assert.Equal("standard", ProState.Free.Pick(saved, "standard"));
+    }
+
+    [Fact]
+    public async Task Refresh_during_a_running_check_waits_for_it()
+    {
+        var (licence, record, store, _, _) = Make();
+        var gate = new TaskCompletionSource<StoreOwnership>();
+        store.Gates.Enqueue(gate);
+        var first = licence.RefreshAsync(force: true);
+        var second = licence.RefreshAsync(force: true);
+        Assert.False(second.IsCompleted);
+        gate.SetResult(StoreOwnership.Owned);
+        await Task.WhenAll(first, second);
+        Assert.Equal(1, store.Queries);
+        Assert.True(record.StoreOwned);
+    }
+
+    [Fact]
+    public async Task Forced_refresh_during_a_normal_check_runs_one_more_query()
+    {
+        var (licence, record, store, _, _) = Make();
+        var gate1 = new TaskCompletionSource<StoreOwnership>();
+        var gate2 = new TaskCompletionSource<StoreOwnership>();
+        store.Gates.Enqueue(gate1);
+        store.Gates.Enqueue(gate2);
+        var normal = licence.RefreshAsync();
+        var restore = licence.RefreshAsync(force: true);
+        gate1.SetResult(StoreOwnership.NotOwned);
+        await normal;
+        Assert.True(SpinWait.SpinUntil(() => store.Queries == 2, 2000));
+        Assert.False(restore.IsCompleted);
+        gate2.SetResult(StoreOwnership.Owned);
+        await restore;
+        Assert.True(record.StoreOwned);
+    }
+
+    [Fact]
+    public async Task Normal_refresh_during_a_running_check_does_not_query_again()
+    {
+        var (licence, _, store, _, _) = Make();
+        var gate = new TaskCompletionSource<StoreOwnership>();
+        store.Gates.Enqueue(gate);
+        var first = licence.RefreshAsync();
+        var second = licence.RefreshAsync();
+        gate.SetResult(StoreOwnership.NotOwned);
+        await Task.WhenAll(first, second);
+        Assert.Equal(1, store.Queries);
     }
 }

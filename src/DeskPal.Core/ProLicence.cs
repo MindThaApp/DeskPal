@@ -102,7 +102,8 @@ public sealed class ProLicence(ProLicenceRecord record, IProStore store, TimePro
 
     private ProState _last = ProRules.Evaluate(record, time.GetUtcNow(), forceOwned);
     private DateTimeOffset? _lastRefresh;
-    private bool _refreshing;
+    private Task? _inFlight;
+    private bool _inFlightForced;
     private DateTimeOffset? _purchasedAt;
 
     public event Action? Changed;
@@ -125,32 +126,42 @@ public sealed class ProLicence(ProLicenceRecord record, IProStore store, TimePro
     }
 
     // Asks the Store again. force skips the throttle (startup, after a purchase, "Restore purchase").
+    // A call that arrives while a check is running waits for that check instead of returning early, so the caller
+    // sees the real answer. A forced call that waited on a non-forced check then runs one more query of its own.
     public async Task RefreshAsync(bool force = false, CancellationToken cancellationToken = default)
     {
-        var now = time.GetUtcNow();
-        if (_refreshing) return;
-        if (!force && _lastRefresh is { } last && now - last < RefreshThrottle) return;
-        _refreshing = true;
-        try
+        while (_inFlight is { IsCompleted: false } running)
         {
-            _lastRefresh = now;
-            StoreOwnership answer;
-            try { answer = await store.QueryOwnershipAsync(cancellationToken); }
-            catch (Exception ex) when (ex is not OperationCanceledException) { answer = StoreOwnership.Unknown; }
-            LastStoreAnswer = answer;
-            if (answer == StoreOwnership.NotOwned && _purchasedAt is { } bought && time.GetUtcNow() - bought < PurchaseGrace)
-                answer = StoreOwnership.Unknown;
-            if (ProRules.ApplyStoreAnswer(record, answer, time.GetUtcNow())) save();
-            if (Price is null)
-            {
-                try { Price = await store.GetFormattedPriceAsync(cancellationToken); }
-                catch (Exception ex) when (ex is not OperationCanceledException) { }
-            }
+            var wasForced = _inFlightForced;
+            try { await running; }
+            catch (Exception) { }
+            if (!force || wasForced) return;
         }
-        finally { _refreshing = false; }
-        Reevaluate();
+        if (!force && _lastRefresh is { } last && time.GetUtcNow() - last < RefreshThrottle) return;
+        var task = RunRefreshAsync(cancellationToken);
+        _inFlight = task;
+        _inFlightForced = force;
+        try { await task; }
+        finally { if (ReferenceEquals(_inFlight, task)) _inFlight = null; }
     }
 
+    private async Task RunRefreshAsync(CancellationToken cancellationToken)
+    {
+        _lastRefresh = time.GetUtcNow();
+        StoreOwnership answer;
+        try { answer = await store.QueryOwnershipAsync(cancellationToken); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { answer = StoreOwnership.Unknown; }
+        LastStoreAnswer = answer;
+        if (answer == StoreOwnership.NotOwned && _purchasedAt is { } bought && time.GetUtcNow() - bought < PurchaseGrace)
+            answer = StoreOwnership.Unknown;
+        if (ProRules.ApplyStoreAnswer(record, answer, time.GetUtcNow())) save();
+        if (Price is null)
+        {
+            try { Price = await store.GetFormattedPriceAsync(cancellationToken); }
+            catch (Exception ex) when (ex is not OperationCanceledException) { }
+        }
+        Reevaluate();
+    }
     public bool TryStartTrial()
     {
         if (!ProRules.TryStartTrial(record, time.GetUtcNow())) return false;
