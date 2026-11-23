@@ -323,7 +323,7 @@ public partial class App : Application
         if (_settings.CrashReports != _appliedCrashMode)
         {
             _appliedCrashMode = _settings.CrashReports;
-            CrashReporting.Apply(_settings.CrashReports);
+            CrashReporting.ApplyInBackground(_settings.CrashReports);
         }
         UpdateTray();
     }
