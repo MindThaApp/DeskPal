@@ -39,7 +39,6 @@ public partial class App : Application
     private TrayAnimator? _anim;
     private int _walkNudges;
     private DispatcherQueueTimer? _debugTrayTimer;
-    private DispatcherQueueTimer? _clickTimer;
     private DispatcherQueueTimer? _debugPanelTimer;
     private QuickPanelWindow? _quick;
     private TrayMenuWindow? _menu;
@@ -601,31 +600,20 @@ public partial class App : Application
     private TrayContext PanelContext() =>
         new(_scheduler, _hub, ShowEyeCue, OpenMain, SetStyle, ToggleAnimateTray, ToggleCrashReports, ExitApp);
 
-    // A left click waits out the double-click time before opening the quick panel, so the first click of a
-    // double-click never flashes it; the double-click cancels the wait.
+    // The quick panel opens on the first click; a double-click hides it again and opens the main window.
     private void OnTrayLeftClick()
     {
         if (Environment.TickCount64 - _lastDoubleClickTick < GetDoubleClickTime() + 250) return;
         if (_quick is { IsOpen: true } or { JustDeactivated: true })
         {
-            _clickTimer?.Stop();
             _quick.HidePanel();
             return;
         }
-        if (_clickTimer is null)
-        {
-            _clickTimer = _dq.CreateTimer();
-            _clickTimer.IsRepeating = false;
-            _clickTimer.Tick += (_, _) => TickGuard.Run("tray-click-delay", ShowQuick);
-        }
-        _clickTimer.Stop();
-        _clickTimer.Interval = TimeSpan.FromMilliseconds(GetDoubleClickTime());
-        _clickTimer.Start();
+        ShowQuick();
     }
 
     private void OnTrayDoubleClick()
     {
-        _clickTimer?.Stop();
         _lastDoubleClickTick = Environment.TickCount64;
         _quick?.HidePanel();
         _menu?.HidePanel();
@@ -634,7 +622,6 @@ public partial class App : Application
 
     private void OnTrayRightClick()
     {
-        _clickTimer?.Stop();
         if (_menu is { IsOpen: true } or { JustDeactivated: true })
         {
             _menu.HidePanel();
@@ -836,7 +823,6 @@ public partial class App : Application
         _debugNudgeTimer?.Stop();
         _debugCrashTimer?.Stop();
         _debugTrayTimer?.Stop();
-        _clickTimer?.Stop();
         _debugPanelTimer?.Stop();
         AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
         AppNotificationManager.Default.Unregister();
