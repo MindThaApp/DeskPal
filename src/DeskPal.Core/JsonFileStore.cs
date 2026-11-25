@@ -3,7 +3,10 @@ using System.Text.Json.Serialization;
 
 namespace DeskPal.Core;
 
-// Writes only app-owned files in the app data folder. Corrupt files are renamed, never deleted.
+// Writes only app-owned files in the app data folder. Corrupt files are renamed (never deleted or overwritten),
+// then the .bak left by the last Save is tried. The .bak is never moved. Read errors such as a locked file
+// (IOException / UnauthorizedAccessException) propagate: the file is left untouched and no default is returned,
+// so the caller cannot overwrite it with a fresh Save.
 public static class JsonFileStore
 {
     private static readonly JsonSerializerOptions Options = new()
@@ -12,7 +15,7 @@ public static class JsonFileStore
         Converters = { new JsonStringEnumConverter() },
     };
 
-    public static T Load<T>(string path, TimeProvider time) where T : new()
+    public static T Load<T>(string path, TimeProvider time) where T : class, new()
     {
         if (!File.Exists(path)) return new T();
         try
@@ -23,7 +26,20 @@ public static class JsonFileStore
         catch (Exception ex) when (ex is JsonException or NotSupportedException)
         {
             QuarantineCorrupt(path, time);
-            return new T();
+            return TryReadBackup<T>(path + ".bak") ?? new T();
+        }
+    }
+
+    private static T? TryReadBackup<T>(string bakPath) where T : class
+    {
+        try
+        {
+            if (!File.Exists(bakPath)) return null;
+            return JsonSerializer.Deserialize<T>(File.ReadAllText(bakPath), Options);
+        }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException or IOException or UnauthorizedAccessException)
+        {
+            return null;
         }
     }
 
@@ -47,8 +63,9 @@ public static class JsonFileStore
         {
             var target = Path.Combine(dir, $"{name}.corrupt-{stamp}{(i == 0 ? "" : $"-{i}")}.json");
             if (File.Exists(target)) continue;
-            File.Move(path, target);
+            File.Move(path, target, overwrite: false);
             return;
         }
+        File.Move(path, Path.Combine(dir, $"{name}.corrupt-{stamp}-{Guid.NewGuid():N}.json"), overwrite: false);
     }
 }
