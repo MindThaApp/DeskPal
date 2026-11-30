@@ -208,6 +208,19 @@
   <data name="About_CrashLink" xml:space="preserve">
     <value>Crashrapporten verzenden: {0} (te wijzigen in Instellingen)</value>
   </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>Licence: {0}</value>
+    <comment>{0} is the licence state in words, for example Free or Pro trial</comment>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>Open data folder</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>Opens the folder where Desk Pal keeps its settings and logs.</value>
+  </data>
   <data name="Crash_Consent" xml:space="preserve">
     <value>Crashrapporten verzenden zodat we problemen snel kunnen oplossen. Ze bevatten nooit je bestanden of wat je typt.</value>
   </data>

@@ -137,6 +137,7 @@ public sealed partial class NudgeCardWindow : Window
         _style = style;
         var version = ++_loadVersion;
         TitleText.Text = nudge.Title;
+        Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(TitleText, nudge.Title);
         var hint = string.IsNullOrWhiteSpace(nudge.Instruction) ? nudge.Message : nudge.Instruction!;
         HintText.Text = hint;
         HintText.Visibility = string.IsNullOrWhiteSpace(hint) ? Visibility.Collapsed : Visibility.Visible;

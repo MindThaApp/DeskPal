@@ -208,6 +208,19 @@
   <data name="About_CrashLink" xml:space="preserve">
     <value>Invia segnalazioni di arresto anomalo: {0} (si cambia in Impostazioni)</value>
   </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>Licence: {0}</value>
+    <comment>{0} is the licence state in words, for example Free or Pro trial</comment>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>Open data folder</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>Opens the folder where Desk Pal keeps its settings and logs.</value>
+  </data>
   <data name="Crash_Consent" xml:space="preserve">
     <value>Invia i rapporti sugli arresti anomali così possiamo risolvere subito i problemi. Non includono mai i tuoi file né ciò che scrivi.</value>
   </data>

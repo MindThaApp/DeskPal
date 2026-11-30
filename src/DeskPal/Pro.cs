@@ -100,7 +100,7 @@ internal sealed partial class ProBadge : UserControl
             Child = new TextBlock
             {
                 Text = text,
-                FontSize = 11,
+                FontSize = 12,
                 FontWeight = Microsoft.UI.Text.FontWeights.Bold,
                 Foreground = ProMark.Foreground(),
             },

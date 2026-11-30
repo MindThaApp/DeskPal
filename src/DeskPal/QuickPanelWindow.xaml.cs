@@ -117,7 +117,7 @@ public sealed partial class QuickPanelWindow : Window
         var ring = new ProgressRing { Width = 46, Height = 46, IsIndeterminate = false, Minimum = 0, Maximum = 1, Value = 0, IsActive = true,
             Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(0x40, 0x80, 0x80, 0x80)) };
         var count = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        var label = new TextBlock { Text = name, FontSize = 11, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center };
+        var label = new TextBlock { Text = name, FontSize = 12, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center };
         var face = new Grid { Width = 46, Height = 46 };
         face.Children.Add(ring);
         face.Children.Add(count);

@@ -53,7 +53,7 @@ public sealed class TodayPage : Page
                 Children =
                 {
                     new Border { Width = 36, Height = 8, CornerRadius = new CornerRadius(4), Opacity = 0.25, Style = (Style)Application.Current.Resources["SubtleFillStyle"] },
-                    new TextBlock { Text = day.ToString("ddd"), FontSize = 11, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center },
+                    new TextBlock { Text = day.ToString("ddd"), FontSize = 12, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center },
                 },
             });
         }
@@ -239,6 +239,11 @@ public sealed class AboutPage : Page
         var mode = ctx.Hub.Settings.CrashReports switch { CrashReportingMode.Never => Loc.Get("About_CrashOff"), _ => Loc.Get("About_CrashOn") };
         var crash = new HyperlinkButton { Content = Loc.Format("About_CrashLink", mode), Padding = new Thickness(0) };
         crash.Click += (_, _) => ctx.Navigate("settings");
+        var privacy = new HyperlinkButton { Content = Loc.Get("About_Privacy"), Padding = new Thickness(0), NavigateUri = new Uri("https://github.com/MindThaApp/desk-pal-privacy") };
+        var folder = new HyperlinkButton { Content = Loc.Get("About_DataFolder"), Padding = new Thickness(0) };
+        ToolTipService.SetToolTip(folder, Loc.Get("About_DataFolder_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(folder, Loc.Get("About_DataFolder_Tip"));
+        folder.Click += (_, _) => TickGuard.Run("about-data-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir));
         Content = PageKit.Scroll(new StackPanel
         {
             Children =
@@ -246,7 +251,10 @@ public sealed class AboutPage : Page
                 PageKit.Title(Loc.Get("About_Title")),
                 PageKit.Body(Loc.Get("About_Tagline")),
                 PageKit.Body(Loc.Format("About_Version", CrashReporting.ReleaseText), 0.8),
+                PageKit.Body(Loc.Format("About_Licence", ProPage.StatusText(Pro.State)), 0.8),
                 crash,
+                privacy,
+                folder,
             },
         });
     }
