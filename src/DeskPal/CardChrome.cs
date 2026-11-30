@@ -75,6 +75,12 @@ internal sealed class SoftCardBackdrop : SystemBackdrop
         _controller = null;
     }
 
+    // Windows tells a backdrop when the system default look changes. These backdrops draw their own look and ignore that,
+    // and passing the notice on to the stock base can throw "The parameter is incorrect" when its target is already gone.
+    protected override void OnDefaultSystemBackdropConfigurationChanged(ICompositionSupportsSystemBackdrop target, XamlRoot xamlRoot)
+    {
+    }
+
     private void OnTheme(FrameworkElement sender, object args) => UpdateTheme();
 
     private void UpdateTheme()

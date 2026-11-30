@@ -1149,6 +1149,12 @@ internal sealed class ClearBackdrop : SystemBackdrop
         disconnectedTarget.SystemBackdrop = null;
     }
 
+    // Windows tells a backdrop when the system default look changes. These backdrops draw their own look and ignore that,
+    // and passing the notice on to the stock base can throw "The parameter is incorrect" when its target is already gone.
+    protected override void OnDefaultSystemBackdropConfigurationChanged(ICompositionSupportsSystemBackdrop target, XamlRoot xamlRoot)
+    {
+    }
+
     [StructLayout(LayoutKind.Sequential)]
     private struct DispatcherQueueOptions
     {

@@ -1320,7 +1320,7 @@
     <value>Fewer freezes and cut-off text</value>
   </data>
   <data name="WhatsNew_Fix2_Body" xml:space="preserve">
-    <value>Changing crash report settings no longer freezes the window. If your Pro trial cannot be saved, Desk Pal now tells you instead of saying it started. Text fits at large text sizes, and Pro status waits for the Store check to finish.</value>
+    <value>Changing crash report settings no longer freezes the window. If your Pro trial cannot be saved, Desk Pal now tells you instead of saying it started. Text fits at large text sizes, and Pro status waits for the Store check to finish. Fixed a rare error that could appear when a window's background changed.</value>
   </data>
   <data name="WhatsNew_New1_Title" xml:space="preserve">
     <value>Your tray pop-up, your tiles</value>
