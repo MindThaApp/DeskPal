@@ -1510,4 +1510,82 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>That is the tour. Open it again any time from About, What's new or Settings. Bloop will take it from here.</value>
   </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Stretch now</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Starts a stretch break right away.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Eye break</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Starts an eye break right away.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Pauses reminders for 30 minutes, or resumes them.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Add a glass</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Logs one glass of water.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Edit tiles</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Show, hide, reorder and resize the tiles.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Leave edit mode.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Hide the selected tile.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Show the selected tile.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Move earlier</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Move the selected tile earlier (Ctrl+Left).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Move later</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Move the selected tile later (Ctrl+Right).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Fewer</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Select a tile, then hide, show or move it.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, hidden</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, selected</value>
+  </data>
 </root>
