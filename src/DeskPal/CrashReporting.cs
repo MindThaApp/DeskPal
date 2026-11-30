@@ -35,6 +35,8 @@ internal sealed class CrashReporting
     public static string ReleaseText => CrashReportRelease.Release(System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0", BetaTag);
 
     private static readonly object Gate = new();
+    private static readonly object ChainGate = new();
+    private static Task _chain = Task.CompletedTask;
     private static readonly CrashReportRedactor Redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
     private static readonly CrashReportOutbox Outbox = new(new PendingCrashReports(Path.Combine(AppData.Dir, "CrashReports", "pending")));
     private static readonly string OutboxFolder = Path.Combine(AppData.Dir, "CrashReports", "Outbox");
@@ -45,6 +47,20 @@ internal sealed class CrashReporting
     public static bool IsRunning => _sdk is not null;
 
     public static int PendingCount => Outbox.Pending.Count;
+
+    // For a switch flipped on the UI thread: the SDK shutdown waits up to 2 s to flush, so it runs on a worker. Calls run
+    // one after the other in the order made, so the last mode wins.
+    public static void ApplyInBackground(CrashReportingMode mode)
+    {
+        lock (ChainGate)
+        {
+            _chain = _chain.ContinueWith(_ =>
+            {
+                try { Apply(mode); }
+                catch (Exception ex) when (ex is not OutOfMemoryException) { Logger.Log("crash reporting change failed: " + ex.GetType().Name); }
+            }, TaskScheduler.Default);
+        }
+    }
 
     public static void Apply(CrashReportingMode mode)
     {

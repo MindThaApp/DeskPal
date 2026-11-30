@@ -90,7 +90,11 @@ public sealed class ProPage : Page
 
     private void StartTrial()
     {
-        if (Pro.Licence?.TryStartTrial() == true) _message.Text = Loc.Get("Pro_Msg_TrialStarted");
+        if (Pro.Licence is { } licence)
+        {
+            if (licence.TryStartTrial(out var saveFailed)) _message.Text = Loc.Get("Pro_Msg_TrialStarted");
+            else if (saveFailed) _message.Text = Loc.Get("Pro_Msg_TrialSaveFailed");
+        }
         Update();
     }
 
