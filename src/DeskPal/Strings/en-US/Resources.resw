@@ -1331,4 +1331,14 @@
   <data name="Quick_WaterAccessible" xml:space="preserve">
     <value>Water: {1} of {2} ml today. Add a glass, {0} ml.</value>
   </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>Daily water goal</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>The amount the water ring on the tray panel fills towards.</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} ml</value>
+    <comment>{0} = millilitres</comment>
+  </data>
 </root>

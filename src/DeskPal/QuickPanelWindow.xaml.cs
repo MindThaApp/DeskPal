@@ -138,11 +138,13 @@ public sealed partial class QuickPanelWindow : Window
     private HyperlinkButton _waterUndo = null!;
     private ProgressRing _waterRing = null!;
     private TextBlock _waterCount = null!;
+    private TextBlock _waterLabel = null!;
     private readonly Microsoft.UI.Xaml.DispatcherTimer _undoTimer = new() { Interval = TimeSpan.FromSeconds(5) };
 
     private void BuildWater()
     {
-        var (ring, count, _) = BuildStat(WaterStat, Loc.Get("Quick_Stat_Water"));
+        var (ring, count, label) = BuildStat(WaterStat, Loc.Get("Quick_Stat_Water"));
+        _waterLabel = label; // held so its scaled base size is not lost when the wrapper is collected
         _waterRing = ring;
         _waterCount = count;
         var face = (FrameworkElement)WaterStat.Children[0];
@@ -160,10 +162,10 @@ public sealed partial class QuickPanelWindow : Window
 
     private void ShowWater(int ml)
     {
-        _waterRing.Maximum = WaterTracking.GoalMl;
-        _waterRing.Value = Math.Min(ml, WaterTracking.GoalMl);
+        _waterRing.Maximum = _ctx.Hub.Settings.WaterGoalMl;
+        _waterRing.Value = Math.Min(ml, _ctx.Hub.Settings.WaterGoalMl);
         _waterCount.Text = ml.ToString();
-        var name = Loc.Format("Quick_WaterAccessible", WaterTracking.GlassMl, ml, WaterTracking.GoalMl);
+        var name = Loc.Format("Quick_WaterAccessible", WaterTracking.GlassMl, ml, _ctx.Hub.Settings.WaterGoalMl);
         AutomationProperties.SetName(_waterButton, name);
     }
 

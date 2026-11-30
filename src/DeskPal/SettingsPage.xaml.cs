@@ -73,6 +73,7 @@ public sealed partial class SettingsPage : Page
             [0, 1], v => Loc.Get(v == 0 ? "Settings_WaterWithBreaks" : "Settings_WaterHourly"), 0,
             () => _s.Water == WaterMode.Hourly ? 1 : 0, v => _s.Water = v == 1 ? WaterMode.Hourly : WaterMode.WithBreaks,
             () => _s.Water == WaterMode.WithBreaks);
+        AddWaterGoal();
 
         AddReminder(Loc.Get("Settings_Walk_Name"), Loc.Get("Settings_Walk_What"),
             Loc.Get("Settings_Walk_Reason"),
@@ -476,6 +477,23 @@ public sealed partial class SettingsPage : Page
             box.Value = v;
             reset.Visibility = isDefault() ? Visibility.Collapsed : Visibility.Visible;
         });
+    }
+
+    // Daily goal in ml for the tray panel water ring; it sits right after the water reminder.
+    private void AddWaterGoal()
+    {
+        var goals = DeskPalSettings.WaterGoalChoices;
+        var combo = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
+        AutomationProperties.SetName(combo, Loc.Get("Settings_WaterGoal"));
+        foreach (var g in goals) combo.Items.Add(Loc.Format("Settings_WaterGoalMl", g) + (g == DeskPalSettings.RecommendedWaterGoalMl ? Loc.Get("Settings_RecommendedTag") : ""));
+        combo.SelectionChanged += (_, _) =>
+        {
+            if (_loading || combo.SelectedIndex < 0) return;
+            _s.WaterGoalMl = goals[combo.SelectedIndex];
+            _hub.Commit(false);
+        };
+        _syncs.Add(() => combo.SelectedIndex = Math.Max(0, Array.IndexOf(goals, _s.WaterGoalMl)));
+        Root.Children.Add(Card(TitleBlock(Loc.Get("Settings_WaterGoal"), Loc.Get("Settings_WaterGoalSub")), combo));
     }
 
     private void AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set)
