@@ -89,6 +89,9 @@ public sealed class DeskPalSettings
     // Settings > Appearance: theme, accent, material, corners, density, text size, motion.
     public AppearanceSettings Appearance { get; set; } = new();
 
+    // Tray pop-up tiles: which ones show, their order and the grid size.
+    public TrayTileSettings TrayTiles { get; set; } = new();
+
     // Off until the user turns it on; files from before this existed load with it off.
     public StretchWithBloopSettings StretchWithBloop { get; set; } = new();
 
@@ -136,6 +139,8 @@ public sealed class DeskPalSettings
         if (Pro is null) { Pro = new(); changed = true; }
         if (Appearance is null) { Appearance = new(); changed = true; }
         if (StretchWithBloop is null) { StretchWithBloop = new(); changed = true; }
+        if (TrayTiles is null) { TrayTiles = new(); changed = true; }
+        if (TrayTiles.Clamp()) changed = true;
         if (Appearance.Clamp()) changed = true;
         var apps = (ApprovedControlApps ?? [])
             .Where(a => !string.IsNullOrWhiteSpace(a) && a.Length <= 1024)

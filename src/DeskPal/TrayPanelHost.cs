@@ -101,6 +101,10 @@ public sealed class TrayPanelHost
 
     public bool IsOpen { get; private set; }
 
+    // Edit mode: Esc first steps out of it (return true to consume the key), and focus loss does not hide the card.
+    public Func<bool>? EscapeIntercept { get; set; }
+    public Func<bool>? KeepOnFocusLoss { get; set; }
+
     // A floating companion window (Bloop) that may take the foreground without dismissing the card.
     public IntPtr CompanionHwnd { get; set; }
     public Func<bool>? CompanionInteracting { get; set; }
@@ -153,6 +157,7 @@ public sealed class TrayPanelHost
     {
         if (state != WindowActivationState.Deactivated) { _activatedOnce = true; return; }
         if (!IsOpen || !_activatedOnce) return;
+        if (KeepOnFocusLoss?.Invoke() == true) return;
         var fg0 = GetForegroundWindow();
         if (AppData.IsDebugRun) Logger.Log($"panel deactivated fg={fg0} card={_hwnd} companion={CompanionHwnd} interacting={Interacting}");
         if (!PanelDismissRule.ShouldDismiss(fg0, _hwnd, CompanionHwnd, Interacting, SinceRelease))
@@ -200,6 +205,7 @@ public sealed class TrayPanelHost
     {
         if (e.Key != VirtualKey.Escape) return;
         e.Handled = true;
+        if (EscapeIntercept?.Invoke() == true) return;
         TickGuard.Run("tray-panel-esc", Hide);
     }
 
