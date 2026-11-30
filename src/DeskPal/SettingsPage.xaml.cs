@@ -24,6 +24,7 @@ public sealed partial class SettingsPage : Page
         _s = hub.Settings;
         InitializeComponent();
         Build();
+        BuildSections();
         Loaded += (_, _) =>
         {
             _hub.Changed -= Sync;
@@ -143,6 +144,106 @@ public sealed partial class SettingsPage : Page
 
         Root.Children.Add(Header(Loc.Get("Pro_Title")));
         AddProCard();
+    }
+
+    // Left section list, search and the "nothing found" line. Sections start at each header in Root; the first child is the page title.
+    private sealed record Section(string Name, TextBlock Header, List<UIElement> Members);
+
+    private readonly List<Section> _sections = [];
+    private readonly TextBlock _noMatch = new() { Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
+
+    private void BuildSections()
+    {
+        Section? current = null;
+        for (var i = 1; i < Root.Children.Count; i++)
+        {
+            var child = Root.Children[i];
+            if (child is TextBlock header)
+            {
+                current = new Section(header.Text, header, []);
+                _sections.Add(current);
+            }
+            else current?.Members.Add(child);
+        }
+        _noMatch.Text = Loc.Get("Settings_NoMatch");
+        _noMatch.Style = (Style)Application.Current.Resources["SecondaryTextStyle"];
+        Root.Children.Add(_noMatch);
+
+        foreach (var sec in _sections) Sections.Items.Add(sec.Name);
+        Sections.ItemClick += (_, e) =>
+        {
+            var index = Sections.Items.IndexOf(e.ClickedItem);
+            if (index >= 0) TickGuard.Run("settings-section", () => ScrollTo(_sections[index].Header));
+        };
+        Search.PlaceholderText = Loc.Get("Settings_Search");
+        AutomationProperties.SetName(Search, Loc.Get("Settings_Search"));
+        Search.TextChanged += (_, _) => ApplyFilter(Search.Text);
+        Search.QuerySubmitted += (_, _) => ApplyFilter(Search.Text);
+        var find = new Microsoft.UI.Xaml.Input.KeyboardAccelerator { Key = Windows.System.VirtualKey.F, Modifiers = Windows.System.VirtualKeyModifiers.Control };
+        find.Invoked += (_, e) => { e.Handled = true; Search.Focus(FocusState.Keyboard); };
+        KeyboardAccelerators.Add(find);
+        SizeChanged += (_, _) => SidePane.Width = Math.Min(210 + 14 * Math.Max(0, Appearance.TextStep), Math.Max(150, ActualWidth * 0.3));
+    }
+
+    private void ScrollTo(FrameworkElement target)
+    {
+        Root.UpdateLayout();
+        var y = target.TransformToVisual(Root).TransformPoint(new Windows.Foundation.Point(0, 0)).Y;
+        Scroller.ChangeView(null, Math.Max(0, y - 8), null);
+    }
+
+    // Shows only the cards that mention the query; a section whose name matches shows all its cards.
+    private void ApplyFilter(string query)
+    {
+        query = query.Trim();
+        var any = false;
+        foreach (var sec in _sections)
+        {
+            var nameHit = query.Length == 0 || Contains(sec.Name, query);
+            var shown = 0;
+            foreach (var m in sec.Members)
+            {
+                var hit = nameHit || Contains(TextOf(m), query);
+                m.Visibility = hit ? Visibility.Visible : Visibility.Collapsed;
+                if (hit) shown++;
+            }
+            sec.Header.Visibility = shown > 0 ? Visibility.Visible : Visibility.Collapsed;
+            any |= shown > 0;
+        }
+        _noMatch.Visibility = any || query.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        if (query.Length == 0) Scroller.ChangeView(null, 0, null);
+    }
+
+    private static bool Contains(string text, string query) =>
+        System.Globalization.CultureInfo.CurrentUICulture.CompareInfo.IndexOf(text, query,
+            System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace) >= 0;
+
+    // The words a card shows, read from its elements (labels, button text, option names, accessible names).
+    private static string TextOf(object? o)
+    {
+        var sb = new System.Text.StringBuilder();
+        Collect(o, sb);
+        return sb.ToString();
+    }
+
+    private static void Collect(object? o, System.Text.StringBuilder sb)
+    {
+        switch (o)
+        {
+            case string str: sb.Append(str).Append(' '); return;
+            case TextBlock t: sb.Append(t.Text).Append(' '); return;
+            case Border b: Collect(b.Child, sb); return;
+            case Panel p: foreach (var c in p.Children) Collect(c, sb); return;
+            case ComboBox cb:
+                sb.Append(AutomationProperties.GetName(cb)).Append(' ');
+                foreach (var item in cb.Items) Collect(item, sb);
+                return;
+            case RadioButtons rb:
+                sb.Append(AutomationProperties.GetName(rb)).Append(' ');
+                foreach (var item in rb.Items) Collect(item, sb);
+                return;
+            case ContentControl cc: Collect(cc.Content, sb); sb.Append(AutomationProperties.GetName(cc)).Append(' '); return;
+        }
     }
 
     // Theme, accent, material, corners, density, text size and motion. Each change saves and applies live through the hub.
@@ -581,5 +682,22 @@ public sealed partial class SettingsPage : Page
         content.Children.Add(times);
         content.Children.Add(days);
         Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
+
+        // Only the working days and hours go back to their defaults; nothing else in the settings is touched.
+        var reset = new Button { Content = Loc.Get("Settings_ResetHours"), Margin = new Thickness(0, 4, 0, 0) };
+        AutomationProperties.SetName(reset, Loc.Get("Settings_ResetHoursAccessible"));
+        ToolTipService.SetToolTip(reset, Loc.Get("Settings_ResetHoursTip"));
+        reset.Click += (_, _) =>
+        {
+            _s.WorkingHours = new WorkingHours();
+            _hub.Commit(true);
+        };
+        _syncs.Add(() =>
+        {
+            var d = new WorkingHours();
+            reset.IsEnabled = _s.WorkingHours.Start != d.Start || _s.WorkingHours.End != d.End
+                || !_s.WorkingHours.Days.OrderBy(x => x).SequenceEqual(d.Days.OrderBy(x => x));
+        });
+        Root.Children.Add(reset);
     }
 }

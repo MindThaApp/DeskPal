@@ -1237,4 +1237,19 @@
     <value>{0} ml</value>
     <comment>{0} = millilitres</comment>
   </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>Search settings</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>No settings match your search.</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>Reset working hours</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>Reset working days and hours to the defaults</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>Puts the working days and hours back to Monday to Friday, 09:00 to 17:30. Nothing else changes.</value>
+  </data>
 </root>
