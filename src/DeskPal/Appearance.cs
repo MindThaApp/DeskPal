@@ -138,6 +138,25 @@ internal static class Appearance
         catch { return false; }
     }
 
+    private static readonly UISettings AccentUi = new();
+
+    // The accent colour in effect: the chosen preset, else the Windows accent. Used to tint the tray icon.
+    public static (byte R, byte G, byte B) AccentRgb()
+    {
+        try
+        {
+            var a = Current.Accent;
+            if (a != AccentChoice.Windows && Palette.TryGetValue(a, out var p))
+            {
+                var c = Hex(p.Dark);
+                return (c.R, c.G, c.B);
+            }
+            var w = AccentUi.GetColorValue(UIColorType.Accent);
+            return (w.R, w.G, w.B);
+        }
+        catch { return (0x47, 0x9E, 0xF5); }
+    }
+
     private static bool EffectiveDark(AppearanceSettings a) =>
         a.Theme == ThemeChoice.Dark || (a.Theme == ThemeChoice.System && SystemIsDark());
 

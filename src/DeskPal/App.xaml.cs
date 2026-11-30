@@ -379,6 +379,7 @@ public partial class App : Application
         _tray.ToolTipText = text;
         if (_quick?.IsOpen == true) _quick.Refresh();
         if (_menu?.IsOpen == true) _menu.Refresh();
+        _icons?.SyncTint();
         _anim?.Refresh();
     }
 
