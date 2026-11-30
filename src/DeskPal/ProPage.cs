@@ -83,7 +83,9 @@ public sealed class ProPage : Page
     private void Update()
     {
         var state = Pro.State;
-        _summary.Visibility = Pro.SummaryDue && !_summaryDismissed ? Visibility.Visible : Visibility.Collapsed;
+        var summary = Pro.SummaryDue && !_summaryDismissed;
+        _summary.Visibility = summary ? Visibility.Visible : Visibility.Collapsed;
+        _status.Visibility = summary ? Visibility.Collapsed : Visibility.Visible;
         _status.Text = StatusText(state);
         var owned = state.Tier == ProTier.Owned;
         _try.Visibility = state.CanStartTrial ? Visibility.Visible : Visibility.Collapsed;

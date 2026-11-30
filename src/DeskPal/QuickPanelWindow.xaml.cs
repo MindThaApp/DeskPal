@@ -36,6 +36,7 @@ public sealed partial class QuickPanelWindow : Window
         _stats = [BuildStat(StretchStat, Loc.Get("Quick_Stat_Stretches")), BuildStat(EyeStat, Loc.Get("Quick_Stat_EyeBreaks")), BuildStat(WalkStat, Loc.Get("Quick_Stat_Walks"))];
         BuildWater();
         _host = new TrayPanelHost(this, Root, 320);
+        _settleTimer.Tick += (_, _) => { _settleTimer.Stop(); TickGuard.Run("quick-settle", _host.Relayout); };
         _host.Placed += p => TickGuard.Run("quick-bloop-place", () => BloopStage.Move(this, p));
         _host.Hidden += () => TickGuard.Run("quick-bloop-leave", () => BloopStage.Release(this));
         Closed += (_, _) => BloopStage.CloseAll();
@@ -50,6 +51,8 @@ public sealed partial class QuickPanelWindow : Window
     private static readonly System.Reflection.PropertyInfo? SoundsSetting =
         typeof(DeskPalSettings).GetProperty("InteractionSounds") is { PropertyType: var t } prop && t == typeof(bool) ? prop : null;
 
+    private readonly Microsoft.UI.Xaml.DispatcherTimer _settleTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
+
     public bool IsOpen => _host.IsOpen;
 
     public bool JustDeactivated => _host.JustDeactivated;
@@ -58,6 +61,9 @@ public sealed partial class QuickPanelWindow : Window
     {
         Refresh();
         _host.Show(anchor);
+        // Text scaling lands a moment after the first measure; re-measure once it has so the card fits its content.
+        _settleTimer.Stop();
+        _settleTimer.Start();
         StretchButton.Focus(FocusState.Programmatic);
         if (_host.Placement is { } placement)
         {

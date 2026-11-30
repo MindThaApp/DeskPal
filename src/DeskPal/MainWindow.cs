@@ -83,7 +83,7 @@ public sealed class MainWindow : Window
         var face = new Border
         {
             CornerRadius = new CornerRadius(8),
-            Padding = new Thickness(10, 4, 10, 5),
+            Padding = new Thickness(8, 4, 8, 5),
             Background = ProMark.Background(),
             Child = new StackPanel
             {
@@ -112,8 +112,15 @@ public sealed class MainWindow : Window
             chip.Visibility = text is null ? Visibility.Collapsed : Visibility.Visible;
             if (text is null) return;
             label.Text = text;
+            ToolTipService.SetToolTip(chip, text + ". " + Loc.Get("Pro_Chip_Tip"));
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(chip, text);
+            // A narrow pane shows the star alone; the words appear with the open pane.
+            label.Visibility = _nav.IsPaneOpen ? Visibility.Visible : Visibility.Collapsed;
+            chip.Margin = _nav.IsPaneOpen ? new Thickness(12, 4, 12, 8) : new Thickness(6, 4, 6, 8);
         }
+        _nav.PaneOpening += (_, _) => DispatcherQueue.TryEnqueue(Update);
+        _nav.PaneClosing += (_, _) => DispatcherQueue.TryEnqueue(Update);
+        _nav.DisplayModeChanged += (_, _) => DispatcherQueue.TryEnqueue(Update);
         Pro.Changed += Update;
         _nav.Loaded += (_, _) => Update();
         Activated += (_, _) => Update();
