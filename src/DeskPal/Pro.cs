@@ -44,6 +44,21 @@ internal static class Pro
     }
 
     private static void Raise() => Changed?.Invoke();
+
+    // For views to tell each other about a change that is not a tier change (a trial notice was dismissed).
+    public static void Notify() => Raise();
+
+    // The trial chip in the main window: the trial's days while it runs, or "ended" until the summary has been read.
+    public static string? ChipText()
+    {
+        var state = State;
+        if (state.Tier == ProTier.Trial)
+            return state.TrialDaysLeft <= 1 ? Loc.Get("Pro_Chip_TrialLastDay") : Loc.Format("Pro_Chip_Trial", state.TrialDaysLeft);
+        return SummaryDue ? Loc.Get("Pro_Chip_Ended") : null;
+    }
+
+    // True once the trial has run out without a purchase and its one summary has not been dismissed yet.
+    public static bool SummaryDue => _licence is { ExpirySummaryDue: true };
 }
 
 // The shared Pro mark: a violet to pink to orange gradient with white bold text. In high contrast it falls back to

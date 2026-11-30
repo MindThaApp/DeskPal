@@ -305,4 +305,31 @@ public class ProLicenceTests
         Assert.True(saveFailed);
         Assert.Null(record.TrialStartedAt);
         Assert.True(licence.Current.CanStartTrial);
-    }}
+    }
+
+    [Fact]
+    public void Trial_notices_come_once_each_at_the_right_time()
+    {
+        var record = new ProLicenceRecord { TrialStartedAt = Start };
+        Assert.False(ProRules.ShouldShowEndingToast(record, Start.AddDays(3)));
+        Assert.True(ProRules.ShouldShowEndingToast(record, Start.AddDays(6).AddHours(2)));
+        Assert.False(ProRules.ShouldShowExpirySummary(record, Start.AddDays(6).AddHours(2)));
+        Assert.True(ProRules.ShouldShowExpirySummary(record, Start.AddDays(7).AddMinutes(1)));
+        var licence = new ProLicence(record, new FakeStore(), new FakeTime(Start.AddDays(6).AddHours(2)), () => true);
+        Assert.True(licence.EndingToastDue);
+        Assert.True(licence.MarkEndingToastShown());
+        Assert.False(licence.EndingToastDue);
+        Assert.False(ProRules.ShouldShowEndingToast(new ProLicenceRecord { TrialStartedAt = Start, StoreOwned = true }, Start.AddDays(6).AddHours(2)));
+        Assert.False(ProRules.ShouldShowExpirySummary(new ProLicenceRecord(), Start.AddDays(30)));
+    }
+
+    [Fact]
+    public void Notice_flag_is_put_back_when_the_save_fails()
+    {
+        var record = new ProLicenceRecord { TrialStartedAt = Start };
+        var licence = new ProLicence(record, new FakeStore(), new FakeTime(Start.AddDays(8)), () => false);
+        Assert.False(licence.MarkExpirySummaryShown());
+        Assert.False(record.ExpirySummaryShown);
+        Assert.True(licence.ExpirySummaryDue);
+    }
+}

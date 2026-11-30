@@ -48,6 +48,7 @@ public sealed class MainWindow : Window
         _nav.MenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_Garden"), Icon = new SymbolIcon(Symbol.Favorite), Tag = "garden" });
         _nav.FooterMenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_Pro"), Icon = new SymbolIcon(Symbol.OutlineStar), Tag = "pro" });
         _nav.FooterMenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_About"), Icon = new SymbolIcon(Symbol.Help), Tag = "about" });
+        BuildTrialChip();
         _nav.SelectionChanged += (_, e) =>
             TickGuard.Run("main-nav", () => Show(e.IsSettingsSelected ? "settings" : (e.SelectedItem as NavigationViewItem)?.Tag as string ?? "home"));
         Content = _nav;
@@ -72,6 +73,51 @@ public sealed class MainWindow : Window
             if (e.DidVisibilityChange || e.DidPresenterChange) TickGuard.Run("main-visibility", UpdateSurface);
         };
         VisibilityChanged += (_, _) => TickGuard.Run("main-visibility", UpdateSurface);
+    }
+
+    // A small Pro-coloured chip at the foot of the pane during the trial (and after it ends, until the summary is read).
+    // It opens the Pro page; the explanation sits in its tooltip.
+    private void BuildTrialChip()
+    {
+        var label = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = ProMark.Foreground(), TextTrimming = TextTrimming.CharacterEllipsis };
+        var face = new Border
+        {
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(10, 4, 10, 5),
+            Background = ProMark.Background(),
+            Child = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 6,
+                Children = { new FontIcon { Glyph = "", FontSize = 12, Foreground = ProMark.Foreground() }, label },
+            },
+        };
+        var chip = new Button
+        {
+            Content = face,
+            Padding = new Thickness(0),
+            Margin = new Thickness(12, 4, 12, 8),
+            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent),
+            BorderThickness = new Thickness(0),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Visibility = Visibility.Collapsed,
+        };
+        ToolTipService.SetToolTip(chip, Loc.Get("Pro_Chip_Tip"));
+        chip.Click += (_, _) => TickGuard.Run("main-trial-chip", () => Navigate("pro"));
+        _nav.PaneFooter = chip;
+
+        void Update()
+        {
+            var text = Pro.ChipText();
+            chip.Visibility = text is null ? Visibility.Collapsed : Visibility.Visible;
+            if (text is null) return;
+            label.Text = text;
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(chip, text);
+        }
+        Pro.Changed += Update;
+        _nav.Loaded += (_, _) => Update();
+        Activated += (_, _) => Update();
+        Update();
     }
 
     // Ctrl+1..9 jump to the nav pages in order (top items, then Pro and About); Ctrl+, opens Settings.

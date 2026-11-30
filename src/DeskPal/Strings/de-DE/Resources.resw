@@ -1230,4 +1230,38 @@
   <data name="Settings_ResetHoursTip" xml:space="preserve">
     <value>Puts the working days and hours back to Monday to Friday, 09:00 to 17:30. Nothing else changes.</value>
   </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>Trial: {0} days left</value>
+    <comment>{0} = days left in the trial (2 to 7)</comment>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>Trial: last day</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>Trial ended</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>Your Desk Pal Evolution trial. Select it to see what Pro adds and what always stays free.</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>Your Pro trial ends within a day</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>Your choices are saved. Reminders, streaks and everything else you use today stay free.</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>See Pro</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>Your Pro trial has ended</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>Now off: your own look and Stretch with Bloop. Your choices are saved and come back if you get Pro.</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>Still free: all reminders, quiet times, goal rings, streaks, Bloop and Sprout, the garden's four stages and 7 days of history.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>Got it</value>
+  </data>
 </root>

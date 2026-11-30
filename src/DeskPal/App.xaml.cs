@@ -173,7 +173,7 @@ public partial class App : Application
 
         _tickTimer = _dq.CreateTimer();
         _tickTimer.Interval = TimeSpan.FromSeconds(5);
-        _tickTimer.Tick += (_, _) => TickGuard.Run("scheduler", () => { _scheduler.Tick(); _link?.Tick(); _pro?.Reevaluate(); UpdateTray(); });
+        _tickTimer.Tick += (_, _) => TickGuard.Run("scheduler", () => { _scheduler.Tick(); _link?.Tick(); _pro?.Reevaluate(); CheckTrialNotice(); UpdateTray(); });
         _tickTimer.Start();
 
         _busyTimer = _dq.CreateTimer();
@@ -568,6 +568,9 @@ public partial class App : Application
             case "start":
                 _dq.TryEnqueue(() => OpenCardFor(id));
                 break;
+            case "pro":
+                _dq.TryEnqueue(() => OpenMain("pro"));
+                break;
             case "snooze":
                 _dq.TryEnqueue(() => _router.Execute(new SnoozeCommand(id)));
                 break;
@@ -694,6 +697,26 @@ public partial class App : Application
         Pro.OpenPage = () => OpenMain("pro");
         // Gated views follow the hub, so a Pro change refreshes them like a settings change (nothing is saved here).
         Pro.Changed += () => _hub.RaiseChanged();
+    }
+
+    // One heads-up on the trial's last day. The flag is saved first, so a failed save skips the toast instead of repeating it.
+    private void CheckTrialNotice()
+    {
+        if (_pro is not { EndingToastDue: true } pro || !pro.MarkEndingToastShown()) return;
+        try
+        {
+            var toast = new AppNotificationBuilder()
+                .AddArgument("action", "pro")
+                .AddText(Loc.Get("Pro_Toast_Title"))
+                .AddText(Loc.Get("Pro_Toast_Body"))
+                .AddButton(new AppNotificationButton(Loc.Get("Pro_Toast_Button")).AddArgument("action", "pro"))
+                .BuildNotification();
+            toast.Tag = "trial";
+            toast.Group = "trial";
+            toast.Expiration = DateTimeOffset.Now.AddHours(20);
+            AppNotificationManager.Default.Show(toast);
+        }
+        catch (Exception ex) { Logger.Log("trial toast failed: " + ex.Message); }
     }
 
     private async Task RefreshProAsync(bool force)

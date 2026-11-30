@@ -25,6 +25,9 @@ public sealed class ProLicenceRecord
     // The last clear Store answer, so an offline start keeps what the user bought.
     public bool StoreOwned { get; set; }
     public DateTimeOffset? StoreCheckedAt { get; set; }
+    // Each trial notice is shown once: the heads-up toast on the last day, and the summary after the trial ended.
+    public bool EndingToastShown { get; set; }
+    public bool ExpirySummaryShown { get; set; }
 }
 
 public readonly record struct ProState(ProTier Tier, int TrialDaysLeft, bool TrialUsed)
@@ -60,6 +63,14 @@ public static class ProRules
         if (remaining <= TimeSpan.Zero) return 0;
         return Math.Min(TrialDays, (int)Math.Ceiling(remaining.TotalDays));
     }
+
+    // The one heads-up before the trial ends: the last day, not yet shown.
+    public static bool ShouldShowEndingToast(ProLicenceRecord record, DateTimeOffset now) =>
+        !record.StoreOwned && !record.EndingToastShown && TrialDaysLeft(record, now) == 1;
+
+    // The one summary after the trial ended without a purchase: what stopped and what stays free.
+    public static bool ShouldShowExpirySummary(ProLicenceRecord record, DateTimeOffset now) =>
+        !record.StoreOwned && !record.ExpirySummaryShown && record.TrialStartedAt is not null && TrialDaysLeft(record, now) == 0;
 
     // Starts the trial once. Returns false (and changes nothing) when it was already used or Pro is owned.
     public static bool TryStartTrial(ProLicenceRecord record, DateTimeOffset now)
@@ -179,6 +190,25 @@ public sealed class ProLicence(ProLicenceRecord record, IProStore store, TimePro
         }
         Reevaluate();
         return true;
+    }
+
+    // Marks a trial notice as shown and saves it. False when the save failed (the flag is put back), so the caller
+    // skips the notice instead of repeating it on every check.
+    public bool MarkEndingToastShown() => Mark(r => r.EndingToastShown, (r, v) => r.EndingToastShown = v);
+
+    public bool MarkExpirySummaryShown() => Mark(r => r.ExpirySummaryShown, (r, v) => r.ExpirySummaryShown = v);
+
+    public bool EndingToastDue => ProRules.ShouldShowEndingToast(record, time.GetUtcNow());
+
+    public bool ExpirySummaryDue => ProRules.ShouldShowExpirySummary(record, time.GetUtcNow());
+
+    private bool Mark(Func<ProLicenceRecord, bool> get, Action<ProLicenceRecord, bool> set)
+    {
+        if (get(record)) return true;
+        set(record, true);
+        if (save()) return true;
+        set(record, false);
+        return false;
     }
 
     public async Task<ProPurchaseOutcome> PurchaseAsync(CancellationToken cancellationToken = default)
