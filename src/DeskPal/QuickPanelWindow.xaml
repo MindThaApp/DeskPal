@@ -32,10 +32,12 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="WaterColumn" Width="*" />
             </Grid.ColumnDefinitions>
             <StackPanel x:Name="StretchStat" Grid.Column="0" HorizontalAlignment="Center" Spacing="2" />
             <StackPanel x:Name="EyeStat" Grid.Column="1" HorizontalAlignment="Center" Spacing="2" />
             <StackPanel x:Name="WalkStat" Grid.Column="2" HorizontalAlignment="Center" Spacing="2" />
+            <StackPanel x:Name="WaterStat" Grid.Column="3" HorizontalAlignment="Center" Spacing="2" />
         </Grid>
 
         <Grid Grid.Row="2" ColumnSpacing="8">

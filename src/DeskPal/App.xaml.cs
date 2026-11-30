@@ -600,7 +600,7 @@ public partial class App : Application
     }
 
     private TrayContext PanelContext() =>
-        new(_scheduler, _hub, ShowEyeCue, OpenMain, SetStyle, ToggleAnimateTray, ToggleCrashReports, ExitApp);
+        new(_scheduler, _hub, ShowEyeCue, OpenMain, SetStyle, ToggleAnimateTray, ToggleCrashReports, ExitApp, SaveState);
 
     // The quick panel opens on the first click; a double-click hides it again and opens the main window.
     private void OnTrayLeftClick()

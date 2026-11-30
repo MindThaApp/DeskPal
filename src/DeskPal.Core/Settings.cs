@@ -163,6 +163,8 @@ public sealed class DeskPalState
     public int StretchesToday { get; set; }
     public int EyeBreaksToday { get; set; }
     public int WalksToday { get; set; }
+    // Water logged today, in ml; files from before this existed load as 0.
+    public int WaterMlToday { get; set; }
     // Total care points earned (see NudgeReward); files from before this existed load as 0.
     public int CarePoints { get; set; }
     // Daily history, best streaks and weekly recap bookkeeping; files from before this existed load empty.
@@ -181,4 +183,14 @@ public sealed class MainWindowUi
     public int Y { get; set; }
     public int Width { get; set; }
     public int Height { get; set; }
+}
+
+// Numbers for the hand-logged water count shown on the tray panel.
+public static class WaterTracking
+{
+    public const int GlassMl = 250;
+    public const int GoalMl = 2000;
+    public const int MinLogMl = 50;
+    public const int MaxLogMl = 1000;
+    public const int DayCapMl = 10_000;
 }

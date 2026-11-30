@@ -1319,4 +1319,16 @@
   <data name="WhatsNew_Card3_Body" xml:space="preserve">
     <value>Let your camera count your stretches. Video stays on your PC and is never recorded.</value>
   </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>Water (ml)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>Add a glass: +{0} ml</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>Water: {1} of {2} ml today. Add a glass, {0} ml.</value>
+  </data>
 </root>
