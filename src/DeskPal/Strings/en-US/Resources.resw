@@ -1301,6 +1301,51 @@
   <data name="WhatsNew_Done" xml:space="preserve">
     <value>Got it</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Fixed</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Thank you for the feedback that shaped this update.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Quicker to open, quicker to quit</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>The quick panel now opens on your first click on the tray icon, Settings opens straight away, and quitting closes every window at once.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Fewer freezes and cut-off text</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Changing crash report settings no longer freezes the window. If your Pro trial cannot be saved, Desk Pal now tells you instead of saying it started. Text fits at large text sizes, and Pro status waits for the Store check to finish.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Your tray pop-up, your tiles</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Show, hide, reorder and resize the tiles in the tray pop-up. Choose Edit tiles in the pop-up.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Water ring and daily goal</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Add a glass of water from the quick panel and watch the ring fill towards your daily goal. Set the goal in Settings.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Explore Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>A short tour with screenshots of what Desk Pal can do. Open it from About, What's new or Settings.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Appearance and a tray icon that matches</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Pick the theme, accent, text size, corners, density and motion in Settings. The tray icon follows your taskbar and accent colour.</value>
+  </data>
   <data name="WhatsNew_Card1_Title" xml:space="preserve">
     <value>Tray icon that matches your taskbar</value>
   </data>

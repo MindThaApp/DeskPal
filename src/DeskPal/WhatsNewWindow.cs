@@ -1,3 +1,4 @@
+using DeskPal.Core;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -15,13 +16,6 @@ internal sealed class WhatsNewWindow : Window
 {
     private const double ContentWidth = 560;
     private const double Pad = 28;
-
-    private static readonly (string Key, string Page)[] Cards =
-    [
-        ("WhatsNew_Card1", "settings"),
-        ("WhatsNew_Card2", "settings"),
-        ("WhatsNew_Card3", "settings"),
-    ];
 
     [System.Runtime.InteropServices.DllImport("user32.dll")]
     private static extern uint GetDpiForWindow(IntPtr hwnd);
@@ -51,7 +45,23 @@ internal sealed class WhatsNewWindow : Window
         SystemBackdrop = new MicaBackdrop();
 
         _title = new TextBlock { Text = Loc.Get("WhatsNew_Title"), FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
-        foreach (var (key, page) in Cards) _cards.Children.Add(BuildCard(key, page));
+        WhatsNewGroup? group = null;
+        foreach (var card in WhatsNewPlan.Cards)
+        {
+            if (group != card.Group)
+            {
+                group = card.Group;
+                _cards.Children.Add(new TextBlock
+                {
+                    Text = Loc.Get(card.Group == WhatsNewGroup.Fixed ? "WhatsNew_Group_Fixed" : "WhatsNew_Group_New"),
+                    FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                    FontSize = 16,
+                    Margin = new Thickness(0, _cards.Children.Count == 0 ? 0 : 6, 0, 0),
+                });
+            }
+            _cards.Children.Add(BuildCard(card.Key, card.Page));
+        }
+        _cards.Children.Add(new TextBlock { Text = Loc.Get("WhatsNew_Thanks"), TextWrapping = TextWrapping.Wrap, Opacity = 0.85, Margin = new Thickness(0, 4, 0, 0) });
 
         _done = new Button { Content = Loc.Get("WhatsNew_Done"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], HorizontalAlignment = HorizontalAlignment.Right };
         _done.Click += (_, _) => Close();
@@ -102,14 +112,17 @@ internal sealed class WhatsNewWindow : Window
 
     private void Refit() => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => TickGuard.Run("whatsnew-fit", Fit));
 
-    private UIElement BuildCard(string key, string page)
+    private UIElement BuildCard(string key, string? page)
     {
-        var show = new HyperlinkButton { Content = Loc.Get("WhatsNew_ShowMe"), Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0) };
-        show.Click += (_, _) => TickGuard.Run("whatsnew-show", () => { _navigate(page); Close(); });
         var stack = new StackPanel { Spacing = 4 };
         stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Title"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Body"), TextWrapping = TextWrapping.Wrap, Opacity = 0.85 });
-        stack.Children.Add(show);
+        if (page is not null)
+        {
+            var show = new HyperlinkButton { Content = Loc.Get("WhatsNew_ShowMe"), Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0) };
+            show.Click += (_, _) => TickGuard.Run("whatsnew-show", () => { _navigate(page); Close(); });
+            stack.Children.Add(show);
+        }
         return new Border
         {
             Child = stack,

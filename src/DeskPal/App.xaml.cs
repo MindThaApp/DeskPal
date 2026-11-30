@@ -828,7 +828,7 @@ public partial class App : Application
     private void MaybeShowWhatsNew()
     {
         if (AppData.DebugWhatsNew) { WhatsNewWindow.Open(OpenMainPage); return; }
-        if (AppData.IsDebugRun || !_ui.FirstRunShown || _wizard is not null || _keepWindow is not null || _ui.WhatsNewSeen == AppVersion) return;
+        if (AppData.IsDebugRun || _wizard is not null || _keepWindow is not null || !DeskPal.Core.WhatsNewPlan.ShouldShow(_ui.WhatsNewSeen, AppVersion, _ui.FirstRunShown)) return;
         _ui.WhatsNewSeen = AppVersion;
         SaveState();
         WhatsNewWindow.Open(OpenMainPage);
