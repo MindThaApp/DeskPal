@@ -1,0 +1,8 @@
+<Project>
+  <!-- Reproducible builds: keep build machine paths out of binaries and symbols. PathMap is case-sensitive, so map each casing. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <RepoRootDir>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</RepoRootDir>
+    <PathMap>$(RepoRootDir)=/_/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
+  </PropertyGroup>
+</Project>
