@@ -175,6 +175,8 @@ public sealed class MainWindowUi
 {
     public bool FirstRunShown { get; set; }
     public bool CloseHintShown { get; set; }
+    // The version whose What's new was last shown; empty until the first run has finished.
+    public string WhatsNewSeen { get; set; } = "";
     public int X { get; set; }
     public int Y { get; set; }
     public int Width { get; set; }

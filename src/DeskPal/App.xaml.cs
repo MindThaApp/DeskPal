@@ -209,6 +209,7 @@ public partial class App : Application
         if (AppData.DebugPose && AppData.DebugMain) Pose.PoseDebugRun.Start();
 #endif
         ShowKeepLanguagePrompt();
+        MaybeShowWhatsNew();
         if (AppData.DebugEyeCue)
         {
             _debugEyeTimer = _dq.CreateTimer();
@@ -796,18 +797,34 @@ public partial class App : Application
         _keepWindow.ShowPrompt(decision.Remaining);
     }
 
+    private static string AppVersion => System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0";
+
+    // Once after each update, never on a new install and never on top of the welcome or the language question.
+    private void MaybeShowWhatsNew()
+    {
+        if (AppData.DebugWhatsNew) { WhatsNewWindow.Open(OpenMainPage); return; }
+        if (AppData.IsDebugRun || !_ui.FirstRunShown || _wizard is not null || _keepWindow is not null || _ui.WhatsNewSeen == AppVersion) return;
+        _ui.WhatsNewSeen = AppVersion;
+        SaveState();
+        WhatsNewWindow.Open(OpenMainPage);
+    }
+
+    private void OpenMainPage(string page) => OpenMain(page);
+
     private void ShowWizard()
     {
         var applied = string.IsNullOrEmpty(_settings.Language) ? Loc.ResolveWindowsLanguage() : _settings.Language;
         _wizard = new WelcomeWizardWindow(_hub, applied, AppData.DebugWizardPage >= 0 ? AppData.DebugWizardPage : AppRestart.HasArg(AppRestart.WizardResumeArg) ? 1 : 0,
             finished: () =>
             {
+                _ui.WhatsNewSeen = AppVersion;
                 _ui.FirstRunShown = true;
                 SaveState();
                 OpenMain();
             },
             closed: () =>
             {
+                _ui.WhatsNewSeen = AppVersion;
                 _ui.FirstRunShown = true;
                 SaveState();
             },

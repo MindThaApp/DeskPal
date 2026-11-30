@@ -1163,4 +1163,34 @@
   <data name="Wizard_Hero_Hi" xml:space="preserve">
     <value>Hihi, oi!</value>
   </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>Show me</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>Tray icon that matches your taskbar</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>Bloop in the tray now follows your light or dark taskbar and your accent colour.</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>Make it look the way you like</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>Settings has a new Appearance section: theme, accent, text size, corners, density and motion.</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>Stretch with Bloop</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>Let your camera count your stretches. Video stays on your PC and is never recorded.</value>
+  </data>
 </root>

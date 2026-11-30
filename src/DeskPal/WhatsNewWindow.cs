@@ -1,0 +1,141 @@
+using Microsoft.UI;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
+using Windows.Foundation;
+using Windows.Graphics;
+
+namespace DeskPal;
+
+// The highlights of this release: a few cards, each with a link to its page. Opens once after an update and from About.
+// The window is sized to its content (clamped to the work area), so every card and the button show without scrolling;
+// the scroll viewer is only the fallback on small screens.
+internal sealed class WhatsNewWindow : Window
+{
+    private const double ContentWidth = 560;
+    private const double Pad = 28;
+
+    private static readonly (string Key, string Page)[] Cards =
+    [
+        ("WhatsNew_Card1", "settings"),
+        ("WhatsNew_Card2", "settings"),
+        ("WhatsNew_Card3", "settings"),
+    ];
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern uint GetDpiForWindow(IntPtr hwnd);
+
+    private static WhatsNewWindow? _open;
+
+    // One window at a time: a second request brings the open one forward.
+    public static void Open(Action<string> navigate)
+    {
+        if (_open is { } w) { w.Activate(); return; }
+        _open = new WhatsNewWindow(navigate);
+        _open.Closed += (_, _) => _open = null;
+        _open.Activate();
+    }
+
+    private readonly StackPanel _cards = new() { Spacing = 10 };
+    private readonly Grid _root = new() { Padding = new Thickness(Pad, 20, Pad, 20), RowSpacing = 16 };
+    private readonly Button _done;
+    private readonly TextBlock _title;
+    private readonly Action<string> _navigate;
+
+    public WhatsNewWindow(Action<string> navigate)
+    {
+        _navigate = navigate;
+        Title = Loc.Get("WhatsNew_Title");
+        SystemBackdrop = new MicaBackdrop();
+
+        _title = new TextBlock { Text = Loc.Get("WhatsNew_Title"), FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        foreach (var (key, page) in Cards) _cards.Children.Add(BuildCard(key, page));
+
+        _done = new Button { Content = Loc.Get("WhatsNew_Done"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], HorizontalAlignment = HorizontalAlignment.Right };
+        _done.Click += (_, _) => Close();
+
+        _root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        _root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        var scroll = new ScrollViewer { Content = _cards, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        Grid.SetRow(scroll, 1);
+        Grid.SetRow(_done, 2);
+        _root.Children.Add(_title);
+        _root.Children.Add(scroll);
+        _root.Children.Add(_done);
+        Content = _root;
+
+        Appearance.Register(this, _root, Appearance.Role.Chrome);
+        Keys.Wire(_root, Close, () => Keys.Invoke(_done));
+        Keys.Hint(_done, "Esc");
+        if (AppWindow.Presenter is OverlappedPresenter p) { p.IsMaximizable = false; p.IsMinimizable = false; }
+
+        Fit();
+        // Text scaling and font loading settle after the first layout, so fit again once it has.
+        var dq = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        var timer = dq.CreateTimer();
+        timer.Interval = TimeSpan.FromMilliseconds(200);
+        timer.IsRepeating = false;
+        timer.Tick += (_, _) => TickGuard.Run("whatsnew-fit", Fit);
+        _root.Loaded += (_, _) => timer.Start();
+        Appearance.Applied += Refit;
+        Closed += (_, _) => Appearance.Applied -= Refit;
+    }
+
+    private void Refit() => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => TickGuard.Run("whatsnew-fit", Fit));
+
+    private UIElement BuildCard(string key, string page)
+    {
+        var show = new HyperlinkButton { Content = Loc.Get("WhatsNew_ShowMe"), Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0) };
+        show.Click += (_, _) => TickGuard.Run("whatsnew-show", () => { _navigate(page); Close(); });
+        var stack = new StackPanel { Spacing = 4 };
+        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Title"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Body"), TextWrapping = TextWrapping.Wrap, Opacity = 0.85 });
+        stack.Children.Add(show);
+        return new Border
+        {
+            Child = stack,
+            Padding = new Thickness(16, 12, 16, 12),
+            CornerRadius = Appearance.CardRadius,
+            BorderThickness = new Thickness(1),
+            Background = (Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
+            BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
+        };
+    }
+
+    // Opens big enough for every card and the button at the current scale and text size, never past the work area.
+    private void Fit()
+    {
+        try
+        {
+            var hwnd = Win32Interop.GetWindowFromWindowId(AppWindow.Id);
+            var scale = Math.Max(1, GetDpiForWindow(hwnd) / 96.0);
+            _root.Measure(new Size(ContentWidth + Pad * 2, double.PositiveInfinity));
+            // The scroll viewer reports a small desired height, so add the cards' own height to the fixed rows.
+            _cards.Measure(new Size(ContentWidth, double.PositiveInfinity));
+            _title.Measure(new Size(ContentWidth, double.PositiveInfinity));
+            _done.Measure(new Size(ContentWidth, double.PositiveInfinity));
+            var dipH = 20 + _title.DesiredSize.Height + 16 + _cards.DesiredSize.Height + 16 + _done.DesiredSize.Height + 20 + 40;
+            var area = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
+            // UI checks only: DESKPAL_DEBUG_WINPOS=x,y puts the window on the screen holding that point, off the owner's.
+            if (AppData.IsDebugRun && Environment.GetEnvironmentVariable("DESKPAL_DEBUG_WINPOS")?.Split(',') is [var px, var py]
+                && int.TryParse(px, out var dx) && int.TryParse(py, out var dy))
+                area = DisplayArea.GetFromPoint(new PointInt32(dx, dy), DisplayAreaFallback.Nearest).WorkArea;
+            var w = (int)Math.Min(Math.Ceiling((ContentWidth + Pad * 2) * scale), area.Width);
+            var h = (int)Math.Min(Math.Ceiling(dipH * scale), area.Height);
+            var current = AppWindow.Size;
+            if (Math.Abs(current.Width - w) < 2 && Math.Abs(current.Height - h) < 2) return;
+            var pos = AppWindow.Position;
+            AppWindow.Resize(new SizeInt32(w, h));
+            // Centre on first fit only (position still default), else keep the top-left and stay inside the work area.
+            var x = Math.Clamp(first ? area.X + (area.Width - w) / 2 : pos.X, area.X, area.X + Math.Max(0, area.Width - w));
+            var y = Math.Clamp(first ? area.Y + (area.Height - h) / 2 : pos.Y, area.Y, area.Y + Math.Max(0, area.Height - h));
+            first = false;
+            AppWindow.Move(new PointInt32(x, y));
+        }
+        catch (Exception ex) { Logger.Log("whats new fit failed: " + ex.Message); }
+    }
+
+    private bool first = true;
+}
