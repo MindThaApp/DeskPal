@@ -31,6 +31,8 @@ public sealed class DeskPalSettings
     public static readonly int[] EyesChoices = [20, 30];
     public static readonly int[] WalkChoices = [2, 3, 4];
     public static readonly int[] SitStandChoices = [30, 45, 60];
+    public const int RecommendedWaterGoalMl = 2000;
+    public static readonly int[] WaterGoalChoices = [1500, 2000, 2500, 3000];
     public const int RecommendedHideNudgeSeconds = 20;
     public static readonly int[] HideNudgeChoices = [10, 20, 30, 60];
 
@@ -42,6 +44,8 @@ public sealed class DeskPalSettings
     public bool EyesEnabled { get; set; } = true;
     public int EyesMinutes { get; set; } = RecommendedEyesMinutes;
     public WaterMode Water { get; set; } = WaterMode.WithBreaks;
+    // Daily water goal in ml for the tray panel ring; files from before this existed load as the default.
+    public int WaterGoalMl { get; set; } = RecommendedWaterGoalMl;
     // Completed stretches before a walk replaces the next one; 0 turns the walk off.
     public int WalkAfterStretches { get; set; } = RecommendedWalkAfter;
     public bool SitStandEnabled { get; set; }
@@ -127,6 +131,7 @@ public sealed class DeskPalSettings
         if (Array.IndexOf(SitStandChoices, SitStandMinutes) < 0) { SitStandMinutes = RecommendedSitStandMinutes; changed = true; }
         if (Array.IndexOf(HideNudgeChoices, HideNudgeSeconds) < 0) { HideNudgeSeconds = RecommendedHideNudgeSeconds; changed = true; }
         if (!Enum.IsDefined(Water)) { Water = WaterMode.WithBreaks; changed = true; }
+        if (Array.IndexOf(WaterGoalChoices, WaterGoalMl) < 0) { WaterGoalMl = RecommendedWaterGoalMl; changed = true; }
         if (Language is null) { Language = ""; changed = true; }
         if (Pro is null) { Pro = new(); changed = true; }
         if (Appearance is null) { Appearance = new(); changed = true; }
@@ -148,6 +153,7 @@ public sealed class DeskPalSettings
         EyesEnabled = true;
         EyesMinutes = RecommendedEyesMinutes;
         Water = WaterMode.WithBreaks;
+        WaterGoalMl = RecommendedWaterGoalMl;
         WalkAfterStretches = RecommendedWalkAfter;
         SitStandEnabled = false;
         SitStandMinutes = RecommendedSitStandMinutes;
@@ -163,6 +169,8 @@ public sealed class DeskPalState
     public int StretchesToday { get; set; }
     public int EyeBreaksToday { get; set; }
     public int WalksToday { get; set; }
+    // Water logged today, in ml; files from before this existed load as 0.
+    public int WaterMlToday { get; set; }
     // Total care points earned (see NudgeReward); files from before this existed load as 0.
     public int CarePoints { get; set; }
     // Daily history, best streaks and weekly recap bookkeeping; files from before this existed load empty.
@@ -175,8 +183,19 @@ public sealed class MainWindowUi
 {
     public bool FirstRunShown { get; set; }
     public bool CloseHintShown { get; set; }
+    // The version whose What's new was last shown; empty until the first run has finished.
+    public string WhatsNewSeen { get; set; } = "";
     public int X { get; set; }
     public int Y { get; set; }
     public int Width { get; set; }
     public int Height { get; set; }
+}
+
+// Numbers for the hand-logged water count shown on the tray panel.
+public static class WaterTracking
+{
+    public const int GlassMl = 250;
+    public const int MinLogMl = 50;
+    public const int MaxLogMl = 1000;
+    public const int DayCapMl = 10_000;
 }

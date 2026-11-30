@@ -208,6 +208,19 @@
   <data name="About_CrashLink" xml:space="preserve">
     <value>Отправлять отчёты о сбоях: {0} (меняется в настройках)</value>
   </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>Licence: {0}</value>
+    <comment>{0} is the licence state in words, for example Free or Pro trial</comment>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>Open data folder</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>Opens the folder where Desk Pal keeps its settings and logs.</value>
+  </data>
   <data name="Crash_Consent" xml:space="preserve">
     <value>Отправлять отчёты о сбоях, чтобы мы быстро исправляли проблемы. В них никогда нет ваших файлов и того, что вы вводите.</value>
   </data>
@@ -895,6 +908,10 @@
   <data name="Pro_Msg_TrialStarted" xml:space="preserve">
     <value>Пробный период Pro на 7 дней начался. Приятного пользования!</value>
   </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>Couldn't save your trial start. Please try again.</value>
+    <comment>Shown when starting the Pro trial fails because settings could not be saved. English placeholder until translated.</comment>
+  </data>
   <data name="Pro_Msg_Thanks" xml:space="preserve">
     <value>Спасибо! Pro разблокирован.</value>
   </data>
@@ -1167,5 +1184,226 @@
   </data>
   <data name="Wizard_Hero_Hi" xml:space="preserve">
     <value>Хи-хи, привет!</value>
+  </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>Show me</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>Tray icon that matches your taskbar</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>Bloop in the tray now follows your light or dark taskbar and your accent colour.</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>Make it look the way you like</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>Settings has a new Appearance section: theme, accent, text size, corners, density and motion.</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>Stretch with Bloop</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>Let your camera count your stretches. Video stays on your PC and is never recorded.</value>
+  </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>Water (ml)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>Add a glass: +{0} ml</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>Water: {1} of {2} ml today. Add a glass, {0} ml.</value>
+  </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>Daily water goal</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>The amount the water ring on the tray panel fills towards.</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} ml</value>
+    <comment>{0} = millilitres</comment>
+  </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>Search settings</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>No settings match your search.</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>Reset working hours</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>Reset working days and hours to the defaults</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>Puts the working days and hours back to Monday to Friday, 09:00 to 17:30. Nothing else changes.</value>
+  </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>Trial: {0} days left</value>
+    <comment>{0} = days left in the trial (2 to 7)</comment>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>Trial: last day</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>Trial ended</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>Your Desk Pal Evolution trial. Select it to see what Pro adds and what always stays free.</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>Your Pro trial ends within a day</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>Your choices are saved. Reminders, streaks and everything else you use today stay free.</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>See Pro</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>Your Pro trial has ended</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>Now off: your own look and Stretch with Bloop. Your choices are saved and come back if you get Pro.</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>Still free: all reminders, quiet times, goal rings, streaks, Bloop and Sprout, the garden's four stages and 7 days of history.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Explore Desk Pal</value>
+  </data>
+  <data name="Tour_Open" xml:space="preserve">
+    <value>Explore Desk Pal</value>
+  </data>
+  <data name="Tour_Open_Tip" xml:space="preserve">
+    <value>A short guided tour of the app, one stop at a time</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Settings_TourSub" xml:space="preserve">
+    <value>A short tour of what Desk Pal does and where to find it.</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>Stop {0} of {1}</value>
+  </data>
+  <data name="Tour_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Tour_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Tour_ShowMe" xml:space="preserve">
+    <value>Show me</value>
+  </data>
+  <data name="Tour_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Tour_Back_Tip" xml:space="preserve">
+    <value>Go back to the previous stop</value>
+  </data>
+  <data name="Tour_ShowMe_Tip" xml:space="preserve">
+    <value>Open this part of Desk Pal in the main window</value>
+  </data>
+  <data name="Tour_Skip_Tip" xml:space="preserve">
+    <value>End the tour</value>
+  </data>
+  <data name="Tour_welcome_Title" xml:space="preserve">
+    <value>Hi, I'm Bloop</value>
+  </data>
+  <data name="Tour_welcome_Body" xml:space="preserve">
+    <value>I live in your tray and nudge you to rest your eyes, stretch and walk. This tour takes about a minute and shows where everything is.</value>
+  </data>
+  <data name="Tour_tray_Title" xml:space="preserve">
+    <value>Find me in the tray</value>
+  </data>
+  <data name="Tour_tray_Body" xml:space="preserve">
+    <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
+  </data>
+  <data name="Tour_home_Title" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Tour_home_Body" xml:space="preserve">
+    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
+  </data>
+  <data name="Tour_today_Title" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Tour_today_Body" xml:space="preserve">
+    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
+  </data>
+  <data name="Tour_bloop_Title" xml:space="preserve">
+    <value>Bloop</value>
+  </data>
+  <data name="Tour_bloop_Body" xml:space="preserve">
+    <value>Choose how Bloop looks, from flat to a live 3D model, and turn Bloop's sounds on or off.</value>
+  </data>
+  <data name="Tour_garden_Title" xml:space="preserve">
+    <value>Garden</value>
+  </data>
+  <data name="Tour_garden_Body" xml:space="preserve">
+    <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
+  </data>
+  <data name="Tour_reminders_Title" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="Tour_reminders_Body" xml:space="preserve">
+    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
+  </data>
+  <data name="Tour_hours_Title" xml:space="preserve">
+    <value>Working hours</value>
+  </data>
+  <data name="Tour_hours_Body" xml:space="preserve">
+    <value>Set when your day starts and ends so Bloop stays quiet outside it.</value>
+  </data>
+  <data name="Tour_appearance_Title" xml:space="preserve">
+    <value>Make it yours</value>
+  </data>
+  <data name="Tour_appearance_Body" xml:space="preserve">
+    <value>Theme, text size, motion and how Bloop is drawn. Everything here is yours to adjust.</value>
+  </data>
+  <data name="Tour_language_Title" xml:space="preserve">
+    <value>Your language</value>
+  </data>
+  <data name="Tour_language_Body" xml:space="preserve">
+    <value>Desk Pal speaks 13 languages. Switch any time; you get a moment to change back if it does not look right.</value>
+  </data>
+  <data name="Tour_privacy_Title" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Tour_privacy_Body" xml:space="preserve">
+    <value>Your data stays on this PC. Crash reports are optional and never include your files or what you type.</value>
+  </data>
+  <data name="Tour_pro_Title" xml:space="preserve">
+    <value>Desk Pal Evolution</value>
+  </data>
+  <data name="Tour_pro_Body" xml:space="preserve">
+    <value>One purchase unlocks every Pro feature, now and later. Your trial and licence status live here.</value>
+  </data>
+  <data name="Tour_welcome-end_Title" xml:space="preserve">
+    <value>You're all set</value>
+  </data>
+  <data name="Tour_welcome-end_Body" xml:space="preserve">
+    <value>That is the tour. Open it again any time from About, What's new or Settings. Bloop will take it from here.</value>
   </data>
 </root>

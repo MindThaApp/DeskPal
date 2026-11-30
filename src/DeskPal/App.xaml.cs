@@ -39,7 +39,6 @@ public partial class App : Application
     private TrayAnimator? _anim;
     private int _walkNudges;
     private DispatcherQueueTimer? _debugTrayTimer;
-    private DispatcherQueueTimer? _clickTimer;
     private DispatcherQueueTimer? _debugPanelTimer;
     private QuickPanelWindow? _quick;
     private TrayMenuWindow? _menu;
@@ -174,7 +173,7 @@ public partial class App : Application
 
         _tickTimer = _dq.CreateTimer();
         _tickTimer.Interval = TimeSpan.FromSeconds(5);
-        _tickTimer.Tick += (_, _) => TickGuard.Run("scheduler", () => { _scheduler.Tick(); _link?.Tick(); _pro?.Reevaluate(); UpdateTray(); });
+        _tickTimer.Tick += (_, _) => TickGuard.Run("scheduler", () => { _scheduler.Tick(); _link?.Tick(); _pro?.Reevaluate(); CheckTrialNotice(); UpdateTray(); });
         _tickTimer.Start();
 
         _busyTimer = _dq.CreateTimer();
@@ -186,6 +185,7 @@ public partial class App : Application
         UpdateTray();
         Logger.Log("started");
         _ = RefreshProAsync(force: true);
+        TourWindow.Configure(OpenMainPage);
         StartDebugTriggers();
         DeskPalProtocol.RegisterInBackground();
         HandleStartLink();
@@ -209,7 +209,9 @@ public partial class App : Application
 #if DEBUG
         if (AppData.DebugPose && AppData.DebugMain) Pose.PoseDebugRun.Start();
 #endif
+        if (AppData.DebugTour >= 0) TourWindow.Open(AppData.DebugTour);
         ShowKeepLanguagePrompt();
+        MaybeShowWhatsNew();
         if (AppData.DebugEyeCue)
         {
             _debugEyeTimer = _dq.CreateTimer();
@@ -324,7 +326,7 @@ public partial class App : Application
         if (_settings.CrashReports != _appliedCrashMode)
         {
             _appliedCrashMode = _settings.CrashReports;
-            CrashReporting.Apply(_settings.CrashReports);
+            CrashReporting.ApplyInBackground(_settings.CrashReports);
         }
         UpdateTray();
     }
@@ -380,6 +382,7 @@ public partial class App : Application
         _tray.ToolTipText = text;
         if (_quick?.IsOpen == true) _quick.Refresh();
         if (_menu?.IsOpen == true) _menu.Refresh();
+        _icons?.SyncTint();
         _anim?.Refresh();
     }
 
@@ -567,6 +570,9 @@ public partial class App : Application
             case "start":
                 _dq.TryEnqueue(() => OpenCardFor(id));
                 break;
+            case "pro":
+                _dq.TryEnqueue(() => OpenMain("pro"));
+                break;
             case "snooze":
                 _dq.TryEnqueue(() => _router.Execute(new SnoozeCommand(id)));
                 break;
@@ -599,33 +605,22 @@ public partial class App : Application
     }
 
     private TrayContext PanelContext() =>
-        new(_scheduler, _hub, ShowEyeCue, OpenMain, SetStyle, ToggleAnimateTray, ToggleCrashReports, ExitApp);
+        new(_scheduler, _hub, ShowEyeCue, OpenMain, SetStyle, ToggleAnimateTray, ToggleCrashReports, ExitApp, SaveState);
 
-    // A left click waits out the double-click time before opening the quick panel, so the first click of a
-    // double-click never flashes it; the double-click cancels the wait.
+    // The quick panel opens on the first click; a double-click hides it again and opens the main window.
     private void OnTrayLeftClick()
     {
         if (Environment.TickCount64 - _lastDoubleClickTick < GetDoubleClickTime() + 250) return;
         if (_quick is { IsOpen: true } or { JustDeactivated: true })
         {
-            _clickTimer?.Stop();
             _quick.HidePanel();
             return;
         }
-        if (_clickTimer is null)
-        {
-            _clickTimer = _dq.CreateTimer();
-            _clickTimer.IsRepeating = false;
-            _clickTimer.Tick += (_, _) => TickGuard.Run("tray-click-delay", ShowQuick);
-        }
-        _clickTimer.Stop();
-        _clickTimer.Interval = TimeSpan.FromMilliseconds(GetDoubleClickTime());
-        _clickTimer.Start();
+        ShowQuick();
     }
 
     private void OnTrayDoubleClick()
     {
-        _clickTimer?.Stop();
         _lastDoubleClickTick = Environment.TickCount64;
         _quick?.HidePanel();
         _menu?.HidePanel();
@@ -634,7 +629,6 @@ public partial class App : Application
 
     private void OnTrayRightClick()
     {
-        _clickTimer?.Stop();
         if (_menu is { IsOpen: true } or { JustDeactivated: true })
         {
             _menu.HidePanel();
@@ -705,6 +699,26 @@ public partial class App : Application
         Pro.OpenPage = () => OpenMain("pro");
         // Gated views follow the hub, so a Pro change refreshes them like a settings change (nothing is saved here).
         Pro.Changed += () => _hub.RaiseChanged();
+    }
+
+    // One heads-up on the trial's last day. The flag is saved first, so a failed save skips the toast instead of repeating it.
+    private void CheckTrialNotice()
+    {
+        if (_pro is not { EndingToastDue: true } pro || !pro.MarkEndingToastShown()) return;
+        try
+        {
+            var toast = new AppNotificationBuilder()
+                .AddArgument("action", "pro")
+                .AddText(Loc.Get("Pro_Toast_Title"))
+                .AddText(Loc.Get("Pro_Toast_Body"))
+                .AddButton(new AppNotificationButton(Loc.Get("Pro_Toast_Button")).AddArgument("action", "pro"))
+                .BuildNotification();
+            toast.Tag = "trial";
+            toast.Group = "trial";
+            toast.Expiration = DateTimeOffset.Now.AddHours(20);
+            AppNotificationManager.Default.Show(toast);
+        }
+        catch (Exception ex) { Logger.Log("trial toast failed: " + ex.Message); }
     }
 
     private async Task RefreshProAsync(bool force)
@@ -808,18 +822,34 @@ public partial class App : Application
         _keepWindow.ShowPrompt(decision.Remaining);
     }
 
+    private static string AppVersion => System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0";
+
+    // Once after each update, never on a new install and never on top of the welcome or the language question.
+    private void MaybeShowWhatsNew()
+    {
+        if (AppData.DebugWhatsNew) { WhatsNewWindow.Open(OpenMainPage); return; }
+        if (AppData.IsDebugRun || !_ui.FirstRunShown || _wizard is not null || _keepWindow is not null || _ui.WhatsNewSeen == AppVersion) return;
+        _ui.WhatsNewSeen = AppVersion;
+        SaveState();
+        WhatsNewWindow.Open(OpenMainPage);
+    }
+
+    private void OpenMainPage(string page) => OpenMain(page);
+
     private void ShowWizard()
     {
         var applied = string.IsNullOrEmpty(_settings.Language) ? Loc.ResolveWindowsLanguage() : _settings.Language;
         _wizard = new WelcomeWizardWindow(_hub, applied, AppData.DebugWizardPage >= 0 ? AppData.DebugWizardPage : AppRestart.HasArg(AppRestart.WizardResumeArg) ? 1 : 0,
             finished: () =>
             {
+                _ui.WhatsNewSeen = AppVersion;
                 _ui.FirstRunShown = true;
                 SaveState();
                 OpenMain();
             },
             closed: () =>
             {
+                _ui.WhatsNewSeen = AppVersion;
                 _ui.FirstRunShown = true;
                 SaveState();
             },
@@ -828,15 +858,48 @@ public partial class App : Application
     }
     private void ExitApp() => Shutdown(false, []);
 
+    // Quitting looks instant: every window of this process is hidden before the work that has to finish (the camera
+    // release below can take up to 2 s on this thread).
+    private static void HideAllWindows()
+    {
+        var pid = Environment.ProcessId;
+        EnumWindows((hwnd, _) =>
+        {
+            if (IsWindowVisible(hwnd))
+            {
+                GetWindowThreadProcessId(hwnd, out var owner);
+                if (owner == pid) ShowWindow(hwnd, 0);
+            }
+            return true;
+        }, 0);
+    }
+
+    private delegate bool EnumWindowsProc(nint hwnd, nint lParam);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool EnumWindows(EnumWindowsProc callback, nint lParam);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool IsWindowVisible(nint hwnd);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(nint hwnd, out uint processId);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool ShowWindow(nint hwnd, int command);
+
     private void Shutdown(bool restart, string[] restartArgs)
     {
+        HideAllWindows();
         _tickTimer?.Stop();
         _busyTimer?.Stop();
         _debugEyeTimer?.Stop();
         _debugNudgeTimer?.Stop();
         _debugCrashTimer?.Stop();
         _debugTrayTimer?.Stop();
-        _clickTimer?.Stop();
         _debugPanelTimer?.Stop();
         AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
         AppNotificationManager.Default.Unregister();

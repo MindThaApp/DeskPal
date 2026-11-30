@@ -17,6 +17,8 @@ public sealed class ProPage : Page
     private readonly Button _restore = new() { Content = Loc.Get("Pro_Restore") };
     private readonly ProgressRing _busy = new() { IsActive = false, Width = 20, Height = 20, Visibility = Visibility.Collapsed };
     private bool _working;
+    private bool _summaryDismissed;
+    private readonly Border _summary;
 
     public ProPage(MainContext ctx)
     {
@@ -33,6 +35,22 @@ public sealed class ProPage : Page
             Children = { _status, buttons, _message, Secondary(Loc.Get("Pro_OneTime")) },
         });
 
+        // Shown once after the trial ended without a purchase: what stopped and what stays free.
+        var gotIt = new Button { Content = Loc.Get("Pro_Expiry_Dismiss"), HorizontalAlignment = HorizontalAlignment.Left };
+        gotIt.Click += (_, _) => TickGuard.Run("pro-summary-dismiss", () =>
+        {
+            _summaryDismissed = true;
+            Pro.Licence?.MarkExpirySummaryShown();
+            Pro.Notify();
+            Update();
+        });
+        _summary = Card(new StackPanel
+        {
+            Spacing = 8,
+            Children = { Line(Loc.Get("Pro_Expiry_Title"), bold: true), Line(Loc.Get("Pro_Expiry_Stopped")), Line(Loc.Get("Pro_Expiry_Free")), gotIt },
+        });
+        _summary.Visibility = Visibility.Collapsed;
+
         var adds = new StackPanel { Spacing = 6, Children = { Line(Loc.Get("Pro_Includes"), bold: true) } };
         foreach (var key in new[] { "Pro_Feature_Custom", "Pro_Feature_Stretch", "Pro_Feature_Future" })
             adds.Children.Add(Bullet(Loc.Get(key)));
@@ -45,7 +63,7 @@ public sealed class ProPage : Page
 
         Content = PageKit.Scroll(new StackPanel
         {
-            Children = { title, PageKit.Body(Loc.Get("Pro_Intro")), statusCard, Card(adds), Card(free) },
+            Children = { title, PageKit.Body(Loc.Get("Pro_Intro")), _summary, statusCard, Card(adds), Card(free) },
         });
 
         _try.Click += (_, _) => TickGuard.Run("pro-try", StartTrial);
@@ -65,6 +83,9 @@ public sealed class ProPage : Page
     private void Update()
     {
         var state = Pro.State;
+        var summary = Pro.SummaryDue && !_summaryDismissed;
+        _summary.Visibility = summary ? Visibility.Visible : Visibility.Collapsed;
+        _status.Visibility = summary ? Visibility.Collapsed : Visibility.Visible;
         _status.Text = StatusText(state);
         var owned = state.Tier == ProTier.Owned;
         _try.Visibility = state.CanStartTrial ? Visibility.Visible : Visibility.Collapsed;
@@ -90,7 +111,11 @@ public sealed class ProPage : Page
 
     private void StartTrial()
     {
-        if (Pro.Licence?.TryStartTrial() == true) _message.Text = Loc.Get("Pro_Msg_TrialStarted");
+        if (Pro.Licence is { } licence)
+        {
+            if (licence.TryStartTrial(out var saveFailed)) _message.Text = Loc.Get("Pro_Msg_TrialStarted");
+            else if (saveFailed) _message.Text = Loc.Get("Pro_Msg_TrialSaveFailed");
+        }
         Update();
     }
 

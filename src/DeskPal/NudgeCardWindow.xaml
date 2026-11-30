@@ -53,8 +53,8 @@
                               VerticalAlignment="Center" />
                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                     <TextBlock x:Name="PoseHint" FontSize="12" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-                    <TextBlock x:Name="PoseSides" FontSize="11" Opacity="0.75" TextWrapping="Wrap" Visibility="Collapsed" />
-                    <TextBlock x:Name="PoseCameraOn" FontSize="11" Opacity="0.75" TextWrapping="Wrap" />
+                    <TextBlock x:Name="PoseSides" FontSize="12" Opacity="0.75" TextWrapping="Wrap" Visibility="Collapsed" />
+                    <TextBlock x:Name="PoseCameraOn" FontSize="12" Opacity="0.75" TextWrapping="Wrap" />
                 </StackPanel>
                 <Button x:Name="StopCameraButton" Grid.Column="2" FontSize="12" Padding="10,3" MinHeight="26" VerticalAlignment="Center"
                         Click="OnStopCamera" />
@@ -72,7 +72,7 @@
             <StackPanel x:Name="CountdownPanel" Orientation="Horizontal" Spacing="6" Visibility="Collapsed" VerticalAlignment="Center">
                 <ProgressRing x:Name="Ring" Width="16" Height="16" IsIndeterminate="False" Minimum="0" Maximum="100" />
                 <TextBlock x:Name="CountdownText" VerticalAlignment="Center" FontSize="12" Opacity="0.75" />
-                <TextBlock x:Name="BonusHint" x:Uid="Nudge_BonusHintText" VerticalAlignment="Center" FontSize="11" Opacity="0.6" TextWrapping="Wrap" MaxWidth="150"
+                <TextBlock x:Name="BonusHint" x:Uid="Nudge_BonusHintText" VerticalAlignment="Center" FontSize="12" Opacity="0.6" TextWrapping="Wrap" MaxWidth="150"
                            />
             </StackPanel>
             <Button x:Name="DoneButton" Grid.Column="1" x:Uid="Nudge_Done" FontSize="12" Padding="12,3" MinHeight="26"

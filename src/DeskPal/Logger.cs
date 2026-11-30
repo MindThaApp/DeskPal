@@ -47,7 +47,15 @@ public static class AppData
     // --debug-pose-card: with --debug-main and --debug-nudge, the reminder card runs "Stretch with Bloop" from a
     // scripted frame sequence instead of the camera. The real camera is never touched.
     public static readonly bool DebugPoseCard = HasArg("--debug-pose-card");
-    public static readonly bool IsDebugRun = DebugSettings || DebugMain || DebugEyeCue || DebugNudge || DebugApproval || DebugCrash || DebugTray || DebugQuickPanel || DebugTrayMenu || Debug3D || DebugPoke || DebugPro || DebugPose || DebugPoseCard || DebugWizardPage >= 0 || DebugGesture is not null;
+#if DEBUG
+    // --debug-tour=<step>: opens the Explore Desk Pal tour at that step (0-based). Debug builds only.
+    public static readonly int DebugTour = int.TryParse(ArgValue("--debug-tour="), out var tourStep) ? tourStep : -1;
+#else
+    public const int DebugTour = -1;
+#endif
+    // --debug-whatsnew: opens the What's new window at start (UI checks).
+    public static readonly bool DebugWhatsNew = HasArg("--debug-whatsnew");
+    public static readonly bool IsDebugRun = DebugWhatsNew || DebugSettings || DebugMain || DebugEyeCue || DebugNudge || DebugApproval || DebugCrash || DebugTray || DebugQuickPanel || DebugTrayMenu || Debug3D || DebugPoke || DebugPro || DebugPose || DebugPoseCard || DebugTour >= 0 || DebugWizardPage >= 0 || DebugGesture is not null;
 
     // Debug runs keep their own state and log so they never touch the real ones.
     // DESKPAL_DEBUG_DATA_DIR moves the data root to a test folder. It wins even without a debug flag, so a mistyped

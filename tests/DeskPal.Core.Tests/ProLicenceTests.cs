@@ -13,12 +13,12 @@ public class ProLicenceTests
         public StoreOwnership Answer { get; set; } = StoreOwnership.NotOwned;
         public ProPurchaseOutcome PurchaseResult { get; set; } = ProPurchaseOutcome.NotPurchased;
         public string? Price { get; set; } = "£3.99";
-        public int Queries { get; private set; }
+        public int Queries { get; private set; } public Queue<TaskCompletionSource<StoreOwnership>> Gates { get; } = new();
 
         public Task<StoreOwnership> QueryOwnershipAsync(CancellationToken cancellationToken)
         {
             Queries++;
-            return Task.FromResult(Answer);
+            if (Gates.Count > 0) return Gates.Dequeue().Task; return Task.FromResult(Answer);
         }
 
         public Task<ProPurchaseOutcome> PurchaseAsync(CancellationToken cancellationToken) => Task.FromResult(PurchaseResult);
@@ -33,7 +33,7 @@ public class ProLicenceTests
         var store = new FakeStore();
         var time = new FakeTime(Start);
         var saves = 0;
-        var licence = new ProLicence(r, store, time, () => saves++, forceOwned);
+        var licence = new ProLicence(r, store, time, () => { saves++; return true; }, forceOwned);
         return (licence, r, store, time, () => saves);
     }
 
@@ -247,5 +247,89 @@ public class ProLicenceTests
         Assert.Equal(saved, new ProState(ProTier.Trial, 3, true).Pick(saved, "standard"));
         Assert.Equal(saved, new ProState(ProTier.Owned, 0, false).Pick(saved, "standard"));
         Assert.Equal("standard", ProState.Free.Pick(saved, "standard"));
+    }
+
+    [Fact]
+    public async Task Refresh_during_a_running_check_waits_for_it()
+    {
+        var (licence, record, store, _, _) = Make();
+        var gate = new TaskCompletionSource<StoreOwnership>();
+        store.Gates.Enqueue(gate);
+        var first = licence.RefreshAsync(force: true);
+        var second = licence.RefreshAsync(force: true);
+        Assert.False(second.IsCompleted);
+        gate.SetResult(StoreOwnership.Owned);
+        await Task.WhenAll(first, second);
+        Assert.Equal(1, store.Queries);
+        Assert.True(record.StoreOwned);
+    }
+
+    [Fact]
+    public async Task Forced_refresh_during_a_normal_check_runs_one_more_query()
+    {
+        var (licence, record, store, _, _) = Make();
+        var gate1 = new TaskCompletionSource<StoreOwnership>();
+        var gate2 = new TaskCompletionSource<StoreOwnership>();
+        store.Gates.Enqueue(gate1);
+        store.Gates.Enqueue(gate2);
+        var normal = licence.RefreshAsync();
+        var restore = licence.RefreshAsync(force: true);
+        gate1.SetResult(StoreOwnership.NotOwned);
+        await normal;
+        Assert.True(SpinWait.SpinUntil(() => store.Queries == 2, 2000));
+        Assert.False(restore.IsCompleted);
+        gate2.SetResult(StoreOwnership.Owned);
+        await restore;
+        Assert.True(record.StoreOwned);
+    }
+
+    [Fact]
+    public async Task Normal_refresh_during_a_running_check_does_not_query_again()
+    {
+        var (licence, _, store, _, _) = Make();
+        var gate = new TaskCompletionSource<StoreOwnership>();
+        store.Gates.Enqueue(gate);
+        var first = licence.RefreshAsync();
+        var second = licence.RefreshAsync();
+        gate.SetResult(StoreOwnership.NotOwned);
+        await Task.WhenAll(first, second);
+        Assert.Equal(1, store.Queries);
+    }
+
+    [Fact]
+    public void Trial_is_not_started_when_the_save_fails()
+    {
+        var record = new ProLicenceRecord();
+        var licence = new ProLicence(record, new FakeStore(), new FakeTime(Start), () => false);
+        Assert.False(licence.TryStartTrial(out var saveFailed));
+        Assert.True(saveFailed);
+        Assert.Null(record.TrialStartedAt);
+        Assert.True(licence.Current.CanStartTrial);
+    }
+
+    [Fact]
+    public void Trial_notices_come_once_each_at_the_right_time()
+    {
+        var record = new ProLicenceRecord { TrialStartedAt = Start };
+        Assert.False(ProRules.ShouldShowEndingToast(record, Start.AddDays(3)));
+        Assert.True(ProRules.ShouldShowEndingToast(record, Start.AddDays(6).AddHours(2)));
+        Assert.False(ProRules.ShouldShowExpirySummary(record, Start.AddDays(6).AddHours(2)));
+        Assert.True(ProRules.ShouldShowExpirySummary(record, Start.AddDays(7).AddMinutes(1)));
+        var licence = new ProLicence(record, new FakeStore(), new FakeTime(Start.AddDays(6).AddHours(2)), () => true);
+        Assert.True(licence.EndingToastDue);
+        Assert.True(licence.MarkEndingToastShown());
+        Assert.False(licence.EndingToastDue);
+        Assert.False(ProRules.ShouldShowEndingToast(new ProLicenceRecord { TrialStartedAt = Start, StoreOwned = true }, Start.AddDays(6).AddHours(2)));
+        Assert.False(ProRules.ShouldShowExpirySummary(new ProLicenceRecord(), Start.AddDays(30)));
+    }
+
+    [Fact]
+    public void Notice_flag_is_put_back_when_the_save_fails()
+    {
+        var record = new ProLicenceRecord { TrialStartedAt = Start };
+        var licence = new ProLicence(record, new FakeStore(), new FakeTime(Start.AddDays(8)), () => false);
+        Assert.False(licence.MarkExpirySummaryShown());
+        Assert.False(record.ExpirySummaryShown);
+        Assert.True(licence.ExpirySummaryDue);
     }
 }

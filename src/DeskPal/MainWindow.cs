@@ -48,6 +48,7 @@ public sealed class MainWindow : Window
         _nav.MenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_Garden"), Icon = new SymbolIcon(Symbol.Favorite), Tag = "garden" });
         _nav.FooterMenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_Pro"), Icon = new SymbolIcon(Symbol.OutlineStar), Tag = "pro" });
         _nav.FooterMenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_About"), Icon = new SymbolIcon(Symbol.Help), Tag = "about" });
+        BuildTrialChip();
         _nav.SelectionChanged += (_, e) =>
             TickGuard.Run("main-nav", () => Show(e.IsSettingsSelected ? "settings" : (e.SelectedItem as NavigationViewItem)?.Tag as string ?? "home"));
         Content = _nav;
@@ -72,6 +73,58 @@ public sealed class MainWindow : Window
             if (e.DidVisibilityChange || e.DidPresenterChange) TickGuard.Run("main-visibility", UpdateSurface);
         };
         VisibilityChanged += (_, _) => TickGuard.Run("main-visibility", UpdateSurface);
+    }
+
+    // A small Pro-coloured chip at the foot of the pane during the trial (and after it ends, until the summary is read).
+    // It opens the Pro page; the explanation sits in its tooltip.
+    private void BuildTrialChip()
+    {
+        var label = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = ProMark.Foreground(), TextTrimming = TextTrimming.CharacterEllipsis };
+        var face = new Border
+        {
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(8, 4, 8, 5),
+            Background = ProMark.Background(),
+            Child = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 6,
+                Children = { new FontIcon { Glyph = "", FontSize = 12, Foreground = ProMark.Foreground() }, label },
+            },
+        };
+        var chip = new Button
+        {
+            Content = face,
+            Padding = new Thickness(0),
+            Margin = new Thickness(12, 4, 12, 8),
+            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent),
+            BorderThickness = new Thickness(0),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Visibility = Visibility.Collapsed,
+        };
+        ToolTipService.SetToolTip(chip, Loc.Get("Pro_Chip_Tip"));
+        chip.Click += (_, _) => TickGuard.Run("main-trial-chip", () => Navigate("pro"));
+        _nav.PaneFooter = chip;
+
+        void Update()
+        {
+            var text = Pro.ChipText();
+            chip.Visibility = text is null ? Visibility.Collapsed : Visibility.Visible;
+            if (text is null) return;
+            label.Text = text;
+            ToolTipService.SetToolTip(chip, text + ". " + Loc.Get("Pro_Chip_Tip"));
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(chip, text);
+            // A narrow pane shows the star alone; the words appear with the open pane.
+            label.Visibility = _nav.IsPaneOpen ? Visibility.Visible : Visibility.Collapsed;
+            chip.Margin = _nav.IsPaneOpen ? new Thickness(12, 4, 12, 8) : new Thickness(6, 4, 6, 8);
+        }
+        _nav.PaneOpening += (_, _) => DispatcherQueue.TryEnqueue(Update);
+        _nav.PaneClosing += (_, _) => DispatcherQueue.TryEnqueue(Update);
+        _nav.DisplayModeChanged += (_, _) => DispatcherQueue.TryEnqueue(Update);
+        Pro.Changed += Update;
+        _nav.Loaded += (_, _) => Update();
+        Activated += (_, _) => Update();
+        Update();
     }
 
     // Ctrl+1..9 jump to the nav pages in order (top items, then Pro and About); Ctrl+, opens Settings.
@@ -112,12 +165,16 @@ public sealed class MainWindow : Window
 
     public void Navigate(string tag)
     {
+        // "settings#<heading>" opens Settings scrolled to that section (the tour uses it).
+        string? section = null;
+        if (tag.IndexOf('#') is var hash and > 0) { section = tag[(hash + 1)..]; tag = tag[..hash]; }
         // The settings item only exists once the NavigationView has loaded, so an early request waits for Loaded.
-        if (!_nav.IsLoaded) { _pendingPage = tag; return; }
+        if (!_nav.IsLoaded) { _pendingPage = section is null ? tag : tag + "#" + section; return; }
         if (tag == "settings") _nav.SelectedItem = _nav.SettingsItem;
         else
             foreach (var o in _nav.MenuItems.Concat(_nav.FooterMenuItems))
                 if (o is NavigationViewItem { Tag: string t } item && t == tag) _nav.SelectedItem = item;
+        if (section is not null && tag == "settings") _settingsPage?.ScrollToSection(section);
     }
 
     public void HideMain()

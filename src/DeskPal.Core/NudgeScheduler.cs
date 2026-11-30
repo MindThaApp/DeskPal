@@ -34,6 +34,8 @@ public sealed class NudgeScheduler : ICommandRouter
     private int _stretchesToday;
     private int _eyeBreaksToday;
     private int _walksToday;
+    private int _waterMlToday;
+    private readonly Stack<int> _waterLog = new();
     private bool _snoozedPending;
     private readonly StreakBook _book;
 
@@ -47,6 +49,7 @@ public sealed class NudgeScheduler : ICommandRouter
         _stretchesToday = state?.StretchesToday ?? 0;
         _eyeBreaksToday = state?.EyeBreaksToday ?? 0;
         _walksToday = state?.WalksToday ?? 0;
+        _waterMlToday = state?.WaterMlToday ?? 0;
         CarePoints = state?.CarePoints ?? 0;
         _book = state?.Streaks ?? new StreakBook();
         _book.Normalize();
@@ -77,6 +80,38 @@ public sealed class NudgeScheduler : ICommandRouter
     public int WalksToday
     {
         get { lock (_gate) { RollDay(Now); return _walksToday; } }
+    }
+
+    // Water drunk today in ml. Logged by hand (a glass at a time), never by a reminder; resets each day.
+    public int WaterMlToday
+    {
+        get { lock (_gate) { RollDay(Now); return _waterMlToday; } }
+    }
+
+    // Adds a drink and returns the new total. The amount is clamped to 50..1000 ml; the day total stops at 10 litres.
+    public int LogWater(int ml)
+    {
+        lock (_gate)
+        {
+            RollDay(Now);
+            var add = Math.Clamp(ml, WaterTracking.MinLogMl, WaterTracking.MaxLogMl);
+            add = Math.Min(add, WaterTracking.DayCapMl - _waterMlToday);
+            if (add <= 0) return _waterMlToday;
+            _waterMlToday += add;
+            _waterLog.Push(add);
+            return _waterMlToday;
+        }
+    }
+
+    // Takes back the last drink logged since the app started. Returns the new total (unchanged when there is nothing to undo).
+    public int UndoWater()
+    {
+        lock (_gate)
+        {
+            RollDay(Now);
+            if (_waterLog.Count > 0) _waterMlToday = Math.Max(0, _waterMlToday - _waterLog.Pop());
+            return _waterMlToday;
+        }
     }
 
     private DateTimeOffset Now => _time.GetLocalNow();
@@ -156,6 +191,7 @@ public sealed class NudgeScheduler : ICommandRouter
                 StretchesToday = _stretchesToday,
                 EyeBreaksToday = _eyeBreaksToday,
                 WalksToday = _walksToday,
+                WaterMlToday = _waterMlToday,
                 CarePoints = CarePoints,
                 Streaks = _book,
             };
@@ -353,6 +389,8 @@ public sealed class NudgeScheduler : ICommandRouter
         _stretchesToday = 0;
         _eyeBreaksToday = 0;
         _walksToday = 0;
+        _waterMlToday = 0;
+        _waterLog.Clear();
     }
 
     private DayRecord RecordFor(DateOnly date, bool paused)

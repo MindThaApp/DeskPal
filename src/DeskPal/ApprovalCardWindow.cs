@@ -71,6 +71,7 @@ public sealed class ApprovalCardWindow : Window
         _title.Text = Loc.Format("Approval_Question", appName);
         _body.Text = Loc.Format("Approval_Body", appName);
         _detail.Text = detail ?? "";
+        Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(_detail, string.IsNullOrEmpty(detail) ? null : detail);
         _detail.Visibility = string.IsNullOrEmpty(detail) ? Visibility.Collapsed : Visibility.Visible;
         var hwnd = WindowNative.GetWindowHandle(this);
         var scale = GetDpiForWindow(hwnd) / 96.0;

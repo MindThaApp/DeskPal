@@ -24,6 +24,7 @@ public sealed partial class SettingsPage : Page
         _s = hub.Settings;
         InitializeComponent();
         Build();
+        BuildSections();
         Loaded += (_, _) =>
         {
             _hub.Changed -= Sync;
@@ -73,6 +74,7 @@ public sealed partial class SettingsPage : Page
             [0, 1], v => Loc.Get(v == 0 ? "Settings_WaterWithBreaks" : "Settings_WaterHourly"), 0,
             () => _s.Water == WaterMode.Hourly ? 1 : 0, v => _s.Water = v == 1 ? WaterMode.Hourly : WaterMode.WithBreaks,
             () => _s.Water == WaterMode.WithBreaks);
+        AddWaterGoal();
 
         AddReminder(Loc.Get("Settings_Walk_Name"), Loc.Get("Settings_Walk_What"),
             Loc.Get("Settings_Walk_Reason"),
@@ -142,6 +144,116 @@ public sealed partial class SettingsPage : Page
 
         Root.Children.Add(Header(Loc.Get("Pro_Title")));
         AddProCard();
+
+        Root.Children.Add(Header(Loc.Get("Settings_Section_Help")));
+        AddTourCard();
+    }
+
+    // Left section list, search and the "nothing found" line. Sections start at each header in Root; the first child is the page title.
+    private sealed record Section(string Name, TextBlock Header, List<UIElement> Members);
+
+    private readonly List<Section> _sections = [];
+    private readonly TextBlock _noMatch = new() { Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
+
+    private void BuildSections()
+    {
+        Section? current = null;
+        for (var i = 1; i < Root.Children.Count; i++)
+        {
+            var child = Root.Children[i];
+            if (child is TextBlock header)
+            {
+                current = new Section(header.Text, header, []);
+                _sections.Add(current);
+            }
+            else current?.Members.Add(child);
+        }
+        _noMatch.Text = Loc.Get("Settings_NoMatch");
+        _noMatch.Style = (Style)Application.Current.Resources["SecondaryTextStyle"];
+        Root.Children.Add(_noMatch);
+
+        foreach (var sec in _sections) Sections.Items.Add(sec.Name);
+        Sections.ItemClick += (_, e) =>
+        {
+            var index = Sections.Items.IndexOf(e.ClickedItem);
+            if (index >= 0) TickGuard.Run("settings-section", () => ScrollTo(_sections[index].Header));
+        };
+        Search.PlaceholderText = Loc.Get("Settings_Search");
+        AutomationProperties.SetName(Search, Loc.Get("Settings_Search"));
+        Search.TextChanged += (_, _) => ApplyFilter(Search.Text);
+        Search.QuerySubmitted += (_, _) => ApplyFilter(Search.Text);
+        var find = new Microsoft.UI.Xaml.Input.KeyboardAccelerator { Key = Windows.System.VirtualKey.F, Modifiers = Windows.System.VirtualKeyModifiers.Control };
+        find.Invoked += (_, e) => { e.Handled = true; Search.Focus(FocusState.Keyboard); };
+        KeyboardAccelerators.Add(find);
+        SizeChanged += (_, _) => SidePane.Width = Math.Min(210 + 14 * Math.Max(0, Appearance.TextStep), Math.Max(150, ActualWidth * 0.3));
+    }
+
+    // Scrolls to the section with this heading text (used by the tour's "Show me").
+    public void ScrollToSection(string heading)
+    {
+        var sec = _sections.FirstOrDefault(x => x.Name == heading);
+        if (sec is not null) DispatcherQueue.TryEnqueue(() => TickGuard.Run("settings-section", () => ScrollTo(sec.Header)));
+    }
+
+    private void ScrollTo(FrameworkElement target)
+    {
+        Root.UpdateLayout();
+        var y = target.TransformToVisual(Root).TransformPoint(new Windows.Foundation.Point(0, 0)).Y;
+        Scroller.ChangeView(null, Math.Max(0, y - 8), null);
+    }
+
+    // Shows only the cards that mention the query; a section whose name matches shows all its cards.
+    private void ApplyFilter(string query)
+    {
+        query = query.Trim();
+        var any = false;
+        foreach (var sec in _sections)
+        {
+            var nameHit = query.Length == 0 || Contains(sec.Name, query);
+            var shown = 0;
+            foreach (var m in sec.Members)
+            {
+                var hit = nameHit || Contains(TextOf(m), query);
+                m.Visibility = hit ? Visibility.Visible : Visibility.Collapsed;
+                if (hit) shown++;
+            }
+            sec.Header.Visibility = shown > 0 ? Visibility.Visible : Visibility.Collapsed;
+            any |= shown > 0;
+        }
+        _noMatch.Visibility = any || query.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        if (query.Length == 0) Scroller.ChangeView(null, 0, null);
+    }
+
+    private static bool Contains(string text, string query) =>
+        System.Globalization.CultureInfo.CurrentUICulture.CompareInfo.IndexOf(text, query,
+            System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace) >= 0;
+
+    // The words a card shows, read from its elements (labels, button text, option names, accessible names).
+    private static string TextOf(object? o)
+    {
+        var sb = new System.Text.StringBuilder();
+        Collect(o, sb);
+        return sb.ToString();
+    }
+
+    private static void Collect(object? o, System.Text.StringBuilder sb)
+    {
+        switch (o)
+        {
+            case string str: sb.Append(str).Append(' '); return;
+            case TextBlock t: sb.Append(t.Text).Append(' '); return;
+            case Border b: Collect(b.Child, sb); return;
+            case Panel p: foreach (var c in p.Children) Collect(c, sb); return;
+            case ComboBox cb:
+                sb.Append(AutomationProperties.GetName(cb)).Append(' ');
+                foreach (var item in cb.Items) Collect(item, sb);
+                return;
+            case RadioButtons rb:
+                sb.Append(AutomationProperties.GetName(rb)).Append(' ');
+                foreach (var item in rb.Items) Collect(item, sb);
+                return;
+            case ContentControl cc: Collect(cc.Content, sb); sb.Append(AutomationProperties.GetName(cc)).Append(' '); return;
+        }
     }
 
     // Theme, accent, material, corners, density, text size and motion. Each change saves and applies live through the hub.
@@ -291,6 +403,24 @@ public sealed partial class SettingsPage : Page
         else picker.Select(CurrentLanguage());
     }
 
+    private void AddTourCard()
+    {
+        var button = new Button
+        {
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Children = { new FontIcon { Glyph = "\uE82F", FontSize = 14 }, new TextBlock { Text = Loc.Get("Tour_Open") } },
+            },
+            HorizontalAlignment = HorizontalAlignment.Left,
+        };
+        ToolTipService.SetToolTip(button, Loc.Get("Tour_Open_Tip"));
+        AutomationProperties.SetHelpText(button, Loc.Get("Tour_Open_Tip"));
+        button.Click += (_, _) => TickGuard.Run("settings-tour", () => TourWindow.Open());
+        Root.Children.Add(Card(TitleBlock(Loc.Get("Tour_Open"), Loc.Get("Settings_TourSub")), button));
+    }
+
     private void AddAutomationPortalCard()
     {
         var content = new StackPanel { Spacing = 8 };
@@ -299,11 +429,22 @@ public sealed partial class SettingsPage : Page
         content.Children.Add(list);
         var skipped = Secondary("");
         content.Children.Add(skipped);
-        var installed = AutomationPortalLink.IsInstalled();
-        var link = new HyperlinkButton { Content = Loc.Get(installed ? "Settings_OpenPortal" : "Settings_GetPortal"), Padding = new Thickness(0) };
+        // Package and registry detection can be slow: the row stays hidden until the background check has the answer.
+        var link = new HyperlinkButton { Padding = new Thickness(0), Visibility = Visibility.Collapsed };
         link.Click += (_, _) => TickGuard.Run("open-automation-portal", AutomationPortalLink.OpenOrGet);
         content.Children.Add(link);
         Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
+
+        var dq = DispatcherQueue;
+        _ = Task.Run(() =>
+        {
+            var installed = AutomationPortalLink.IsInstalled();
+            dq.TryEnqueue(() =>
+            {
+                link.Content = Loc.Get(installed ? "Settings_OpenPortal" : "Settings_GetPortal");
+                link.Visibility = Visibility.Visible;
+            });
+        });
 
         _syncs.Add(() =>
         {
@@ -467,6 +608,23 @@ public sealed partial class SettingsPage : Page
         });
     }
 
+    // Daily goal in ml for the tray panel water ring; it sits right after the water reminder.
+    private void AddWaterGoal()
+    {
+        var goals = DeskPalSettings.WaterGoalChoices;
+        var combo = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
+        AutomationProperties.SetName(combo, Loc.Get("Settings_WaterGoal"));
+        foreach (var g in goals) combo.Items.Add(Loc.Format("Settings_WaterGoalMl", g) + (g == DeskPalSettings.RecommendedWaterGoalMl ? Loc.Get("Settings_RecommendedTag") : ""));
+        combo.SelectionChanged += (_, _) =>
+        {
+            if (_loading || combo.SelectedIndex < 0) return;
+            _s.WaterGoalMl = goals[combo.SelectedIndex];
+            _hub.Commit(false);
+        };
+        _syncs.Add(() => combo.SelectedIndex = Math.Max(0, Array.IndexOf(goals, _s.WaterGoalMl)));
+        Root.Children.Add(Card(TitleBlock(Loc.Get("Settings_WaterGoal"), Loc.Get("Settings_WaterGoalSub")), combo));
+    }
+
     private void AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set)
     {
         var radios = new RadioButtons { MaxColumns = Math.Min(options.Length, 3) };
@@ -552,5 +710,22 @@ public sealed partial class SettingsPage : Page
         content.Children.Add(times);
         content.Children.Add(days);
         Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
+
+        // Only the working days and hours go back to their defaults; nothing else in the settings is touched.
+        var reset = new Button { Content = Loc.Get("Settings_ResetHours"), Margin = new Thickness(0, 4, 0, 0) };
+        AutomationProperties.SetName(reset, Loc.Get("Settings_ResetHoursAccessible"));
+        ToolTipService.SetToolTip(reset, Loc.Get("Settings_ResetHoursTip"));
+        reset.Click += (_, _) =>
+        {
+            _s.WorkingHours = new WorkingHours();
+            _hub.Commit(true);
+        };
+        _syncs.Add(() =>
+        {
+            var d = new WorkingHours();
+            reset.IsEnabled = _s.WorkingHours.Start != d.Start || _s.WorkingHours.End != d.End
+                || !_s.WorkingHours.Days.OrderBy(x => x).SequenceEqual(d.Days.OrderBy(x => x));
+        });
+        Root.Children.Add(reset);
     }
 }

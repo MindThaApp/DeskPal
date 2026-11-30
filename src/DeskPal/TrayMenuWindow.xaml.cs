@@ -153,7 +153,7 @@ public sealed partial class TrayMenuWindow : Window
             HorizontalAlignment = HorizontalAlignment.Stretch,
             HorizontalContentAlignment = HorizontalAlignment.Stretch,
             Padding = new Thickness(12 + indent, 8, 12, 8),
-            CornerRadius = new CornerRadius(6),
+            CornerRadius = new CornerRadius(4),
             MinHeight = 36,
         };
         AutomationProperties.SetName(button, text);
