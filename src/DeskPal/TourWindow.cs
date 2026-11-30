@@ -15,7 +15,7 @@ namespace DeskPal;
 // the real page in the main window, so the tour always shows the live UI. Skip and Esc end it at any stop.
 internal sealed class TourWindow : Window
 {
-    private const double ContentWidth = 440;
+    private const double ContentWidth = 500;
     private const double Pad = 24;
 
     [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -198,7 +198,7 @@ internal sealed class TourWindow : Window
                 && int.TryParse(px, out var dx) && int.TryParse(py, out var dy))
                 area = DisplayArea.GetFromPoint(new PointInt32(dx, dy), DisplayAreaFallback.Nearest).WorkArea;
             var w = (int)Math.Min(Math.Ceiling(ContentWidth * scale) + 2, area.Width);
-            var h = (int)Math.Min(Math.Ceiling((_root.DesiredSize.Height + 40) * scale), area.Height);
+            var h = (int)Math.Min(Math.Ceiling((_root.DesiredSize.Height + 56) * scale), area.Height);
             var x = area.X + area.Width - w - (int)(16 * scale);
             var y = area.Y + area.Height - h - (int)(16 * scale);
             if (!_first && AppWindow.Size.Width == w && Math.Abs(AppWindow.Size.Height - h) < 2) return;
