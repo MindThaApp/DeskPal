@@ -242,6 +242,10 @@ public sealed class AboutPage : Page
         var privacy = new HyperlinkButton { Content = Loc.Get("About_Privacy"), Padding = new Thickness(0), NavigateUri = new Uri("https://github.com/MindThaApp/desk-pal-privacy") };
         var whatsNew = new HyperlinkButton { Content = Loc.Get("About_WhatsNew"), Padding = new Thickness(0) };
         whatsNew.Click += (_, _) => TickGuard.Run("about-whats-new", () => WhatsNewWindow.Open(ctx.Navigate));
+        var tour = new HyperlinkButton { Content = Loc.Get("Tour_Open"), Padding = new Thickness(0) };
+        ToolTipService.SetToolTip(tour, Loc.Get("Tour_Open_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(tour, Loc.Get("Tour_Open_Tip"));
+        tour.Click += (_, _) => TickGuard.Run("about-tour", () => TourWindow.Open());
         var folder = new HyperlinkButton { Content = Loc.Get("About_DataFolder"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(folder, Loc.Get("About_DataFolder_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(folder, Loc.Get("About_DataFolder_Tip"));
@@ -255,6 +259,7 @@ public sealed class AboutPage : Page
                 PageKit.Body(Loc.Format("About_Version", CrashReporting.ReleaseText), 0.8),
                 PageKit.Body(Loc.Format("About_Licence", ProPage.StatusText(Pro.State)), 0.8),
                 whatsNew,
+                tour,
                 crash,
                 privacy,
                 folder,

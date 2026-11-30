@@ -165,12 +165,16 @@ public sealed class MainWindow : Window
 
     public void Navigate(string tag)
     {
+        // "settings#<heading>" opens Settings scrolled to that section (the tour uses it).
+        string? section = null;
+        if (tag.IndexOf('#') is var hash and > 0) { section = tag[(hash + 1)..]; tag = tag[..hash]; }
         // The settings item only exists once the NavigationView has loaded, so an early request waits for Loaded.
-        if (!_nav.IsLoaded) { _pendingPage = tag; return; }
+        if (!_nav.IsLoaded) { _pendingPage = section is null ? tag : tag + "#" + section; return; }
         if (tag == "settings") _nav.SelectedItem = _nav.SettingsItem;
         else
             foreach (var o in _nav.MenuItems.Concat(_nav.FooterMenuItems))
                 if (o is NavigationViewItem { Tag: string t } item && t == tag) _nav.SelectedItem = item;
+        if (section is not null && tag == "settings") _settingsPage?.ScrollToSection(section);
     }
 
     public void HideMain()

@@ -185,6 +185,7 @@ public partial class App : Application
         UpdateTray();
         Logger.Log("started");
         _ = RefreshProAsync(force: true);
+        TourWindow.Configure(OpenMainPage);
         StartDebugTriggers();
         DeskPalProtocol.RegisterInBackground();
         HandleStartLink();
@@ -208,6 +209,7 @@ public partial class App : Application
 #if DEBUG
         if (AppData.DebugPose && AppData.DebugMain) Pose.PoseDebugRun.Start();
 #endif
+        if (AppData.DebugTour >= 0) TourWindow.Open(AppData.DebugTour);
         ShowKeepLanguagePrompt();
         MaybeShowWhatsNew();
         if (AppData.DebugEyeCue)

@@ -144,6 +144,9 @@ public sealed partial class SettingsPage : Page
 
         Root.Children.Add(Header(Loc.Get("Pro_Title")));
         AddProCard();
+
+        Root.Children.Add(Header(Loc.Get("Settings_Section_Help")));
+        AddTourCard();
     }
 
     // Left section list, search and the "nothing found" line. Sections start at each header in Root; the first child is the page title.
@@ -183,6 +186,13 @@ public sealed partial class SettingsPage : Page
         find.Invoked += (_, e) => { e.Handled = true; Search.Focus(FocusState.Keyboard); };
         KeyboardAccelerators.Add(find);
         SizeChanged += (_, _) => SidePane.Width = Math.Min(210 + 14 * Math.Max(0, Appearance.TextStep), Math.Max(150, ActualWidth * 0.3));
+    }
+
+    // Scrolls to the section with this heading text (used by the tour's "Show me").
+    public void ScrollToSection(string heading)
+    {
+        var sec = _sections.FirstOrDefault(x => x.Name == heading);
+        if (sec is not null) DispatcherQueue.TryEnqueue(() => TickGuard.Run("settings-section", () => ScrollTo(sec.Header)));
     }
 
     private void ScrollTo(FrameworkElement target)
@@ -391,6 +401,24 @@ public sealed partial class SettingsPage : Page
         catch (Exception ex) { Logger.Log("language dialog failed: " + ex.Message); }
         if (switchNow && _hub.ChangeLanguage is { } change) change(language.Tag, true);
         else picker.Select(CurrentLanguage());
+    }
+
+    private void AddTourCard()
+    {
+        var button = new Button
+        {
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Children = { new FontIcon { Glyph = "\uE82F", FontSize = 14 }, new TextBlock { Text = Loc.Get("Tour_Open") } },
+            },
+            HorizontalAlignment = HorizontalAlignment.Left,
+        };
+        ToolTipService.SetToolTip(button, Loc.Get("Tour_Open_Tip"));
+        AutomationProperties.SetHelpText(button, Loc.Get("Tour_Open_Tip"));
+        button.Click += (_, _) => TickGuard.Run("settings-tour", () => TourWindow.Open());
+        Root.Children.Add(Card(TitleBlock(Loc.Get("Tour_Open"), Loc.Get("Settings_TourSub")), button));
     }
 
     private void AddAutomationPortalCard()

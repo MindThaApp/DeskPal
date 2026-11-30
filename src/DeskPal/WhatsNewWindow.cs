@@ -40,6 +40,7 @@ internal sealed class WhatsNewWindow : Window
     private readonly StackPanel _cards = new() { Spacing = 10 };
     private readonly Grid _root = new() { Padding = new Thickness(Pad, 20, Pad, 20), RowSpacing = 16 };
     private readonly Button _done;
+    private readonly Button _tour;
     private readonly TextBlock _title;
     private readonly Action<string> _navigate;
 
@@ -54,6 +55,21 @@ internal sealed class WhatsNewWindow : Window
 
         _done = new Button { Content = Loc.Get("WhatsNew_Done"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], HorizontalAlignment = HorizontalAlignment.Right };
         _done.Click += (_, _) => Close();
+        var tour = new Button
+        {
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Children = { new FontIcon { Glyph = "\uE82F", FontSize = 14 }, new TextBlock { Text = Loc.Get("Tour_Open") } },
+            },
+            HorizontalAlignment = HorizontalAlignment.Left,
+        };
+        ToolTipService.SetToolTip(tour, Loc.Get("Tour_Open_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(tour, Loc.Get("Tour_Open_Tip"));
+        tour.Click += (_, _) => TickGuard.Run("whatsnew-tour", () => { TourWindow.Open(); Close(); });
+        Grid.SetRow(tour, 2);
+        _tour = tour;
 
         _root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         _root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
@@ -64,6 +80,7 @@ internal sealed class WhatsNewWindow : Window
         _root.Children.Add(_title);
         _root.Children.Add(scroll);
         _root.Children.Add(_done);
+        _root.Children.Add(_tour);
         Content = _root;
 
         Appearance.Register(this, _root, Appearance.Role.Chrome);
@@ -116,6 +133,7 @@ internal sealed class WhatsNewWindow : Window
             _cards.Measure(new Size(ContentWidth, double.PositiveInfinity));
             _title.Measure(new Size(ContentWidth, double.PositiveInfinity));
             _done.Measure(new Size(ContentWidth, double.PositiveInfinity));
+            _tour.Measure(new Size(ContentWidth, double.PositiveInfinity));
             var dipH = 20 + _title.DesiredSize.Height + 16 + _cards.DesiredSize.Height + 16 + _done.DesiredSize.Height + 20 + 40;
             var area = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
             // UI checks only: DESKPAL_DEBUG_WINPOS=x,y puts the window on the screen holding that point, off the owner's.
