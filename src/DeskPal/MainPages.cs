@@ -246,6 +246,20 @@ public sealed class AboutPage : Page
         ToolTipService.SetToolTip(tour, Loc.Get("Tour_Open_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(tour, Loc.Get("Tour_Open_Tip"));
         tour.Click += (_, _) => TickGuard.Run("about-tour", () => TourWindow.Open());
+        var feedback = new Button
+        {
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Children = { new FontIcon { Glyph = "\uED15", FontSize = 14 }, new TextBlock { Text = Loc.Get("SendFeedback") } },
+            },
+            HorizontalAlignment = HorizontalAlignment.Left,
+        };
+        ToolTipService.SetToolTip(feedback, Loc.Get("SendFeedbackTip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(feedback, Loc.Get("SendFeedback"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(feedback, Loc.Get("SendFeedbackTip"));
+        feedback.Click += (_, _) => TickGuard.Run("about-feedback", () => FeedbackLink.Open());
         var folder = new HyperlinkButton { Content = Loc.Get("About_DataFolder"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(folder, Loc.Get("About_DataFolder_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(folder, Loc.Get("About_DataFolder_Tip"));
@@ -260,6 +274,7 @@ public sealed class AboutPage : Page
                 PageKit.Body(Loc.Format("About_Licence", ProPage.StatusText(Pro.State)), 0.8),
                 whatsNew,
                 tour,
+                feedback,
                 crash,
                 privacy,
                 folder,
