@@ -1633,4 +1633,10 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}, selected</value>
   </data>
+  <data name="SendFeedback" xml:space="preserve">
+    <value>Send feedback</value>
+  </data>
+  <data name="SendFeedbackTip" xml:space="preserve">
+    <value>Write to us about a problem or an idea</value>
+  </data>
 </root>
