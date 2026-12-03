@@ -1,5 +1,7 @@
+using System.Runtime.InteropServices;
 using DeskPal.Core;
 using Microsoft.UI;
+using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -220,26 +222,63 @@ internal static class Appearance
         }
         root.RequestedTheme = wanted;
 
-        var solid = hc || a.Material == MaterialChoice.Solid;
+        var solid = hc || a.Material == MaterialChoice.Solid || (e.Role == Role.Chrome && !SupportsModernBackdrop);
         if (solid)
         {
-            if (w.SystemBackdrop is not null) w.SystemBackdrop = null;
+            TrySetBackdrop(w, null, root);
             SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
         }
         else if (e.Role == Role.Chrome)
         {
             SetBackground(root, e.OriginalBackground);
             var wantAcrylic = a.Material == MaterialChoice.Acrylic;
-            if (wantAcrylic && w.SystemBackdrop is not DesktopAcrylicBackdrop) w.SystemBackdrop = new DesktopAcrylicBackdrop();
-            else if (!wantAcrylic && w.SystemBackdrop is not MicaBackdrop) w.SystemBackdrop = new MicaBackdrop();
+            if (wantAcrylic && DesktopAcrylicController.IsSupported())
+            {
+                if (w.SystemBackdrop is not DesktopAcrylicBackdrop && !TrySetBackdrop(w, new DesktopAcrylicBackdrop(), root))
+                {
+                    SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+                }
+            }
+            else if (!wantAcrylic && MicaController.IsSupported())
+            {
+                if (w.SystemBackdrop is not MicaBackdrop && !TrySetBackdrop(w, new MicaBackdrop(), root))
+                {
+                    SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+                }
+            }
+            else
+            {
+                TrySetBackdrop(w, null, root);
+                SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+            }
         }
         else
         {
             SetBackground(root, e.OriginalBackground);
-            if (w.SystemBackdrop is null) w.SystemBackdrop = e.OriginalBackdrop;
+            if (w.SystemBackdrop is null && e.OriginalBackdrop is not null)
+            {
+                TrySetBackdrop(w, e.OriginalBackdrop, root);
+            }
         }
 
         ApplyTitleBar(w, hc, EffectiveDark(a));
+    }
+
+    private static bool SupportsModernBackdrop => Environment.OSVersion.Version.Build >= 22000;
+
+    private static bool TrySetBackdrop(Window w, SystemBackdrop? backdrop, FrameworkElement root)
+    {
+        try
+        {
+            w.SystemBackdrop = backdrop;
+            return true;
+        }
+        catch (Exception ex) when (ex is ArgumentException or COMException or InvalidOperationException)
+        {
+            Logger.Log("backdrop switch fell back to solid: " + ex.Message);
+            try { w.SystemBackdrop = null; } catch { /* window already closed */ }
+            return false;
+        }
     }
 
     // The system title bar follows the effective theme (it otherwise stays light). High contrast keeps system colours.
