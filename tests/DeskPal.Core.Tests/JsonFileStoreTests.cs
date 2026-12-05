@@ -61,14 +61,83 @@ public class JsonFileStoreTests : IDisposable
     }
 
     [Fact]
-    public void LockedFileIsNotQuarantinedAndThrows()
+    public void LockedMainReturnsDefaultsDoesNotThrowAndBlocksSave()
     {
         File.WriteAllText(P, "{ \"Value\": 1 }");
         using (new FileStream(P, FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            Assert.ThrowsAny<IOException>(() => JsonFileStore.Load<Doc>(P, TimeProvider.System));
+            var d = JsonFileStore.Load<Doc>(P, TimeProvider.System);
+            Assert.Equal(0, d.Value);
+            Assert.True(JsonFileStore.IsWriteProtected(P));
+            Assert.ThrowsAny<IOException>(() => JsonFileStore.Save(P, new Doc { Value = 99 }));
         }
         Assert.Empty(Directory.GetFiles(_dir, "*.corrupt-*"));
         Assert.Equal(1, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+        Assert.False(JsonFileStore.IsWriteProtected(P));
+        JsonFileStore.Save(P, new Doc { Value = 2 });
+        Assert.Equal(2, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+    }
+
+    [Fact]
+    public void CorruptMainAndCorruptBackupKeepsACopyOfTheBackup()
+    {
+        File.WriteAllText(P, "{ bad");
+        File.WriteAllText(P + ".bak", "{ also bad");
+        var d = JsonFileStore.Load<Doc>(P, TimeProvider.System);
+        Assert.Equal(0, d.Value);
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        JsonFileStore.Save(P, new Doc { Value = 2 }); // second save overwrites the .bak
+        Assert.Single(Directory.GetFiles(_dir, "*.corrupt-*"));
+        var kept = Directory.GetFiles(_dir, "*.bak-corrupt-*");
+        Assert.Single(kept);
+        Assert.Equal("{ also bad", File.ReadAllText(kept[0]));
+    }
+
+    [Fact]
+    public void LockedBackupBlocksSaveSoItIsNotOverwritten()
+    {
+        File.WriteAllText(P, "{ bad");
+        File.WriteAllText(P + ".bak", "{ \"Value\": 5 }");
+        using (new FileStream(P + ".bak", FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            var d = JsonFileStore.Load<Doc>(P, TimeProvider.System);
+            Assert.Equal(0, d.Value);
+            Assert.True(JsonFileStore.IsWriteProtected(P));
+            Assert.ThrowsAny<IOException>(() => JsonFileStore.Save(P, new Doc { Value = 9 }));
+        }
+        Assert.Equal("{ \"Value\": 5 }", File.ReadAllText(P + ".bak"));
+        Assert.False(File.Exists(P));
+    }
+
+    [Fact]
+    public void RecoveredBackupContentIsUnchangedAndMainIsRestoredOnSave()
+    {
+        File.WriteAllText(P, "{ bad");
+        File.WriteAllText(P + ".bak", "{ \"Value\": 7 }");
+        var d = JsonFileStore.Load<Doc>(P, TimeProvider.System);
+        Assert.Equal("{ \"Value\": 7 }", File.ReadAllText(P + ".bak"));
+        JsonFileStore.Save(P, d);
+        Assert.Equal(7, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+    }
+
+    [Fact]
+    public void ConcurrentSavesNeverCorruptTheFileOrLeaveTempFiles()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 0 });
+        Parallel.For(1, 200, i => JsonFileStore.Save(P, new Doc { Value = i }));
+        var d = JsonFileStore.Load<Doc>(P, TimeProvider.System);
+        Assert.InRange(d.Value, 1, 199);
+        Assert.Empty(Directory.GetFiles(_dir, "*.tmp"));
+        Assert.Empty(Directory.GetFiles(_dir, "*.corrupt-*"));
+    }
+
+    [Fact]
+    public void FailedSaveRemovesItsTempFileAndKeepsTheOldFile()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 3 });
+        using (new FileStream(P, FileMode.Open, FileAccess.Read, FileShare.None))
+            Assert.ThrowsAny<IOException>(() => JsonFileStore.Save(P, new Doc { Value = 4 }));
+        Assert.Empty(Directory.GetFiles(_dir, "*.tmp"));
+        Assert.Equal(3, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
     }
 }

@@ -1,12 +1,20 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace DeskPal.Core;
 
-// Writes only app-owned files in the app data folder. Corrupt files are renamed (never deleted or overwritten),
-// then the .bak left by the last Save is tried. The .bak is never moved. Read errors such as a locked file
-// (IOException / UnauthorizedAccessException) propagate: the file is left untouched and no default is returned,
-// so the caller cannot overwrite it with a fresh Save.
+// Writes only app-owned files in the app data folder. Nothing here deletes a data file.
+//
+// Damaged file: it is renamed to *.corrupt-<time>.json (never deleted or overwritten), then the .bak left by the
+// last Save is tried. The .bak is only read. If the .bak is itself damaged it is copied to *.bak-corrupt-<time>.json
+// before defaults are returned, because the next Saves would otherwise overwrite it.
+//
+// Locked or unreadable file (IOException / UnauthorizedAccessException that lasts after a few retries): the file is
+// left untouched, defaults are returned so the app can start, and the path is marked write-protected. Save then
+// refuses to write that path for the rest of the run, so a fresh default can never replace data we could not read.
+//
+// Save writes to a unique temp file under a per-path lock, then replaces the target (the old file becomes the .bak).
 public static class JsonFileStore
 {
     private static readonly JsonSerializerOptions Options = new()
@@ -15,57 +23,148 @@ public static class JsonFileStore
         Converters = { new JsonStringEnumConverter() },
     };
 
+    private static readonly ConcurrentDictionary<string, object> Locks = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, byte> Protected = new(StringComparer.OrdinalIgnoreCase);
+
+    private const int ReadAttempts = 4;
+    private const int RetryDelayMs = 75;
+
+    private static string Key(string path) => Path.GetFullPath(path);
+    private static object LockFor(string path) => Locks.GetOrAdd(Key(path), _ => new object());
+
+    /// <summary>True when the last Load of this path could not read it, so Save will not write it.</summary>
+    public static bool IsWriteProtected(string path) => Protected.ContainsKey(Key(path));
+
     public static T Load<T>(string path, TimeProvider time) where T : class, new()
     {
-        if (!File.Exists(path)) return new T();
-        try
+        lock (LockFor(path))
         {
-            var text = File.ReadAllText(path);
-            return JsonSerializer.Deserialize<T>(text, Options) ?? throw new JsonException("null document");
-        }
-        catch (Exception ex) when (ex is JsonException or NotSupportedException)
-        {
-            QuarantineCorrupt(path, time);
-            return TryReadBackup<T>(path + ".bak") ?? new T();
+            if (!File.Exists(path))
+            {
+                Protected.TryRemove(Key(path), out _);
+                return new T();
+            }
+            string text;
+            try { text = ReadWithRetry(path); }
+            catch (FileNotFoundException) { return new T(); }
+            catch (DirectoryNotFoundException) { return new T(); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Protected[Key(path)] = 0;
+                return new T();
+            }
+
+            try
+            {
+                var value = JsonSerializer.Deserialize<T>(text, Options) ?? throw new JsonException("null document");
+                Protected.TryRemove(Key(path), out _);
+                return value;
+            }
+            catch (Exception ex) when (ex is JsonException or NotSupportedException)
+            {
+                try { QuarantineCorrupt(path, time); }
+                catch (Exception qex) when (qex is IOException or UnauthorizedAccessException)
+                {
+                    Protected[Key(path)] = 0;
+                    return new T();
+                }
+                Protected.TryRemove(Key(path), out _);
+                return RecoverFromBackup<T>(path, time) ?? new T();
+            }
         }
     }
 
-    private static T? TryReadBackup<T>(string bakPath) where T : class
+    private static string ReadWithRetry(string path)
     {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                using var reader = new StreamReader(fs);
+                return reader.ReadToEnd();
+            }
+            catch (Exception ex) when (attempt < ReadAttempts && ex is IOException and not FileNotFoundException and not DirectoryNotFoundException
+                                       || attempt < ReadAttempts && ex is UnauthorizedAccessException)
+            {
+                Thread.Sleep(RetryDelayMs);
+            }
+        }
+    }
+
+    // Returns the backup's content, or null when there is no usable backup. Never moves or writes the .bak.
+    private static T? RecoverFromBackup<T>(string path, TimeProvider time) where T : class
+    {
+        var bak = path + ".bak";
+        if (!File.Exists(bak)) return null;
+        string text;
+        try { text = ReadWithRetry(bak); }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return null; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Cannot read the backup: do not let a later Save overwrite it with defaults.
+            Protected[Key(path)] = 0;
+            return null;
+        }
         try
         {
-            if (!File.Exists(bakPath)) return null;
-            return JsonSerializer.Deserialize<T>(File.ReadAllText(bakPath), Options);
+            return JsonSerializer.Deserialize<T>(text, Options);
         }
-        catch (Exception ex) when (ex is JsonException or NotSupportedException or IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is JsonException or NotSupportedException)
         {
+            try { CopyAside(bak, time); }
+            catch (Exception cex) when (cex is IOException or UnauthorizedAccessException)
+            {
+                Protected[Key(path)] = 0; // could not keep a copy of the damaged backup: leave it alone
+            }
             return null;
         }
     }
 
     public static void Save<T>(string path, T value)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        var tmp = path + ".tmp";
-        File.WriteAllText(tmp, JsonSerializer.Serialize(value, Options));
-        if (File.Exists(path))
-            File.Replace(tmp, path, path + ".bak");
-        else
-            File.Move(tmp, path);
+        lock (LockFor(path))
+        {
+            if (IsWriteProtected(path))
+                throw new IOException("Not saved: the existing file could not be read, so it is left untouched: " + Path.GetFileName(path));
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            var tmp = path + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp";
+            try
+            {
+                File.WriteAllText(tmp, JsonSerializer.Serialize(value, Options));
+                if (File.Exists(path))
+                    File.Replace(tmp, path, path + ".bak");
+                else
+                    File.Move(tmp, path, overwrite: false);
+            }
+            catch
+            {
+                try { File.Delete(tmp); } catch (Exception) { /* our own temp file; leave it if it cannot go */ }
+                throw;
+            }
+        }
+    }
+
+    private static string UniqueAside(string dir, string name, string kind, TimeProvider time)
+    {
+        var stamp = time.GetLocalNow().ToString("yyyyMMdd-HHmmss");
+        for (var i = 0; i < 100; i++)
+        {
+            var target = Path.Combine(dir, $"{name}.{kind}-{stamp}{(i == 0 ? "" : $"-{i}")}.json");
+            if (!File.Exists(target)) return target;
+        }
+        return Path.Combine(dir, $"{name}.{kind}-{stamp}-{Guid.NewGuid():N}.json");
     }
 
     private static void QuarantineCorrupt(string path, TimeProvider time)
     {
-        var dir = Path.GetDirectoryName(path)!;
-        var name = Path.GetFileNameWithoutExtension(path);
-        var stamp = time.GetLocalNow().ToString("yyyyMMdd-HHmmss");
-        for (var i = 0; i < 100; i++)
-        {
-            var target = Path.Combine(dir, $"{name}.corrupt-{stamp}{(i == 0 ? "" : $"-{i}")}.json");
-            if (File.Exists(target)) continue;
-            File.Move(path, target, overwrite: false);
-            return;
-        }
-        File.Move(path, Path.Combine(dir, $"{name}.corrupt-{stamp}-{Guid.NewGuid():N}.json"), overwrite: false);
+        var target = UniqueAside(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path), "corrupt", time);
+        File.Move(path, target, overwrite: false);
+    }
+
+    private static void CopyAside(string bakPath, TimeProvider time)
+    {
+        var target = UniqueAside(Path.GetDirectoryName(bakPath)!, Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(bakPath)), "bak-corrupt", time);
+        File.Copy(bakPath, target, overwrite: false);
     }
 }
