@@ -1538,4 +1538,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Bir sorun veya fikir hakkında bize yazın</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Düzeltildi</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Bu güncellemeyi şekillendiren geri bildirimler için teşekkürler.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Daha hızlı açılır, daha hızlı kapanır</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Hızlı panel artık tepsi simgesine ilk tıklamada açılıyor, Ayarlar hemen açılıyor ve çıkış yapmak tüm pencereleri aynı anda kapatıyor.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Daha az donma ve kesilen metin</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Kilitlenme raporu ayarlarını değiştirmek artık pencereyi dondurmuyor. Pro denemeniz kaydedilemezse Desk Pal başladığını söylemek yerine size bildirir. Metin büyük yazı boyutlarında da sığar ve Pro durumu Mağaza denetiminin bitmesini bekler. Bir pencerenin arka planı değişirken ortaya çıkabilen nadir bir hata giderildi.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Tepsi paneliniz, kutucuklarınız</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Tepsi panelindeki kutucukları gösterin, gizleyin, yeniden sıralayın ve boyutlandırın. Panelde Kutucukları düzenle'yi seçin.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Su halkası ve günlük hedef</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Hızlı panelden bir bardak su ekleyin ve halkanın günlük hedefinize doğru dolmasını izleyin. Hedefi Ayarlar'dan belirleyin.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Desk Pal'i keşfedin</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Desk Pal'in neler yapabildiğini ekran görüntüleriyle anlatan kısa bir tur. Hakkında, Yenilikler veya Ayarlar'dan açın.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Görünüm ve uyumlu bir tepsi simgesi</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Ayarlar'da tema, vurgu rengi, metin boyutu, köşeler, yoğunluk ve hareketi seçin. Tepsi simgesi görev çubuğunuzu ve vurgu rengini izler.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Şimdi esne</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Hemen bir esneme molası başlatır.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Göz molası</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Hemen bir göz molası başlatır.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Hatırlatıcıları 30 dakika duraklatır veya sürdürür.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Bardak ekle</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Bir bardak su kaydeder.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Kutucukları düzenle</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Kutucukları gösterin, gizleyin, sıralayın ve boyutlandırın.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Düzenleme modundan çık.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Gizle</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Seçili kutucuğu gizler.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Seçili kutucuğu gösterir.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Öne taşı</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Seçili kutucuğu öne taşır (Ctrl+Sol).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Arkaya taşı</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Seçili kutucuğu arkaya taşır (Ctrl+Sağ).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Sütunlar</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Satırlar</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Daha az</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Daha çok</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Bir kutucuk seçin, sonra gizleyin, gösterin veya taşıyın.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, gizli</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, seçili</value>
+  </data>
 </root>

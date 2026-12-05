@@ -1278,4 +1278,361 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>اكتب لنا عن مشكلة أو فكرة</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>تم الإصلاح</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>شكرًا على الملاحظات التي شكّلت هذا التحديث.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>فتح أسرع وإغلاق أسرع</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>تُفتح اللوحة السريعة الآن بالنقرة الأولى على أيقونة الصينية، وتُفتح الإعدادات فورًا، ويغلق الخروج جميع النوافذ دفعة واحدة.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>تجمّد أقل ونصوص مقطوعة أقل</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>لم يعد تغيير إعدادات تقارير الأعطال يجمّد النافذة. وإذا تعذّر حفظ فترتك التجريبية لـ Pro، فسيخبرك Desk Pal بدلًا من القول إنها بدأت. يتّسع النص عند أحجام الخط الكبيرة، وتنتظر حالة Pro انتهاء فحص المتجر. وأُصلح خطأ نادر كان قد يظهر عند تغيّر خلفية النافذة.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>نافذتك المنبثقة وبلاطاتك</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>أظهر بلاطات النافذة المنبثقة للصينية وأخفها وأعد ترتيبها وغيّر حجمها. اختر تحرير البلاطات في النافذة المنبثقة.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>حلقة الماء والهدف اليومي</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>أضف كوب ماء من اللوحة السريعة وشاهد الحلقة تمتلئ نحو هدفك اليومي. حدّد الهدف في الإعدادات.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>استكشف Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>جولة قصيرة بلقطات شاشة لما يستطيع Desk Pal فعله. افتحها من حول أو الجديد أو الإعدادات.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>المظهر وأيقونة صينية متناسقة</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>اختر السمة ولون التمييز وحجم النص والزوايا والكثافة والحركة في الإعدادات. تتبع أيقونة الصينية شريط المهام ولون التمييز.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>تمدّد الآن</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>يبدأ استراحة تمدّد فورًا.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>استراحة للعينين</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>يبدأ استراحة للعينين فورًا.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>يوقف التذكيرات 30 دقيقة، أو يستأنفها.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>أضف كوبًا</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>يسجّل كوب ماء واحدًا.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>تحرير البلاطات</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>أظهر البلاطات وأخفها وأعد ترتيبها وغيّر حجمها.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>الخروج من وضع التحرير.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>يخفي البلاطة المحددة.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>إظهار</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>يُظهر البلاطة المحددة.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>نقل للأمام</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>ينقل البلاطة المحددة إلى موضع أسبق (Ctrl+يسار).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>نقل للخلف</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>ينقل البلاطة المحددة إلى موضع أبعد (Ctrl+يمين).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>الأعمدة</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>الصفوف</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>أقل</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>أكثر</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>حدّد بلاطة ثم أخفِها أو أظهرها أو انقلها.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}، مخفية</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}، محددة</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>الترخيص: {0}</value>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>فتح مجلد البيانات</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>يفتح المجلد الذي يحتفظ فيه Desk Pal بإعداداته وسجلاته.</value>
+  </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ بدء الفترة التجريبية. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>الجديد</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>الجديد</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>أرني</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>فهمت</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>أيقونة صينية تطابق شريط المهام</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>أصبح Bloop في الصينية يتبع شريط المهام الفاتح أو الداكن ولون التمييز.</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>اجعله بالشكل الذي تحبه</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>للإعدادات قسم مظهر جديد: السمة ولون التمييز وحجم النص والزوايا والكثافة والحركة.</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>تمدّد مع Bloop</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>دع الكاميرا تعدّ تمارين التمدد. يبقى الفيديو على جهازك ولا يُسجَّل أبدًا.</value>
+  </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>الماء (مل)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>أضف كوبًا: +{0} مل</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>الماء: {1} من {2} مل اليوم. أضف كوبًا، {0} مل.</value>
+  </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>هدف الماء اليومي</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>الكمية التي تمتلئ نحوها حلقة الماء في لوحة الصينية.</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} مل</value>
+  </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>البحث في الإعدادات</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>لا توجد إعدادات تطابق بحثك.</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>إعادة ضبط ساعات العمل</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>إعادة ضبط أيام وساعات العمل إلى الافتراضي</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>يعيد أيام وساعات العمل إلى الاثنين–الجمعة، من 09:00 إلى 17:30. لا يتغيّر أي شيء آخر.</value>
+  </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>التجربة: بقي {0} أيام</value>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>التجربة: اليوم الأخير</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>انتهت التجربة</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>فترتك التجريبية لـ Desk Pal Evolution. حدّدها لترى ما يضيفه Pro وما يبقى مجانيًا دائمًا.</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>تنتهي تجربتك لـ Pro خلال يوم</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>اختياراتك محفوظة. التذكيرات والسلاسل وكل ما تستخدمه اليوم يبقى مجانيًا.</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>عرض Pro</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>انتهت تجربتك لـ Pro</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>متوقف الآن: مظهرك الخاص والتمدد مع Bloop. اختياراتك محفوظة وتعود إذا حصلت على Pro.</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>ما زال مجانيًا: جميع التذكيرات وأوقات الهدوء وحلقات الأهداف والسلاسل وBloop وSprout ومراحل الحديقة الأربع وسجل 7 أيام.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>فهمت</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>استكشف Desk Pal</value>
+  </data>
+  <data name="Tour_Open" xml:space="preserve">
+    <value>استكشف Desk Pal</value>
+  </data>
+  <data name="Tour_Open_Tip" xml:space="preserve">
+    <value>جولة إرشادية قصيرة في التطبيق، محطة واحدة في كل مرة</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>مساعدة</value>
+  </data>
+  <data name="Settings_TourSub" xml:space="preserve">
+    <value>جولة قصيرة في ما يفعله Desk Pal وأين تجده.</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>المحطة {0} من {1}</value>
+  </data>
+  <data name="Tour_Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Tour_Back" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="Tour_ShowMe" xml:space="preserve">
+    <value>أرني</value>
+  </data>
+  <data name="Tour_Skip" xml:space="preserve">
+    <value>تخطٍّ</value>
+  </data>
+  <data name="Tour_Back_Tip" xml:space="preserve">
+    <value>العودة إلى المحطة السابقة</value>
+  </data>
+  <data name="Tour_ShowMe_Tip" xml:space="preserve">
+    <value>افتح هذا الجزء من Desk Pal في النافذة الرئيسية</value>
+  </data>
+  <data name="Tour_Skip_Tip" xml:space="preserve">
+    <value>إنهاء الجولة</value>
+  </data>
+  <data name="Tour_welcome_Title" xml:space="preserve">
+    <value>مرحبًا، أنا Bloop</value>
+  </data>
+  <data name="Tour_welcome_Body" xml:space="preserve">
+    <value>أعيش في صينيتك وأذكّرك بإراحة عينيك والتمدد والمشي. تستغرق الجولة نحو دقيقة وتريك مكان كل شيء.</value>
+  </data>
+  <data name="Tour_tray_Title" xml:space="preserve">
+    <value>اعثر عليّ في الصينية</value>
+  </data>
+  <data name="Tour_tray_Body" xml:space="preserve">
+    <value>انقر أيقونتي قرب الساعة للوحة السريعة: أوقف التذكيرات، خذ استراحة الآن أو افتح التطبيق. إن لم تجدها فابحث في سهم الأيقونات المخفية.</value>
+  </data>
+  <data name="Tour_home_Title" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Tour_home_Body" xml:space="preserve">
+    <value>Bloop الخاص بك، وما هو قادم، وبعض الإجراءات السريعة. المس بطن Bloop أو رأسه أو خديه لتلعب.</value>
+  </data>
+  <data name="Tour_today_Title" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Tour_today_Body" xml:space="preserve">
+    <value>تذكيرك التالي وما أنجزته اليوم: استراحات العينين والتمدد والمشي.</value>
+  </data>
+  <data name="Tour_bloop_Title" xml:space="preserve">
+    <value>Bloop</value>
+  </data>
+  <data name="Tour_bloop_Body" xml:space="preserve">
+    <value>اختر مظهر Bloop، من المسطح إلى نموذج ثلاثي الأبعاد حي، وشغّل أصوات Bloop أو أوقفها.</value>
+  </data>
+  <data name="Tour_garden_Title" xml:space="preserve">
+    <value>الحديقة</value>
+  </data>
+  <data name="Tour_garden_Body" xml:space="preserve">
+    <value>حديقة صغيرة تنمو كلما اعتنيت بنفسك. حافظ على استراحاتك وشاهدها تزهر.</value>
+  </data>
+  <data name="Tour_reminders_Title" xml:space="preserve">
+    <value>التذكيرات</value>
+  </data>
+  <data name="Tour_reminders_Body" xml:space="preserve">
+    <value>اختر عدد مرات تذكير Bloop لك باستراحات العينين والتمدد والمشي، أو أوقف أيًّا منها.</value>
+  </data>
+  <data name="Tour_hours_Title" xml:space="preserve">
+    <value>ساعات العمل</value>
+  </data>
+  <data name="Tour_hours_Body" xml:space="preserve">
+    <value>حدّد متى يبدأ يومك وينتهي ليبقى Bloop هادئًا خارجه.</value>
+  </data>
+  <data name="Tour_appearance_Title" xml:space="preserve">
+    <value>اجعله لك</value>
+  </data>
+  <data name="Tour_appearance_Body" xml:space="preserve">
+    <value>السمة وحجم النص والحركة وطريقة رسم Bloop. كل شيء هنا لك لتعدّله.</value>
+  </data>
+  <data name="Tour_language_Title" xml:space="preserve">
+    <value>لغتك</value>
+  </data>
+  <data name="Tour_language_Body" xml:space="preserve">
+    <value>يتحدث Desk Pal 20 لغة. بدّل في أي وقت؛ ولديك لحظة للعودة إن لم يبدُ الأمر سليمًا.</value>
+  </data>
+  <data name="Tour_privacy_Title" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="Tour_privacy_Body" xml:space="preserve">
+    <value>تبقى بياناتك على هذا الكمبيوتر. تقارير الأعطال اختيارية ولا تتضمن أبدًا ملفاتك أو ما تكتبه.</value>
+  </data>
+  <data name="Tour_pro_Title" xml:space="preserve">
+    <value>Desk Pal Evolution</value>
+  </data>
+  <data name="Tour_pro_Body" xml:space="preserve">
+    <value>عملية شراء واحدة تفتح كل ميزات Pro، الآن ولاحقًا. حالة تجربتك وترخيصك هنا.</value>
+  </data>
+  <data name="Tour_welcome-end_Title" xml:space="preserve">
+    <value>أنت جاهز</value>
+  </data>
+  <data name="Tour_welcome-end_Body" xml:space="preserve">
+    <value>هذه نهاية الجولة. افتحها مجددًا في أي وقت من حول أو الجديد أو الإعدادات. سيتولى Bloop الباقي.</value>
+  </data>
 </root>

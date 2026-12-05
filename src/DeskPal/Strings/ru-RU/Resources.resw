@@ -1538,4 +1538,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Напишите нам о проблеме или идее</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Исправлено</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Новое</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Спасибо за отзывы, которые помогли сделать это обновление.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Быстрее открывается и закрывается</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Быстрая панель теперь открывается первым щелчком по значку в трее, «Параметры» открываются сразу, а при выходе все окна закрываются одновременно.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Меньше зависаний и обрезанного текста</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Изменение настроек отчётов о сбоях больше не замораживает окно. Если пробный период Pro не удаётся сохранить, Desk Pal сообщит об этом, а не скажет, что он начался. Текст помещается при крупном размере шрифта, а статус Pro ждёт завершения проверки в Магазине. Исправлена редкая ошибка, которая могла возникать при смене фона окна.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Ваша панель в трее, ваши плитки</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Показывайте, скрывайте, переставляйте и меняйте размер плиток во всплывающей панели трея. Выберите в панели «Изменить плитки».</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Кольцо воды и дневная цель</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Добавляйте стакан воды из быстрой панели и смотрите, как кольцо заполняется до дневной цели. Цель задаётся в «Параметрах».</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Знакомство с Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Короткий тур со снимками экрана о том, что умеет Desk Pal. Откройте его в разделе «О программе», «Что нового» или в «Параметрах».</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Оформление и подходящий значок в трее</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Выберите тему, акцентный цвет, размер текста, скругление углов, плотность и анимацию в «Параметрах». Значок в трее следует за панелью задач и акцентным цветом.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Размяться сейчас</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Сразу начинает перерыв на растяжку.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Перерыв для глаз</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Сразу начинает перерыв для глаз.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Приостанавливает напоминания на 30 минут или возобновляет их.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Добавить стакан</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Записывает один стакан воды.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Изменить плитки</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Показывайте, скрывайте, переставляйте и меняйте размер плиток.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Выйти из режима редактирования.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Скрыть выбранную плитку.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Показать выбранную плитку.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Сдвинуть раньше</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Сдвинуть выбранную плитку раньше (Ctrl+Влево).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Сдвинуть позже</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Сдвинуть выбранную плитку позже (Ctrl+Вправо).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Столбцы</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Строки</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Меньше</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Больше</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Выберите плитку, затем скройте, покажите или переместите её.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, скрыта</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, выбрана</value>
+  </data>
 </root>

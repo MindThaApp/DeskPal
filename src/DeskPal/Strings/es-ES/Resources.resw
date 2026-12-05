@@ -1516,4 +1516,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Escríbenos sobre un problema o una idea</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Corregido</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Novedades</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Gracias por los comentarios que dieron forma a esta actualización.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Se abre y se cierra más rápido</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>El panel rápido ahora se abre con el primer clic en el icono de la bandeja, Ajustes se abre al instante y al salir se cierran todas las ventanas a la vez.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Menos bloqueos y texto cortado</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Cambiar los ajustes de informes de errores ya no bloquea la ventana. Si no se puede guardar tu prueba de Pro, Desk Pal te lo dice en lugar de afirmar que empezó. El texto cabe con tamaños de letra grandes y el estado Pro espera a que termine la comprobación de la Tienda. Se corrigió un error poco frecuente que podía aparecer al cambiar el fondo de una ventana.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Tu panel de bandeja, tus mosaicos</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Muestra, oculta, reordena y cambia el tamaño de los mosaicos del panel de la bandeja. Elige Editar mosaicos en el panel.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Anillo de agua y objetivo diario</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Añade un vaso de agua desde el panel rápido y mira cómo el anillo se llena hacia tu objetivo diario. Define el objetivo en Ajustes.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Explora Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Un recorrido breve con capturas de lo que puede hacer Desk Pal. Ábrelo desde Acerca de, Novedades o Ajustes.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Apariencia y un icono de bandeja a juego</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Elige tema, color de énfasis, tamaño de texto, esquinas, densidad y movimiento en Ajustes. El icono de la bandeja sigue tu barra de tareas y el color de énfasis.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Estirar ahora</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Inicia una pausa de estiramiento al instante.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Descanso visual</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Inicia un descanso visual al instante.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Pausa los recordatorios durante 30 minutos o los reanuda.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Añadir un vaso</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Registra un vaso de agua.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Editar mosaicos</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Muestra, oculta, reordena y cambia el tamaño de los mosaicos.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Salir del modo de edición.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Ocultar</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Oculta el mosaico seleccionado.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Muestra el mosaico seleccionado.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Mover antes</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Mueve el mosaico seleccionado antes (Ctrl+Izquierda).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Mover después</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Mueve el mosaico seleccionado después (Ctrl+Derecha).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Columnas</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Filas</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Menos</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Más</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Selecciona un mosaico y luego ocúltalo, muéstralo o muévelo.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, oculto</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, seleccionado</value>
+  </data>
 </root>

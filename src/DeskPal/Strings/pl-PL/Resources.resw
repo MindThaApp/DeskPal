@@ -1538,4 +1538,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Napisz do nas o problemie lub pomyśle</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Naprawiono</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Nowe</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Dziękujemy za opinie, które ukształtowały tę aktualizację.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Szybsze otwieranie i zamykanie</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Szybki panel otwiera się teraz po pierwszym kliknięciu ikony w zasobniku, Ustawienia otwierają się od razu, a zamknięcie aplikacji zamyka wszystkie okna naraz.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Mniej zawieszeń i ucinanego tekstu</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Zmiana ustawień raportów o awariach nie zawiesza już okna. Jeśli nie da się zapisać okresu próbnego Pro, Desk Pal to powie, zamiast twierdzić, że się rozpoczął. Tekst mieści się przy dużych rozmiarach czcionki, a stan Pro czeka na zakończenie sprawdzania w Sklepie. Naprawiono rzadki błąd, który mógł się pojawić przy zmianie tła okna.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Twój panel, twoje kafelki</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Pokazuj, ukrywaj, zmieniaj kolejność i rozmiar kafelków w panelu zasobnika. Wybierz w panelu Edytuj kafelki.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Pierścień wody i cel dzienny</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Dodaj szklankę wody z szybkiego panelu i patrz, jak pierścień wypełnia się do celu dziennego. Cel ustawisz w Ustawieniach.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Poznaj Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Krótka wycieczka ze zrzutami ekranu pokazującymi, co potrafi Desk Pal. Otwórz ją w Informacjach, Co nowego lub Ustawieniach.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Wygląd i pasująca ikona w zasobniku</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Wybierz motyw, kolor akcentu, rozmiar tekstu, narożniki, gęstość i animacje w Ustawieniach. Ikona w zasobniku dopasowuje się do paska zadań i koloru akcentu.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Rozciągnij się teraz</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Od razu rozpoczyna przerwę na rozciąganie.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Przerwa dla oczu</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Od razu rozpoczyna przerwę dla oczu.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Wstrzymuje przypomnienia na 30 minut lub wznawia je.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Dodaj szklankę</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Zapisuje jedną szklankę wody.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Edytuj kafelki</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Pokazuj, ukrywaj, zmieniaj kolejność i rozmiar kafelków.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Gotowe</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Wyjdź z trybu edycji.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Ukryj</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Ukrywa zaznaczony kafelek.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Pokaż</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Pokazuje zaznaczony kafelek.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Przesuń wcześniej</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Przesuwa zaznaczony kafelek wcześniej (Ctrl+Lewo).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Przesuń później</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Przesuwa zaznaczony kafelek później (Ctrl+Prawo).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Kolumny</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Wiersze</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Mniej</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Więcej</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Zaznacz kafelek, a potem ukryj go, pokaż lub przesuń.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, ukryty</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, zaznaczony</value>
+  </data>
 </root>

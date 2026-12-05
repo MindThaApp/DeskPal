@@ -1278,4 +1278,361 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Tulis kepada kami tentang masalah atau ide</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Diperbaiki</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Baru</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Terima kasih atas masukan yang membentuk pembaruan ini.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Lebih cepat dibuka, lebih cepat ditutup</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Panel cepat kini terbuka pada klik pertama di ikon baki, Pengaturan langsung terbuka, dan saat keluar semua jendela tertutup sekaligus.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Lebih sedikit macet dan teks terpotong</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Mengubah pengaturan laporan kerusakan tidak lagi membekukan jendela. Jika percobaan Pro tidak bisa disimpan, Desk Pal memberi tahu Anda, bukan mengatakan percobaan sudah dimulai. Teks muat pada ukuran teks besar, dan status Pro menunggu pemeriksaan Store selesai. Kesalahan langka yang bisa muncul saat latar belakang jendela berubah telah diperbaiki.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Panel baki Anda, ubin Anda</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Tampilkan, sembunyikan, urutkan ulang, dan ubah ukuran ubin di panel baki. Pilih Edit ubin di panel.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Cincin air dan target harian</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Tambahkan segelas air dari panel cepat dan lihat cincin terisi menuju target harian Anda. Atur target di Pengaturan.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Jelajahi Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Tur singkat dengan tangkapan layar tentang apa yang bisa dilakukan Desk Pal. Buka dari Tentang, Yang baru, atau Pengaturan.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Tampilan dan ikon baki yang serasi</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Pilih tema, aksen, ukuran teks, sudut, kepadatan, dan gerakan di Pengaturan. Ikon baki mengikuti bilah tugas dan warna aksen Anda.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Regangkan sekarang</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Langsung memulai istirahat peregangan.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Istirahat mata</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Langsung memulai istirahat mata.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Jeda pengingat selama 30 menit, atau lanjutkan.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Tambah segelas</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Mencatat segelas air.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Edit ubin</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Tampilkan, sembunyikan, urutkan ulang, dan ubah ukuran ubin.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Keluar dari mode edit.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Sembunyikan</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Sembunyikan ubin yang dipilih.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Tampilkan</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Tampilkan ubin yang dipilih.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Pindah lebih awal</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Pindahkan ubin yang dipilih lebih awal (Ctrl+Kiri).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Pindah lebih akhir</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Pindahkan ubin yang dipilih lebih akhir (Ctrl+Kanan).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Kolom</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Baris</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Lebih sedikit</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Lebih banyak</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Pilih ubin, lalu sembunyikan, tampilkan, atau pindahkan.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, tersembunyi</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, dipilih</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>Lisensi: {0}</value>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Kebijakan privasi</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>Buka folder data</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>Membuka folder tempat Desk Pal menyimpan pengaturan dan lognya.</value>
+  </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>Tidak dapat menyimpan awal percobaan Anda. Silakan coba lagi.</value>
+  </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>Yang baru</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>Yang baru</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>Tunjukkan</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>Mengerti</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>Ikon baki yang serasi dengan bilah tugas</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>Bloop di baki kini mengikuti bilah tugas terang atau gelap dan warna aksen Anda.</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>Atur sesuai selera Anda</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>Pengaturan punya bagian Tampilan baru: tema, aksen, ukuran teks, sudut, kepadatan, dan gerakan.</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>Peregangan bersama Bloop</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>Biarkan kamera menghitung peregangan Anda. Video tetap di PC Anda dan tidak pernah direkam.</value>
+  </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>Air (ml)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>Tambah segelas: +{0} ml</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>Urungkan</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>Air: {1} dari {2} ml hari ini. Tambah segelas, {0} ml.</value>
+  </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>Target air harian</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>Jumlah yang dituju oleh cincin air di panel baki.</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>Cari pengaturan</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>Tidak ada pengaturan yang cocok dengan pencarian Anda.</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>Setel ulang jam kerja</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>Setel ulang hari dan jam kerja ke bawaan</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>Mengembalikan hari dan jam kerja ke Senin sampai Jumat, 09.00 sampai 17.30. Tidak ada yang lain berubah.</value>
+  </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>Percobaan: sisa {0} hari</value>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>Percobaan: hari terakhir</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>Percobaan berakhir</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>Percobaan Desk Pal Evolution Anda. Pilih untuk melihat tambahan Pro dan yang selalu gratis.</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>Percobaan Pro Anda berakhir dalam sehari</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>Pilihan Anda tersimpan. Pengingat, rentetan, dan semua yang Anda pakai sekarang tetap gratis.</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>Lihat Pro</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>Percobaan Pro Anda telah berakhir</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>Kini nonaktif: tampilan kustom Anda dan Peregangan bersama Bloop. Pilihan Anda tersimpan dan kembali jika Anda membeli Pro.</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>Tetap gratis: semua pengingat, waktu tenang, cincin target, rentetan, Bloop dan Sprout, empat tahap kebun, dan riwayat 7 hari.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>Mengerti</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Jelajahi Desk Pal</value>
+  </data>
+  <data name="Tour_Open" xml:space="preserve">
+    <value>Jelajahi Desk Pal</value>
+  </data>
+  <data name="Tour_Open_Tip" xml:space="preserve">
+    <value>Tur singkat aplikasi, satu perhentian demi satu</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>Bantuan</value>
+  </data>
+  <data name="Settings_TourSub" xml:space="preserve">
+    <value>Tur singkat tentang apa yang dilakukan Desk Pal dan di mana menemukannya.</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>Perhentian {0} dari {1}</value>
+  </data>
+  <data name="Tour_Next" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="Tour_Back" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Tour_ShowMe" xml:space="preserve">
+    <value>Tunjukkan</value>
+  </data>
+  <data name="Tour_Skip" xml:space="preserve">
+    <value>Lewati</value>
+  </data>
+  <data name="Tour_Back_Tip" xml:space="preserve">
+    <value>Kembali ke perhentian sebelumnya</value>
+  </data>
+  <data name="Tour_ShowMe_Tip" xml:space="preserve">
+    <value>Buka bagian Desk Pal ini di jendela utama</value>
+  </data>
+  <data name="Tour_Skip_Tip" xml:space="preserve">
+    <value>Akhiri tur</value>
+  </data>
+  <data name="Tour_welcome_Title" xml:space="preserve">
+    <value>Hai, aku Bloop</value>
+  </data>
+  <data name="Tour_welcome_Body" xml:space="preserve">
+    <value>Aku tinggal di baki Anda dan mengingatkan Anda untuk mengistirahatkan mata, meregang, dan berjalan. Tur ini sekitar satu menit dan menunjukkan di mana semuanya berada.</value>
+  </data>
+  <data name="Tour_tray_Title" xml:space="preserve">
+    <value>Temukan aku di baki</value>
+  </data>
+  <data name="Tour_tray_Body" xml:space="preserve">
+    <value>Klik ikonku di dekat jam untuk panel cepat: jeda pengingat, istirahat sekarang, atau buka aplikasi. Jika tidak terlihat, cek panah ikon tersembunyi.</value>
+  </data>
+  <data name="Tour_home_Title" xml:space="preserve">
+    <value>Beranda</value>
+  </data>
+  <data name="Tour_home_Body" xml:space="preserve">
+    <value>Bloop Anda, apa yang akan datang, dan beberapa aksi cepat. Ketuk perut, kepala, atau pipi Bloop untuk bermain.</value>
+  </data>
+  <data name="Tour_today_Title" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="Tour_today_Body" xml:space="preserve">
+    <value>Pengingat berikutnya dan apa yang sudah Anda lakukan hari ini: istirahat mata, peregangan, dan jalan kaki.</value>
+  </data>
+  <data name="Tour_bloop_Title" xml:space="preserve">
+    <value>Bloop</value>
+  </data>
+  <data name="Tour_bloop_Body" xml:space="preserve">
+    <value>Pilih tampilan Bloop, dari datar hingga model 3D hidup, dan nyalakan atau matikan suara Bloop.</value>
+  </data>
+  <data name="Tour_garden_Title" xml:space="preserve">
+    <value>Kebun</value>
+  </data>
+  <data name="Tour_garden_Body" xml:space="preserve">
+    <value>Kebun kecil yang tumbuh saat Anda merawat diri. Jaga istirahat Anda dan lihat ia mekar.</value>
+  </data>
+  <data name="Tour_reminders_Title" xml:space="preserve">
+    <value>Pengingat</value>
+  </data>
+  <data name="Tour_reminders_Body" xml:space="preserve">
+    <value>Pilih seberapa sering Bloop mengingatkan istirahat mata, peregangan, dan jalan kaki, atau matikan salah satunya.</value>
+  </data>
+  <data name="Tour_hours_Title" xml:space="preserve">
+    <value>Jam kerja</value>
+  </data>
+  <data name="Tour_hours_Body" xml:space="preserve">
+    <value>Atur kapan hari Anda mulai dan berakhir agar Bloop tetap diam di luar jam itu.</value>
+  </data>
+  <data name="Tour_appearance_Title" xml:space="preserve">
+    <value>Jadikan milik Anda</value>
+  </data>
+  <data name="Tour_appearance_Body" xml:space="preserve">
+    <value>Tema, ukuran teks, gerakan, dan cara Bloop digambar. Semuanya bisa Anda atur.</value>
+  </data>
+  <data name="Tour_language_Title" xml:space="preserve">
+    <value>Bahasa Anda</value>
+  </data>
+  <data name="Tour_language_Body" xml:space="preserve">
+    <value>Desk Pal tersedia dalam 20 bahasa. Ganti kapan saja; Anda punya waktu sejenak untuk mengembalikan jika tampilannya kurang pas.</value>
+  </data>
+  <data name="Tour_privacy_Title" xml:space="preserve">
+    <value>Privasi</value>
+  </data>
+  <data name="Tour_privacy_Body" xml:space="preserve">
+    <value>Data Anda tetap di PC ini. Laporan kerusakan bersifat opsional dan tidak pernah menyertakan file Anda atau yang Anda ketik.</value>
+  </data>
+  <data name="Tour_pro_Title" xml:space="preserve">
+    <value>Desk Pal Evolution</value>
+  </data>
+  <data name="Tour_pro_Body" xml:space="preserve">
+    <value>Sekali beli membuka semua fitur Pro, sekarang dan nanti. Status percobaan dan lisensi Anda ada di sini.</value>
+  </data>
+  <data name="Tour_welcome-end_Title" xml:space="preserve">
+    <value>Semua siap</value>
+  </data>
+  <data name="Tour_welcome-end_Body" xml:space="preserve">
+    <value>Itulah tur-nya. Buka lagi kapan saja dari Tentang, Yang baru, atau Pengaturan. Selanjutnya Bloop yang menemani.</value>
+  </data>
 </root>

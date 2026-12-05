@@ -1278,4 +1278,361 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>เขียนถึงเราเกี่ยวกับปัญหาหรือไอเดีย</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>แก้ไขแล้ว</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>ใหม่</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>ขอบคุณสำหรับความคิดเห็นที่ช่วยปรับแต่งการอัปเดตนี้</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>เปิดไวขึ้น ปิดไวขึ้น</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>แผงด่วนจะเปิดทันทีเมื่อคลิกไอคอนในถาดครั้งแรก การตั้งค่าเปิดทันที และเมื่อออกจากโปรแกรม ทุกหน้าต่างจะปิดพร้อมกัน</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>ค้างน้อยลง ข้อความไม่ถูกตัด</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>การเปลี่ยนการตั้งค่ารายงานข้อขัดข้องไม่ทำให้หน้าต่างค้างอีกต่อไป หากบันทึกการทดลองใช้ Pro ไม่ได้ Desk Pal จะแจ้งให้ทราบแทนที่จะบอกว่าเริ่มแล้ว ข้อความพอดีแม้ใช้ตัวอักษรขนาดใหญ่ และสถานะ Pro จะรอให้การตรวจสอบของ Store เสร็จก่อน แก้ไขข้อผิดพลาดที่พบได้ยากซึ่งอาจเกิดขึ้นเมื่อพื้นหลังของหน้าต่างเปลี่ยน</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>ป๊อปอัปในถาดแบบของคุณ</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>แสดง ซ่อน จัดลำดับใหม่ และปรับขนาดไทล์ในป๊อปอัปของถาด เลือกแก้ไขไทล์ในป๊อปอัป</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>วงแหวนน้ำและเป้าหมายรายวัน</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>เพิ่มน้ำหนึ่งแก้วจากแผงด่วนแล้วดูวงแหวนเต็มขึ้นเรื่อย ๆ ตามเป้าหมายรายวัน ตั้งเป้าหมายได้ในการตั้งค่า</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>สำรวจ Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>ทัวร์สั้น ๆ พร้อมภาพหน้าจอที่แสดงว่า Desk Pal ทำอะไรได้บ้าง เปิดได้จากเกี่ยวกับ มีอะไรใหม่ หรือการตั้งค่า</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>รูปลักษณ์และไอคอนในถาดที่เข้ากัน</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>เลือกธีม สีเน้น ขนาดข้อความ มุม ความหนาแน่น และการเคลื่อนไหวในการตั้งค่า ไอคอนในถาดจะตามแถบงานและสีเน้นของคุณ</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>ยืดเส้นเลย</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>เริ่มพักยืดเส้นทันที</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>พักสายตา</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>เริ่มพักสายตาทันที</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>หยุดการแจ้งเตือนชั่วคราว 30 นาที หรือกลับมาทำต่อ</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>เพิ่มหนึ่งแก้ว</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>บันทึกน้ำหนึ่งแก้ว</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>แก้ไขไทล์</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>แสดง ซ่อน จัดลำดับใหม่ และปรับขนาดไทล์</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>เสร็จสิ้น</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>ออกจากโหมดแก้ไข</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>ซ่อน</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>ซ่อนไทล์ที่เลือก</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>แสดง</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>แสดงไทล์ที่เลือก</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>เลื่อนไปก่อนหน้า</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>เลื่อนไทล์ที่เลือกไปก่อนหน้า (Ctrl+ซ้าย)</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>เลื่อนไปถัดไป</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>เลื่อนไทล์ที่เลือกไปถัดไป (Ctrl+ขวา)</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>คอลัมน์</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>แถว</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>น้อยลง</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>มากขึ้น</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>เลือกไทล์ แล้วซ่อน แสดง หรือเลื่อนได้เลย</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0} ซ่อนอยู่</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0} เลือกอยู่</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>สัญญาอนุญาต: {0}</value>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>นโยบายความเป็นส่วนตัว</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>เปิดโฟลเดอร์ข้อมูล</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>เปิดโฟลเดอร์ที่ Desk Pal เก็บการตั้งค่าและบันทึก</value>
+  </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>บันทึกการเริ่มทดลองใช้ไม่ได้ โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>มีอะไรใหม่</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>มีอะไรใหม่</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>แสดงให้ดู</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>เข้าใจแล้ว</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>ไอคอนในถาดที่เข้ากับแถบงาน</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>Bloop ในถาดตามแถบงานโทนสว่างหรือมืดและสีเน้นของคุณแล้ว</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>ปรับให้ถูกใจ</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>การตั้งค่ามีส่วนรูปลักษณ์ใหม่: ธีม สีเน้น ขนาดข้อความ มุม ความหนาแน่น และการเคลื่อนไหว</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>ยืดเส้นกับ Bloop</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>ให้กล้องช่วยนับท่ายืดเส้นของคุณ วิดีโออยู่บนพีซีของคุณและไม่มีการบันทึก</value>
+  </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>น้ำ (มล.)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>เพิ่มหนึ่งแก้ว: +{0} มล.</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>เลิกทำ</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>น้ำ: {1} จาก {2} มล. วันนี้ เพิ่มหนึ่งแก้ว {0} มล.</value>
+  </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>เป้าหมายน้ำรายวัน</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>ปริมาณที่วงแหวนน้ำบนแผงในถาดเติมเต็มไปถึง</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} มล.</value>
+  </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>ค้นหาการตั้งค่า</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>ไม่มีการตั้งค่าที่ตรงกับคำค้นหา</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>รีเซ็ตเวลาทำงาน</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>รีเซ็ตวันและเวลาทำงานเป็นค่าเริ่มต้น</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>คืนวันและเวลาทำงานเป็นวันจันทร์ถึงศุกร์ 09:00 ถึง 17:30 ไม่มีอย่างอื่นเปลี่ยน</value>
+  </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>ทดลองใช้: เหลือ {0} วัน</value>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>ทดลองใช้: วันสุดท้าย</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>การทดลองใช้สิ้นสุดแล้ว</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>การทดลองใช้ Desk Pal Evolution ของคุณ เลือกเพื่อดูว่า Pro เพิ่มอะไรและอะไรที่ฟรีเสมอ</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>การทดลองใช้ Pro จะสิ้นสุดภายในหนึ่งวัน</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>การเลือกของคุณถูกบันทึกไว้ การแจ้งเตือน สถิติต่อเนื่อง และทุกอย่างที่ใช้อยู่ตอนนี้ยังฟรี</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>ดู Pro</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>การทดลองใช้ Pro สิ้นสุดแล้ว</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>ปิดอยู่ตอนนี้: รูปลักษณ์ของคุณเองและยืดเส้นกับ Bloop การเลือกของคุณถูกบันทึกไว้และจะกลับมาเมื่อคุณมี Pro</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>ยังฟรี: การแจ้งเตือนทั้งหมด ช่วงเวลาเงียบ วงแหวนเป้าหมาย สถิติต่อเนื่อง Bloop และ Sprout สวนสี่ระยะ และประวัติ 7 วัน</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>เข้าใจแล้ว</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>สำรวจ Desk Pal</value>
+  </data>
+  <data name="Tour_Open" xml:space="preserve">
+    <value>สำรวจ Desk Pal</value>
+  </data>
+  <data name="Tour_Open_Tip" xml:space="preserve">
+    <value>ทัวร์แนะนำแอปสั้น ๆ ทีละจุด</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>ความช่วยเหลือ</value>
+  </data>
+  <data name="Settings_TourSub" xml:space="preserve">
+    <value>ทัวร์สั้น ๆ ว่า Desk Pal ทำอะไรได้และหาได้ที่ไหน</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>จุดที่ {0} จาก {1}</value>
+  </data>
+  <data name="Tour_Next" xml:space="preserve">
+    <value>ถัดไป</value>
+  </data>
+  <data name="Tour_Back" xml:space="preserve">
+    <value>ย้อนกลับ</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>เสร็จสิ้น</value>
+  </data>
+  <data name="Tour_ShowMe" xml:space="preserve">
+    <value>แสดงให้ดู</value>
+  </data>
+  <data name="Tour_Skip" xml:space="preserve">
+    <value>ข้าม</value>
+  </data>
+  <data name="Tour_Back_Tip" xml:space="preserve">
+    <value>กลับไปจุดก่อนหน้า</value>
+  </data>
+  <data name="Tour_ShowMe_Tip" xml:space="preserve">
+    <value>เปิดส่วนนี้ของ Desk Pal ในหน้าต่างหลัก</value>
+  </data>
+  <data name="Tour_Skip_Tip" xml:space="preserve">
+    <value>จบทัวร์</value>
+  </data>
+  <data name="Tour_welcome_Title" xml:space="preserve">
+    <value>สวัสดี ฉันคือ Bloop</value>
+  </data>
+  <data name="Tour_welcome_Body" xml:space="preserve">
+    <value>ฉันอยู่ในถาดของคุณและคอยเตือนให้พักสายตา ยืดเส้น และเดิน ทัวร์นี้ใช้เวลาประมาณหนึ่งนาทีและแสดงว่าทุกอย่างอยู่ที่ไหน</value>
+  </data>
+  <data name="Tour_tray_Title" xml:space="preserve">
+    <value>หาฉันในถาด</value>
+  </data>
+  <data name="Tour_tray_Body" xml:space="preserve">
+    <value>คลิกไอคอนของฉันข้างนาฬิกาเพื่อเปิดแผงด่วน: หยุดการแจ้งเตือนชั่วคราว พักเลย หรือเปิดแอป ถ้าไม่เห็น ให้ดูที่ลูกศรไอคอนที่ซ่อน</value>
+  </data>
+  <data name="Tour_home_Title" xml:space="preserve">
+    <value>หน้าแรก</value>
+  </data>
+  <data name="Tour_home_Body" xml:space="preserve">
+    <value>Bloop ของคุณ สิ่งที่กำลังจะมา และทางลัดบางอย่าง แตะที่พุง หัว หรือแก้มของ Bloop เพื่อเล่น</value>
+  </data>
+  <data name="Tour_today_Title" xml:space="preserve">
+    <value>วันนี้</value>
+  </data>
+  <data name="Tour_today_Body" xml:space="preserve">
+    <value>การแจ้งเตือนถัดไปและสิ่งที่คุณทำวันนี้: พักสายตา ยืดเส้น และเดิน</value>
+  </data>
+  <data name="Tour_bloop_Title" xml:space="preserve">
+    <value>Bloop</value>
+  </data>
+  <data name="Tour_bloop_Body" xml:space="preserve">
+    <value>เลือกหน้าตาของ Bloop ตั้งแต่แบบแบนไปจนถึงโมเดล 3D ที่มีชีวิต และเปิดหรือปิดเสียงของ Bloop</value>
+  </data>
+  <data name="Tour_garden_Title" xml:space="preserve">
+    <value>สวน</value>
+  </data>
+  <data name="Tour_garden_Body" xml:space="preserve">
+    <value>สวนเล็ก ๆ ที่เติบโตเมื่อคุณดูแลตัวเอง พักให้สม่ำเสมอแล้วดูมันบาน</value>
+  </data>
+  <data name="Tour_reminders_Title" xml:space="preserve">
+    <value>การแจ้งเตือน</value>
+  </data>
+  <data name="Tour_reminders_Body" xml:space="preserve">
+    <value>เลือกว่า Bloop จะเตือนให้พักสายตา ยืดเส้น และเดินบ่อยแค่ไหน หรือปิดรายการใดก็ได้</value>
+  </data>
+  <data name="Tour_hours_Title" xml:space="preserve">
+    <value>เวลาทำงาน</value>
+  </data>
+  <data name="Tour_hours_Body" xml:space="preserve">
+    <value>ตั้งเวลาเริ่มและจบของวัน เพื่อให้ Bloop เงียบนอกช่วงนั้น</value>
+  </data>
+  <data name="Tour_appearance_Title" xml:space="preserve">
+    <value>ทำให้เป็นของคุณ</value>
+  </data>
+  <data name="Tour_appearance_Body" xml:space="preserve">
+    <value>ธีม ขนาดข้อความ การเคลื่อนไหว และวิธีวาด Bloop ทุกอย่างที่นี่ปรับได้ตามใจ</value>
+  </data>
+  <data name="Tour_language_Title" xml:space="preserve">
+    <value>ภาษาของคุณ</value>
+  </data>
+  <data name="Tour_language_Body" xml:space="preserve">
+    <value>Desk Pal รองรับ 20 ภาษา สลับได้ทุกเมื่อ และมีเวลาสักครู่ให้เปลี่ยนกลับหากดูไม่ถูกใจ</value>
+  </data>
+  <data name="Tour_privacy_Title" xml:space="preserve">
+    <value>ความเป็นส่วนตัว</value>
+  </data>
+  <data name="Tour_privacy_Body" xml:space="preserve">
+    <value>ข้อมูลของคุณอยู่บนพีซีเครื่องนี้ รายงานข้อขัดข้องเป็นทางเลือกและไม่เคยรวมไฟล์หรือสิ่งที่คุณพิมพ์</value>
+  </data>
+  <data name="Tour_pro_Title" xml:space="preserve">
+    <value>Desk Pal Evolution</value>
+  </data>
+  <data name="Tour_pro_Body" xml:space="preserve">
+    <value>ซื้อครั้งเดียวปลดล็อกฟีเจอร์ Pro ทั้งหมด ทั้งตอนนี้และต่อไป สถานะการทดลองใช้และสัญญาอนุญาตของคุณอยู่ที่นี่</value>
+  </data>
+  <data name="Tour_welcome-end_Title" xml:space="preserve">
+    <value>เรียบร้อยแล้ว</value>
+  </data>
+  <data name="Tour_welcome-end_Body" xml:space="preserve">
+    <value>จบทัวร์แล้ว เปิดอีกครั้งได้ทุกเมื่อจากเกี่ยวกับ มีอะไรใหม่ หรือการตั้งค่า ที่เหลือ Bloop จะดูแลเอง</value>
+  </data>
 </root>

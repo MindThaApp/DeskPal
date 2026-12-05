@@ -1516,4 +1516,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Schreiben Sie uns zu einem Problem oder einer Idee</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Behoben</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Danke für das Feedback, das dieses Update geprägt hat.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Schneller geöffnet, schneller beendet</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Das Schnellfenster öffnet sich jetzt schon beim ersten Klick auf das Tray-Symbol, die Einstellungen öffnen sofort, und beim Beenden schließen sich alle Fenster auf einmal.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Weniger Hänger und abgeschnittener Text</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Das Ändern der Absturzbericht-Einstellungen friert das Fenster nicht mehr ein. Lässt sich Ihre Pro-Testphase nicht speichern, sagt Desk Pal es Ihnen, statt zu behaupten, sie habe begonnen. Text passt auch bei großen Schriftgrößen, und der Pro-Status wartet, bis die Store-Prüfung abgeschlossen ist. Ein seltener Fehler beim Ändern des Fensterhintergrunds wurde behoben.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Ihr Tray-Pop-up, Ihre Kacheln</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Kacheln im Tray-Pop-up ein- und ausblenden, anordnen und in der Größe ändern. Wählen Sie im Pop-up „Kacheln bearbeiten“.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Wasserring und Tagesziel</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Fügen Sie im Schnellfenster ein Glas Wasser hinzu und sehen Sie zu, wie sich der Ring zum Tagesziel füllt. Das Ziel legen Sie in den Einstellungen fest.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Desk Pal entdecken</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Eine kurze Tour mit Screenshots, was Desk Pal kann. Öffnen Sie sie über „Über“, „Neuigkeiten“ oder die Einstellungen.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Darstellung und ein passendes Tray-Symbol</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Wählen Sie in den Einstellungen Design, Akzent, Textgröße, Ecken, Dichte und Bewegung. Das Tray-Symbol folgt Ihrer Taskleiste und der Akzentfarbe.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Jetzt dehnen</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Startet sofort eine Dehnpause.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Augenpause</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Startet sofort eine Augenpause.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Pausiert die Erinnerungen für 30 Minuten oder setzt sie fort.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Glas hinzufügen</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Trägt ein Glas Wasser ein.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Kacheln bearbeiten</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Kacheln ein- und ausblenden, anordnen und in der Größe ändern.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Bearbeitungsmodus beenden.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Ausblenden</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Die ausgewählte Kachel ausblenden.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Einblenden</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Die ausgewählte Kachel einblenden.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Nach vorn</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Die ausgewählte Kachel nach vorn verschieben (Strg+Links).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Nach hinten</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Die ausgewählte Kachel nach hinten verschieben (Strg+Rechts).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Spalten</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Zeilen</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Weniger</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Wählen Sie eine Kachel und blenden Sie sie aus, ein oder verschieben Sie sie.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, ausgeblendet</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, ausgewählt</value>
+  </data>
 </root>

@@ -1278,4 +1278,361 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Skriv till oss om ett problem eller en idé</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Åtgärdat</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Nytt</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Tack för den feedback som formade den här uppdateringen.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Snabbare att öppna, snabbare att avsluta</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Snabbpanelen öppnas nu vid första klicket på aktivitetsfältsikonen, Inställningar öppnas direkt och när du avslutar stängs alla fönster samtidigt.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Färre hängningar och avklippt text</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Att ändra inställningarna för kraschrapporter fryser inte längre fönstret. Om din Pro-provperiod inte kan sparas säger Desk Pal det i stället för att påstå att den har startat. Text ryms vid stora textstorlekar och Pro-status väntar tills Store-kontrollen är klar. Ett sällsynt fel som kunde visas när ett fönsters bakgrund ändrades är åtgärdat.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Din panel, dina brickor</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Visa, dölj, ordna om och ändra storlek på brickorna i panelen. Välj Redigera brickor i panelen.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Vattenring och dagligt mål</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Lägg till ett glas vatten från snabbpanelen och se ringen fyllas mot ditt dagliga mål. Ange målet i Inställningar.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Utforska Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>En kort rundtur med skärmbilder av vad Desk Pal kan. Öppna den från Om, Nyheter eller Inställningar.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Utseende och en ikon som matchar</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Välj tema, accent, textstorlek, hörn, täthet och rörelse i Inställningar. Ikonen följer ditt aktivitetsfält och din accentfärg.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Stretcha nu</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Startar en stretchpaus direkt.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Ögonpaus</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Startar en ögonpaus direkt.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Pausar påminnelserna i 30 minuter, eller återupptar dem.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Lägg till ett glas</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Loggar ett glas vatten.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Redigera brickor</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Visa, dölj, ordna om och ändra storlek på brickorna.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Lämna redigeringsläget.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Dölj</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Döljer den markerade brickan.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Visa</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Visar den markerade brickan.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Flytta tidigare</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Flyttar den markerade brickan tidigare (Ctrl+Vänster).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Flytta senare</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Flyttar den markerade brickan senare (Ctrl+Höger).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Kolumner</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Rader</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Färre</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Fler</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Markera en bricka och dölj, visa eller flytta den.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, dold</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, markerad</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>Licens: {0}</value>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Integritetspolicy</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>Öppna datamappen</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>Öppnar mappen där Desk Pal sparar sina inställningar och loggar.</value>
+  </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>Det gick inte att spara starten av din provperiod. Försök igen.</value>
+  </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>Nyheter</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>Nyheter</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>Visa mig</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>Uppfattat</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>Aktivitetsfältsikon som matchar</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>Bloop i aktivitetsfältet följer nu ditt ljusa eller mörka fält och din accentfärg.</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>Gör det som du vill ha det</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>Inställningar har en ny sektion, Utseende: tema, accent, textstorlek, hörn, täthet och rörelse.</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>Stretcha med Bloop</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>Låt kameran räkna dina stretchövningar. Videon stannar på din dator och spelas aldrig in.</value>
+  </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>Vatten (ml)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>Lägg till ett glas: +{0} ml</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>Ångra</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>Vatten: {1} av {2} ml i dag. Lägg till ett glas, {0} ml.</value>
+  </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>Dagligt vattenmål</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>Mängden som vattenringen på panelen fylls mot.</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>Sök i inställningar</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>Inga inställningar matchar din sökning.</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>Återställ arbetstider</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>Återställ arbetsdagar och arbetstider till standard</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>Återställer arbetsdagar och arbetstider till måndag–fredag, 09:00–17:30. Inget annat ändras.</value>
+  </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>Provperiod: {0} dagar kvar</value>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>Provperiod: sista dagen</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>Provperioden är slut</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>Din provperiod för Desk Pal Evolution. Välj den för att se vad Pro lägger till och vad som alltid förblir gratis.</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>Din Pro-provperiod tar slut inom ett dygn</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>Dina val sparas. Påminnelser, streaks och allt annat du använder i dag förblir gratis.</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>Se Pro</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>Din Pro-provperiod har tagit slut</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>Nu av: ditt eget utseende och Stretcha med Bloop. Dina val sparas och kommer tillbaka om du skaffar Pro.</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>Fortfarande gratis: alla påminnelser, tysta tider, målringar, streaks, Bloop och Sprout, trädgårdens fyra stadier och 7 dagars historik.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>Uppfattat</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Utforska Desk Pal</value>
+  </data>
+  <data name="Tour_Open" xml:space="preserve">
+    <value>Utforska Desk Pal</value>
+  </data>
+  <data name="Tour_Open_Tip" xml:space="preserve">
+    <value>En kort guidad rundtur i appen, ett stopp i taget</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>Hjälp</value>
+  </data>
+  <data name="Settings_TourSub" xml:space="preserve">
+    <value>En kort rundtur i vad Desk Pal gör och var du hittar det.</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>Stopp {0} av {1}</value>
+  </data>
+  <data name="Tour_Next" xml:space="preserve">
+    <value>Nästa</value>
+  </data>
+  <data name="Tour_Back" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Klart</value>
+  </data>
+  <data name="Tour_ShowMe" xml:space="preserve">
+    <value>Visa mig</value>
+  </data>
+  <data name="Tour_Skip" xml:space="preserve">
+    <value>Hoppa över</value>
+  </data>
+  <data name="Tour_Back_Tip" xml:space="preserve">
+    <value>Gå tillbaka till föregående stopp</value>
+  </data>
+  <data name="Tour_ShowMe_Tip" xml:space="preserve">
+    <value>Öppna den här delen av Desk Pal i huvudfönstret</value>
+  </data>
+  <data name="Tour_Skip_Tip" xml:space="preserve">
+    <value>Avsluta rundturen</value>
+  </data>
+  <data name="Tour_welcome_Title" xml:space="preserve">
+    <value>Hej, jag är Bloop</value>
+  </data>
+  <data name="Tour_welcome_Body" xml:space="preserve">
+    <value>Jag bor i ditt aktivitetsfält och påminner dig om att vila ögonen, stretcha och gå en sväng. Rundturen tar ungefär en minut och visar var allt finns.</value>
+  </data>
+  <data name="Tour_tray_Title" xml:space="preserve">
+    <value>Hitta mig i aktivitetsfältet</value>
+  </data>
+  <data name="Tour_tray_Body" xml:space="preserve">
+    <value>Klicka på min ikon vid klockan för snabbpanelen: pausa påminnelser, ta en paus nu eller öppna appen. Ser du den inte, titta under pilen för dolda ikoner.</value>
+  </data>
+  <data name="Tour_home_Title" xml:space="preserve">
+    <value>Hem</value>
+  </data>
+  <data name="Tour_home_Body" xml:space="preserve">
+    <value>Din Bloop, vad som kommer härnäst och några snabba åtgärder. Tryck på Bloops mage, huvud eller kinder för att leka.</value>
+  </data>
+  <data name="Tour_today_Title" xml:space="preserve">
+    <value>Idag</value>
+  </data>
+  <data name="Tour_today_Body" xml:space="preserve">
+    <value>Din nästa påminnelse och vad du har gjort i dag: ögonpauser, stretchövningar och promenader.</value>
+  </data>
+  <data name="Tour_bloop_Title" xml:space="preserve">
+    <value>Bloop</value>
+  </data>
+  <data name="Tour_bloop_Body" xml:space="preserve">
+    <value>Välj hur Bloop ser ut, från platt till en levande 3D-modell, och slå på eller av Bloops ljud.</value>
+  </data>
+  <data name="Tour_garden_Title" xml:space="preserve">
+    <value>Trädgård</value>
+  </data>
+  <data name="Tour_garden_Body" xml:space="preserve">
+    <value>En liten trädgård som växer när du tar hand om dig själv. Håll igång pauserna och se den blomma.</value>
+  </data>
+  <data name="Tour_reminders_Title" xml:space="preserve">
+    <value>Påminnelser</value>
+  </data>
+  <data name="Tour_reminders_Body" xml:space="preserve">
+    <value>Välj hur ofta Bloop påminner dig om ögonpauser, stretch och promenader, eller stäng av någon av dem.</value>
+  </data>
+  <data name="Tour_hours_Title" xml:space="preserve">
+    <value>Arbetstider</value>
+  </data>
+  <data name="Tour_hours_Body" xml:space="preserve">
+    <value>Ange när din dag börjar och slutar så att Bloop håller sig tyst utanför den.</value>
+  </data>
+  <data name="Tour_appearance_Title" xml:space="preserve">
+    <value>Gör den till din</value>
+  </data>
+  <data name="Tour_appearance_Body" xml:space="preserve">
+    <value>Tema, textstorlek, rörelse och hur Bloop ritas. Allt här kan du justera själv.</value>
+  </data>
+  <data name="Tour_language_Title" xml:space="preserve">
+    <value>Ditt språk</value>
+  </data>
+  <data name="Tour_language_Body" xml:space="preserve">
+    <value>Desk Pal finns på 20 språk. Byt när du vill; du får en stund att byta tillbaka om det inte ser rätt ut.</value>
+  </data>
+  <data name="Tour_privacy_Title" xml:space="preserve">
+    <value>Integritet</value>
+  </data>
+  <data name="Tour_privacy_Body" xml:space="preserve">
+    <value>Dina data stannar på den här datorn. Kraschrapporter är valfria och innehåller aldrig dina filer eller vad du skriver.</value>
+  </data>
+  <data name="Tour_pro_Title" xml:space="preserve">
+    <value>Desk Pal Evolution</value>
+  </data>
+  <data name="Tour_pro_Body" xml:space="preserve">
+    <value>Ett köp låser upp alla Pro-funktioner, nu och i framtiden. Din provperiod och licensstatus finns här.</value>
+  </data>
+  <data name="Tour_welcome-end_Title" xml:space="preserve">
+    <value>Då är du redo</value>
+  </data>
+  <data name="Tour_welcome-end_Body" xml:space="preserve">
+    <value>Det var rundturen. Öppna den igen när som helst från Om, Nyheter eller Inställningar. Bloop tar över härifrån.</value>
+  </data>
 </root>

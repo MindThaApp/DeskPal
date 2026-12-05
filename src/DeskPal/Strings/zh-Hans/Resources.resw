@@ -1538,4 +1538,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>向我们反馈问题或想法</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>已修复</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>新功能</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>感谢你的反馈，它们塑造了这次更新。</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>打开更快，退出更快</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>现在第一次点击托盘图标就会打开快捷面板，设置会立即打开，退出时所有窗口会同时关闭。</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>更少卡顿和文字截断</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>更改崩溃报告设置不再让窗口卡住。如果无法保存你的 Pro 试用，Desk Pal 会告诉你，而不是说试用已开始。大字号下文字也能完整显示，Pro 状态会等待应用商店检查完成。还修复了窗口背景变化时可能出现的罕见错误。</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>你的托盘弹窗，你的磁贴</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>可在托盘弹窗中显示、隐藏、重新排序和调整磁贴大小。请在弹窗中选择“编辑磁贴”。</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>饮水环和每日目标</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>在快捷面板中添加一杯水，看着圆环朝每日目标逐渐填满。目标可在设置中设定。</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>探索 Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>附带截图的简短导览，介绍 Desk Pal 能做什么。可从“关于”、“新增功能”或设置中打开。</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>外观与相配的托盘图标</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>在设置中选择主题、强调色、文字大小、圆角、密度和动效。托盘图标会跟随任务栏和强调色。</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>现在伸展</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>立即开始一次伸展休息。</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>护眼休息</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>立即开始一次护眼休息。</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>将提醒暂停 30 分钟，或恢复提醒。</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>添加一杯</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>记录一杯水。</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>编辑磁贴</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>显示、隐藏、重新排序并调整磁贴大小。</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>退出编辑模式。</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>隐藏所选磁贴。</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>显示所选磁贴。</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>前移</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>将所选磁贴前移 (Ctrl+向左键)。</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>后移</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>将所选磁贴后移 (Ctrl+向右键)。</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>列</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>更少</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>选择一个磁贴，然后隐藏、显示或移动它。</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}，已隐藏</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}，已选中</value>
+  </data>
 </root>

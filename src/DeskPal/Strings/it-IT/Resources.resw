@@ -1516,4 +1516,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Scrivici per segnalarci un problema o un'idea</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Corretto</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Novità</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Grazie per i feedback che hanno dato forma a questo aggiornamento.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Si apre e si chiude più in fretta</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Il pannello rapido ora si apre al primo clic sull'icona nell'area di notifica, le Impostazioni si aprono subito e chiudendo l'app si chiudono tutte le finestre insieme.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Meno blocchi e testo tagliato</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Cambiare le impostazioni dei rapporti sugli arresti non blocca più la finestra. Se la prova Pro non può essere salvata, Desk Pal te lo dice invece di affermare che è iniziata. Il testo sta anche con caratteri grandi e lo stato Pro attende la fine del controllo dello Store. Corretto un raro errore che poteva comparire al cambio dello sfondo di una finestra.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Il tuo pannello, i tuoi riquadri</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Mostra, nascondi, riordina e ridimensiona i riquadri del pannello nell'area di notifica. Scegli Modifica riquadri nel pannello.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Anello dell'acqua e obiettivo giornaliero</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Aggiungi un bicchiere d'acqua dal pannello rapido e guarda l'anello riempirsi verso l'obiettivo giornaliero. Imposta l'obiettivo nelle Impostazioni.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Scopri Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Un breve tour con schermate di ciò che Desk Pal sa fare. Aprilo da Informazioni, Novità o Impostazioni.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Aspetto e icona coordinata</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Scegli tema, colore di risalto, dimensione del testo, angoli, densità e movimento nelle Impostazioni. L'icona segue la barra delle applicazioni e il colore di risalto.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Allunga ora</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Avvia subito una pausa di stretching.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Pausa per gli occhi</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Avvia subito una pausa per gli occhi.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Sospende i promemoria per 30 minuti o li riprende.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Aggiungi un bicchiere</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Registra un bicchiere d'acqua.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Modifica riquadri</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Mostra, nascondi, riordina e ridimensiona i riquadri.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Fatto</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Esci dalla modalità di modifica.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Nascondi</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Nasconde il riquadro selezionato.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Mostra</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Mostra il riquadro selezionato.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Sposta prima</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Sposta il riquadro selezionato prima (Ctrl+Sinistra).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Sposta dopo</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Sposta il riquadro selezionato dopo (Ctrl+Destra).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Colonne</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Righe</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Meno</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Più</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Seleziona un riquadro, poi nascondilo, mostralo o spostalo.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, nascosto</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, selezionato</value>
+  </data>
 </root>

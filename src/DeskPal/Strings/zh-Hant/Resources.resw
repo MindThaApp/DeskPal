@@ -1278,4 +1278,361 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>告訴我們您遇到的問題或想法</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>已修正</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>新功能</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>感謝你的意見回饋，這些意見塑造了這次更新。</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>開啟更快，結束更快</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>現在第一次點選系統匣圖示就會開啟快速面板，設定會立即開啟，結束時所有視窗會同時關閉。</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>更少當機與文字被截斷</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>變更當機報告設定不再讓視窗當住。若無法儲存你的 Pro 試用，Desk Pal 會告訴你，而不是說試用已開始。大字級下文字也能完整顯示，Pro 狀態會等待 Store 檢查完成。另修正視窗背景變更時可能出現的罕見錯誤。</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>你的系統匣快顯視窗，你的磚</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>可在系統匣快顯視窗中顯示、隱藏、重新排序及調整磚的大小。請在快顯視窗中選擇「編輯磚」。</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>飲水環與每日目標</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>從快速面板新增一杯水，看著圓環朝每日目標逐漸填滿。目標可在設定中設定。</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>探索 Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>附螢幕擷取畫面的簡短導覽，介紹 Desk Pal 能做什麼。可從「關於」、「新增功能」或設定開啟。</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>外觀與相配的系統匣圖示</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>在設定中選擇主題、輔色、文字大小、圓角、密度和動態。系統匣圖示會跟隨工作列與輔色。</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>現在就伸展</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>立即開始伸展休息。</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>護眼休息</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>立即開始護眼休息。</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>將提醒暫停 30 分鐘，或繼續提醒。</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>新增一杯</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>記錄一杯水。</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>編輯磚</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>顯示、隱藏、重新排序並調整磚的大小。</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>離開編輯模式。</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>隱藏</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>隱藏所選的磚。</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>顯示所選的磚。</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>前移</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>將所選的磚前移 (Ctrl+向左鍵)。</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>後移</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>將所選的磚後移 (Ctrl+向右鍵)。</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>欄</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>列</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>較少</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>較多</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>選取一個磚，然後隱藏、顯示或移動它。</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}，已隱藏</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}，已選取</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>授權：{0}</value>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>隱私權原則</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>開啟資料資料夾</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>開啟 Desk Pal 儲存設定與記錄的資料夾。</value>
+  </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>無法儲存試用開始時間。請再試一次。</value>
+  </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>新增功能</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>新增功能</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>帶我看看</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>與工作列相配的系統匣圖示</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>系統匣中的 Bloop 現在會跟隨淺色或深色工作列與你的輔色。</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>打造你喜歡的樣子</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>設定新增了「外觀」區段：主題、輔色、文字大小、圓角、密度和動態。</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>與 Bloop 一起伸展</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>讓相機幫你計算伸展動作。影片只留在你的電腦上，絕不錄製。</value>
+  </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>飲水 (毫升)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>新增一杯：+{0} 毫升</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>復原</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>今日飲水：{1} / {2} 毫升。新增一杯，{0} 毫升。</value>
+  </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>每日飲水目標</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>系統匣面板上的飲水環要填滿的量。</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} 毫升</value>
+  </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>搜尋設定</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>沒有符合搜尋的設定。</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>重設工作時間</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>將工作日與工作時間重設為預設值</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>將工作日與工作時間還原為週一至週五 09:00 至 17:30。其他設定不變。</value>
+  </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>試用：剩 {0} 天</value>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>試用：最後一天</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>試用已結束</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>你的 Desk Pal Evolution 試用。選取即可查看 Pro 新增的功能，以及永遠免費的項目。</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>你的 Pro 試用將在一天內結束</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>你的選擇已儲存。提醒、連續紀錄及你現在使用的一切都維持免費。</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>查看 Pro</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>你的 Pro 試用已結束</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>目前已關閉：你自訂的外觀與和 Bloop 一起伸展。你的選擇已儲存，取得 Pro 後會恢復。</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>仍然免費：所有提醒、安靜時段、目標環、連續紀錄、Bloop 和 Sprout、花園的四個階段，以及 7 天的歷史記錄。</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>探索 Desk Pal</value>
+  </data>
+  <data name="Tour_Open" xml:space="preserve">
+    <value>探索 Desk Pal</value>
+  </data>
+  <data name="Tour_Open_Tip" xml:space="preserve">
+    <value>簡短的應用程式導覽，一次一站</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="Settings_TourSub" xml:space="preserve">
+    <value>簡短導覽 Desk Pal 的功能與位置。</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>第 {0} 站，共 {1} 站</value>
+  </data>
+  <data name="Tour_Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Tour_Back" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Tour_ShowMe" xml:space="preserve">
+    <value>帶我看看</value>
+  </data>
+  <data name="Tour_Skip" xml:space="preserve">
+    <value>略過</value>
+  </data>
+  <data name="Tour_Back_Tip" xml:space="preserve">
+    <value>回到上一站</value>
+  </data>
+  <data name="Tour_ShowMe_Tip" xml:space="preserve">
+    <value>在主視窗中開啟 Desk Pal 的這個部分</value>
+  </data>
+  <data name="Tour_Skip_Tip" xml:space="preserve">
+    <value>結束導覽</value>
+  </data>
+  <data name="Tour_welcome_Title" xml:space="preserve">
+    <value>嗨，我是 Bloop</value>
+  </data>
+  <data name="Tour_welcome_Body" xml:space="preserve">
+    <value>我住在你的系統匣裡，提醒你讓眼睛休息、伸展和走動。這趟導覽約一分鐘，會告訴你一切在哪裡。</value>
+  </data>
+  <data name="Tour_tray_Title" xml:space="preserve">
+    <value>在系統匣找到我</value>
+  </data>
+  <data name="Tour_tray_Body" xml:space="preserve">
+    <value>點選時鐘旁我的圖示開啟快速面板：暫停提醒、立即休息或開啟應用程式。若看不到，請看隱藏圖示箭頭。</value>
+  </data>
+  <data name="Tour_home_Title" xml:space="preserve">
+    <value>首頁</value>
+  </data>
+  <data name="Tour_home_Body" xml:space="preserve">
+    <value>你的 Bloop、接下來的事項和一些快速動作。點一下 Bloop 的肚子、頭或臉頰來玩。</value>
+  </data>
+  <data name="Tour_today_Title" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="Tour_today_Body" xml:space="preserve">
+    <value>你的下一個提醒，以及今天做過的事：護眼休息、伸展和走動。</value>
+  </data>
+  <data name="Tour_bloop_Title" xml:space="preserve">
+    <value>Bloop</value>
+  </data>
+  <data name="Tour_bloop_Body" xml:space="preserve">
+    <value>選擇 Bloop 的外觀，從平面到即時 3D 模型，並開啟或關閉 Bloop 的聲音。</value>
+  </data>
+  <data name="Tour_garden_Title" xml:space="preserve">
+    <value>花園</value>
+  </data>
+  <data name="Tour_garden_Body" xml:space="preserve">
+    <value>一座隨著你照顧自己而成長的小花園。持續休息，看它綻放。</value>
+  </data>
+  <data name="Tour_reminders_Title" xml:space="preserve">
+    <value>提醒</value>
+  </data>
+  <data name="Tour_reminders_Body" xml:space="preserve">
+    <value>選擇 Bloop 提醒你護眼休息、伸展和走動的頻率，或關閉其中任何一項。</value>
+  </data>
+  <data name="Tour_hours_Title" xml:space="preserve">
+    <value>工作時間</value>
+  </data>
+  <data name="Tour_hours_Body" xml:space="preserve">
+    <value>設定一天的開始與結束時間，讓 Bloop 在此之外保持安靜。</value>
+  </data>
+  <data name="Tour_appearance_Title" xml:space="preserve">
+    <value>打造專屬於你</value>
+  </data>
+  <data name="Tour_appearance_Body" xml:space="preserve">
+    <value>主題、文字大小、動態和 Bloop 的繪製方式。這裡的一切都可由你調整。</value>
+  </data>
+  <data name="Tour_language_Title" xml:space="preserve">
+    <value>你的語言</value>
+  </data>
+  <data name="Tour_language_Body" xml:space="preserve">
+    <value>Desk Pal 支援 20 種語言。隨時可切換；若看起來不對，你有片刻時間可切換回去。</value>
+  </data>
+  <data name="Tour_privacy_Title" xml:space="preserve">
+    <value>隱私權</value>
+  </data>
+  <data name="Tour_privacy_Body" xml:space="preserve">
+    <value>你的資料留在這台電腦上。當機報告為選用，且絕不包含你的檔案或你輸入的內容。</value>
+  </data>
+  <data name="Tour_pro_Title" xml:space="preserve">
+    <value>Desk Pal Evolution</value>
+  </data>
+  <data name="Tour_pro_Body" xml:space="preserve">
+    <value>一次購買即可解鎖所有 Pro 功能，現在與未來皆然。你的試用與授權狀態都在這裡。</value>
+  </data>
+  <data name="Tour_welcome-end_Title" xml:space="preserve">
+    <value>一切就緒</value>
+  </data>
+  <data name="Tour_welcome-end_Body" xml:space="preserve">
+    <value>導覽到此結束。隨時可從「關於」、「新增功能」或設定再次開啟。接下來交給 Bloop。</value>
+  </data>
 </root>

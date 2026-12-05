@@ -1516,4 +1516,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Écrivez-nous au sujet d'un problème ou d'une idée</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Corrigé</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Merci pour les retours qui ont façonné cette mise à jour.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Plus rapide à ouvrir, plus rapide à quitter</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Le panneau rapide s'ouvre désormais dès le premier clic sur l'icône de la barre d'état, les Paramètres s'ouvrent aussitôt et quitter ferme toutes les fenêtres d'un coup.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Moins de blocages et de texte coupé</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Modifier les paramètres des rapports d'erreur ne fige plus la fenêtre. Si votre essai Pro ne peut pas être enregistré, Desk Pal vous le dit au lieu d'affirmer qu'il a commencé. Le texte tient aux grandes tailles et le statut Pro attend la fin de la vérification du Store. Une erreur rare qui pouvait apparaître au changement de l'arrière-plan d'une fenêtre est corrigée.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Votre panneau, vos vignettes</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Affichez, masquez, réorganisez et redimensionnez les vignettes du panneau de la barre d'état. Choisissez Modifier les vignettes dans le panneau.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Anneau d'eau et objectif quotidien</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Ajoutez un verre d'eau depuis le panneau rapide et regardez l'anneau se remplir vers votre objectif quotidien. Définissez l'objectif dans les Paramètres.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Découvrir Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Une courte visite avec des captures de ce que Desk Pal sait faire. Ouvrez-la depuis À propos, Nouveautés ou les Paramètres.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Apparence et une icône assortie</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Choisissez le thème, l'accent, la taille du texte, les coins, la densité et les animations dans les Paramètres. L'icône de la barre d'état suit votre barre des tâches et la couleur d'accent.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>S'étirer maintenant</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Lance tout de suite une pause d'étirements.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Pause pour les yeux</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Lance tout de suite une pause pour les yeux.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Suspend les rappels pendant 30 minutes, ou les reprend.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Ajouter un verre</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Enregistre un verre d'eau.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Modifier les vignettes</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Affichez, masquez, réorganisez et redimensionnez les vignettes.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Quitter le mode édition.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Masquer</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Masque la vignette sélectionnée.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Affiche la vignette sélectionnée.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Déplacer avant</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Déplace la vignette sélectionnée vers l'avant (Ctrl+Gauche).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Déplacer après</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Déplace la vignette sélectionnée vers l'arrière (Ctrl+Droite).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Colonnes</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Lignes</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Moins</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Sélectionnez une vignette, puis masquez-la, affichez-la ou déplacez-la.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, masquée</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, sélectionnée</value>
+  </data>
 </root>

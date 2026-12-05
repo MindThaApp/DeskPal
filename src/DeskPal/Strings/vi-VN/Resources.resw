@@ -1278,4 +1278,361 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Viết cho chúng tôi về sự cố hoặc ý tưởng</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Đã sửa</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Mới</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Cảm ơn những phản hồi đã định hình bản cập nhật này.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Mở nhanh hơn, thoát nhanh hơn</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Bảng nhanh giờ mở ngay khi bạn bấm lần đầu vào biểu tượng khay, Cài đặt mở tức thì và khi thoát, mọi cửa sổ đóng cùng lúc.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Ít treo hơn và ít bị cắt chữ hơn</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Đổi cài đặt báo cáo sự cố không còn làm treo cửa sổ. Nếu không lưu được bản dùng thử Pro, Desk Pal sẽ báo cho bạn thay vì nói rằng đã bắt đầu. Chữ vừa khít ở cỡ chữ lớn và trạng thái Pro chờ Store kiểm tra xong. Đã sửa một lỗi hiếm gặp có thể xuất hiện khi nền cửa sổ thay đổi.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Bảng khay của bạn, ô của bạn</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Hiện, ẩn, sắp xếp lại và đổi kích thước các ô trong bảng khay. Chọn Sửa ô trong bảng.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Vòng nước và mục tiêu hằng ngày</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Thêm một ly nước từ bảng nhanh và xem vòng đầy dần tới mục tiêu hằng ngày. Đặt mục tiêu trong Cài đặt.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Khám phá Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Một chuyến tham quan ngắn kèm ảnh chụp về những gì Desk Pal làm được. Mở từ Giới thiệu, Có gì mới hoặc Cài đặt.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Giao diện và biểu tượng khay hợp tông</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Chọn giao diện, màu nhấn, cỡ chữ, góc bo, mật độ và chuyển động trong Cài đặt. Biểu tượng khay theo thanh tác vụ và màu nhấn của bạn.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Giãn cơ ngay</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Bắt đầu ngay một quãng nghỉ giãn cơ.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Nghỉ mắt</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Bắt đầu ngay một quãng nghỉ mắt.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Tạm dừng nhắc nhở trong 30 phút, hoặc tiếp tục.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Thêm một ly</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Ghi lại một ly nước.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Sửa ô</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Hiện, ẩn, sắp xếp lại và đổi kích thước các ô.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Xong</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Thoát chế độ chỉnh sửa.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Ẩn</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Ẩn ô đã chọn.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Hiện</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Hiện ô đã chọn.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Dời lên trước</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Dời ô đã chọn lên trước (Ctrl+Trái).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Dời ra sau</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Dời ô đã chọn ra sau (Ctrl+Phải).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Cột</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Hàng</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Ít hơn</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Nhiều hơn</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Chọn một ô, rồi ẩn, hiện hoặc dời nó.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, đã ẩn</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, đã chọn</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>Giấy phép: {0}</value>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Chính sách quyền riêng tư</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>Mở thư mục dữ liệu</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>Mở thư mục nơi Desk Pal lưu cài đặt và nhật ký.</value>
+  </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>Không lưu được thời điểm bắt đầu dùng thử. Vui lòng thử lại.</value>
+  </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>Có gì mới</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>Có gì mới</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>Chỉ cho tôi</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>Đã hiểu</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>Biểu tượng khay hợp với thanh tác vụ</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>Bloop trên khay giờ theo thanh tác vụ sáng hoặc tối và màu nhấn của bạn.</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>Làm cho đúng ý bạn</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>Cài đặt có mục Giao diện mới: giao diện, màu nhấn, cỡ chữ, góc bo, mật độ và chuyển động.</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>Giãn cơ cùng Bloop</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>Để camera đếm các động tác giãn cơ của bạn. Video ở lại trên PC và không bao giờ được ghi lại.</value>
+  </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>Nước (ml)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>Thêm một ly: +{0} ml</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>Hoàn tác</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>Nước: {1} trên {2} ml hôm nay. Thêm một ly, {0} ml.</value>
+  </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>Mục tiêu nước hằng ngày</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>Lượng mà vòng nước trên bảng khay đầy dần tới.</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>Tìm cài đặt</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>Không có cài đặt nào khớp với tìm kiếm của bạn.</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>Đặt lại giờ làm việc</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>Đặt lại ngày và giờ làm việc về mặc định</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>Đưa ngày và giờ làm việc về thứ Hai đến thứ Sáu, 09:00 đến 17:30. Không có gì khác thay đổi.</value>
+  </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>Dùng thử: còn {0} ngày</value>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>Dùng thử: ngày cuối</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>Đã hết dùng thử</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>Bản dùng thử Desk Pal Evolution của bạn. Chọn để xem Pro bổ sung gì và điều gì luôn miễn phí.</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>Bản dùng thử Pro sẽ kết thúc trong vòng một ngày</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>Lựa chọn của bạn được lưu. Nhắc nhở, chuỗi ngày và mọi thứ bạn đang dùng vẫn miễn phí.</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>Xem Pro</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>Bản dùng thử Pro đã kết thúc</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>Đã tắt: giao diện riêng của bạn và Giãn cơ cùng Bloop. Lựa chọn của bạn được lưu và sẽ quay lại nếu bạn có Pro.</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>Vẫn miễn phí: mọi nhắc nhở, giờ yên tĩnh, vòng mục tiêu, chuỗi ngày, Bloop và Sprout, bốn giai đoạn của khu vườn và 7 ngày lịch sử.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>Đã hiểu</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Khám phá Desk Pal</value>
+  </data>
+  <data name="Tour_Open" xml:space="preserve">
+    <value>Khám phá Desk Pal</value>
+  </data>
+  <data name="Tour_Open_Tip" xml:space="preserve">
+    <value>Chuyến tham quan có hướng dẫn ngắn về ứng dụng, từng điểm một</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>Trợ giúp</value>
+  </data>
+  <data name="Settings_TourSub" xml:space="preserve">
+    <value>Chuyến tham quan ngắn về những gì Desk Pal làm và tìm chúng ở đâu.</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>Điểm {0} trên {1}</value>
+  </data>
+  <data name="Tour_Next" xml:space="preserve">
+    <value>Tiếp</value>
+  </data>
+  <data name="Tour_Back" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Xong</value>
+  </data>
+  <data name="Tour_ShowMe" xml:space="preserve">
+    <value>Chỉ cho tôi</value>
+  </data>
+  <data name="Tour_Skip" xml:space="preserve">
+    <value>Bỏ qua</value>
+  </data>
+  <data name="Tour_Back_Tip" xml:space="preserve">
+    <value>Quay lại điểm trước</value>
+  </data>
+  <data name="Tour_ShowMe_Tip" xml:space="preserve">
+    <value>Mở phần này của Desk Pal trong cửa sổ chính</value>
+  </data>
+  <data name="Tour_Skip_Tip" xml:space="preserve">
+    <value>Kết thúc chuyến tham quan</value>
+  </data>
+  <data name="Tour_welcome_Title" xml:space="preserve">
+    <value>Chào, mình là Bloop</value>
+  </data>
+  <data name="Tour_welcome_Body" xml:space="preserve">
+    <value>Mình sống trong khay của bạn và nhắc bạn nghỉ mắt, giãn cơ và đi bộ. Chuyến tham quan mất khoảng một phút và chỉ cho bạn mọi thứ ở đâu.</value>
+  </data>
+  <data name="Tour_tray_Title" xml:space="preserve">
+    <value>Tìm mình trong khay</value>
+  </data>
+  <data name="Tour_tray_Body" xml:space="preserve">
+    <value>Bấm biểu tượng của mình cạnh đồng hồ để mở bảng nhanh: tạm dừng nhắc nhở, nghỉ ngay hoặc mở ứng dụng. Nếu không thấy, hãy xem mũi tên biểu tượng ẩn.</value>
+  </data>
+  <data name="Tour_home_Title" xml:space="preserve">
+    <value>Trang chủ</value>
+  </data>
+  <data name="Tour_home_Body" xml:space="preserve">
+    <value>Bloop của bạn, việc sắp tới và vài thao tác nhanh. Chạm vào bụng, đầu hoặc má của Bloop để chơi.</value>
+  </data>
+  <data name="Tour_today_Title" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="Tour_today_Body" xml:space="preserve">
+    <value>Lời nhắc tiếp theo và những gì bạn đã làm hôm nay: nghỉ mắt, giãn cơ và đi bộ.</value>
+  </data>
+  <data name="Tour_bloop_Title" xml:space="preserve">
+    <value>Bloop</value>
+  </data>
+  <data name="Tour_bloop_Body" xml:space="preserve">
+    <value>Chọn diện mạo của Bloop, từ phẳng đến mô hình 3D sống động, và bật hoặc tắt âm thanh của Bloop.</value>
+  </data>
+  <data name="Tour_garden_Title" xml:space="preserve">
+    <value>Khu vườn</value>
+  </data>
+  <data name="Tour_garden_Body" xml:space="preserve">
+    <value>Một khu vườn nhỏ lớn lên khi bạn chăm sóc bản thân. Giữ nhịp nghỉ và xem vườn nở hoa.</value>
+  </data>
+  <data name="Tour_reminders_Title" xml:space="preserve">
+    <value>Nhắc nhở</value>
+  </data>
+  <data name="Tour_reminders_Body" xml:space="preserve">
+    <value>Chọn tần suất Bloop nhắc bạn nghỉ mắt, giãn cơ và đi bộ, hoặc tắt bất kỳ mục nào.</value>
+  </data>
+  <data name="Tour_hours_Title" xml:space="preserve">
+    <value>Giờ làm việc</value>
+  </data>
+  <data name="Tour_hours_Body" xml:space="preserve">
+    <value>Đặt lúc ngày của bạn bắt đầu và kết thúc để Bloop im lặng ngoài khung giờ đó.</value>
+  </data>
+  <data name="Tour_appearance_Title" xml:space="preserve">
+    <value>Biến nó thành của bạn</value>
+  </data>
+  <data name="Tour_appearance_Body" xml:space="preserve">
+    <value>Giao diện, cỡ chữ, chuyển động và cách vẽ Bloop. Mọi thứ ở đây đều do bạn điều chỉnh.</value>
+  </data>
+  <data name="Tour_language_Title" xml:space="preserve">
+    <value>Ngôn ngữ của bạn</value>
+  </data>
+  <data name="Tour_language_Body" xml:space="preserve">
+    <value>Desk Pal có 20 ngôn ngữ. Đổi bất cứ lúc nào; bạn có một chút thời gian để đổi lại nếu trông chưa ổn.</value>
+  </data>
+  <data name="Tour_privacy_Title" xml:space="preserve">
+    <value>Quyền riêng tư</value>
+  </data>
+  <data name="Tour_privacy_Body" xml:space="preserve">
+    <value>Dữ liệu của bạn ở lại trên PC này. Báo cáo sự cố là tùy chọn và không bao giờ có tệp của bạn hay nội dung bạn gõ.</value>
+  </data>
+  <data name="Tour_pro_Title" xml:space="preserve">
+    <value>Desk Pal Evolution</value>
+  </data>
+  <data name="Tour_pro_Body" xml:space="preserve">
+    <value>Một lần mua mở khóa mọi tính năng Pro, hiện tại và về sau. Trạng thái dùng thử và giấy phép của bạn nằm ở đây.</value>
+  </data>
+  <data name="Tour_welcome-end_Title" xml:space="preserve">
+    <value>Xong rồi</value>
+  </data>
+  <data name="Tour_welcome-end_Body" xml:space="preserve">
+    <value>Vậy là hết chuyến tham quan. Mở lại bất cứ lúc nào từ Giới thiệu, Có gì mới hoặc Cài đặt. Bloop sẽ lo phần còn lại.</value>
+  </data>
 </root>

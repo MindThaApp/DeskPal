@@ -1278,4 +1278,361 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>किसी समस्या या विचार के बारे में हमें लिखें</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>ठीक किया गया</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>नया</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>इस अपडेट को आकार देने वाले फ़ीडबैक के लिए धन्यवाद।</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>खुलना और बंद होना, दोनों तेज़</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>ट्रे आइकन पर पहले ही क्लिक में क्विक पैनल खुल जाता है, सेटिंग्स तुरंत खुलती हैं, और बाहर निकलने पर सभी विंडो एक साथ बंद हो जाती हैं।</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>कम फ़्रीज़ और कटा हुआ टेक्स्ट कम</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>क्रैश रिपोर्ट सेटिंग बदलने से अब विंडो फ़्रीज़ नहीं होती। अगर आपका Pro ट्रायल सहेजा नहीं जा सकता, तो Desk Pal यह कहने के बजाय कि वह शुरू हो गया, आपको बता देता है। बड़े टेक्स्ट आकार पर भी टेक्स्ट पूरा आता है, और Pro स्थिति Store की जाँच पूरी होने तक रुकती है। विंडो की पृष्ठभूमि बदलने पर आने वाली एक दुर्लभ त्रुटि ठीक की गई।</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>आपका ट्रे पॉप-अप, आपकी टाइलें</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>ट्रे पॉप-अप में टाइलें दिखाएँ, छिपाएँ, क्रम बदलें और आकार बदलें। पॉप-अप में टाइलें संपादित करें चुनें।</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>पानी की रिंग और रोज़ का लक्ष्य</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>क्विक पैनल से एक गिलास पानी जोड़ें और रिंग को रोज़ के लक्ष्य की ओर भरते देखें। लक्ष्य सेटिंग्स में तय करें।</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Desk Pal को जानें</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Desk Pal क्या कर सकता है, इसका स्क्रीनशॉट सहित छोटा टूर। इसे परिचय, नया क्या है या सेटिंग्स से खोलें।</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>रूप-रंग और मेल खाता ट्रे आइकन</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>सेटिंग्स में थीम, एक्सेंट, टेक्स्ट आकार, कोने, घनत्व और गति चुनें। ट्रे आइकन आपके टास्कबार और एक्सेंट रंग का अनुसरण करता है।</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>अभी स्ट्रेच करें</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>तुरंत स्ट्रेच ब्रेक शुरू करता है।</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>आँखों का ब्रेक</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>तुरंत आँखों का ब्रेक शुरू करता है।</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>रिमाइंडर 30 मिनट के लिए रोकता है, या फिर शुरू करता है।</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>एक गिलास जोड़ें</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>एक गिलास पानी दर्ज करता है।</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>टाइलें संपादित करें</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>टाइलें दिखाएँ, छिपाएँ, क्रम बदलें और आकार बदलें।</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>संपादन मोड से बाहर निकलें।</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>छिपाएँ</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>चुनी हुई टाइल छिपाएँ।</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>दिखाएँ</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>चुनी हुई टाइल दिखाएँ।</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>पहले ले जाएँ</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>चुनी हुई टाइल को पहले ले जाएँ (Ctrl+बायाँ)।</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>बाद में ले जाएँ</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>चुनी हुई टाइल को बाद में ले जाएँ (Ctrl+दायाँ)।</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>कॉलम</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>पंक्तियाँ</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>कम</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>ज़्यादा</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>एक टाइल चुनें, फिर उसे छिपाएँ, दिखाएँ या खिसकाएँ।</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, छिपी हुई</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, चयनित</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>लाइसेंस: {0}</value>
+  </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>गोपनीयता नीति</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>डेटा फ़ोल्डर खोलें</value>
+  </data>
+  <data name="About_DataFolder_Tip" xml:space="preserve">
+    <value>वह फ़ोल्डर खोलता है जहाँ Desk Pal अपनी सेटिंग्स और लॉग रखता है।</value>
+  </data>
+  <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
+    <value>आपका ट्रायल शुरू होना सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।</value>
+  </data>
+  <data name="About_WhatsNew" xml:space="preserve">
+    <value>नया क्या है</value>
+  </data>
+  <data name="WhatsNew_Title" xml:space="preserve">
+    <value>नया क्या है</value>
+  </data>
+  <data name="WhatsNew_ShowMe" xml:space="preserve">
+    <value>दिखाइए</value>
+  </data>
+  <data name="WhatsNew_Done" xml:space="preserve">
+    <value>समझ गया</value>
+  </data>
+  <data name="WhatsNew_Card1_Title" xml:space="preserve">
+    <value>टास्कबार से मेल खाता ट्रे आइकन</value>
+  </data>
+  <data name="WhatsNew_Card1_Body" xml:space="preserve">
+    <value>ट्रे में Bloop अब आपके हल्के या गहरे टास्कबार और एक्सेंट रंग का अनुसरण करता है।</value>
+  </data>
+  <data name="WhatsNew_Card2_Title" xml:space="preserve">
+    <value>इसे अपनी पसंद का बनाएँ</value>
+  </data>
+  <data name="WhatsNew_Card2_Body" xml:space="preserve">
+    <value>सेटिंग्स में नया रूप-रंग अनुभाग है: थीम, एक्सेंट, टेक्स्ट आकार, कोने, घनत्व और गति।</value>
+  </data>
+  <data name="WhatsNew_Card3_Title" xml:space="preserve">
+    <value>Bloop के साथ स्ट्रेच करें</value>
+  </data>
+  <data name="WhatsNew_Card3_Body" xml:space="preserve">
+    <value>अपने कैमरे को आपकी स्ट्रेचिंग गिनने दें। वीडियो आपके PC पर ही रहता है और कभी रिकॉर्ड नहीं होता।</value>
+  </data>
+  <data name="Quick_Stat_Water" xml:space="preserve">
+    <value>पानी (मिली)</value>
+  </data>
+  <data name="Quick_WaterAdd_Tip" xml:space="preserve">
+    <value>एक गिलास जोड़ें: +{0} मिली</value>
+  </data>
+  <data name="Quick_WaterUndo" xml:space="preserve">
+    <value>पूर्ववत करें</value>
+  </data>
+  <data name="Quick_WaterAccessible" xml:space="preserve">
+    <value>पानी: आज {2} मिली में से {1} मिली। एक गिलास जोड़ें, {0} मिली।</value>
+  </data>
+  <data name="Settings_WaterGoal" xml:space="preserve">
+    <value>रोज़ का पानी का लक्ष्य</value>
+  </data>
+  <data name="Settings_WaterGoalSub" xml:space="preserve">
+    <value>वह मात्रा जिसकी ओर ट्रे पैनल की पानी की रिंग भरती है।</value>
+  </data>
+  <data name="Settings_WaterGoalMl" xml:space="preserve">
+    <value>{0} मिली</value>
+  </data>
+  <data name="Settings_Search" xml:space="preserve">
+    <value>सेटिंग्स खोजें</value>
+  </data>
+  <data name="Settings_NoMatch" xml:space="preserve">
+    <value>आपकी खोज से कोई सेटिंग मेल नहीं खाती।</value>
+  </data>
+  <data name="Settings_ResetHours" xml:space="preserve">
+    <value>कार्य समय रीसेट करें</value>
+  </data>
+  <data name="Settings_ResetHoursAccessible" xml:space="preserve">
+    <value>कार्य दिवस और समय को डिफ़ॉल्ट पर रीसेट करें</value>
+  </data>
+  <data name="Settings_ResetHoursTip" xml:space="preserve">
+    <value>कार्य दिवस और समय को सोमवार से शुक्रवार, 09:00 से 17:30 पर वापस ले जाता है। और कुछ नहीं बदलता।</value>
+  </data>
+  <data name="Pro_Chip_Trial" xml:space="preserve">
+    <value>ट्रायल: {0} दिन बाकी</value>
+  </data>
+  <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
+    <value>ट्रायल: आख़िरी दिन</value>
+  </data>
+  <data name="Pro_Chip_Ended" xml:space="preserve">
+    <value>ट्रायल समाप्त</value>
+  </data>
+  <data name="Pro_Chip_Tip" xml:space="preserve">
+    <value>आपका Desk Pal Evolution ट्रायल। Pro क्या जोड़ता है और क्या हमेशा मुफ़्त रहता है, यह देखने के लिए चुनें।</value>
+  </data>
+  <data name="Pro_Toast_Title" xml:space="preserve">
+    <value>आपका Pro ट्रायल एक दिन के भीतर समाप्त होगा</value>
+  </data>
+  <data name="Pro_Toast_Body" xml:space="preserve">
+    <value>आपकी पसंद सहेजी हुई है। रिमाइंडर, स्ट्रीक और जो कुछ आप आज इस्तेमाल करते हैं, सब मुफ़्त रहेगा।</value>
+  </data>
+  <data name="Pro_Toast_Button" xml:space="preserve">
+    <value>Pro देखें</value>
+  </data>
+  <data name="Pro_Expiry_Title" xml:space="preserve">
+    <value>आपका Pro ट्रायल समाप्त हो गया</value>
+  </data>
+  <data name="Pro_Expiry_Stopped" xml:space="preserve">
+    <value>अब बंद: आपका अपना रूप-रंग और Bloop के साथ स्ट्रेच। आपकी पसंद सहेजी है और Pro लेने पर वापस आ जाएगी।</value>
+  </data>
+  <data name="Pro_Expiry_Free" xml:space="preserve">
+    <value>अब भी मुफ़्त: सभी रिमाइंडर, शांत समय, लक्ष्य रिंग, स्ट्रीक, Bloop और Sprout, बगीचे के चार चरण और 7 दिन का इतिहास।</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss" xml:space="preserve">
+    <value>समझ गया</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Desk Pal को जानें</value>
+  </data>
+  <data name="Tour_Open" xml:space="preserve">
+    <value>Desk Pal को जानें</value>
+  </data>
+  <data name="Tour_Open_Tip" xml:space="preserve">
+    <value>ऐप का छोटा गाइडेड टूर, एक पड़ाव एक बार में</value>
+  </data>
+  <data name="Settings_Section_Help" xml:space="preserve">
+    <value>सहायता</value>
+  </data>
+  <data name="Settings_TourSub" xml:space="preserve">
+    <value>Desk Pal क्या करता है और कहाँ मिलता है, इसका छोटा टूर।</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>पड़ाव {0} / {1}</value>
+  </data>
+  <data name="Tour_Next" xml:space="preserve">
+    <value>आगे</value>
+  </data>
+  <data name="Tour_Back" xml:space="preserve">
+    <value>पीछे</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+  <data name="Tour_ShowMe" xml:space="preserve">
+    <value>दिखाइए</value>
+  </data>
+  <data name="Tour_Skip" xml:space="preserve">
+    <value>छोड़ें</value>
+  </data>
+  <data name="Tour_Back_Tip" xml:space="preserve">
+    <value>पिछले पड़ाव पर जाएँ</value>
+  </data>
+  <data name="Tour_ShowMe_Tip" xml:space="preserve">
+    <value>Desk Pal का यह हिस्सा मुख्य विंडो में खोलें</value>
+  </data>
+  <data name="Tour_Skip_Tip" xml:space="preserve">
+    <value>टूर समाप्त करें</value>
+  </data>
+  <data name="Tour_welcome_Title" xml:space="preserve">
+    <value>नमस्ते, मैं Bloop हूँ</value>
+  </data>
+  <data name="Tour_welcome_Body" xml:space="preserve">
+    <value>मैं आपके ट्रे में रहता हूँ और आँखों को आराम देने, स्ट्रेच करने और टहलने की याद दिलाता हूँ। यह टूर करीब एक मिनट का है और दिखाता है कि सब कुछ कहाँ है।</value>
+  </data>
+  <data name="Tour_tray_Title" xml:space="preserve">
+    <value>मुझे ट्रे में ढूँढें</value>
+  </data>
+  <data name="Tour_tray_Body" xml:space="preserve">
+    <value>घड़ी के पास मेरे आइकन पर क्लिक करें: रिमाइंडर रोकें, अभी ब्रेक लें या ऐप खोलें। न दिखे तो छिपे आइकन के तीर में देखें।</value>
+  </data>
+  <data name="Tour_home_Title" xml:space="preserve">
+    <value>होम</value>
+  </data>
+  <data name="Tour_home_Body" xml:space="preserve">
+    <value>आपका Bloop, आगे क्या आने वाला है और कुछ त्वरित क्रियाएँ। खेलने के लिए Bloop के पेट, सिर या गालों को छुएँ।</value>
+  </data>
+  <data name="Tour_today_Title" xml:space="preserve">
+    <value>आज</value>
+  </data>
+  <data name="Tour_today_Body" xml:space="preserve">
+    <value>आपका अगला रिमाइंडर और आज आपने क्या किया: आँखों के ब्रेक, स्ट्रेच और सैर।</value>
+  </data>
+  <data name="Tour_bloop_Title" xml:space="preserve">
+    <value>Bloop</value>
+  </data>
+  <data name="Tour_bloop_Body" xml:space="preserve">
+    <value>चुनें कि Bloop कैसा दिखे, सपाट से लेकर जीवंत 3D मॉडल तक, और Bloop की आवाज़ें चालू या बंद करें।</value>
+  </data>
+  <data name="Tour_garden_Title" xml:space="preserve">
+    <value>बगीचा</value>
+  </data>
+  <data name="Tour_garden_Body" xml:space="preserve">
+    <value>एक छोटा बगीचा जो आपके खुद का ध्यान रखने पर बढ़ता है। ब्रेक लेते रहें और उसे खिलते देखें।</value>
+  </data>
+  <data name="Tour_reminders_Title" xml:space="preserve">
+    <value>रिमाइंडर</value>
+  </data>
+  <data name="Tour_reminders_Body" xml:space="preserve">
+    <value>चुनें कि Bloop आँखों के ब्रेक, स्ट्रेच और सैर के लिए कितनी बार याद दिलाए, या किसी को भी बंद करें।</value>
+  </data>
+  <data name="Tour_hours_Title" xml:space="preserve">
+    <value>कार्य समय</value>
+  </data>
+  <data name="Tour_hours_Body" xml:space="preserve">
+    <value>अपना दिन कब शुरू और खत्म होता है, यह तय करें ताकि Bloop उसके बाहर शांत रहे।</value>
+  </data>
+  <data name="Tour_appearance_Title" xml:space="preserve">
+    <value>इसे अपना बनाएँ</value>
+  </data>
+  <data name="Tour_appearance_Body" xml:space="preserve">
+    <value>थीम, टेक्स्ट आकार, गति और Bloop कैसे बनाया जाए। यहाँ सब कुछ आपके हिसाब से बदला जा सकता है।</value>
+  </data>
+  <data name="Tour_language_Title" xml:space="preserve">
+    <value>आपकी भाषा</value>
+  </data>
+  <data name="Tour_language_Body" xml:space="preserve">
+    <value>Desk Pal 20 भाषाएँ बोलता है। कभी भी बदलें; ठीक न लगे तो वापस बदलने के लिए आपको थोड़ा समय मिलता है।</value>
+  </data>
+  <data name="Tour_privacy_Title" xml:space="preserve">
+    <value>गोपनीयता</value>
+  </data>
+  <data name="Tour_privacy_Body" xml:space="preserve">
+    <value>आपका डेटा इसी PC पर रहता है। क्रैश रिपोर्ट वैकल्पिक हैं और उनमें आपकी फ़ाइलें या आप जो टाइप करते हैं, कभी शामिल नहीं होता।</value>
+  </data>
+  <data name="Tour_pro_Title" xml:space="preserve">
+    <value>Desk Pal Evolution</value>
+  </data>
+  <data name="Tour_pro_Body" xml:space="preserve">
+    <value>एक खरीद से सभी Pro सुविधाएँ अनलॉक होती हैं, अभी और आगे भी। आपका ट्रायल और लाइसेंस स्थिति यहीं हैं।</value>
+  </data>
+  <data name="Tour_welcome-end_Title" xml:space="preserve">
+    <value>सब तैयार है</value>
+  </data>
+  <data name="Tour_welcome-end_Body" xml:space="preserve">
+    <value>टूर यहीं खत्म होता है। इसे कभी भी परिचय, नया क्या है या सेटिंग्स से फिर खोलें। आगे का काम Bloop संभाल लेगा।</value>
+  </data>
 </root>

@@ -1538,4 +1538,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>問題やアイデアについてお寄せください</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>修正</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>新機能</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>このアップデートを形づくったご意見に感謝します。</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>開くのも終了も、より速く</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>トレイアイコンを最初にクリックしただけでクイックパネルが開き、設定もすぐに開き、終了するとすべてのウィンドウが一度に閉じます。</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>フリーズや文字の切れを減らしました</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>クラッシュレポートの設定を変えてもウィンドウが固まらなくなりました。Pro の試用を保存できない場合、開始したと表示せずにお知らせします。大きな文字サイズでも文字が収まり、Pro の状態はストアの確認が終わるまで待ちます。ウィンドウの背景が変わるときにまれに出ていたエラーも修正しました。</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>トレイのポップアップを自分好みに</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>トレイのポップアップのタイルを表示、非表示、並べ替え、サイズ変更できます。ポップアップで「タイルを編集」を選んでください。</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>水分リングと1日の目標</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>クイックパネルからコップ1杯の水を追加すると、リングが1日の目標に向かって満ちていきます。目標は設定で決められます。</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Desk Pal を探索</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Desk Pal でできることをスクリーンショット付きで紹介する短いツアーです。「バージョン情報」、「新機能」、設定から開けます。</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>外観とそろいのトレイアイコン</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>設定でテーマ、アクセント、文字サイズ、角、密度、モーションを選べます。トレイアイコンはタスクバーとアクセントカラーに合わせます。</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>今すぐストレッチ</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>ストレッチ休憩をすぐに始めます。</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>目の休憩</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>目の休憩をすぐに始めます。</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>リマインダーを30分間停止、または再開します。</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>1杯追加</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>水を1杯記録します。</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>タイルを編集</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>タイルの表示、非表示、並べ替え、サイズ変更ができます。</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>編集モードを終了します。</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>選択したタイルを非表示にします。</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>選択したタイルを表示します。</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>前へ移動</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>選択したタイルを前へ移動します (Ctrl+←)。</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>後ろへ移動</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>選択したタイルを後ろへ移動します (Ctrl+→)。</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>列</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>減らす</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>増やす</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>タイルを選んで、非表示、表示、移動をしてください。</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}、非表示</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}、選択中</value>
+  </data>
 </root>

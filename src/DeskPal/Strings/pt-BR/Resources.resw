@@ -1516,4 +1516,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Escreva para nós sobre um problema ou uma ideia</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Corrigido</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Novidades</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Obrigado pelo feedback que moldou esta atualização.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Abre e fecha mais rápido</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>O painel rápido agora abre no primeiro clique no ícone da bandeja, as Configurações abrem na hora e, ao sair, todas as janelas se fecham de uma vez.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Menos travamentos e texto cortado</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Alterar as configurações de relatórios de falhas não trava mais a janela. Se o teste do Pro não puder ser salvo, o Desk Pal avisa em vez de dizer que começou. O texto cabe em tamanhos grandes e o status Pro espera a verificação da Loja terminar. Corrigido um erro raro que podia aparecer ao mudar o plano de fundo de uma janela.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Seu painel da bandeja, seus blocos</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Mostre, oculte, reordene e redimensione os blocos do painel da bandeja. Escolha Editar blocos no painel.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Anel de água e meta diária</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Adicione um copo d'água pelo painel rápido e veja o anel encher rumo à meta diária. Defina a meta nas Configurações.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Conheça o Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Um tour curto com capturas de tela do que o Desk Pal faz. Abra em Sobre, Novidades ou Configurações.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Aparência e um ícone que combina</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Escolha tema, cor de destaque, tamanho do texto, cantos, densidade e movimento nas Configurações. O ícone da bandeja acompanha a barra de tarefas e a cor de destaque.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Alongar agora</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Inicia uma pausa para alongar na hora.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Pausa para os olhos</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Inicia uma pausa para os olhos na hora.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Pausa os lembretes por 30 minutos ou os retoma.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Adicionar um copo</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Registra um copo d'água.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Editar blocos</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Mostre, oculte, reordene e redimensione os blocos.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Concluído</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Sair do modo de edição.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Ocultar</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Oculta o bloco selecionado.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Mostra o bloco selecionado.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Mover para antes</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Move o bloco selecionado para antes (Ctrl+Esquerda).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Mover para depois</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Move o bloco selecionado para depois (Ctrl+Direita).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Colunas</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Linhas</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Menos</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Mais</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Selecione um bloco e depois oculte, mostre ou mova.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, oculto</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, selecionado</value>
+  </data>
 </root>

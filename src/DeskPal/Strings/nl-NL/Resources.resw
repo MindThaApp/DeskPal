@@ -1516,4 +1516,127 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Schrijf ons over een probleem of een idee</value>
   </data>
+  <data name="WhatsNew_Group_Fixed" xml:space="preserve">
+    <value>Opgelost</value>
+  </data>
+  <data name="WhatsNew_Group_New" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="WhatsNew_Thanks" xml:space="preserve">
+    <value>Bedankt voor de feedback die deze update heeft gevormd.</value>
+  </data>
+  <data name="WhatsNew_Fix1_Title" xml:space="preserve">
+    <value>Sneller openen, sneller afsluiten</value>
+  </data>
+  <data name="WhatsNew_Fix1_Body" xml:space="preserve">
+    <value>Het snelle paneel opent nu bij je eerste klik op het systeemvakpictogram, Instellingen opent meteen en bij afsluiten sluiten alle vensters tegelijk.</value>
+  </data>
+  <data name="WhatsNew_Fix2_Title" xml:space="preserve">
+    <value>Minder vastlopers en afgekapte tekst</value>
+  </data>
+  <data name="WhatsNew_Fix2_Body" xml:space="preserve">
+    <value>Het wijzigen van de instellingen voor crashrapporten laat het venster niet meer vastlopen. Als je Pro-proefperiode niet kan worden opgeslagen, zegt Desk Pal dat in plaats van te beweren dat die is gestart. Tekst past ook bij grote tekstgroottes en de Pro-status wacht tot de Store-controle klaar is. Een zeldzame fout bij het wijzigen van de achtergrond van een venster is verholpen.</value>
+  </data>
+  <data name="WhatsNew_New1_Title" xml:space="preserve">
+    <value>Jouw paneel, jouw tegels</value>
+  </data>
+  <data name="WhatsNew_New1_Body" xml:space="preserve">
+    <value>Toon, verberg, herschik en wijzig het formaat van de tegels in het systeemvakpaneel. Kies Tegels bewerken in het paneel.</value>
+  </data>
+  <data name="WhatsNew_New2_Title" xml:space="preserve">
+    <value>Waterring en dagdoel</value>
+  </data>
+  <data name="WhatsNew_New2_Body" xml:space="preserve">
+    <value>Voeg een glas water toe vanuit het snelle paneel en zie de ring vollopen richting je dagdoel. Stel het doel in bij Instellingen.</value>
+  </data>
+  <data name="WhatsNew_New3_Title" xml:space="preserve">
+    <value>Ontdek Desk Pal</value>
+  </data>
+  <data name="WhatsNew_New3_Body" xml:space="preserve">
+    <value>Een korte rondleiding met schermafbeeldingen van wat Desk Pal kan. Open die via Info, Wat is er nieuw of Instellingen.</value>
+  </data>
+  <data name="WhatsNew_New4_Title" xml:space="preserve">
+    <value>Weergave en een passend systeemvakpictogram</value>
+  </data>
+  <data name="WhatsNew_New4_Body" xml:space="preserve">
+    <value>Kies thema, accent, tekstgrootte, hoeken, dichtheid en beweging in Instellingen. Het pictogram volgt je taakbalk en accentkleur.</value>
+  </data>
+  <data name="Quick_Tile_Stretch" xml:space="preserve">
+    <value>Nu rekken</value>
+  </data>
+  <data name="Quick_Tile_Stretch_Tip" xml:space="preserve">
+    <value>Start meteen een rekpauze.</value>
+  </data>
+  <data name="Quick_Tile_Eye" xml:space="preserve">
+    <value>Oogpauze</value>
+  </data>
+  <data name="Quick_Tile_Eye_Tip" xml:space="preserve">
+    <value>Start meteen een oogpauze.</value>
+  </data>
+  <data name="Quick_Tile_Pause_Tip" xml:space="preserve">
+    <value>Zet herinneringen 30 minuten op pauze, of hervat ze.</value>
+  </data>
+  <data name="Quick_Tile_Water" xml:space="preserve">
+    <value>Glas toevoegen</value>
+  </data>
+  <data name="Quick_Tile_Water_Tip" xml:space="preserve">
+    <value>Registreert één glas water.</value>
+  </data>
+  <data name="Quick_EditTiles" xml:space="preserve">
+    <value>Tegels bewerken</value>
+  </data>
+  <data name="Quick_EditTiles_Tip" xml:space="preserve">
+    <value>Toon, verberg, herschik en wijzig het formaat van de tegels.</value>
+  </data>
+  <data name="Quick_EditDone" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="Quick_EditDone_Tip" xml:space="preserve">
+    <value>Bewerkmodus verlaten.</value>
+  </data>
+  <data name="Quick_Edit_Hide" xml:space="preserve">
+    <value>Verbergen</value>
+  </data>
+  <data name="Quick_Edit_Hide_Tip" xml:space="preserve">
+    <value>Verberg de geselecteerde tegel.</value>
+  </data>
+  <data name="Quick_Edit_Show" xml:space="preserve">
+    <value>Tonen</value>
+  </data>
+  <data name="Quick_Edit_Show_Tip" xml:space="preserve">
+    <value>Toon de geselecteerde tegel.</value>
+  </data>
+  <data name="Quick_Edit_Earlier" xml:space="preserve">
+    <value>Eerder plaatsen</value>
+  </data>
+  <data name="Quick_Edit_Earlier_Tip" xml:space="preserve">
+    <value>Verplaats de geselecteerde tegel naar voren (Ctrl+Links).</value>
+  </data>
+  <data name="Quick_Edit_Later" xml:space="preserve">
+    <value>Later plaatsen</value>
+  </data>
+  <data name="Quick_Edit_Later_Tip" xml:space="preserve">
+    <value>Verplaats de geselecteerde tegel naar achteren (Ctrl+Rechts).</value>
+  </data>
+  <data name="Quick_Edit_Columns" xml:space="preserve">
+    <value>Kolommen</value>
+  </data>
+  <data name="Quick_Edit_Rows" xml:space="preserve">
+    <value>Rijen</value>
+  </data>
+  <data name="Quick_Edit_Fewer" xml:space="preserve">
+    <value>Minder</value>
+  </data>
+  <data name="Quick_Edit_More" xml:space="preserve">
+    <value>Meer</value>
+  </data>
+  <data name="Quick_Edit_Hint" xml:space="preserve">
+    <value>Selecteer een tegel en verberg, toon of verplaats die.</value>
+  </data>
+  <data name="Quick_Tile_HiddenAccessible" xml:space="preserve">
+    <value>{0}, verborgen</value>
+  </data>
+  <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
+    <value>{0}, geselecteerd</value>
+  </data>
 </root>
