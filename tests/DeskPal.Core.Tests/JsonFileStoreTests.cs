@@ -214,4 +214,44 @@ public class JsonFileStoreTests : IDisposable
         Assert.ThrowsAny<IOException>(() => JsonFileStore.Save(P, new Doc { Value = 2 }));
         Assert.Equal(1, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
     }
+
+    [Fact]
+    public void TempOlderThanTheBackupIsNotOfferedWhenMainIsMissing()
+    {
+        File.WriteAllText(P + ".bak", "{ \"Value\": 1 }");
+        var tmp = P + ".dddddddd.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 0 }");
+        File.SetLastWriteTimeUtc(tmp, DateTime.UtcNow.AddHours(-1));
+        Assert.Null(JsonFileStore.FindNewerTemp<Doc>(P));
+        Assert.False(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        Assert.Equal(1, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+    }
+
+    [Fact]
+    public void RestoreKeepsBothCurrentCopiesUnderTheirOwnNames()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        JsonFileStore.Save(P, new Doc { Value = 2 }); // main 2, bak 1
+        var tmp = P + ".eeeeeeee.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 3 }");
+        File.SetLastWriteTimeUtc(tmp, DateTime.UtcNow.AddMinutes(5));
+        Assert.True(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        JsonFileStore.Save(P, new Doc { Value = 4 });
+        JsonFileStore.Save(P, new Doc { Value = 5 }); // rotates the .bak again
+        var kept = Directory.GetFiles(_dir, "*.before-restore-*").Select(File.ReadAllText).ToList();
+        Assert.Equal(2, kept.Count);
+        Assert.Contains(kept, k => k.Contains("\"Value\": 1"));
+        Assert.Contains(kept, k => k.Contains("\"Value\": 2"));
+    }
+
+    [Fact]
+    public void RestoreRefusesWhenTheMainFileHasBecomeNewer()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        var tmp = P + ".ffffffff.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 2 }");
+        File.SetLastWriteTimeUtc(tmp, DateTime.UtcNow.AddMinutes(-1));
+        Assert.False(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        Assert.Equal(1, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+    }
 }

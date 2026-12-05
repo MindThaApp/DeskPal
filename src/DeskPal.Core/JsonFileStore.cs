@@ -168,6 +168,15 @@ public static class JsonFileStore
     /// <summary>Stops Save writing this path for the rest of the run (used while the app restarts to swap in a restored file).</summary>
     public static void BlockWrites(string path) => Protected[Key(path)] = 0;
 
+    // The newest write time of the main file and its .bak: a temp older than both is stale, even when the main file is missing.
+    private static DateTime Baseline(string path)
+    {
+        var t = DateTime.MinValue;
+        if (File.Exists(path)) t = File.GetLastWriteTimeUtc(path);
+        if (File.Exists(path + ".bak")) { var b = File.GetLastWriteTimeUtc(path + ".bak"); if (b > t) t = b; }
+        return t;
+    }
+
     // A temp file left by a save that never finished can hold newer data than the main file. Returns the newest one that is
     // newer than the main file (or the main file is missing) and parses as a complete document; null when there is none.
     public static string? FindNewerTemp<T>(string path) where T : class
@@ -178,7 +187,7 @@ public static class JsonFileStore
             {
                 var dir = Path.GetDirectoryName(Path.GetFullPath(path))!;
                 if (!Directory.Exists(dir)) return null;
-                var mainTime = File.Exists(path) ? File.GetLastWriteTimeUtc(path) : DateTime.MinValue;
+                var mainTime = Baseline(path);
                 string? best = null;
                 var bestTime = mainTime;
                 foreach (var tmp in Directory.EnumerateFiles(dir, Path.GetFileName(path) + ".????????.tmp"))
@@ -206,7 +215,12 @@ public static class JsonFileStore
         {
             try
             {
+                if (File.GetLastWriteTimeUtc(tmp) <= Baseline(path)) return false; // a save has made the main file newer since it was offered
                 if (JsonSerializer.Deserialize<T>(ReadWithRetry(tmp), Options) is null) return false;
+                // Keep both current copies under their own names first: the next save would rotate the .bak away.
+                var time = TimeProvider.System;
+                if (File.Exists(path)) File.Copy(path, UniqueAside(Path.GetDirectoryName(Path.GetFullPath(path))!, Path.GetFileName(path), "before-restore", time), overwrite: false);
+                if (File.Exists(path + ".bak")) File.Copy(path + ".bak", UniqueAside(Path.GetDirectoryName(Path.GetFullPath(path))!, Path.GetFileName(path) + ".bak", "before-restore", time), overwrite: false);
                 if (File.Exists(path)) File.Replace(tmp, path, path + ".bak");
                 else File.Move(tmp, path, overwrite: false);
                 return true;
