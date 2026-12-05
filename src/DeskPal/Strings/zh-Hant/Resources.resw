@@ -1272,4 +1272,10 @@
   <data name="Wizard_Hero_Hi" xml:space="preserve">
     <value>嘻嘻，嗨！</value>
   </data>
+  <data name="SendFeedback" xml:space="preserve">
+    <value>傳送意見反應</value>
+  </data>
+  <data name="SendFeedbackTip" xml:space="preserve">
+    <value>告訴我們您遇到的問題或想法</value>
+  </data>
 </root>

@@ -1532,4 +1532,10 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>That is the tour. Open it again any time from About, What's new or Settings. Bloop will take it from here.</value>
   </data>
+  <data name="SendFeedback" xml:space="preserve">
+    <value>피드백 보내기</value>
+  </data>
+  <data name="SendFeedbackTip" xml:space="preserve">
+    <value>문제나 아이디어에 대해 작성해 주세요</value>
+  </data>
 </root>

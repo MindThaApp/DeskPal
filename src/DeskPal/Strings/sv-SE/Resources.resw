@@ -1272,4 +1272,10 @@
   <data name="Wizard_Hero_Hi" xml:space="preserve">
     <value>Hihi, hej!</value>
   </data>
+  <data name="SendFeedback" xml:space="preserve">
+    <value>Skicka feedback</value>
+  </data>
+  <data name="SendFeedbackTip" xml:space="preserve">
+    <value>Skriv till oss om ett problem eller en idé</value>
+  </data>
 </root>

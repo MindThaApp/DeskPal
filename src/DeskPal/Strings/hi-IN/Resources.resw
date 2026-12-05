@@ -1272,4 +1272,10 @@
   <data name="Wizard_Hero_Hi" xml:space="preserve">
     <value>हीही, नमस्ते!</value>
   </data>
+  <data name="SendFeedback" xml:space="preserve">
+    <value>प्रतिक्रिया भेजें</value>
+  </data>
+  <data name="SendFeedbackTip" xml:space="preserve">
+    <value>किसी समस्या या विचार के बारे में हमें लिखें</value>
+  </data>
 </root>

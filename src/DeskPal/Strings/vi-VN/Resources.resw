@@ -1272,4 +1272,10 @@
   <data name="Wizard_Hero_Hi" xml:space="preserve">
     <value>Hì hì, chào bạn!</value>
   </data>
+  <data name="SendFeedback" xml:space="preserve">
+    <value>Gửi phản hồi</value>
+  </data>
+  <data name="SendFeedbackTip" xml:space="preserve">
+    <value>Viết cho chúng tôi về sự cố hoặc ý tưởng</value>
+  </data>
 </root>
