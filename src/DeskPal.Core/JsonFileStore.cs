@@ -134,7 +134,13 @@ public static class JsonFileStore
             var tmp = path + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp";
             try
             {
-                File.WriteAllText(tmp, JsonSerializer.Serialize(value, Options));
+                // Flushed to disk before the swap, so a power cut cannot leave a renamed but empty file.
+                using (var fs = new FileStream(tmp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    using (var w = new StreamWriter(fs, new System.Text.UTF8Encoding(false), 4096, leaveOpen: true))
+                        w.Write(JsonSerializer.Serialize(value, Options));
+                    fs.Flush(flushToDisk: true);
+                }
                 for (var attempt = 1; ; attempt++)
                 {
                     try
