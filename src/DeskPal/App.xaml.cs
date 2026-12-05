@@ -103,6 +103,7 @@ public partial class App : Application
         DispatcherShutdownMode = DispatcherShutdownMode.OnExplicitShutdown;
         _dq = DispatcherQueue.GetForCurrentThread();
         _settings = JsonFileStore.Load<DeskPalSettings>(AppData.SettingsPath, TimeProvider.System);
+        if (JsonFileStore.IsWriteProtected(AppData.SettingsPath)) Logger.Log("settings file could not be read; running on defaults and not saving over it");
         if (_settings.Migrate())
         {
             try { JsonFileStore.Save(AppData.SettingsPath, _settings); }
@@ -120,6 +121,7 @@ public partial class App : Application
         Loc.Apply(_settings.Language);
         CrashReporting.Apply(AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports);
         var state = JsonFileStore.Load<DeskPalState>(AppData.StatePath, TimeProvider.System);
+        if (JsonFileStore.IsWriteProtected(AppData.StatePath)) Logger.Log("state file could not be read; running on defaults and not saving over it");
         _ui = state.Ui ??= new MainWindowUi();
         _scheduler = new NudgeScheduler(TimeProvider.System, _settings, state);
         _router = _scheduler;

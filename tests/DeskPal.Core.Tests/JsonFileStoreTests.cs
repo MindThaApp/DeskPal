@@ -107,6 +107,33 @@ public class JsonFileStoreTests : IDisposable
         }
         Assert.Equal("{ \"Value\": 5 }", File.ReadAllText(P + ".bak"));
         Assert.False(File.Exists(P));
+        // Next start (backup no longer locked): the user's data comes back, nothing was lost.
+        Assert.Equal(5, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+        Assert.False(JsonFileStore.IsWriteProtected(P));
+    }
+
+    [Fact]
+    public void MissingMainWithGoodBackupRecoversAndSurvivesTwoSaves()
+    {
+        File.WriteAllText(P + ".bak", "{ \"Value\": 8 }");
+        var d = JsonFileStore.Load<Doc>(P, TimeProvider.System);
+        Assert.Equal(8, d.Value);
+        Assert.Equal(8, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value); // exit before any save, start again
+        JsonFileStore.Save(P, d);
+        JsonFileStore.Save(P, new Doc { Value = 9 });
+        Assert.Equal(9, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+        Assert.Equal(8, System.Text.Json.JsonSerializer.Deserialize<Doc>(File.ReadAllText(P + ".bak"))!.Value);
+    }
+
+    [Fact]
+    public void LockReleasedWithinTheRetryWindowStillLoads()
+    {
+        File.WriteAllText(P, "{ \"Value\": 6 }");
+        var gate = new FileStream(P, FileMode.Open, FileAccess.Read, FileShare.None);
+        var release = Task.Run(() => { Thread.Sleep(350); gate.Dispose(); });
+        Assert.Equal(6, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+        release.Wait();
+        Assert.False(JsonFileStore.IsWriteProtected(P));
     }
 
     [Fact]

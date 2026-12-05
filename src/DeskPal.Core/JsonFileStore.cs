@@ -26,8 +26,8 @@ public static class JsonFileStore
     private static readonly ConcurrentDictionary<string, object> Locks = new(StringComparer.OrdinalIgnoreCase);
     private static readonly ConcurrentDictionary<string, byte> Protected = new(StringComparer.OrdinalIgnoreCase);
 
-    private const int ReadAttempts = 4;
-    private const int RetryDelayMs = 75;
+    private const int ReadAttempts = 6;
+    private const int RetryDelayMs = 200;
 
     private static string Key(string path) => Path.GetFullPath(path);
     private static object LockFor(string path) => Locks.GetOrAdd(Key(path), _ => new object());
@@ -39,15 +39,11 @@ public static class JsonFileStore
     {
         lock (LockFor(path))
         {
-            if (!File.Exists(path))
-            {
-                Protected.TryRemove(Key(path), out _);
-                return new T();
-            }
+            if (!File.Exists(path)) return MissingMain<T>(path, time);
             string text;
             try { text = ReadWithRetry(path); }
-            catch (FileNotFoundException) { return new T(); }
-            catch (DirectoryNotFoundException) { return new T(); }
+            catch (FileNotFoundException) { return MissingMain<T>(path, time); }
+            catch (DirectoryNotFoundException) { return MissingMain<T>(path, time); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 Protected[Key(path)] = 0;
@@ -72,6 +68,13 @@ public static class JsonFileStore
                 return RecoverFromBackup<T>(path, time) ?? new T();
             }
         }
+    }
+
+    // The main file is absent (first run, or it vanished or was lost mid-replace): the last good copy may still be the .bak.
+    private static T MissingMain<T>(string path, TimeProvider time) where T : class, new()
+    {
+        Protected.TryRemove(Key(path), out _);
+        return RecoverFromBackup<T>(path, time) ?? new T();
     }
 
     private static string ReadWithRetry(string path)
@@ -132,14 +135,25 @@ public static class JsonFileStore
             try
             {
                 File.WriteAllText(tmp, JsonSerializer.Serialize(value, Options));
-                if (File.Exists(path))
-                    File.Replace(tmp, path, path + ".bak");
-                else
-                    File.Move(tmp, path, overwrite: false);
+                for (var attempt = 1; ; attempt++)
+                {
+                    try
+                    {
+                        // Re-checked each attempt: a half-finished Replace can leave the main file missing.
+                        if (File.Exists(path)) File.Replace(tmp, path, path + ".bak");
+                        else File.Move(tmp, path, overwrite: false);
+                        return;
+                    }
+                    catch (Exception ex) when (attempt < 3 && ex is IOException or UnauthorizedAccessException)
+                    {
+                        Thread.Sleep(100);
+                    }
+                }
             }
             catch
             {
-                try { File.Delete(tmp); } catch (Exception) { /* our own temp file; leave it if it cannot go */ }
+                // Keep the temp file when the main file is gone: it then holds the newest copy of the data.
+                if (File.Exists(path)) { try { File.Delete(tmp); } catch (Exception) { /* our own temp file */ } }
                 throw;
             }
         }
