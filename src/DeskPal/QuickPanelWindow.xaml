@@ -23,7 +23,7 @@
                 <FontIcon x:Name="SoundIcon" FontSize="14" Glyph="&#xE767;" />
             </Button>
             <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
-                <TextBlock x:Name="StatusText" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock x:Name="StatusText" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <TextBlock x:Name="SubText" FontSize="12" Opacity="0.7" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
             </StackPanel>
         </Grid>

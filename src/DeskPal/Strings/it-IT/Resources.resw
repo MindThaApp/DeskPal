@@ -1490,7 +1490,7 @@
     <value>Your language</value>
   </data>
   <data name="Tour_language_Body" xml:space="preserve">
-    <value>Desk Pal speaks 13 languages. Switch any time; you get a moment to change back if it does not look right.</value>
+    <value>Desk Pal speaks 20 languages. Switch any time; you get a moment to change back if it does not look right.</value>
   </data>
   <data name="Tour_privacy_Title" xml:space="preserve">
     <value>Privacy</value>
