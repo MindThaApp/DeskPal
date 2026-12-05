@@ -1635,4 +1635,19 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>टूर यहीं खत्म होता है। इसे कभी भी परिचय, नया क्या है या सेटिंग्स से फिर खोलें। आगे का काम Bloop संभाल लेगा।</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>सेटिंग्स सहेजी नहीं जा सकीं</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>सेटिंग्स फ़ाइल केवल-पढ़ने योग्य या लॉक है, इसलिए Desk Pal बंद होने पर आपके बदलाव खो सकते हैं।</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>अपने नवीनतम बदलाव वापस लाएँ?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>पिछली बार एक सेव पूरा नहीं हुआ और आपकी सेटिंग्स की एक नई प्रति रखी गई। इसे वापस लाएँ? Desk Pal फिर से शुरू होगा।</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>वापस लाएँ</value>
+  </data>
 </root>

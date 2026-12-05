@@ -1635,4 +1635,19 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>จบทัวร์แล้ว เปิดอีกครั้งได้ทุกเมื่อจากเกี่ยวกับ มีอะไรใหม่ หรือการตั้งค่า ที่เหลือ Bloop จะดูแลเอง</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>บันทึกการตั้งค่าไม่ได้</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>ไฟล์การตั้งค่าเป็นแบบอ่านอย่างเดียวหรือถูกล็อก การเปลี่ยนแปลงของคุณอาจหายไปเมื่อปิด Desk Pal</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>กู้คืนการเปลี่ยนแปลงล่าสุดหรือไม่</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>ครั้งที่แล้วการบันทึกไม่เสร็จสมบูรณ์ และมีสำเนาการตั้งค่าที่ใหม่กว่าเก็บไว้ กู้คืนหรือไม่ Desk Pal จะรีสตาร์ท</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>กู้คืน</value>
+  </data>
 </root>

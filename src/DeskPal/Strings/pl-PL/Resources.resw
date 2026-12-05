@@ -1661,4 +1661,19 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}, zaznaczony</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Nie można zapisać ustawień</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Plik ustawień jest tylko do odczytu lub zablokowany, więc zmiany mogą zostać utracone po zamknięciu Desk Pal.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Przywrócić ostatnie zmiany?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>Ostatnio zapis nie został ukończony i zachowano nowszą kopię ustawień. Przywrócić ją? Desk Pal uruchomi się ponownie.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Przywróć</value>
+  </data>
 </root>

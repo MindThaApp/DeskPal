@@ -1635,4 +1635,19 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>Vậy là hết chuyến tham quan. Mở lại bất cứ lúc nào từ Giới thiệu, Có gì mới hoặc Cài đặt. Bloop sẽ lo phần còn lại.</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Không thể lưu cài đặt</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Tệp cài đặt ở chế độ chỉ đọc hoặc bị khóa, nên thay đổi của bạn có thể mất khi Desk Pal đóng.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Khôi phục các thay đổi mới nhất?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>Lần trước có một lần lưu chưa hoàn tất và một bản sao cài đặt mới hơn đã được giữ lại. Khôi phục không? Desk Pal sẽ khởi động lại.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Khôi phục</value>
+  </data>
 </root>

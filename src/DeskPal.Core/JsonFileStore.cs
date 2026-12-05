@@ -165,6 +165,56 @@ public static class JsonFileStore
         }
     }
 
+    /// <summary>Stops Save writing this path for the rest of the run (used while the app restarts to swap in a restored file).</summary>
+    public static void BlockWrites(string path) => Protected[Key(path)] = 0;
+
+    // A temp file left by a save that never finished can hold newer data than the main file. Returns the newest one that is
+    // newer than the main file (or the main file is missing) and parses as a complete document; null when there is none.
+    public static string? FindNewerTemp<T>(string path) where T : class
+    {
+        lock (LockFor(path))
+        {
+            try
+            {
+                var dir = Path.GetDirectoryName(Path.GetFullPath(path))!;
+                if (!Directory.Exists(dir)) return null;
+                var mainTime = File.Exists(path) ? File.GetLastWriteTimeUtc(path) : DateTime.MinValue;
+                string? best = null;
+                var bestTime = mainTime;
+                foreach (var tmp in Directory.EnumerateFiles(dir, Path.GetFileName(path) + ".????????.tmp"))
+                {
+                    var time = File.GetLastWriteTimeUtc(tmp);
+                    if (time <= bestTime) continue;
+                    try
+                    {
+                        if (JsonSerializer.Deserialize<T>(ReadWithRetry(tmp), Options) is null) continue;
+                    }
+                    catch (Exception ex) when (ex is JsonException or NotSupportedException or IOException or UnauthorizedAccessException) { continue; }
+                    best = tmp;
+                    bestTime = time;
+                }
+                return best;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
+        }
+    }
+
+    /// <summary>Swaps a temp file found by <see cref="FindNewerTemp{T}"/> in as the main file. The previous main file becomes the .bak.</summary>
+    public static bool RestoreFromTemp<T>(string path, string tmp) where T : class
+    {
+        lock (LockFor(path))
+        {
+            try
+            {
+                if (JsonSerializer.Deserialize<T>(ReadWithRetry(tmp), Options) is null) return false;
+                if (File.Exists(path)) File.Replace(tmp, path, path + ".bak");
+                else File.Move(tmp, path, overwrite: false);
+                return true;
+            }
+            catch (Exception ex) when (ex is JsonException or NotSupportedException or IOException or UnauthorizedAccessException) { return false; }
+        }
+    }
+
     private static string UniqueAside(string dir, string name, string kind, TimeProvider time)
     {
         var stamp = time.GetLocalNow().ToString("yyyyMMdd-HHmmss");

@@ -1635,4 +1635,19 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>هذه نهاية الجولة. افتحها مجددًا في أي وقت من حول أو الجديد أو الإعدادات. سيتولى Bloop الباقي.</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>تعذّر حفظ الإعدادات</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>ملف الإعدادات للقراءة فقط أو مقفل، لذا قد تُفقد تغييراتك عند إغلاق Desk Pal.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>استعادة أحدث تغييراتك؟</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>لم تكتمل عملية حفظ في المرة السابقة وبقيت نسخة أحدث من إعداداتك. هل تريد استعادتها؟ سيُعاد تشغيل Desk Pal.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>استعادة</value>
+  </data>
 </root>

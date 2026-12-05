@@ -9,6 +9,9 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
 
     public event Action? Changed;
 
+    // Raised when the settings file could not be written, so the app can say so (once) instead of losing changes silently.
+    public event Action? SaveFailed;
+
     // Set once the Automation Portal link is running; the settings page reads its skipped-events count.
     public AutomationPortalLink? Link { get; set; }
 
@@ -35,7 +38,7 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
     {
         var saved = true;
         try { JsonFileStore.Save(AppData.SettingsPath, Settings); }
-        catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); }
+        catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); SaveFailed?.Invoke(); }
         if (reminders) scheduler.ApplySettings();
         Changed?.Invoke();
         return saved;

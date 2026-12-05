@@ -1639,4 +1639,19 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}, ausgewählt</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Einstellungen konnten nicht gespeichert werden</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Die Einstellungsdatei ist schreibgeschützt oder gesperrt, deshalb gehen Ihre Änderungen beim Schließen von Desk Pal möglicherweise verloren.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Letzte Änderungen wiederherstellen?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>Ein Speichervorgang wurde beim letzten Mal nicht abgeschlossen, und eine neuere Kopie Ihrer Einstellungen blieb erhalten. Wiederherstellen? Desk Pal wird neu gestartet.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
 </root>

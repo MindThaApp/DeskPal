@@ -1635,4 +1635,19 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>Itulah tur-nya. Buka lagi kapan saja dari Tentang, Yang baru, atau Pengaturan. Selanjutnya Bloop yang menemani.</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Pengaturan tidak dapat disimpan</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>File pengaturan bersifat hanya-baca atau terkunci, sehingga perubahan Anda mungkin hilang saat Desk Pal ditutup.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Pulihkan perubahan terbaru Anda?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>Penyimpanan terakhir tidak selesai dan salinan pengaturan yang lebih baru tersimpan. Pulihkan? Desk Pal akan dimulai ulang.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Pulihkan</value>
+  </data>
 </root>

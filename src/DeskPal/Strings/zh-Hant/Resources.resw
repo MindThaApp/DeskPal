@@ -1635,4 +1635,19 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>導覽到此結束。隨時可從「關於」、「新增功能」或設定再次開啟。接下來交給 Bloop。</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>無法儲存設定</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>設定檔為唯讀或已被鎖定，因此關閉 Desk Pal 時你的變更可能會遺失。</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>要還原你最近的變更嗎？</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>上次有一次儲存沒有完成，並保留了較新的設定副本。要還原嗎？Desk Pal 將重新啟動。</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>還原</value>
+  </data>
 </root>

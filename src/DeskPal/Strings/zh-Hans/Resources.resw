@@ -1661,4 +1661,19 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}，已选中</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>无法保存设置</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>设置文件为只读或已被锁定，因此关闭 Desk Pal 时你的更改可能会丢失。</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>要恢复你最近的更改吗？</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>上次有一次保存没有完成，并保留了较新的设置副本。要恢复吗？Desk Pal 将重新启动。</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>恢复</value>
+  </data>
 </root>

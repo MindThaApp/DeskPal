@@ -1639,4 +1639,19 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}, selezionato</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Impossibile salvare le impostazioni</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Il file delle impostazioni è di sola lettura o bloccato, quindi le modifiche potrebbero andare perse alla chiusura di Desk Pal.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Ripristinare le ultime modifiche?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>L'ultima volta un salvataggio non è stato completato ed è stata conservata una copia più recente delle impostazioni. Ripristinarla? Desk Pal si riavvierà.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
 </root>

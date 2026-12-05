@@ -1661,4 +1661,19 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}, выбрана</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Не удалось сохранить настройки</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Файл настроек доступен только для чтения или заблокирован, поэтому изменения могут быть потеряны при закрытии Desk Pal.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Восстановить последние изменения?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>В прошлый раз сохранение не завершилось, но осталась более новая копия настроек. Восстановить её? Desk Pal перезапустится.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Восстановить</value>
+  </data>
 </root>

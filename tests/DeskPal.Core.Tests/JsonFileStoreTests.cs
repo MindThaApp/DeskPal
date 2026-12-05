@@ -167,4 +167,51 @@ public class JsonFileStoreTests : IDisposable
         Assert.Empty(Directory.GetFiles(_dir, "*.tmp"));
         Assert.Equal(3, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
     }
+
+    [Fact]
+    public void NewerValidTempIsFoundAndRestoredWithMainKeptAsBackup()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        var tmp = P + ".abcd1234.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 2 }");
+        File.SetLastWriteTimeUtc(tmp, DateTime.UtcNow.AddMinutes(5));
+        Assert.Equal(tmp, JsonFileStore.FindNewerTemp<Doc>(P));
+        Assert.True(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        Assert.Equal(2, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+        Assert.Equal(1, System.Text.Json.JsonSerializer.Deserialize<Doc>(File.ReadAllText(P + ".bak"))!.Value);
+        Assert.False(File.Exists(tmp));
+    }
+
+    [Fact]
+    public void OlderOrBrokenTempIsIgnored()
+    {
+        File.WriteAllText(P, "{ \"Value\": 1 }");
+        var old = P + ".aaaaaaaa.tmp";
+        File.WriteAllText(old, "{ \"Value\": 2 }");
+        File.SetLastWriteTimeUtc(old, DateTime.UtcNow.AddMinutes(-5));
+        var broken = P + ".bbbbbbbb.tmp";
+        File.WriteAllText(broken, "{ half");
+        File.SetLastWriteTimeUtc(broken, DateTime.UtcNow.AddMinutes(5));
+        Assert.Null(JsonFileStore.FindNewerTemp<Doc>(P));
+        Assert.True(File.Exists(old) && File.Exists(broken)); // nothing is deleted
+    }
+
+    [Fact]
+    public void TempIsOfferedWhenMainIsMissing()
+    {
+        var tmp = P + ".cccccccc.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 4 }");
+        Assert.Equal(tmp, JsonFileStore.FindNewerTemp<Doc>(P));
+        Assert.True(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        Assert.Equal(4, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+    }
+
+    [Fact]
+    public void BlockWritesStopsSave()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        JsonFileStore.BlockWrites(P);
+        Assert.ThrowsAny<IOException>(() => JsonFileStore.Save(P, new Doc { Value = 2 }));
+        Assert.Equal(1, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+    }
 }

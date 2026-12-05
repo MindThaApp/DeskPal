@@ -1661,4 +1661,19 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}, seçili</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Ayarlar kaydedilemedi</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Ayar dosyası salt okunur veya kilitli; bu yüzden Desk Pal kapanırken değişiklikleriniz kaybolabilir.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Son değişiklikleriniz geri yüklensin mi?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>Geçen sefer bir kayıt tamamlanmadı ve ayarlarınızın daha yeni bir kopyası saklandı. Geri yüklensin mi? Desk Pal yeniden başlayacak.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Geri yükle</value>
+  </data>
 </root>

@@ -1639,4 +1639,19 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}, sélectionnée</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Impossible d'enregistrer les paramètres</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Le fichier de paramètres est en lecture seule ou verrouillé : vos modifications risquent d'être perdues à la fermeture de Desk Pal.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Restaurer vos dernières modifications ?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>Un enregistrement n'a pas abouti la dernière fois et une copie plus récente de vos paramètres a été conservée. La restaurer ? Desk Pal va redémarrer.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Restaurer</value>
+  </data>
 </root>

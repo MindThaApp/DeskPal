@@ -1639,4 +1639,19 @@
   <data name="Quick_Tile_SelectedAccessible" xml:space="preserve">
     <value>{0}, geselecteerd</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Instellingen konden niet worden opgeslagen</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Het instellingenbestand is alleen-lezen of vergrendeld, dus je wijzigingen kunnen verloren gaan als Desk Pal sluit.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Je laatste wijzigingen terugzetten?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>Een opslag is vorige keer niet voltooid en er is een nieuwere kopie van je instellingen bewaard. Terugzetten? Desk Pal start opnieuw.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Terugzetten</value>
+  </data>
 </root>

@@ -1635,4 +1635,19 @@
   <data name="Tour_welcome-end_Body" xml:space="preserve">
     <value>Det var rundturen. Öppna den igen när som helst från Om, Nyheter eller Inställningar. Bloop tar över härifrån.</value>
   </data>
+  <data name="SaveBlocked_Title" xml:space="preserve">
+    <value>Det gick inte att spara inställningarna</value>
+  </data>
+  <data name="SaveBlocked_Body" xml:space="preserve">
+    <value>Inställningsfilen är skrivskyddad eller låst, så dina ändringar kan gå förlorade när Desk Pal stängs.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Återställa dina senaste ändringar?</value>
+  </data>
+  <data name="Restore_Body" xml:space="preserve">
+    <value>En sparning blev inte klar förra gången och en nyare kopia av dina inställningar finns kvar. Återställa den? Desk Pal startar om.</value>
+  </data>
+  <data name="Restore_Button" xml:space="preserve">
+    <value>Återställ</value>
+  </data>
 </root>

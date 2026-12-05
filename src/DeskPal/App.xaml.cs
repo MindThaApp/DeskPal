@@ -126,6 +126,7 @@ public partial class App : Application
         _scheduler = new NudgeScheduler(TimeProvider.System, _settings, state);
         _router = _scheduler;
         _hub = new SettingsHub(_settings, _scheduler);
+        _hub.SaveFailed += () => _dq.TryEnqueue(ShowSaveFailedNotice);
         StartPro();
         _hub.ChangeLanguage = ChangeLanguage;
         BloopSounds.Attach(_hub, _scheduler);
@@ -177,6 +178,7 @@ public partial class App : Application
         _tickTimer.Interval = TimeSpan.FromSeconds(5);
         _tickTimer.Tick += (_, _) => TickGuard.Run("scheduler", () => { _scheduler.Tick(); _link?.Tick(); _pro?.Reevaluate(); CheckTrialNotice(); UpdateTray(); });
         _tickTimer.Start();
+        if (!AppData.IsDebugRun) OfferRestore();
 
         _busyTimer = _dq.CreateTimer();
         _busyTimer.Interval = TimeSpan.FromSeconds(30);
@@ -575,6 +577,9 @@ public partial class App : Application
             case "pro":
                 _dq.TryEnqueue(() => OpenMain("pro"));
                 break;
+            case "restore":
+                _dq.TryEnqueue(RestoreUnsavedChanges);
+                break;
             case "snooze":
                 _dq.TryEnqueue(() => _router.Execute(new SnoozeCommand(id)));
                 break;
@@ -721,6 +726,62 @@ public partial class App : Application
             AppNotificationManager.Default.Show(toast);
         }
         catch (Exception ex) { Logger.Log("trial toast failed: " + ex.Message); }
+    }
+
+    private bool _saveNoticeShown;
+
+    // One quiet notice per run when the settings file cannot be written, so changes are not lost without a word.
+    private void ShowSaveFailedNotice()
+    {
+        if (_saveNoticeShown) return;
+        _saveNoticeShown = true;
+        try
+        {
+            var toast = new AppNotificationBuilder()
+                .AddText(Loc.Get("SaveBlocked_Title"))
+                .AddText(Loc.Get("SaveBlocked_Body"))
+                .BuildNotification();
+            toast.Tag = "save-blocked";
+            toast.Group = "save-blocked";
+            AppNotificationManager.Default.Show(toast);
+        }
+        catch (Exception ex) { Logger.Log("save notice failed: " + ex.Message); }
+    }
+
+    // A save that never finished can leave its temp file behind with newer data. Offer to restore it (nothing happens until the user agrees).
+    private void OfferRestore()
+    {
+        try
+        {
+            var found = JsonFileStore.FindNewerTemp<DeskPalSettings>(AppData.SettingsPath) is not null
+                        || JsonFileStore.FindNewerTemp<DeskPalState>(AppData.StatePath) is not null;
+            if (!found) return;
+            Logger.Log("newer unsaved data found; offering restore");
+            var toast = new AppNotificationBuilder()
+                .AddArgument("action", "restore")
+                .AddText(Loc.Get("Restore_Title"))
+                .AddText(Loc.Get("Restore_Body"))
+                .AddButton(new AppNotificationButton(Loc.Get("Restore_Button")).AddArgument("action", "restore"))
+                .BuildNotification();
+            toast.Tag = "restore";
+            toast.Group = "restore";
+            AppNotificationManager.Default.Show(toast);
+        }
+        catch (Exception ex) { Logger.Log("restore offer failed: " + ex.Message); }
+    }
+
+    // The previous files become .bak copies (nothing is deleted). Saving is blocked while Desk Pal restarts so the restored files are not overwritten.
+    private void RestoreUnsavedChanges()
+    {
+        var restored = false;
+        var s = JsonFileStore.FindNewerTemp<DeskPalSettings>(AppData.SettingsPath);
+        var t = JsonFileStore.FindNewerTemp<DeskPalState>(AppData.StatePath);
+        if (s is not null) { JsonFileStore.BlockWrites(AppData.SettingsPath); restored |= JsonFileStore.RestoreFromTemp<DeskPalSettings>(AppData.SettingsPath, s); }
+        if (t is not null) { JsonFileStore.BlockWrites(AppData.StatePath); restored |= JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t); }
+        Logger.Log("restore unsaved changes: " + restored);
+        JsonFileStore.BlockWrites(AppData.SettingsPath);
+        JsonFileStore.BlockWrites(AppData.StatePath);
+        Shutdown(true, []);
     }
 
     private async Task RefreshProAsync(bool force)
