@@ -193,7 +193,7 @@ public static class JsonFileStore
                 foreach (var tmp in Directory.EnumerateFiles(dir, Path.GetFileName(path) + ".????????.tmp"))
                 {
                     var time = File.GetLastWriteTimeUtc(tmp);
-                    if (time <= bestTime) continue;
+                    if (time <= bestTime || time > DateTime.UtcNow.AddMinutes(5)) continue; // a future timestamp (clock error) would beat every later save
                     try
                     {
                         if (JsonSerializer.Deserialize<T>(ReadWithRetry(tmp), Options) is null) continue;

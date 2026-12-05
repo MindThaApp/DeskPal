@@ -254,4 +254,14 @@ public class JsonFileStoreTests : IDisposable
         Assert.False(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
         Assert.Equal(1, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
     }
+
+    [Fact]
+    public void TempWithAFutureTimestampIsIgnored()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        var tmp = P + ".99999999.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 2 }");
+        File.SetLastWriteTimeUtc(tmp, DateTime.UtcNow.AddDays(3));
+        Assert.Null(JsonFileStore.FindNewerTemp<Doc>(P));
+    }
 }
