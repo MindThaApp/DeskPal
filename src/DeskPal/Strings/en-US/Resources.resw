@@ -1639,4 +1639,7 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Write to us about a problem or an idea</value>
   </data>
+  <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
+    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+  </data>
 </root>
