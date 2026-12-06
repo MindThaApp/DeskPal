@@ -5,12 +5,13 @@ One line per item: what, options, recommendation, what it blocks.
 ## Open (waiting on the owner)
 
 - **Store build 1.2.2 from main `5b01de5`.** Submit now, or hold for 2.0 work. Recommend: submit 1.2.2 (data-safety fixes, restore offer). Blocks: the fixes reaching users. Needs the owner's per-app Store go.
-- **Which 2 or 3 Pro features for 2.0.** Options: water ring and weekly summary, Stretch with Bloop extras, profile sync. Recommend: weekly summary plus water ring. Blocks: Wave 3 scope.
+- **Which 2 or 3 Pro features for 2.0.** Options: water ring and weekly summary, profile sync. Recommend: weekly summary plus water ring. Blocks: Wave 3 scope.
 - **Price of Desk Pal Evolution (currently £2.99).** Keep or change. Recommend: keep until 2.0 ships. Blocks: Pro messaging for 2.0. Pricing is the owner's.
-- **Camera session for Stretch with Bloop pose tuning.** Needs a PC with a webcam and the owner present. Recommend: one 30-minute session. Blocks: tuning thresholds, camera-start protection testing.
 - **Design direction for the Home and quick panel redesign beyond the card layout.** Options: keep cards (built), richer Bloop stage, stat tiles. Recommend: keep cards, then review in a beta. Blocks: further Wave 2 visual work.
 - **Delete merged branches and stale worktrees, including the old `fix/store-recovery`.** Recommend: delete after the owner's OK. Blocks: nothing.
 - **`feat/localization` WIP (screenshot script and PNGs) is unmerged.** Merge, keep or drop. Recommend: keep until the Store screenshot work starts. Blocks: 20-language Store screenshots.
+- **Store listing, release notes and privacy wording still describe the removed camera feature "Stretch with Bloop".** Lines: `assets/store/1.2.0/*/listing.md` (line 52, 8 locales), `docs/store-listing/listing-import.csv`, `docs/store-listing/listing-translations.json`, the exported listing CSV and the privacy policy. Options: drop the bullet and the webcam wording, or reword. Recommend: drop them and say the app uses no camera. Blocks: the next Store submission (legal/privacy text is the owner's).
+- **Pro now lists only "your own look" plus future extras.** The Pro page lost its camera line. Options: keep Pro as look-only for now, or pick the 2.0 Pro features first. Recommend: decide with the 2.0 Pro feature choice above. Blocks: Pro page copy and the price decision.
 
 ## Proceeding on default (owner may override)
 
