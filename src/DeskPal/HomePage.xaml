@@ -30,8 +30,19 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
-            <StackPanel x:Name="InfoColumn" Grid.Column="1" Spacing="16" MaxWidth="520" Padding="40,0,0,0">
+            <StackPanel x:Name="InfoColumn" Grid.Column="1" Spacing="12" MaxWidth="560" Padding="24,0,0,0">
                 <TextBlock x:Name="GreetingText" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <StackPanel Spacing="8">
+                    <TextBlock x:Uid="Home_QuickActionsHeader" FontWeight="SemiBold" Opacity="0.8" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Uid="Home_StretchNow" Style="{StaticResource AccentButtonStyle}" Click="OnStretchNow" />
+                        <Button x:Uid="Home_EyeNow" Click="OnEyeNow" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="PauseButton" Click="OnPause" />
+                        <Button x:Uid="Home_OpenSettings" Click="OnSettings" />
+                    </StackPanel>
+                </StackPanel>
                 <Border x:Name="RecapCard" Visibility="Collapsed" Padding="16" CornerRadius="8" BorderThickness="1"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
@@ -42,33 +53,28 @@
                         <Button x:Uid="Home_RecapDismiss" Click="OnRecapDismiss" HorizontalAlignment="Left" Margin="0,4,0,0" />
                     </StackPanel>
                 </Border>
-                <StackPanel Spacing="4">
-                    <TextBlock x:Uid="Home_NextUpHeader" FontWeight="SemiBold" />
-                    <TextBlock x:Name="NextText" TextWrapping="Wrap" />
-                    <TextBlock x:Name="HoldsText" TextWrapping="Wrap" Opacity="0.8" />
-                </StackPanel>
-                <StackPanel Spacing="4">
-                    <TextBlock x:Uid="Home_TodayHeader" FontWeight="SemiBold" />
-                    <TextBlock x:Name="CountsText" TextWrapping="Wrap" />
-                </StackPanel>
-                <StackPanel Spacing="4">
-                    <TextBlock x:Uid="Home_StreakHeader" FontWeight="SemiBold" />
-                    <TextBlock x:Name="StreakOverall" TextWrapping="Wrap" />
-                    <TextBlock x:Name="StreakGoals" TextWrapping="Wrap" Opacity="0.8" />
-                    <TextBlock x:Name="StreakNote" TextWrapping="Wrap" Opacity="0.8" Visibility="Collapsed" />
-                    <HyperlinkButton x:Name="LastWeekLink" x:Uid="Home_LastWeekLink" Click="OnLastWeek" Padding="0" Visibility="Collapsed" />
-                </StackPanel>
-                <StackPanel Spacing="8">
-                    <TextBlock x:Uid="Home_QuickActionsHeader" FontWeight="SemiBold" />
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Uid="Home_StretchNow" Style="{StaticResource AccentButtonStyle}" Click="OnStretchNow" />
-                        <Button x:Uid="Home_EyeNow" Click="OnEyeNow" />
+                <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Uid="Home_NextUpHeader" FontWeight="SemiBold" Opacity="0.8" />
+                        <TextBlock x:Name="NextText" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="HoldsText" TextWrapping="Wrap" Opacity="0.8" />
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Name="PauseButton" Click="OnPause" />
-                        <Button x:Uid="Home_OpenSettings" Click="OnSettings" />
+                </Border>
+                <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Uid="Home_TodayHeader" FontWeight="SemiBold" Opacity="0.8" />
+                        <TextBlock x:Name="CountsText" FontSize="16" TextWrapping="Wrap" />
                     </StackPanel>
-                </StackPanel>
+                </Border>
+                <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Uid="Home_StreakHeader" FontWeight="SemiBold" Opacity="0.8" />
+                        <TextBlock x:Name="StreakOverall" FontSize="16" TextWrapping="Wrap" />
+                        <TextBlock x:Name="StreakGoals" TextWrapping="Wrap" Opacity="0.8" />
+                        <TextBlock x:Name="StreakNote" TextWrapping="Wrap" Opacity="0.8" Visibility="Collapsed" />
+                        <HyperlinkButton x:Name="LastWeekLink" x:Uid="Home_LastWeekLink" Click="OnLastWeek" Padding="0" Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </Grid>
     </ScrollViewer>
