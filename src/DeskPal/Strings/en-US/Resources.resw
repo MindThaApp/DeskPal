@@ -1639,4 +1639,13 @@
   <data name="SendFeedbackTip" xml:space="preserve">
     <value>Write to us about a problem or an idea</value>
   </data>
+  <data name="SnoozeBreak_AutomationName" xml:space="preserve">
+    <value>snooze break</value>
+  </data>
+  <data name="StartFocus_AutomationName" xml:space="preserve">
+    <value>start focus</value>
+  </data>
+  <data name="TakeBreak_AutomationName" xml:space="preserve">
+    <value>take break</value>
+  </data>
 </root>
