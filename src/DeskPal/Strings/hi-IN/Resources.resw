@@ -842,9 +842,6 @@
   <data name="Pro_Feature_Custom" xml:space="preserve">
     <value>आपका अपना रूप: Bloop और Desk Pal को अपनी पसंद के अनुसार बनाएँ।</value>
   </data>
-  <data name="Pro_Feature_Stretch" xml:space="preserve">
-    <value>Bloop के साथ स्ट्रेच (जल्द आ रहा है)।</value>
-  </data>
   <data name="Pro_Feature_Future" xml:space="preserve">
     <value>भविष्य की हर Pro सुविधा, बिना किसी अतिरिक्त शुल्क के।</value>
   </data>
@@ -1134,96 +1131,6 @@
   <data name="Appearance_ResetAccessible" xml:space="preserve">
     <value>दिखावट की सेटिंग को उनके डिफ़ॉल्ट पर रीसेट करें</value>
   </data>
-  <data name="Settings_Section_Stretch" xml:space="preserve">
-    <value>Bloop के साथ स्ट्रेच</value>
-  </data>
-  <data name="Settings_StretchWithBloop" xml:space="preserve">
-    <value>स्ट्रेच के दौरान कैमरा उपयोग करें</value>
-  </data>
-  <data name="Settings_StretchWithBloopSub" xml:space="preserve">
-    <value>अपने कैमरे के सामने स्ट्रेच करें। Bloop आपकी नकल करता है, और पोज़ बनाए रखने पर रिमाइंडर पूरा हो जाता है।</value>
-  </data>
-  <data name="Settings_StretchPrivacy" xml:space="preserve">
-    <value>कैमरा केवल आपके शुरू किए गए स्ट्रेच के दौरान उपयोग होता है। वीडियो इसी पीसी पर रहता है: उसे कभी रिकॉर्ड, सहेजा या भेजा नहीं जाता।</value>
-  </data>
-  <data name="Settings_CameraAccess" xml:space="preserve">
-    <value>कैमरा एक्सेस</value>
-  </data>
-  <data name="Nudge_StretchWithBloop" xml:space="preserve">
-    <value>Bloop के साथ स्ट्रेच करें</value>
-  </data>
-  <data name="Nudge_StopCamera" xml:space="preserve">
-    <value>कैमरा बंद करें</value>
-  </data>
-  <data name="Pose_CameraOn" xml:space="preserve">
-    <value>कैमरा चालू · केवल इसी पीसी पर</value>
-  </data>
-  <data name="Pose_Starting" xml:space="preserve">
-    <value>कैमरा शुरू हो रहा है…</value>
-  </data>
-  <data name="Pose_GetReady" xml:space="preserve">
-    <value>तैयार हो जाइए…</value>
-  </data>
-  <data name="Pose_HoldIt" xml:space="preserve">
-    <value>ऐसे ही रुके रहें</value>
-  </data>
-  <data name="Pose_WellDone" xml:space="preserve">
-    <value>शाबाश!</value>
-  </data>
-  <data name="Pose_Sides" xml:space="preserve">
-    <value>बायाँ {0}% · दायाँ {1}%</value>
-  </data>
-  <data name="Pose_NoCamera" xml:space="preserve">
-    <value>कोई कैमरा नहीं मिला। स्ट्रेच करने के बाद "हो गया" दबाएँ।</value>
-  </data>
-  <data name="Pose_CameraInUse" xml:space="preserve">
-    <value>कोई दूसरा ऐप कैमरा उपयोग कर रहा है।</value>
-  </data>
-  <data name="Pose_CameraBlocked" xml:space="preserve">
-    <value>Windows, Desk Pal के लिए कैमरा एक्सेस रोक रहा है।</value>
-  </data>
-  <data name="Pose_ModelUnavailable" xml:space="preserve">
-    <value>कैमरे से स्ट्रेचिंग अभी उपलब्ध नहीं है।</value>
-  </data>
-  <data name="Pose_Failed" xml:space="preserve">
-    <value>कैमरा शुरू नहीं हुआ।</value>
-  </data>
-  <data name="Pose_StoppedTimeout" xml:space="preserve">
-    <value>कैमरा 3 मिनट बाद बंद हो गया। स्ट्रेच करने के बाद "हो गया" दबाएँ।</value>
-  </data>
-  <data name="Pose_StoppedLost" xml:space="preserve">
-    <value>कैमरे ने काम करना बंद कर दिया।</value>
-  </data>
-  <data name="Pose_StoppedLocked" xml:space="preserve">
-    <value>आपका पीसी लॉक हो गया, इसलिए कैमरा बंद हो गया।</value>
-  </data>
-  <data name="Pose_StoppedGeneric" xml:space="preserve">
-    <value>कैमरा बंद हो गया।</value>
-  </data>
-  <data name="Pose_StepIntoView" xml:space="preserve">
-    <value>कैमरे के सामने आएँ</value>
-  </data>
-  <data name="Pose_RaiseArms" xml:space="preserve">
-    <value>दोनों हाथ सिर के ऊपर उठाएँ</value>
-  </data>
-  <data name="Pose_LeanSideways" xml:space="preserve">
-    <value>एक तरफ़ झुकें</value>
-  </data>
-  <data name="Pose_ShrugHigher" xml:space="preserve">
-    <value>कंधे और ऊपर उठाएँ</value>
-  </data>
-  <data name="Pose_TiltHead" xml:space="preserve">
-    <value>सिर को एक कंधे की ओर झुकाएँ</value>
-  </data>
-  <data name="Pose_TwistMore" xml:space="preserve">
-    <value>थोड़ा और मुड़ें</value>
-  </data>
-  <data name="Pose_SwitchSides" xml:space="preserve">
-    <value>अब दूसरी तरफ़</value>
-  </data>
-  <data name="Pose_FaceCamera" xml:space="preserve">
-    <value>कैमरे की ओर मुँह करें</value>
-  </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
     <value>नमस्ते, मैं Bloop हूँ!</value>
   </data>
@@ -1440,12 +1347,6 @@
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
     <value>सेटिंग्स में नया रूप-रंग अनुभाग है: थीम, एक्सेंट, टेक्स्ट आकार, कोने, घनत्व और गति।</value>
   </data>
-  <data name="WhatsNew_Card3_Title" xml:space="preserve">
-    <value>Bloop के साथ स्ट्रेच करें</value>
-  </data>
-  <data name="WhatsNew_Card3_Body" xml:space="preserve">
-    <value>अपने कैमरे को आपकी स्ट्रेचिंग गिनने दें। वीडियो आपके PC पर ही रहता है और कभी रिकॉर्ड नहीं होता।</value>
-  </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
     <value>पानी (मिली)</value>
   </data>
@@ -1507,7 +1408,7 @@
     <value>आपका Pro ट्रायल समाप्त हो गया</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>अब बंद: आपका अपना रूप-रंग और Bloop के साथ स्ट्रेच। आपकी पसंद सहेजी है और Pro लेने पर वापस आ जाएगी।</value>
+    <value>अब बंद: आपका अपना रूप-रंग। आपकी पसंद सहेजी है और Pro लेने पर वापस आ जाएगी।</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
     <value>अब भी मुफ़्त: सभी रिमाइंडर, शांत समय, लक्ष्य रिंग, स्ट्रीक, Bloop और Sprout, बगीचे के चार चरण और 7 दिन का इतिहास।</value>

@@ -842,9 +842,6 @@
   <data name="Pro_Feature_Custom" xml:space="preserve">
     <value>專屬造型：把 Bloop 和 Desk Pal 打造成你喜歡的樣子。</value>
   </data>
-  <data name="Pro_Feature_Stretch" xml:space="preserve">
-    <value>與 Bloop 一起伸展 (即將推出)。</value>
-  </data>
   <data name="Pro_Feature_Future" xml:space="preserve">
     <value>未來所有 Pro 功能，不需額外付費。</value>
   </data>
@@ -1134,96 +1131,6 @@
   <data name="Appearance_ResetAccessible" xml:space="preserve">
     <value>將外觀設定重設為預設值</value>
   </data>
-  <data name="Settings_Section_Stretch" xml:space="preserve">
-    <value>與 Bloop 一起伸展</value>
-  </data>
-  <data name="Settings_StretchWithBloop" xml:space="preserve">
-    <value>伸展時使用相機</value>
-  </data>
-  <data name="Settings_StretchWithBloopSub" xml:space="preserve">
-    <value>對著相機做伸展。Bloop 會模仿你，當你維持姿勢後，提醒就算完成。</value>
-  </data>
-  <data name="Settings_StretchPrivacy" xml:space="preserve">
-    <value>只有在你開始伸展時才會使用相機。影像只留在這台電腦上：不會錄製、儲存或傳送。</value>
-  </data>
-  <data name="Settings_CameraAccess" xml:space="preserve">
-    <value>相機存取權</value>
-  </data>
-  <data name="Nudge_StretchWithBloop" xml:space="preserve">
-    <value>與 Bloop 一起伸展</value>
-  </data>
-  <data name="Nudge_StopCamera" xml:space="preserve">
-    <value>停止相機</value>
-  </data>
-  <data name="Pose_CameraOn" xml:space="preserve">
-    <value>相機已開啟 · 僅限這台電腦</value>
-  </data>
-  <data name="Pose_Starting" xml:space="preserve">
-    <value>正在啟動相機。</value>
-  </data>
-  <data name="Pose_GetReady" xml:space="preserve">
-    <value>請準備。</value>
-  </data>
-  <data name="Pose_HoldIt" xml:space="preserve">
-    <value>維持這個姿勢</value>
-  </data>
-  <data name="Pose_WellDone" xml:space="preserve">
-    <value>做得好！</value>
-  </data>
-  <data name="Pose_Sides" xml:space="preserve">
-    <value>左 {0}% · 右 {1}%</value>
-  </data>
-  <data name="Pose_NoCamera" xml:space="preserve">
-    <value>找不到相機。伸展完成後請按 [完成]。</value>
-  </data>
-  <data name="Pose_CameraInUse" xml:space="preserve">
-    <value>另一個應用程式正在使用相機。</value>
-  </data>
-  <data name="Pose_CameraBlocked" xml:space="preserve">
-    <value>Windows 已封鎖 Desk Pal 存取相機。</value>
-  </data>
-  <data name="Pose_ModelUnavailable" xml:space="preserve">
-    <value>目前無法使用相機伸展。</value>
-  </data>
-  <data name="Pose_Failed" xml:space="preserve">
-    <value>相機未能啟動。</value>
-  </data>
-  <data name="Pose_StoppedTimeout" xml:space="preserve">
-    <value>相機在 3 分鐘後已停止。伸展完成後請按 [完成]。</value>
-  </data>
-  <data name="Pose_StoppedLost" xml:space="preserve">
-    <value>相機已停止運作。</value>
-  </data>
-  <data name="Pose_StoppedLocked" xml:space="preserve">
-    <value>因為電腦已鎖定，相機已停止。</value>
-  </data>
-  <data name="Pose_StoppedGeneric" xml:space="preserve">
-    <value>相機已停止。</value>
-  </data>
-  <data name="Pose_StepIntoView" xml:space="preserve">
-    <value>請走進畫面中</value>
-  </data>
-  <data name="Pose_RaiseArms" xml:space="preserve">
-    <value>雙臂高舉過頭</value>
-  </data>
-  <data name="Pose_LeanSideways" xml:space="preserve">
-    <value>身體向一側傾斜</value>
-  </data>
-  <data name="Pose_ShrugHigher" xml:space="preserve">
-    <value>肩膀再抬高一點</value>
-  </data>
-  <data name="Pose_TiltHead" xml:space="preserve">
-    <value>頭歪向一側肩膀</value>
-  </data>
-  <data name="Pose_TwistMore" xml:space="preserve">
-    <value>再多轉一點</value>
-  </data>
-  <data name="Pose_SwitchSides" xml:space="preserve">
-    <value>換另一側</value>
-  </data>
-  <data name="Pose_FaceCamera" xml:space="preserve">
-    <value>面向相機</value>
-  </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
     <value>嗨，我是 Bloop！</value>
   </data>
@@ -1440,12 +1347,6 @@
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
     <value>設定新增了「外觀」區段：主題、輔色、文字大小、圓角、密度和動態。</value>
   </data>
-  <data name="WhatsNew_Card3_Title" xml:space="preserve">
-    <value>與 Bloop 一起伸展</value>
-  </data>
-  <data name="WhatsNew_Card3_Body" xml:space="preserve">
-    <value>讓相機幫你計算伸展動作。影片只留在你的電腦上，絕不錄製。</value>
-  </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
     <value>飲水 (毫升)</value>
   </data>
@@ -1507,7 +1408,7 @@
     <value>你的 Pro 試用已結束</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>目前已關閉：你自訂的外觀與和 Bloop 一起伸展。你的選擇已儲存，取得 Pro 後會恢復。</value>
+    <value>目前已關閉：你自訂的外觀。你的選擇已儲存，取得 Pro 後會恢復。</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
     <value>仍然免費：所有提醒、安靜時段、目標環、連續紀錄、Bloop 和 Sprout、花園的四個階段，以及 7 天的歷史記錄。</value>

@@ -855,9 +855,6 @@
   <data name="Pro_Feature_Custom" xml:space="preserve">
     <value>Seu próprio visual: deixe o Bloop e o Desk Pal do seu jeito.</value>
   </data>
-  <data name="Pro_Feature_Stretch" xml:space="preserve">
-    <value>Alongamentos com o Bloop (em breve).</value>
-  </data>
   <data name="Pro_Feature_Future" xml:space="preserve">
     <value>Todos os futuros recursos Pro, sem custo extra.</value>
   </data>
@@ -1151,96 +1148,6 @@
   <data name="Appearance_ResetAccessible" xml:space="preserve">
     <value>Redefinir as configurações de aparência para o padrão</value>
   </data>
-  <data name="Settings_Section_Stretch" xml:space="preserve">
-    <value>Alongar com o Bloop</value>
-  </data>
-  <data name="Settings_StretchWithBloop" xml:space="preserve">
-    <value>Usar a câmera durante os alongamentos</value>
-  </data>
-  <data name="Settings_StretchWithBloopSub" xml:space="preserve">
-    <value>Faça um alongamento na frente da câmera. O Bloop copia você, e o lembrete é concluído quando você mantém a posição.</value>
-  </data>
-  <data name="Settings_StretchPrivacy" xml:space="preserve">
-    <value>A câmera só é usada durante um alongamento que você inicia. O vídeo fica neste PC: nunca é gravado, salvo nem enviado.</value>
-  </data>
-  <data name="Settings_CameraAccess" xml:space="preserve">
-    <value>Acesso à câmera</value>
-  </data>
-  <data name="Nudge_StretchWithBloop" xml:space="preserve">
-    <value>Alongar com o Bloop</value>
-  </data>
-  <data name="Nudge_StopCamera" xml:space="preserve">
-    <value>Parar câmera</value>
-  </data>
-  <data name="Pose_CameraOn" xml:space="preserve">
-    <value>Câmera ligada · só neste PC</value>
-  </data>
-  <data name="Pose_Starting" xml:space="preserve">
-    <value>Iniciando a câmera…</value>
-  </data>
-  <data name="Pose_GetReady" xml:space="preserve">
-    <value>Prepare-se…</value>
-  </data>
-  <data name="Pose_HoldIt" xml:space="preserve">
-    <value>Segure aí</value>
-  </data>
-  <data name="Pose_WellDone" xml:space="preserve">
-    <value>Muito bem!</value>
-  </data>
-  <data name="Pose_Sides" xml:space="preserve">
-    <value>Esquerda {0}% · Direita {1}%</value>
-  </data>
-  <data name="Pose_NoCamera" xml:space="preserve">
-    <value>Nenhuma câmera encontrada. Toque em Feito quando terminar de alongar.</value>
-  </data>
-  <data name="Pose_CameraInUse" xml:space="preserve">
-    <value>Outro app está usando a câmera.</value>
-  </data>
-  <data name="Pose_CameraBlocked" xml:space="preserve">
-    <value>O Windows está bloqueando o acesso do Desk Pal à câmera.</value>
-  </data>
-  <data name="Pose_ModelUnavailable" xml:space="preserve">
-    <value>O alongamento com câmera não está disponível agora.</value>
-  </data>
-  <data name="Pose_Failed" xml:space="preserve">
-    <value>A câmera não iniciou.</value>
-  </data>
-  <data name="Pose_StoppedTimeout" xml:space="preserve">
-    <value>A câmera parou após 3 minutos. Toque em Feito quando terminar de alongar.</value>
-  </data>
-  <data name="Pose_StoppedLost" xml:space="preserve">
-    <value>A câmera parou de funcionar.</value>
-  </data>
-  <data name="Pose_StoppedLocked" xml:space="preserve">
-    <value>A câmera parou porque o PC foi bloqueado.</value>
-  </data>
-  <data name="Pose_StoppedGeneric" xml:space="preserve">
-    <value>A câmera parou.</value>
-  </data>
-  <data name="Pose_StepIntoView" xml:space="preserve">
-    <value>Entre no quadro</value>
-  </data>
-  <data name="Pose_RaiseArms" xml:space="preserve">
-    <value>Levante os dois braços acima da cabeça</value>
-  </data>
-  <data name="Pose_LeanSideways" xml:space="preserve">
-    <value>Incline-se para um lado</value>
-  </data>
-  <data name="Pose_ShrugHigher" xml:space="preserve">
-    <value>Levante mais os ombros</value>
-  </data>
-  <data name="Pose_TiltHead" xml:space="preserve">
-    <value>Incline a cabeça para um ombro</value>
-  </data>
-  <data name="Pose_TwistMore" xml:space="preserve">
-    <value>Gire um pouco mais</value>
-  </data>
-  <data name="Pose_SwitchSides" xml:space="preserve">
-    <value>Agora o outro lado</value>
-  </data>
-  <data name="Pose_FaceCamera" xml:space="preserve">
-    <value>Olhe para a câmera</value>
-  </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
     <value>Oi, eu sou o Bloop!</value>
   </data>
@@ -1313,12 +1220,6 @@
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
     <value>Settings has a new Appearance section: theme, accent, text size, corners, density and motion.</value>
   </data>
-  <data name="WhatsNew_Card3_Title" xml:space="preserve">
-    <value>Stretch with Bloop</value>
-  </data>
-  <data name="WhatsNew_Card3_Body" xml:space="preserve">
-    <value>Let your camera count your stretches. Video stays on your PC and is never recorded.</value>
-  </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
     <value>Water (ml)</value>
   </data>
@@ -1382,7 +1283,7 @@
     <value>Your Pro trial has ended</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>Now off: your own look and Stretch with Bloop. Your choices are saved and come back if you get Pro.</value>
+    <value>Now off: your own look. Your choices are saved and come back if you get Pro.</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
     <value>Still free: all reminders, quiet times, goal rings, streaks, Bloop and Sprout, the garden's four stages and 7 days of history.</value>

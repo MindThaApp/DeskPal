@@ -842,9 +842,6 @@
   <data name="Pro_Feature_Custom" xml:space="preserve">
     <value>مظهرك الخاص: اجعل Bloop وDesk Pal بالشكل الذي تحبه.</value>
   </data>
-  <data name="Pro_Feature_Stretch" xml:space="preserve">
-    <value>تمدد مع Bloop (قريبًا).</value>
-  </data>
   <data name="Pro_Feature_Future" xml:space="preserve">
     <value>كل ميزة Pro مستقبلية، دون تكلفة إضافية.</value>
   </data>
@@ -1134,96 +1131,6 @@
   <data name="Appearance_ResetAccessible" xml:space="preserve">
     <value>إعادة إعدادات المظهر إلى قيمها الافتراضية</value>
   </data>
-  <data name="Settings_Section_Stretch" xml:space="preserve">
-    <value>تمدد مع Bloop</value>
-  </data>
-  <data name="Settings_StretchWithBloop" xml:space="preserve">
-    <value>استخدام الكاميرا أثناء التمدد</value>
-  </data>
-  <data name="Settings_StretchWithBloopSub" xml:space="preserve">
-    <value>قم بتمرين تمدد أمام الكاميرا. يقلدك Bloop، ويكتمل التذكير عندما تثبت الوضعية.</value>
-  </data>
-  <data name="Settings_StretchPrivacy" xml:space="preserve">
-    <value>تُستخدم الكاميرا فقط أثناء تمدد تبدؤه أنت. يبقى الفيديو على هذا الكمبيوتر: لا يُسجَّل ولا يُحفظ ولا يُرسل أبدًا.</value>
-  </data>
-  <data name="Settings_CameraAccess" xml:space="preserve">
-    <value>الوصول إلى الكاميرا</value>
-  </data>
-  <data name="Nudge_StretchWithBloop" xml:space="preserve">
-    <value>تمدد مع Bloop</value>
-  </data>
-  <data name="Nudge_StopCamera" xml:space="preserve">
-    <value>إيقاف الكاميرا</value>
-  </data>
-  <data name="Pose_CameraOn" xml:space="preserve">
-    <value>الكاميرا قيد التشغيل · على هذا الكمبيوتر فقط</value>
-  </data>
-  <data name="Pose_Starting" xml:space="preserve">
-    <value>جارٍ تشغيل الكاميرا…</value>
-  </data>
-  <data name="Pose_GetReady" xml:space="preserve">
-    <value>استعد…</value>
-  </data>
-  <data name="Pose_HoldIt" xml:space="preserve">
-    <value>اثبت هكذا</value>
-  </data>
-  <data name="Pose_WellDone" xml:space="preserve">
-    <value>أحسنت!</value>
-  </data>
-  <data name="Pose_Sides" xml:space="preserve">
-    <value>اليسار {0}% · اليمين {1}%</value>
-  </data>
-  <data name="Pose_NoCamera" xml:space="preserve">
-    <value>لم يتم العثور على كاميرا. استخدم "تم" بعد أن تتمدد.</value>
-  </data>
-  <data name="Pose_CameraInUse" xml:space="preserve">
-    <value>تطبيق آخر يستخدم الكاميرا.</value>
-  </data>
-  <data name="Pose_CameraBlocked" xml:space="preserve">
-    <value>يمنع Windows وصول Desk Pal إلى الكاميرا.</value>
-  </data>
-  <data name="Pose_ModelUnavailable" xml:space="preserve">
-    <value>التمدد بالكاميرا غير متاح الآن.</value>
-  </data>
-  <data name="Pose_Failed" xml:space="preserve">
-    <value>لم تبدأ الكاميرا.</value>
-  </data>
-  <data name="Pose_StoppedTimeout" xml:space="preserve">
-    <value>توقفت الكاميرا بعد 3 دقائق. استخدم "تم" بعد أن تتمدد.</value>
-  </data>
-  <data name="Pose_StoppedLost" xml:space="preserve">
-    <value>توقفت الكاميرا عن العمل.</value>
-  </data>
-  <data name="Pose_StoppedLocked" xml:space="preserve">
-    <value>توقفت الكاميرا لأن الكمبيوتر قُفل.</value>
-  </data>
-  <data name="Pose_StoppedGeneric" xml:space="preserve">
-    <value>توقفت الكاميرا.</value>
-  </data>
-  <data name="Pose_StepIntoView" xml:space="preserve">
-    <value>قف أمام الكاميرا</value>
-  </data>
-  <data name="Pose_RaiseArms" xml:space="preserve">
-    <value>ارفع ذراعيك معًا فوق رأسك</value>
-  </data>
-  <data name="Pose_LeanSideways" xml:space="preserve">
-    <value>مِل إلى أحد الجانبين</value>
-  </data>
-  <data name="Pose_ShrugHigher" xml:space="preserve">
-    <value>ارفع كتفيك أعلى</value>
-  </data>
-  <data name="Pose_TiltHead" xml:space="preserve">
-    <value>أمل رأسك نحو كتف</value>
-  </data>
-  <data name="Pose_TwistMore" xml:space="preserve">
-    <value>استدر قليلًا أكثر</value>
-  </data>
-  <data name="Pose_SwitchSides" xml:space="preserve">
-    <value>الآن الجانب الآخر</value>
-  </data>
-  <data name="Pose_FaceCamera" xml:space="preserve">
-    <value>واجه الكاميرا</value>
-  </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
     <value>مرحبًا، أنا Bloop!</value>
   </data>
@@ -1440,12 +1347,6 @@
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
     <value>للإعدادات قسم مظهر جديد: السمة ولون التمييز وحجم النص والزوايا والكثافة والحركة.</value>
   </data>
-  <data name="WhatsNew_Card3_Title" xml:space="preserve">
-    <value>تمدّد مع Bloop</value>
-  </data>
-  <data name="WhatsNew_Card3_Body" xml:space="preserve">
-    <value>دع الكاميرا تعدّ تمارين التمدد. يبقى الفيديو على جهازك ولا يُسجَّل أبدًا.</value>
-  </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
     <value>الماء (مل)</value>
   </data>
@@ -1507,7 +1408,7 @@
     <value>انتهت تجربتك لـ Pro</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>متوقف الآن: مظهرك الخاص والتمدد مع Bloop. اختياراتك محفوظة وتعود إذا حصلت على Pro.</value>
+    <value>متوقف الآن: مظهرك الخاص. اختياراتك محفوظة وتعود إذا حصلت على Pro.</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
     <value>ما زال مجانيًا: جميع التذكيرات وأوقات الهدوء وحلقات الأهداف والسلاسل وBloop وSprout ومراحل الحديقة الأربع وسجل 7 أيام.</value>

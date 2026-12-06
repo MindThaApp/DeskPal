@@ -842,9 +842,6 @@
   <data name="Pro_Feature_Custom" xml:space="preserve">
     <value>Tampilan sendiri: buat Bloop dan Desk Pal tampil sesukamu.</value>
   </data>
-  <data name="Pro_Feature_Stretch" xml:space="preserve">
-    <value>Meregang bersama Bloop (segera hadir).</value>
-  </data>
   <data name="Pro_Feature_Future" xml:space="preserve">
     <value>Setiap fitur Pro di masa depan, tanpa biaya tambahan.</value>
   </data>
@@ -1134,96 +1131,6 @@
   <data name="Appearance_ResetAccessible" xml:space="preserve">
     <value>Setel ulang pengaturan tampilan ke default</value>
   </data>
-  <data name="Settings_Section_Stretch" xml:space="preserve">
-    <value>Meregang bersama Bloop</value>
-  </data>
-  <data name="Settings_StretchWithBloop" xml:space="preserve">
-    <value>Pakai kamera saat meregang</value>
-  </data>
-  <data name="Settings_StretchWithBloopSub" xml:space="preserve">
-    <value>Lakukan peregangan di depan kameramu. Bloop menirumu, dan pengingat selesai saat kamu menahan pose.</value>
-  </data>
-  <data name="Settings_StretchPrivacy" xml:space="preserve">
-    <value>Kamera hanya dipakai saat peregangan yang kamu mulai. Video tetap di PC ini: tidak pernah direkam, disimpan, atau dikirim.</value>
-  </data>
-  <data name="Settings_CameraAccess" xml:space="preserve">
-    <value>Akses kamera</value>
-  </data>
-  <data name="Nudge_StretchWithBloop" xml:space="preserve">
-    <value>Meregang bersama Bloop</value>
-  </data>
-  <data name="Nudge_StopCamera" xml:space="preserve">
-    <value>Hentikan kamera</value>
-  </data>
-  <data name="Pose_CameraOn" xml:space="preserve">
-    <value>Kamera aktif · hanya di PC ini</value>
-  </data>
-  <data name="Pose_Starting" xml:space="preserve">
-    <value>Menyalakan kamera…</value>
-  </data>
-  <data name="Pose_GetReady" xml:space="preserve">
-    <value>Bersiaplah…</value>
-  </data>
-  <data name="Pose_HoldIt" xml:space="preserve">
-    <value>Tahan di situ</value>
-  </data>
-  <data name="Pose_WellDone" xml:space="preserve">
-    <value>Bagus sekali!</value>
-  </data>
-  <data name="Pose_Sides" xml:space="preserve">
-    <value>Kiri {0}% · Kanan {1}%</value>
-  </data>
-  <data name="Pose_NoCamera" xml:space="preserve">
-    <value>Kamera tidak ditemukan. Pilih Selesai setelah kamu meregang.</value>
-  </data>
-  <data name="Pose_CameraInUse" xml:space="preserve">
-    <value>Aplikasi lain sedang memakai kamera.</value>
-  </data>
-  <data name="Pose_CameraBlocked" xml:space="preserve">
-    <value>Windows memblokir akses kamera untuk Desk Pal.</value>
-  </data>
-  <data name="Pose_ModelUnavailable" xml:space="preserve">
-    <value>Peregangan dengan kamera belum tersedia saat ini.</value>
-  </data>
-  <data name="Pose_Failed" xml:space="preserve">
-    <value>Kamera tidak bisa dinyalakan.</value>
-  </data>
-  <data name="Pose_StoppedTimeout" xml:space="preserve">
-    <value>Kamera berhenti setelah 3 menit. Pilih Selesai setelah kamu meregang.</value>
-  </data>
-  <data name="Pose_StoppedLost" xml:space="preserve">
-    <value>Kamera berhenti bekerja.</value>
-  </data>
-  <data name="Pose_StoppedLocked" xml:space="preserve">
-    <value>Kamera berhenti karena PC-mu terkunci.</value>
-  </data>
-  <data name="Pose_StoppedGeneric" xml:space="preserve">
-    <value>Kamera berhenti.</value>
-  </data>
-  <data name="Pose_StepIntoView" xml:space="preserve">
-    <value>Masuk ke bingkai</value>
-  </data>
-  <data name="Pose_RaiseArms" xml:space="preserve">
-    <value>Angkat kedua lengan ke atas kepala</value>
-  </data>
-  <data name="Pose_LeanSideways" xml:space="preserve">
-    <value>Condongkan badan ke satu sisi</value>
-  </data>
-  <data name="Pose_ShrugHigher" xml:space="preserve">
-    <value>Angkat bahumu lebih tinggi</value>
-  </data>
-  <data name="Pose_TiltHead" xml:space="preserve">
-    <value>Miringkan kepala ke arah bahu</value>
-  </data>
-  <data name="Pose_TwistMore" xml:space="preserve">
-    <value>Putar sedikit lagi</value>
-  </data>
-  <data name="Pose_SwitchSides" xml:space="preserve">
-    <value>Sekarang sisi lainnya</value>
-  </data>
-  <data name="Pose_FaceCamera" xml:space="preserve">
-    <value>Hadap kamera</value>
-  </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
     <value>Hai, aku Bloop!</value>
   </data>
@@ -1440,12 +1347,6 @@
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
     <value>Pengaturan punya bagian Tampilan baru: tema, aksen, ukuran teks, sudut, kepadatan, dan gerakan.</value>
   </data>
-  <data name="WhatsNew_Card3_Title" xml:space="preserve">
-    <value>Peregangan bersama Bloop</value>
-  </data>
-  <data name="WhatsNew_Card3_Body" xml:space="preserve">
-    <value>Biarkan kamera menghitung peregangan Anda. Video tetap di PC Anda dan tidak pernah direkam.</value>
-  </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
     <value>Air (ml)</value>
   </data>
@@ -1507,7 +1408,7 @@
     <value>Percobaan Pro Anda telah berakhir</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>Kini nonaktif: tampilan kustom Anda dan Peregangan bersama Bloop. Pilihan Anda tersimpan dan kembali jika Anda membeli Pro.</value>
+    <value>Kini nonaktif: tampilan kustom Anda. Pilihan Anda tersimpan dan kembali jika Anda membeli Pro.</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
     <value>Tetap gratis: semua pengingat, waktu tenang, cincin target, rentetan, Bloop dan Sprout, empat tahap kebun, dan riwayat 7 hari.</value>

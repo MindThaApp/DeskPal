@@ -842,9 +842,6 @@
   <data name="Pro_Feature_Custom" xml:space="preserve">
     <value>Diện mạo riêng: tùy chỉnh Bloop và Desk Pal theo ý bạn.</value>
   </data>
-  <data name="Pro_Feature_Stretch" xml:space="preserve">
-    <value>Giãn cơ cùng Bloop (sắp ra mắt).</value>
-  </data>
   <data name="Pro_Feature_Future" xml:space="preserve">
     <value>Mọi tính năng Pro trong tương lai, không tốn thêm phí.</value>
   </data>
@@ -1134,96 +1131,6 @@
   <data name="Appearance_ResetAccessible" xml:space="preserve">
     <value>Đặt lại cài đặt giao diện về mặc định</value>
   </data>
-  <data name="Settings_Section_Stretch" xml:space="preserve">
-    <value>Giãn cơ cùng Bloop</value>
-  </data>
-  <data name="Settings_StretchWithBloop" xml:space="preserve">
-    <value>Dùng camera khi giãn cơ</value>
-  </data>
-  <data name="Settings_StretchWithBloopSub" xml:space="preserve">
-    <value>Giãn cơ trước camera. Bloop bắt chước bạn, và lời nhắc hoàn tất khi bạn giữ đúng tư thế.</value>
-  </data>
-  <data name="Settings_StretchPrivacy" xml:space="preserve">
-    <value>Camera chỉ được dùng trong lúc giãn cơ do bạn bắt đầu. Video ở lại trên PC này: không bao giờ được ghi, lưu hoặc gửi đi.</value>
-  </data>
-  <data name="Settings_CameraAccess" xml:space="preserve">
-    <value>Quyền truy cập camera</value>
-  </data>
-  <data name="Nudge_StretchWithBloop" xml:space="preserve">
-    <value>Giãn cơ cùng Bloop</value>
-  </data>
-  <data name="Nudge_StopCamera" xml:space="preserve">
-    <value>Dừng camera</value>
-  </data>
-  <data name="Pose_CameraOn" xml:space="preserve">
-    <value>Camera bật · chỉ trên PC này</value>
-  </data>
-  <data name="Pose_Starting" xml:space="preserve">
-    <value>Đang bật camera…</value>
-  </data>
-  <data name="Pose_GetReady" xml:space="preserve">
-    <value>Chuẩn bị nào…</value>
-  </data>
-  <data name="Pose_HoldIt" xml:space="preserve">
-    <value>Giữ yên tư thế</value>
-  </data>
-  <data name="Pose_WellDone" xml:space="preserve">
-    <value>Làm tốt lắm!</value>
-  </data>
-  <data name="Pose_Sides" xml:space="preserve">
-    <value>Trái {0}% · Phải {1}%</value>
-  </data>
-  <data name="Pose_NoCamera" xml:space="preserve">
-    <value>Không tìm thấy camera. Chọn Xong khi bạn đã giãn cơ.</value>
-  </data>
-  <data name="Pose_CameraInUse" xml:space="preserve">
-    <value>Một ứng dụng khác đang dùng camera.</value>
-  </data>
-  <data name="Pose_CameraBlocked" xml:space="preserve">
-    <value>Windows đang chặn quyền truy cập camera của Desk Pal.</value>
-  </data>
-  <data name="Pose_ModelUnavailable" xml:space="preserve">
-    <value>Hiện chưa thể giãn cơ bằng camera.</value>
-  </data>
-  <data name="Pose_Failed" xml:space="preserve">
-    <value>Camera không bật được.</value>
-  </data>
-  <data name="Pose_StoppedTimeout" xml:space="preserve">
-    <value>Camera đã dừng sau 3 phút. Chọn Xong khi bạn đã giãn cơ.</value>
-  </data>
-  <data name="Pose_StoppedLost" xml:space="preserve">
-    <value>Camera đã ngừng hoạt động.</value>
-  </data>
-  <data name="Pose_StoppedLocked" xml:space="preserve">
-    <value>Camera đã dừng vì PC của bạn bị khóa.</value>
-  </data>
-  <data name="Pose_StoppedGeneric" xml:space="preserve">
-    <value>Camera đã dừng.</value>
-  </data>
-  <data name="Pose_StepIntoView" xml:space="preserve">
-    <value>Bước vào khung hình</value>
-  </data>
-  <data name="Pose_RaiseArms" xml:space="preserve">
-    <value>Giơ hai tay lên cao qua đầu</value>
-  </data>
-  <data name="Pose_LeanSideways" xml:space="preserve">
-    <value>Nghiêng người sang một bên</value>
-  </data>
-  <data name="Pose_ShrugHigher" xml:space="preserve">
-    <value>Nhún vai cao hơn</value>
-  </data>
-  <data name="Pose_TiltHead" xml:space="preserve">
-    <value>Nghiêng đầu về phía vai</value>
-  </data>
-  <data name="Pose_TwistMore" xml:space="preserve">
-    <value>Xoay thêm một chút</value>
-  </data>
-  <data name="Pose_SwitchSides" xml:space="preserve">
-    <value>Giờ sang bên kia</value>
-  </data>
-  <data name="Pose_FaceCamera" xml:space="preserve">
-    <value>Quay mặt về camera</value>
-  </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
     <value>Chào bạn, mình là Bloop!</value>
   </data>
@@ -1440,12 +1347,6 @@
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
     <value>Cài đặt có mục Giao diện mới: giao diện, màu nhấn, cỡ chữ, góc bo, mật độ và chuyển động.</value>
   </data>
-  <data name="WhatsNew_Card3_Title" xml:space="preserve">
-    <value>Giãn cơ cùng Bloop</value>
-  </data>
-  <data name="WhatsNew_Card3_Body" xml:space="preserve">
-    <value>Để camera đếm các động tác giãn cơ của bạn. Video ở lại trên PC và không bao giờ được ghi lại.</value>
-  </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
     <value>Nước (ml)</value>
   </data>
@@ -1507,7 +1408,7 @@
     <value>Bản dùng thử Pro đã kết thúc</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>Đã tắt: giao diện riêng của bạn và Giãn cơ cùng Bloop. Lựa chọn của bạn được lưu và sẽ quay lại nếu bạn có Pro.</value>
+    <value>Đã tắt: giao diện riêng của bạn. Lựa chọn của bạn được lưu và sẽ quay lại nếu bạn có Pro.</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
     <value>Vẫn miễn phí: mọi nhắc nhở, giờ yên tĩnh, vòng mục tiêu, chuỗi ngày, Bloop và Sprout, bốn giai đoạn của khu vườn và 7 ngày lịch sử.</value>
