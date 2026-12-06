@@ -18,6 +18,9 @@ One line per item: what, options, recommendation, what it blocks.
 - **Home page uses cards, quick actions at the top.** Default: keep. Override: the owner's design direction above.
 - **Translations of new strings are mine, not native-reviewed.** Default: ship. Override: a native review pass.
 - **Settings backup file leaves out licence, language, Automation Portal sharing.** Default: as built.
+- **Which new characters.** Default in use: Mochi (round cat-like, tail curls when happy), Bolt (small robot, antenna glows on goals), Fern (tiny forest fox-like sprite, leaf tail). Options: other creatures of the owner's choice. Blocks: Wave 3 character art only; work starts on the default. Brand/identity choice, so the owner may override.
+- **New Bloop sound set.** Default in use: synthesized soft sounds in one scale, same cues. Options: licensed CC0 pack (needs a download approval), or commissioned sounds. Blocks: nothing. Owner to listen and flag bad ones.
+- **More interaction on Home and the quick panel.** Default in use: pet, drag, feed with a small reaction and sound each. Blocks: nothing.
 
 ## Decided
 
