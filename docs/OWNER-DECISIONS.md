@@ -6,7 +6,6 @@ One line per item: what, options, recommendation, what it blocks.
 
 - **Store build 1.2.2 from main `5b01de5`.** Submit now, or hold for 2.0 work. Recommend: submit 1.2.2 (data-safety fixes, restore offer). Blocks: the fixes reaching users. Needs the owner's per-app Store go.
 - **Which 2 or 3 Pro features for 2.0.** Options: water ring and weekly summary, profile sync. Recommend: weekly summary plus water ring. Blocks: Wave 3 scope.
-- **Price of Desk Pal Evolution (currently £2.99).** Keep or change. Recommend: keep until 2.0 ships. Blocks: Pro messaging for 2.0. Pricing is the owner's.
 - **Design direction for the Home and quick panel redesign beyond the card layout.** Options: keep cards (built), richer Bloop stage, stat tiles. Recommend: keep cards, then review in a beta. Blocks: further Wave 2 visual work.
 - **Delete merged branches and stale worktrees, including the old `fix/store-recovery`.** Recommend: delete after the owner's OK. Blocks: nothing.
 - **`feat/localization` WIP (screenshot script and PNGs) is unmerged.** Merge, keep or drop. Recommend: keep until the Store screenshot work starts. Blocks: 20-language Store screenshots.
@@ -30,3 +29,4 @@ One line per item: what, options, recommendation, what it blocks.
 - 2026-11-29: Sentry/crash reports on by default in all apps. Source: owner decisions.
 - 2026-12-05: two UI decisions (save-failed notice, restore-newer-temp offer) built as specified. Source: owner via Orchestrator.
 - 2026-12-06: "go ahead on all" for the Desk Pal 2.0 plan waves, with building rather than testing. Source: owner.
+- 2026-11-16: Desk Pal Evolution base price is GBP 2.99. Owner words: "sorry can you change the price to 2.99gbp baseline?" Source: owner, Desk Pal session 2026-11-16.
