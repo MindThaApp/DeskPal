@@ -423,9 +423,12 @@ public sealed partial class SettingsPage : Page
         var file = await picker.PickSingleFileAsync();
         if (file is null) return;
         if (string.IsNullOrEmpty(file.Path)) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); return; }
-        string? json;
-        using (var fs = new FileStream(file.Path, FileMode.Open, FileAccess.Read, FileShare.Read))
-            json = await SettingsTransfer.ReadLimitedAsync(fs);
+        var path = file.Path;
+        var json = await Task.Run(async () =>
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            return await SettingsTransfer.ReadLimitedAsync(fs);
+        });
         if (json is null || !SettingsTransfer.TryImport(json, _s, out var candidate, Pro.IsUnlocked))
         {
             say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad"));
@@ -434,7 +437,8 @@ public sealed partial class SettingsPage : Page
         if (JsonFileStore.IsWriteProtected(AppData.SettingsPath)) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved")); return; }
 
         // The previous preferences go to a new app-owned file first; without it the import does not go ahead.
-        try { SettingsTransfer.WriteBackup(AppData.SettingsPath, _s, DateTime.Now); }
+        var before = SettingsTransfer.Snapshot(_s);
+        try { await Task.Run(() => SettingsTransfer.WriteBackup(AppData.SettingsPath, before, DateTime.Now)); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Logger.Log("settings backup before import failed: " + ex.Message);
@@ -442,12 +446,16 @@ public sealed partial class SettingsPage : Page
             return;
         }
 
-        var outcome = SettingsTransfer.Apply(_s, candidate, () => _hub.Commit(true), out var error);
+        var outcome = SettingsTransfer.Apply(_s, candidate, () => _hub.Commit(true), out var error, () => _hub.LastSaveSucceeded);
         if (error is not null) Logger.Log("settings import apply failed: " + error.Message);
         Sync();
         switch (outcome)
         {
-            case ImportOutcome.Applied: say(InfoBarSeverity.Success, Loc.Get("Settings_ImportDoneKept")); break;
+            case ImportOutcome.Applied:
+                say(InfoBarSeverity.Success, Loc.Get("Settings_ImportDoneKept"));
+                await Task.Run(() => SettingsTransfer.PruneBackups(AppData.SettingsPath));
+                break;
+            case ImportOutcome.RollbackFailed: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportRollbackFailed")); break;
             case ImportOutcome.NotSaved: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved")); break;
             default: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); break;
         }

@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace DeskPal.Core;
 
-public enum ImportOutcome { Applied, NotSaved, Failed }
+public enum ImportOutcome { Applied, NotSaved, Failed, RollbackFailed }
 
 // Export and import of the user's preferences as a JSON file. Only portable preferences travel: the licence record,
 // language (needs a restart), pending revert state, and Automation Portal sharing and approvals stay on the machine.
@@ -21,7 +21,7 @@ public static class SettingsTransfer
     private const int MaxTileIdText = 32;
     private const string BackupPrefix = "settings.before-import-";
 
-    private static readonly Regex BackupName = new(@"^settings\.before-import-(\d{8}-\d{6})(?:-(\d{1,3}))?\.json$",
+    private static readonly Regex BackupName = new(@"^settings\.before-import-([0-9]{8}-[0-9]{6})(?:-([0-9]{1,3}))?\.json$",
         RegexOptions.CultureInvariant);
 
     private static readonly UTF8Encoding Utf8 = new(false);
@@ -58,9 +58,9 @@ public static class SettingsTransfer
         public bool AnimateTray { get; set; } = true;
         public bool InteractionSounds { get; set; } = true;
         public CrashReportingMode CrashReports { get; set; } = CrashReportingMode.Always;
-        public LookSettings? Look { get; set; } = new();
-        public AppearanceSettings? Appearance { get; set; } = new();
-        public TrayTileSettings? TrayTiles { get; set; } = new();
+        public LookSettings? Look { get; set; }
+        public AppearanceSettings? Appearance { get; set; }
+        public TrayTileSettings? TrayTiles { get; set; }
     }
 
     public static string Export(DeskPalSettings s) => JsonSerializer.Serialize(new Document
@@ -111,13 +111,15 @@ public static class SettingsTransfer
         candidate.CrashReports = current.CrashReports == CrashReportingMode.Never || p.CrashReports != CrashReportingMode.Always
             ? CrashReportingMode.Never
             : current.CrashReports;
-        candidate.Look = proUnlocked ? look : new LookSettings
+        // A section missing from the file keeps the current values.
+        var kept = Snapshot(current);
+        candidate.Look = p.Look is null ? kept.Look : proUnlocked ? look : new LookSettings
         {
             BloopColour = current.Look?.BloopColour ?? "", Hat = current.Look?.Hat ?? "", Pot = current.Look?.Pot ?? "",
             Character = look.Character,
         };
-        candidate.Appearance = CopyOf(p.Appearance ?? new());
-        candidate.TrayTiles = tiles;
+        candidate.Appearance = p.Appearance is null ? kept.Appearance : CopyOf(p.Appearance);
+        candidate.TrayTiles = p.TrayTiles is null ? kept.TrayTiles : tiles;
         // An export always comes from current settings: skip the one-time file upgrades, keep the range repairs.
         candidate.SettingsVersion = DeskPalSettings.CurrentVersion;
         candidate.Migrate();
@@ -213,7 +215,8 @@ public static class SettingsTransfer
     /// If the save fails or anything throws, the previous preferences are put back and committed again, so the live
     /// settings end as they were.
     /// </summary>
-    public static ImportOutcome Apply(DeskPalSettings live, DeskPalSettings candidate, Func<bool> commit, out Exception? error)
+    public static ImportOutcome Apply(DeskPalSettings live, DeskPalSettings candidate, Func<bool> commit, out Exception? error,
+        Func<bool>? saveSucceeded = null)
     {
         error = null;
         var before = Snapshot(live);
@@ -227,12 +230,20 @@ public static class SettingsTransfer
         catch (Exception ex)
         {
             error = ex;
+            // The file already holds the import: a later step failing must not undo the live values.
+            if (saveSucceeded?.Invoke() == true) return ImportOutcome.Applied;
             outcome = ImportOutcome.Failed;
         }
         CopyPortable(before, live);
-        try { commit(); }
-        catch (Exception ex) { error ??= ex; }
-        return outcome;
+        var restored = false;
+        try { restored = commit(); }
+        catch (Exception ex)
+        {
+            error ??= ex;
+            restored = saveSucceeded?.Invoke() == true;
+        }
+        // NotSaved means the import never reached the file, so a failed rollback save leaves nothing inconsistent.
+        return restored || outcome == ImportOutcome.NotSaved ? outcome : ImportOutcome.RollbackFailed;
     }
 
     /// <summary>Reads at most <see cref="MaxFileBytes"/> of UTF-8 text; null when the stream is larger or not valid UTF-8.</summary>
@@ -250,14 +261,17 @@ public static class SettingsTransfer
 
     /// <summary>
     /// Keeps the given preferences in a new app-owned file next to <paramref name="settingsPath"/>
-    /// (settings.before-import-yyyyMMdd-HHmmss.json, never replacing a file) and then keeps only the
-    /// <see cref="MaxBackups"/> newest files with exactly that name pattern. Returns the new file's path.
+    /// (settings.before-import-yyyyMMdd-HHmmss.json, never replacing a file). When the newest existing backup holds
+    /// exactly the same bytes, nothing is written and that file's path is returned. Call <see cref="PruneBackups(string)"/>
+    /// only after a successful import. Returns the backup's path.
     /// </summary>
     public static string WriteBackup(string settingsPath, DeskPalSettings snapshot, DateTime now)
     {
         var dir = Path.GetDirectoryName(Path.GetFullPath(settingsPath)) ?? throw new IOException("settings folder unknown");
         var bytes = Utf8.GetBytes(Export(snapshot));
         var stamp = now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+        var newest = BackupsNewestFirst(dir).FirstOrDefault();
+        if (newest is not null && IsSameContent(newest, bytes)) return newest;
         for (var i = 1; i <= 999; i++)
         {
             var path = Path.Combine(dir, i == 1 ? $"{BackupPrefix}{stamp}.json" : $"{BackupPrefix}{stamp}-{i}.json");
@@ -275,22 +289,36 @@ public static class SettingsTransfer
                 try { File.Delete(path); } catch (Exception) { }
                 throw;
             }
-            PruneBackups(dir, path);
             return path;
         }
         throw new IOException("no free backup name");
     }
 
-    private static void PruneBackups(string dir, string keep)
-    {
-        var old = Directory.EnumerateFiles(dir, BackupPrefix + "*.json")
+    private static List<string> BackupsNewestFirst(string dir) =>
+        Directory.EnumerateFiles(dir, BackupPrefix + "*.json")
             .Select(p => (Path: p, Match: BackupName.Match(Path.GetFileName(p))))
             .Where(x => x.Match.Success)
             .OrderByDescending(x => x.Match.Groups[1].Value, StringComparer.Ordinal)
             .ThenByDescending(x => x.Match.Groups[2].Success ? int.Parse(x.Match.Groups[2].Value, CultureInfo.InvariantCulture) : 1)
-            .Skip(MaxBackups)
-            .Where(x => !string.Equals(x.Path, keep, StringComparison.OrdinalIgnoreCase));
-        foreach (var (path, _) in old)
+            .Select(x => x.Path)
+            .ToList();
+
+    private static bool IsSameContent(string path, byte[] bytes)
+    {
+        try
+        {
+            if (new FileInfo(path).Length != bytes.Length) return false;
+            return File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    /// <summary>Deletes all but the <see cref="MaxBackups"/> newest files with exactly the backup name pattern.</summary>
+    public static void PruneBackups(string settingsPath)
+    {
+        var dir = Path.GetDirectoryName(Path.GetFullPath(settingsPath));
+        if (dir is null) return;
+        foreach (var path in BackupsNewestFirst(dir).Skip(MaxBackups))
         {
             try { File.Delete(path); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
@@ -310,17 +338,21 @@ public static class SettingsTransfer
 
         if (File.Exists(path) && new FileInfo(path).Length == 0)
         {
-            using var fs = new FileStream(path, FileMode.Open, FileAccess.Write, FileShare.None);
-            if (fs.Length == 0)
+            try
             {
-                try { fs.Write(bytes); fs.Flush(true); }
-                catch
+                using var fs = new FileStream(path, FileMode.Open, FileAccess.Write, FileShare.None);
+                if (fs.Length == 0)
                 {
-                    try { fs.SetLength(0); } catch (Exception) { }
-                    throw;
+                    try { fs.Write(bytes); fs.Flush(true); }
+                    catch
+                    {
+                        try { fs.SetLength(0); } catch (Exception) { }
+                        throw;
+                    }
+                    return path;
                 }
-                return path;
             }
+            catch (IOException) { }
         }
 
         var stem = Path.GetFileNameWithoutExtension(path);

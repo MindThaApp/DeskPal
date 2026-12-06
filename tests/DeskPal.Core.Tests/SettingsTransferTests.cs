@@ -209,15 +209,109 @@ public class SettingsTransferTests
             File.WriteAllText(other, "mine");
             var t = new DateTime(2026, 1, 1, 12, 0, 0);
             var first = SettingsTransfer.WriteBackup(settings, new DeskPalSettings(), t);
-            var second = SettingsTransfer.WriteBackup(settings, new DeskPalSettings(), t);
+            var second = SettingsTransfer.WriteBackup(settings, new DeskPalSettings { StretchMinutes = 31 }, t);
             Assert.NotEqual(first, second);
-            for (var i = 1; i <= 6; i++) SettingsTransfer.WriteBackup(settings, new DeskPalSettings(), t.AddMinutes(i));
+            for (var i = 1; i <= 6; i++) SettingsTransfer.WriteBackup(settings, new DeskPalSettings { StretchMinutes = 40 + i }, t.AddMinutes(i));
+            Assert.Equal(8, Directory.GetFiles(dir, "settings.before-import-2*.json").Length);
+            SettingsTransfer.PruneBackups(settings);
             var kept = Directory.GetFiles(dir, "settings.before-import-2*.json");
             Assert.Equal(SettingsTransfer.MaxBackups, kept.Length);
             Assert.False(File.Exists(first));
             Assert.True(File.Exists(other));
             Assert.Equal("{}", File.ReadAllText(settings));
             Assert.True(SettingsTransfer.TryImport(File.ReadAllText(kept[0]), new DeskPalSettings(), out _));
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [Fact]
+    public void Backup_IdenticalToNewest_IsNotWrittenAgain_SoFailedImportsCannotPruneIt()
+    {
+        var dir = TempDir();
+        try
+        {
+            var settings = Path.Combine(dir, "settings.json");
+            File.WriteAllText(settings, "{}");
+            var t = new DateTime(2026, 1, 1, 12, 0, 0);
+            var first = SettingsTransfer.WriteBackup(settings, new DeskPalSettings { StretchMinutes = 33 }, t);
+            for (var i = 1; i <= 10; i++)
+                Assert.Equal(first, SettingsTransfer.WriteBackup(settings, new DeskPalSettings { StretchMinutes = 33 }, t.AddMinutes(i)));
+            Assert.Single(Directory.GetFiles(dir, "settings.before-import-2*.json"));
+            Assert.True(File.Exists(first));
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [Fact]
+    public void Backup_NonAsciiDigitNames_AreIgnored()
+    {
+        var dir = TempDir();
+        try
+        {
+            var settings = Path.Combine(dir, "settings.json");
+            File.WriteAllText(settings, "{}");
+            var t = new DateTime(2026, 1, 1, 12, 0, 0);
+            var fake = Path.Combine(dir, "settings.before-import-99999999-999999-\u0661\u0662.json");
+            File.WriteAllText(fake, "x");
+            for (var i = 0; i < 7; i++) SettingsTransfer.WriteBackup(settings, new DeskPalSettings { StretchMinutes = 40 + i }, t.AddMinutes(i));
+            SettingsTransfer.PruneBackups(settings);
+            Assert.True(File.Exists(fake));
+            Assert.Equal(SettingsTransfer.MaxBackups + 1, Directory.GetFiles(dir, "settings.before-import-*.json").Length);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [Fact]
+    public void Import_MissingSections_KeepCurrentValues()
+    {
+        var live = new DeskPalSettings();
+        live.Appearance = new AppearanceSettings { Theme = ThemeChoice.Dark };
+        live.Look = new LookSettings { Hat = "", Character = "" };
+        live.TrayTiles = new TrayTileSettings { Columns = 2 };
+        Assert.True(SettingsTransfer.TryImport(Doc("\"StretchMinutes\":50"), live, out var cand, proUnlocked: true));
+        Assert.Equal(50, cand.StretchMinutes);
+        Assert.Equal(ThemeChoice.Dark, cand.Appearance.Theme);
+        Assert.Equal(2, cand.TrayTiles.Columns);
+        Assert.Equal(live.Look.Character, cand.Look.Character);
+    }
+
+    [Fact]
+    public void Apply_ThrowAfterSuccessfulSave_StaysApplied()
+    {
+        var live = new DeskPalSettings { StretchMinutes = 45 };
+        Assert.True(SettingsTransfer.TryImport(Doc("\"StretchMinutes\":60"), live, out var cand));
+        var calls = 0;
+        var outcome = SettingsTransfer.Apply(live, cand, () => { calls++; throw new InvalidOperationException("handler"); }, out var error, () => true);
+        Assert.Equal(ImportOutcome.Applied, outcome);
+        Assert.Equal(1, calls);
+        Assert.NotNull(error);
+        Assert.Equal(60, live.StretchMinutes);
+    }
+
+    [Fact]
+    public void Apply_FailedRollbackSave_ReportsRollbackFailed()
+    {
+        var live = new DeskPalSettings { StretchMinutes = 45 };
+        Assert.True(SettingsTransfer.TryImport(Doc("\"StretchMinutes\":60"), live, out var cand));
+        var calls = 0;
+        var outcome = SettingsTransfer.Apply(live, cand, () => { if (++calls == 1) throw new InvalidOperationException("a"); return false; }, out _, () => false);
+        Assert.Equal(ImportOutcome.RollbackFailed, outcome);
+        Assert.Equal(45, live.StretchMinutes);
+    }
+
+    [Fact]
+    public void ExportFile_EmptyFileLockedByAnother_FallsBackToNumberedName()
+    {
+        var dir = TempDir();
+        try
+        {
+            var path = Path.Combine(dir, "a.json");
+            File.WriteAllBytes(path, []);
+            string written;
+            using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+                written = SettingsTransfer.WriteExportFile(path, "{}");
+            Assert.Equal(Path.Combine(dir, "a (2).json"), written);
+            Assert.Equal(0, new FileInfo(path).Length);
         }
         finally { Directory.Delete(dir, true); }
     }
