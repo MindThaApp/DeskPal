@@ -45,7 +45,6 @@ public static class SettingsTransfer
         public LookSettings? Look { get; set; } = new();
         public AppearanceSettings? Appearance { get; set; } = new();
         public TrayTileSettings? TrayTiles { get; set; } = new();
-        public StretchWithBloopSettings? StretchWithBloop { get; set; } = new();
     }
 
     public static string Export(DeskPalSettings s) => JsonSerializer.Serialize(new Document
@@ -59,7 +58,7 @@ public static class SettingsTransfer
             SitStandEnabled = s.SitStandEnabled, SitStandMinutes = s.SitStandMinutes, WorkingHours = s.WorkingHours,
             AvatarStyle = s.AvatarStyle, UseNudgeCard = s.UseNudgeCard, HideNudgeSeconds = s.HideNudgeSeconds,
             AnimateTray = s.AnimateTray, InteractionSounds = s.InteractionSounds, CrashReports = s.CrashReports,
-            Look = s.Look, Appearance = s.Appearance, TrayTiles = s.TrayTiles, StretchWithBloop = s.StretchWithBloop,
+            Look = s.Look, Appearance = s.Appearance, TrayTiles = s.TrayTiles,
         },
     }, Options);
 
@@ -91,7 +90,7 @@ public static class SettingsTransfer
         candidate.AnimateTray = p.AnimateTray; candidate.InteractionSounds = p.InteractionSounds;
         candidate.CrashReports = p.CrashReports;
         candidate.Look = p.Look ?? new(); candidate.Appearance = p.Appearance ?? new();
-        candidate.TrayTiles = p.TrayTiles ?? new(); candidate.StretchWithBloop = p.StretchWithBloop ?? new();
+        candidate.TrayTiles = p.TrayTiles ?? new();
         candidate.Migrate();
         return true;
     }
@@ -107,6 +106,6 @@ public static class SettingsTransfer
         to.UseNudgeCard = from.UseNudgeCard; to.HideNudgeSeconds = from.HideNudgeSeconds;
         to.AnimateTray = from.AnimateTray; to.InteractionSounds = from.InteractionSounds;
         to.CrashReports = from.CrashReports;
-        to.Look = from.Look; to.Appearance = from.Appearance; to.TrayTiles = from.TrayTiles; to.StretchWithBloop = from.StretchWithBloop;
+        to.Look = from.Look; to.Appearance = from.Appearance; to.TrayTiles = from.TrayTiles;
     }
 }
