@@ -1650,4 +1650,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>استعادة</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>اكتب أمرًا</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>بحث الأوامر</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>الأوامر</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>لا توجد أوامر مطابقة</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>الانتقال إلى {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>النسخ الاحتياطي</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>تصدير الإعدادات</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>يحفظ تفضيلاتك في ملف JSON جديد. لا تتضمن الترخيص واللغة وموافقات Automation Portal.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>استيراد الإعدادات</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>يحمّل التفضيلات من ملف إعدادات Desk Pal. يُفحص الملف أولًا، ولا يتغير شيء إذا لم يكن صالحًا.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>إعدادات Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>تم حفظ الإعدادات في {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>تعذّر حفظ ملف الإعدادات.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>تم استيراد الإعدادات.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>هذا ليس ملف إعدادات Desk Pal صالحًا. لم يتغير شيء.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>تعذّرت قراءة هذا الملف. لم يتغير شيء.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>تمدد الآن</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>استراحة للعينين الآن</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>فتح الإعدادات</value>
+  </data>
 </root>

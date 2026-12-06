@@ -1676,4 +1676,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>복원</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>명령 입력</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>명령 검색</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>명령</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>일치하는 명령이 없습니다</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>{0}(으)로 이동</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>백업</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>설정 내보내기</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>기본 설정을 새 JSON 파일로 저장합니다. 라이선스, 언어, Automation Portal 승인은 포함되지 않습니다.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>설정 가져오기</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Desk Pal 설정 파일에서 설정을 불러옵니다. 파일을 먼저 확인하며, 유효하지 않으면 아무것도 바뀌지 않습니다.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Desk Pal 설정</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>설정을 {0}에 저장했습니다.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>설정 파일을 저장할 수 없습니다.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>설정을 가져왔습니다.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>올바른 Desk Pal 설정 파일이 아닙니다. 아무것도 변경되지 않았습니다.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>파일을 읽을 수 없습니다. 아무것도 변경되지 않았습니다.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>지금 스트레칭</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>지금 눈 휴식</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>설정 열기</value>
+  </data>
 </root>

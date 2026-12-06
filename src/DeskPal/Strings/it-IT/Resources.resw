@@ -1654,4 +1654,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Ripristina</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Digita un comando</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Ricerca comandi</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Comandi</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Nessun comando corrispondente</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Vai a {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Esporta impostazioni</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Salva le tue preferenze in un nuovo file JSON. Licenza, lingua e approvazioni di Automation Portal non sono incluse.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importa impostazioni</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Carica le preferenze da un file di impostazioni di Desk Pal. Il file viene prima controllato; se non è valido, non cambia nulla.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Impostazioni di Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Impostazioni salvate in {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Impossibile salvare il file delle impostazioni.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Impostazioni importate.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Questo non è un file di impostazioni di Desk Pal valido. Non è stato modificato nulla.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Impossibile leggere il file. Non è stato modificato nulla.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Allunghiamoci</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Pausa occhi ora</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Apri impostazioni</value>
+  </data>
 </root>

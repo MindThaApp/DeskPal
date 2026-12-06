@@ -1654,4 +1654,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Terugzetten</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Typ een opdracht</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Opdrachten zoeken</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Opdrachten</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Geen passende opdrachten</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Ga naar {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Back-up</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Instellingen exporteren</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Slaat je voorkeuren op in een nieuw JSON-bestand. Licentie, taal en goedkeuringen van Automation Portal zijn niet inbegrepen.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Instellingen importeren</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Laadt voorkeuren uit een Desk Pal-instellingenbestand. Het bestand wordt eerst gecontroleerd; als het ongeldig is, verandert er niets.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Desk Pal-instellingen</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Instellingen opgeslagen in {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Het instellingenbestand kon niet worden opgeslagen.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Instellingen geïmporteerd.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Dit is geen geldig Desk Pal-instellingenbestand. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Dat bestand kon niet worden gelezen. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Nu rekken</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Nu oogpauze</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Instellingen openen</value>
+  </data>
 </root>

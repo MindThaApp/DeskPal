@@ -1654,4 +1654,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Restaurar</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Escribe un comando</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Búsqueda de comandos</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Comandos</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>No hay comandos que coincidan</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Ir a {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Copia de seguridad</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Exportar ajustes</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Guarda tus preferencias en un archivo JSON nuevo. No se incluyen la licencia, el idioma ni las aprobaciones de Automation Portal.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importar ajustes</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Carga preferencias desde un archivo de ajustes de Desk Pal. Primero se comprueba el archivo; si no es válido, no cambia nada.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Ajustes de Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Ajustes guardados en {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>No se pudo guardar el archivo de ajustes.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Ajustes importados.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Ese no es un archivo de ajustes de Desk Pal válido. No se cambió nada.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>No se pudo leer ese archivo. No se cambió nada.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Estirar ahora</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Descanso visual ya</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Abrir ajustes</value>
+  </data>
 </root>

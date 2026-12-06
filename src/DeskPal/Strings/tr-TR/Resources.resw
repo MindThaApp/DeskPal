@@ -1676,4 +1676,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Geri yükle</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Bir komut yazın</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Komut arama</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Komutlar</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Eşleşen komut yok</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>{0} sayfasına git</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Yedekleme</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Ayarları dışa aktar</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Tercihlerinizi yeni bir JSON dosyasına kaydeder. Lisans, dil ve Automation Portal onayları dahil değildir.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Ayarları içe aktar</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Tercihleri bir Desk Pal ayar dosyasından yükler. Dosya önce denetlenir; geçerli değilse hiçbir şey değişmez.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Desk Pal ayarları</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Ayarlar {0} dosyasına kaydedildi.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Ayar dosyası kaydedilemedi.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Ayarlar içe aktarıldı.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Bu geçerli bir Desk Pal ayar dosyası değil. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Dosya okunamadı. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Şimdi esne</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Şimdi göz molası</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
 </root>

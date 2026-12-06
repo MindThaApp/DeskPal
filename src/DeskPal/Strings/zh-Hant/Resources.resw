@@ -1650,4 +1650,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>還原</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>輸入命令</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>搜尋命令</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>命令</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>沒有相符的命令</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>前往{0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>備份</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>匯出設定</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>將你的偏好儲存到新的 JSON 檔案。不包含授權、語言和 Automation Portal 的核准。</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>匯入設定</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>從 Desk Pal 設定檔載入偏好。會先檢查檔案，若無效則不會變更任何內容。</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Desk Pal 設定</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>設定已儲存到 {0}。</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>無法儲存設定檔。</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>設定已匯入。</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>這不是有效的 Desk Pal 設定檔。未做任何變更。</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>無法讀取該檔案。未做任何變更。</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>立即伸展</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>立即護眼</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>開啟設定</value>
+  </data>
 </root>

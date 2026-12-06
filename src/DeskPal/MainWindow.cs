@@ -143,6 +143,9 @@ public sealed class MainWindow : Window
         var settings = new KeyboardAccelerator { Key = (VirtualKey)0xBC /* VK_OEM_COMMA */, Modifiers = VirtualKeyModifiers.Control };
         settings.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => Navigate("settings")); };
         _nav.KeyboardAccelerators.Add(settings);
+        var palette = new KeyboardAccelerator { Key = VirtualKey.K, Modifiers = VirtualKeyModifiers.Control };
+        palette.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx)); };
+        _nav.KeyboardAccelerators.Add(palette);
         _nav.Loaded += (_, _) =>
         {
             if (_pendingPage is { } pending)
@@ -202,7 +205,7 @@ public sealed class MainWindow : Window
             "garden" => new GardenPage(_ctx),
             "about" => new AboutPage(_ctx),
             "pro" => new ProPage(_ctx),
-            "settings" => _settingsPage ??= new SettingsPage(_ctx.Hub),
+            "settings" => _settingsPage ??= new SettingsPage(_ctx.Hub, () => WindowNative.GetWindowHandle(this)),
             _ => _home,
         };
         UpdateSurface();

@@ -1650,4 +1650,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>वापस लाएँ</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>कमांड लिखें</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>कमांड खोज</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>कमांड</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>कोई मेल खाती कमांड नहीं</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>{0} पर जाएँ</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>बैकअप</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>सेटिंग निर्यात करें</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>आपकी प्राथमिकताओं को नई JSON फ़ाइल में सहेजता है। लाइसेंस, भाषा और Automation Portal की मंज़ूरियाँ शामिल नहीं हैं।</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>सेटिंग आयात करें</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Desk Pal सेटिंग फ़ाइल से प्राथमिकताएँ लोड करता है। फ़ाइल की पहले जाँच होती है; अमान्य होने पर कुछ नहीं बदलता।</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Desk Pal सेटिंग</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>सेटिंग {0} में सहेजी गईं।</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>सेटिंग फ़ाइल सहेजी नहीं जा सकी।</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>सेटिंग आयात की गईं।</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>यह मान्य Desk Pal सेटिंग फ़ाइल नहीं है। कुछ भी नहीं बदला गया।</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>वह फ़ाइल पढ़ी नहीं जा सकी। कुछ भी नहीं बदला गया।</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>अभी स्ट्रेच करें</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>अभी आँखों का ब्रेक</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>सेटिंग खोलें</value>
+  </data>
 </root>

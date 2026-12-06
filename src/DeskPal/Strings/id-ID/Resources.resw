@@ -1650,4 +1650,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Pulihkan</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Ketik perintah</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Pencarian perintah</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Perintah</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Tidak ada perintah yang cocok</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Buka {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Cadangan</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Ekspor pengaturan</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Menyimpan preferensi Anda ke file JSON baru. Lisensi, bahasa, dan persetujuan Automation Portal tidak disertakan.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Impor pengaturan</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Memuat preferensi dari file pengaturan Desk Pal. File diperiksa dulu; jika tidak valid, tidak ada yang berubah.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Pengaturan Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Pengaturan disimpan ke {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Tidak dapat menyimpan file pengaturan.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Pengaturan diimpor.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Itu bukan file pengaturan Desk Pal yang valid. Tidak ada yang diubah.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Tidak dapat membaca file itu. Tidak ada yang diubah.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Regangkan</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Istirahat mata</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Buka pengaturan</value>
+  </data>
 </root>

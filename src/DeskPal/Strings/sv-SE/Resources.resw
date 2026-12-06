@@ -1650,4 +1650,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Återställ</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Skriv ett kommando</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Kommandosökning</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Kommandon</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Inga matchande kommandon</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Gå till {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Säkerhetskopia</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Exportera inställningar</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Sparar dina inställningar i en ny JSON-fil. Licens, språk och godkännanden för Automation Portal ingår inte.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importera inställningar</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Läser in inställningar från en Desk Pal-inställningsfil. Filen kontrolleras först; är den ogiltig ändras ingenting.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Desk Pal-inställningar</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Inställningarna sparades i {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Det gick inte att spara inställningsfilen.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Inställningarna har importerats.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Det är ingen giltig Desk Pal-inställningsfil. Ingenting ändrades.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Det gick inte att läsa filen. Ingenting ändrades.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Stretcha nu</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Ögonpaus nu</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Öppna inställningar</value>
+  </data>
 </root>

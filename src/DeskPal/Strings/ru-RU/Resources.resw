@@ -1676,4 +1676,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Восстановить</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Введите команду</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Поиск команд</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Команды</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Подходящих команд нет</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Перейти: {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Резервная копия</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Экспорт настроек</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Сохраняет ваши предпочтения в новый файл JSON. Лицензия, язык и разрешения Automation Portal не включаются.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Импорт настроек</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Загружает предпочтения из файла настроек Desk Pal. Сначала файл проверяется; если он недопустим, ничего не меняется.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Настройки Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Настройки сохранены в {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Не удалось сохранить файл настроек.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Настройки импортированы.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Это не допустимый файл настроек Desk Pal. Ничего не изменено.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Не удалось прочитать файл. Ничего не изменено.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Растяжка сейчас</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Отдых для глаз</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Открыть настройки</value>
+  </data>
 </root>

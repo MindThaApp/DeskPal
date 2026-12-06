@@ -1676,4 +1676,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>復元</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>コマンドを入力</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>コマンド検索</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>コマンド</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>一致するコマンドがありません</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>{0} に移動</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>バックアップ</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>設定をエクスポート</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>設定を新しい JSON ファイルに保存します。ライセンス、言語、Automation Portal の承認は含まれません。</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>設定をインポート</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Desk Pal の設定ファイルから設定を読み込みます。先にファイルを確認し、無効な場合は何も変更されません。</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Desk Pal の設定</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>設定を {0} に保存しました。</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>設定ファイルを保存できませんでした。</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>設定をインポートしました。</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>有効な Desk Pal の設定ファイルではありません。何も変更されていません。</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>そのファイルを読み取れませんでした。何も変更されていません。</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>今すぐストレッチ</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>今すぐ目の休憩</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
 </root>

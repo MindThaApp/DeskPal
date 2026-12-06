@@ -1676,4 +1676,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Przywróć</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Wpisz polecenie</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Wyszukiwanie poleceń</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Polecenia</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Brak pasujących poleceń</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Przejdź do: {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Kopia zapasowa</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Eksportuj ustawienia</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Zapisuje preferencje w nowym pliku JSON. Licencja, język i zatwierdzenia Automation Portal nie są uwzględnione.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importuj ustawienia</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Wczytuje preferencje z pliku ustawień Desk Pal. Plik jest najpierw sprawdzany; jeśli jest nieprawidłowy, nic się nie zmienia.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Ustawienia Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Ustawienia zapisano w pliku {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Nie można zapisać pliku ustawień.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Zaimportowano ustawienia.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>To nie jest prawidłowy plik ustawień Desk Pal. Nic nie zmieniono.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Nie można odczytać tego pliku. Nic nie zmieniono.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Rozciągnij się</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Przerwa dla oczu</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Otwórz ustawienia</value>
+  </data>
 </root>

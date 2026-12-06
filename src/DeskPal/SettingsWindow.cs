@@ -13,7 +13,7 @@ public sealed class SettingsWindow : Window
     {
         Title = Loc.Get("Settings_WindowTitle");
         SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
-        var page = new SettingsPage(hub);
+        var page = new SettingsPage(hub, () => WinRT.Interop.WindowNative.GetWindowHandle(this));
         Content = page;
         Appearance.Register(this, page, Appearance.Role.Chrome);
         Keys.Wire(page, () => AppWindow.Hide(), null);

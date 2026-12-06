@@ -1654,4 +1654,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Restaurar</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Digite um comando</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Pesquisa de comandos</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Comandos</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Nenhum comando correspondente</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Ir para {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Exportar configurações</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Salva suas preferências em um novo arquivo JSON. Licença, idioma e aprovações do Automation Portal não estão incluídos.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importar configurações</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Carrega preferências de um arquivo de configurações do Desk Pal. O arquivo é verificado primeiro; se não for válido, nada muda.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Configurações do Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Configurações salvas em {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Não foi possível salvar o arquivo de configurações.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Configurações importadas.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Esse não é um arquivo de configurações do Desk Pal válido. Nada foi alterado.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Não foi possível ler esse arquivo. Nada foi alterado.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Alongar agora</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Pausa para os olhos</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Abrir configurações</value>
+  </data>
 </root>

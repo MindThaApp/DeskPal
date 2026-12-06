@@ -1654,4 +1654,64 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Restore</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Type a command</value>
+    <comment>Placeholder of the Ctrl+K command box</comment>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Command search</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Commands</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>No matching commands</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Go to {0}</value>
+    <comment>Command palette entry; {0} is a page name such as Home or Settings</comment>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Export settings</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Save your preferences to a new JSON file. Your licence, language and Automation Portal approvals are not included.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Import settings</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Load preferences from a Desk Pal settings file. The file is checked first, and nothing changes if it is not valid.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Desk Pal settings</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Settings saved to {0}.</value>
+    <comment>{0} is the file name</comment>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Could not save the settings file.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Settings imported.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>That is not a valid Desk Pal settings file. Nothing was changed.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Could not read that file. Nothing was changed.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Stretch now</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Eye break now</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
 </root>

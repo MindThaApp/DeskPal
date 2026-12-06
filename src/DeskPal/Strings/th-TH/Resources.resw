@@ -1650,4 +1650,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>กู้คืน</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>พิมพ์คำสั่ง</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>ค้นหาคำสั่ง</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>คำสั่ง</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>ไม่พบคำสั่งที่ตรงกัน</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>ไปที่ {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>การสำรองข้อมูล</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>ส่งออกการตั้งค่า</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>บันทึกค่ากำหนดของคุณลงในไฟล์ JSON ใหม่ ไม่รวมสิทธิ์การใช้งาน ภาษา และการอนุมัติของ Automation Portal</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>นำเข้าการตั้งค่า</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>โหลดค่ากำหนดจากไฟล์การตั้งค่า Desk Pal ระบบจะตรวจสอบไฟล์ก่อน หากไม่ถูกต้องจะไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>การตั้งค่า Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>บันทึกการตั้งค่าไว้ที่ {0} แล้ว</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>ไม่สามารถบันทึกไฟล์การตั้งค่าได้</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>นำเข้าการตั้งค่าแล้ว</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>นี่ไม่ใช่ไฟล์การตั้งค่า Desk Pal ที่ถูกต้อง ไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>ไม่สามารถอ่านไฟล์นั้นได้ ไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>ยืดเส้นเลย</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>พักสายตาเลย</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>เปิดการตั้งค่า</value>
+  </data>
 </root>

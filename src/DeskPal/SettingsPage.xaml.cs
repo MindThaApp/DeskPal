@@ -17,10 +17,12 @@ public sealed partial class SettingsPage : Page
     private readonly DeskPalSettings _s;
     private readonly List<Action> _syncs = [];
     private bool _loading;
+    private readonly Func<nint>? _windowHandle;
 
-    public SettingsPage(SettingsHub hub)
+    public SettingsPage(SettingsHub hub, Func<nint>? windowHandle = null)
     {
         _hub = hub;
+        _windowHandle = windowHandle;
         _s = hub.Settings;
         InitializeComponent();
         Build();
@@ -144,6 +146,12 @@ public sealed partial class SettingsPage : Page
 
         Root.Children.Add(Header(Loc.Get("Pro_Title")));
         AddProCard();
+
+        if (_windowHandle is not null)
+        {
+            Root.Children.Add(Header(Loc.Get("Settings_Section_Backup")));
+            AddBackup();
+        }
 
         Root.Children.Add(Header(Loc.Get("Settings_Section_Help")));
         AddTourCard();
@@ -401,6 +409,86 @@ public sealed partial class SettingsPage : Page
         catch (Exception ex) { Logger.Log("language dialog failed: " + ex.Message); }
         if (switchNow && _hub.ChangeLanguage is { } change) change(language.Tag, true);
         else picker.Select(CurrentLanguage());
+    }
+
+    private Button IconButton(string glyph, string label, string tip)
+    {
+        var b = new Button
+        {
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Children = { new FontIcon { Glyph = glyph, FontSize = 14 }, new TextBlock { Text = label } },
+            },
+        };
+        ToolTipService.SetToolTip(b, tip);
+        AutomationProperties.SetName(b, label);
+        AutomationProperties.SetHelpText(b, tip);
+        return b;
+    }
+
+    // Export writes a new file only; import parses and checks the whole file first, then goes through the hub's save.
+    private void AddBackup()
+    {
+        var export = IconButton("\uEDE1", Loc.Get("Settings_Export"), Loc.Get("Settings_ExportTip"));
+        var import = IconButton("\uE896", Loc.Get("Settings_Import"), Loc.Get("Settings_ImportTip"));
+        var note = new InfoBar { IsOpen = false, IsClosable = true, Margin = new Thickness(0, 4, 0, 0) };
+        void Say(InfoBarSeverity severity, string text) { note.Severity = severity; note.Message = text; note.IsOpen = true; }
+        export.Click += async (_, _) => { try { await ExportAsync(Say); } catch (Exception ex) { Logger.Log("settings export failed: " + ex.Message); Say(InfoBarSeverity.Error, Loc.Get("Settings_ExportFailed")); } };
+        import.Click += async (_, _) => { try { await ImportAsync(Say); } catch (Exception ex) { Logger.Log("settings import failed: " + ex.Message); Say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); } };
+        Root.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { export, import } });
+        Root.Children.Add(note);
+    }
+
+    private async Task ExportAsync(Action<InfoBarSeverity, string> say)
+    {
+        var picker = new Windows.Storage.Pickers.FileSavePicker { SuggestedFileName = "DeskPal-settings" };
+        picker.FileTypeChoices.Add(Loc.Get("Settings_FileType"), [".json"]);
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, _windowHandle!());
+        var file = await picker.PickSaveFileAsync();
+        if (file is null) return;
+        var json = SettingsTransfer.Export(_s);
+        var path = file.Path;
+        // The picker already asked about replacing; a file that still has content is never overwritten, a numbered neighbour is written instead.
+        if (new FileInfo(path).Length > 0)
+        {
+            var dir = Path.GetDirectoryName(path)!;
+            var stem = Path.GetFileNameWithoutExtension(path);
+            for (var i = 2; ; i++)
+            {
+                path = Path.Combine(dir, $"{stem} ({i}).json");
+                if (!File.Exists(path)) break;
+            }
+            using var created = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            created.Write(new System.Text.UTF8Encoding(false).GetBytes(json));
+        }
+        else
+        {
+            // The picker made this empty file, so opening it for write replaces nothing.
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Write, FileShare.None);
+            fs.Write(new System.Text.UTF8Encoding(false).GetBytes(json));
+        }
+        say(InfoBarSeverity.Success, Loc.Format("Settings_ExportDone", Path.GetFileName(path)));
+    }
+
+    private async Task ImportAsync(Action<InfoBarSeverity, string> say)
+    {
+        var picker = new Windows.Storage.Pickers.FileOpenPicker();
+        picker.FileTypeFilter.Add(".json");
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, _windowHandle!());
+        var file = await picker.PickSingleFileAsync();
+        if (file is null) return;
+        string json;
+        using (var fs = new FileStream(file.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        {
+            if (fs.Length > SettingsTransfer.MaxFileBytes) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad")); return; }
+            using var reader = new StreamReader(fs);
+            json = await reader.ReadToEndAsync();
+        }
+        if (!SettingsTransfer.TryImport(json, _s, out var candidate)) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad")); return; }
+        SettingsTransfer.CopyPortable(candidate, _s);
+        say(_hub.Commit(true) ? InfoBarSeverity.Success : InfoBarSeverity.Warning, Loc.Get("Settings_ImportDone"));
     }
 
     private void AddTourCard()

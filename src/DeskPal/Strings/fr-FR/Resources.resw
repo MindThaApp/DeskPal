@@ -1654,4 +1654,61 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Restaurer</value>
   </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Saisissez une commande</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Recherche de commandes</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Commandes</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Aucune commande correspondante</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Aller à {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Sauvegarde</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Exporter les paramètres</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Enregistre vos préférences dans un nouveau fichier JSON. La licence, la langue et les autorisations d’Automation Portal n’y figurent pas.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importer les paramètres</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Charge des préférences depuis un fichier de paramètres Desk Pal. Le fichier est vérifié d’abord ; rien ne change s’il n’est pas valide.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Paramètres Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Paramètres enregistrés dans {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Impossible d’enregistrer le fichier de paramètres.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Paramètres importés.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Ce n’est pas un fichier de paramètres Desk Pal valide. Rien n’a été modifié.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Impossible de lire ce fichier. Rien n’a été modifié.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>S'étirer</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Pause yeux</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Ouvrir les paramètres</value>
+  </data>
 </root>
