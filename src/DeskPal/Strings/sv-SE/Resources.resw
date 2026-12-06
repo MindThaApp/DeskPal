@@ -1593,6 +1593,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>Inställningarna har importerats.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>Inställningarna har importerats. Dina tidigare inställningar sparades som en säkerhetskopia.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>Det gick inte att spara inställningarna. Ingenting ändrades.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Det är ingen giltig Desk Pal-inställningsfil. Ingenting ändrades.</value>
   </data>

@@ -1619,6 +1619,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>설정을 가져왔습니다.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>설정을 가져왔습니다. 이전 설정은 백업으로 보관되었습니다.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>설정을 저장할 수 없습니다. 아무것도 변경되지 않았습니다.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>올바른 Desk Pal 설정 파일이 아닙니다. 아무것도 변경되지 않았습니다.</value>
   </data>

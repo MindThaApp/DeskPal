@@ -1619,6 +1619,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>Ayarlar içe aktarıldı.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>Ayarlar içe aktarıldı. Önceki ayarlarınız yedek olarak saklandı.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>Ayarlar kaydedilemedi. Hiçbir şey değiştirilmedi.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Bu geçerli bir Desk Pal ayar dosyası değil. Hiçbir şey değiştirilmedi.</value>
   </data>

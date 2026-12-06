@@ -1600,6 +1600,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>Settings imported.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>Settings imported. Your previous settings were kept as a backup.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>Could not save the settings, so nothing was changed.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>That is not a valid Desk Pal settings file. Nothing was changed.</value>
   </data>

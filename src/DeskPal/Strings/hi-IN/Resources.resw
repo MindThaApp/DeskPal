@@ -1593,6 +1593,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>सेटिंग आयात की गईं।</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>सेटिंग आयात की गईं। आपकी पिछली सेटिंग बैकअप के रूप में रखी गई हैं।</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>सेटिंग सहेजी नहीं जा सकीं। कुछ भी नहीं बदला गया।</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>यह मान्य Desk Pal सेटिंग फ़ाइल नहीं है। कुछ भी नहीं बदला गया।</value>
   </data>

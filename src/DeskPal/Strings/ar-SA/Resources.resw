@@ -1593,6 +1593,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>تم استيراد الإعدادات.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>تم استيراد الإعدادات. تم الاحتفاظ بإعداداتك السابقة كنسخة احتياطية.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>تعذّر حفظ الإعدادات، لذا لم يتغير شيء.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>هذا ليس ملف إعدادات Desk Pal صالحًا. لم يتغير شيء.</value>
   </data>

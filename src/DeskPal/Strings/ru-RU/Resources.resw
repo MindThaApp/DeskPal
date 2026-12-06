@@ -1619,6 +1619,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>Настройки импортированы.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>Настройки импортированы. Прежние настройки сохранены в резервной копии.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>Не удалось сохранить настройки. Ничего не изменено.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Это не допустимый файл настроек Desk Pal. Ничего не изменено.</value>
   </data>

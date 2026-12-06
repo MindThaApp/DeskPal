@@ -1597,6 +1597,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>Instellingen geïmporteerd.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>Instellingen geïmporteerd. Je vorige instellingen zijn als back-up bewaard.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>De instellingen konden niet worden opgeslagen. Er is niets gewijzigd.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Dit is geen geldig Desk Pal-instellingenbestand. Er is niets gewijzigd.</value>
   </data>

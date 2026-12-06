@@ -385,8 +385,18 @@ public sealed partial class SettingsPage : Page
         var import = IconButton("\uE896", Loc.Get("Settings_Import"), Loc.Get("Settings_ImportTip"));
         var note = new InfoBar { IsOpen = false, IsClosable = true, Margin = new Thickness(0, 4, 0, 0) };
         void Say(InfoBarSeverity severity, string text) { note.Severity = severity; note.Message = text; note.IsOpen = true; }
-        export.Click += async (_, _) => { try { await ExportAsync(Say); } catch (Exception ex) { Logger.Log("settings export failed: " + ex.Message); Say(InfoBarSeverity.Error, Loc.Get("Settings_ExportFailed")); } };
-        import.Click += async (_, _) => { try { await ImportAsync(Say); } catch (Exception ex) { Logger.Log("settings import failed: " + ex.Message); Say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); } };
+        var busy = false;
+        async Task Run(Func<Action<InfoBarSeverity, string>, Task> work, string what, InfoBarSeverity failSeverity, string failKey)
+        {
+            if (busy) return;
+            busy = true;
+            export.IsEnabled = import.IsEnabled = false;
+            try { await work(Say); }
+            catch (Exception ex) { Logger.Log($"settings {what} failed: " + ex.Message); Say(failSeverity, Loc.Get(failKey)); }
+            finally { busy = false; export.IsEnabled = import.IsEnabled = true; }
+        }
+        export.Click += async (_, _) => await Run(ExportAsync, "export", InfoBarSeverity.Error, "Settings_ExportFailed");
+        import.Click += async (_, _) => await Run(ImportAsync, "import", InfoBarSeverity.Warning, "Settings_ImportFailed");
         Root.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { export, import } });
         Root.Children.Add(note);
     }
@@ -398,27 +408,10 @@ public sealed partial class SettingsPage : Page
         WinRT.Interop.InitializeWithWindow.Initialize(picker, _windowHandle!());
         var file = await picker.PickSaveFileAsync();
         if (file is null) return;
+        // Places without a file system path (some cloud or library locations) cannot be written here.
+        if (string.IsNullOrEmpty(file.Path)) { say(InfoBarSeverity.Error, Loc.Get("Settings_ExportFailed")); return; }
         var json = SettingsTransfer.Export(_s);
-        var path = file.Path;
-        // The picker already asked about replacing; a file that still has content is never overwritten, a numbered neighbour is written instead.
-        if (new FileInfo(path).Length > 0)
-        {
-            var dir = Path.GetDirectoryName(path)!;
-            var stem = Path.GetFileNameWithoutExtension(path);
-            for (var i = 2; ; i++)
-            {
-                path = Path.Combine(dir, $"{stem} ({i}).json");
-                if (!File.Exists(path)) break;
-            }
-            using var created = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-            created.Write(new System.Text.UTF8Encoding(false).GetBytes(json));
-        }
-        else
-        {
-            // The picker made this empty file, so opening it for write replaces nothing.
-            using var fs = new FileStream(path, FileMode.Open, FileAccess.Write, FileShare.None);
-            fs.Write(new System.Text.UTF8Encoding(false).GetBytes(json));
-        }
+        var path = await Task.Run(() => SettingsTransfer.WriteExportFile(file.Path, json));
         say(InfoBarSeverity.Success, Loc.Format("Settings_ExportDone", Path.GetFileName(path)));
     }
 
@@ -429,16 +422,35 @@ public sealed partial class SettingsPage : Page
         WinRT.Interop.InitializeWithWindow.Initialize(picker, _windowHandle!());
         var file = await picker.PickSingleFileAsync();
         if (file is null) return;
-        string json;
-        using (var fs = new FileStream(file.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+        if (string.IsNullOrEmpty(file.Path)) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); return; }
+        string? json;
+        using (var fs = new FileStream(file.Path, FileMode.Open, FileAccess.Read, FileShare.Read))
+            json = await SettingsTransfer.ReadLimitedAsync(fs);
+        if (json is null || !SettingsTransfer.TryImport(json, _s, out var candidate, Pro.IsUnlocked))
         {
-            if (fs.Length > SettingsTransfer.MaxFileBytes) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad")); return; }
-            using var reader = new StreamReader(fs);
-            json = await reader.ReadToEndAsync();
+            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad"));
+            return;
         }
-        if (!SettingsTransfer.TryImport(json, _s, out var candidate)) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad")); return; }
-        SettingsTransfer.CopyPortable(candidate, _s);
-        say(_hub.Commit(true) ? InfoBarSeverity.Success : InfoBarSeverity.Warning, Loc.Get("Settings_ImportDone"));
+        if (JsonFileStore.IsWriteProtected(AppData.SettingsPath)) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved")); return; }
+
+        // The previous preferences go to a new app-owned file first; without it the import does not go ahead.
+        try { SettingsTransfer.WriteBackup(AppData.SettingsPath, _s, DateTime.Now); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Logger.Log("settings backup before import failed: " + ex.Message);
+            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"));
+            return;
+        }
+
+        var outcome = SettingsTransfer.Apply(_s, candidate, () => _hub.Commit(true), out var error);
+        if (error is not null) Logger.Log("settings import apply failed: " + error.Message);
+        Sync();
+        switch (outcome)
+        {
+            case ImportOutcome.Applied: say(InfoBarSeverity.Success, Loc.Get("Settings_ImportDoneKept")); break;
+            case ImportOutcome.NotSaved: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved")); break;
+            default: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); break;
+        }
     }
 
     private void AddTourCard()

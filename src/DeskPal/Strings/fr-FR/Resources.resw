@@ -1597,6 +1597,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>Paramètres importés.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>Paramètres importés. Vos paramètres précédents ont été conservés dans une sauvegarde.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>Impossible d’enregistrer les paramètres. Rien n’a été modifié.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Ce n’est pas un fichier de paramètres Desk Pal valide. Rien n’a été modifié.</value>
   </data>

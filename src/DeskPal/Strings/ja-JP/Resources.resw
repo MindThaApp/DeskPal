@@ -1619,6 +1619,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>設定をインポートしました。</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>設定をインポートしました。以前の設定はバックアップとして保存されています。</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>設定を保存できませんでした。何も変更されていません。</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>有効な Desk Pal の設定ファイルではありません。何も変更されていません。</value>
   </data>

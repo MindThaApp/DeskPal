@@ -1597,6 +1597,12 @@
   <data name="Settings_ImportDone" xml:space="preserve">
     <value>Configurações importadas.</value>
   </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>Configurações importadas. Suas configurações anteriores foram mantidas como backup.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>Não foi possível salvar as configurações. Nada foi alterado.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Esse não é um arquivo de configurações do Desk Pal válido. Nada foi alterado.</value>
   </data>
