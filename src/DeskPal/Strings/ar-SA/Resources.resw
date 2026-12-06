@@ -1599,6 +1599,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>تعذّر حفظ الإعدادات، لذا لم يتغير شيء.</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>قد لا تتطابق الإعدادات مع ما تراه: تم حفظ الاستيراد لكن تعذر التراجع عنه. أعد تشغيل Desk Pal وتحقق منها.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>هذا ليس ملف إعدادات Desk Pal صالحًا. لم يتغير شيء.</value>
   </data>

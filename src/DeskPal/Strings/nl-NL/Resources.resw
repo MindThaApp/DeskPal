@@ -1603,6 +1603,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>De instellingen konden niet worden opgeslagen. Er is niets gewijzigd.</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>De instellingen komen mogelijk niet overeen met wat je ziet: de import is opgeslagen maar kon niet ongedaan worden gemaakt. Start Desk Pal opnieuw en controleer ze.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Dit is geen geldig Desk Pal-instellingenbestand. Er is niets gewijzigd.</value>
   </data>

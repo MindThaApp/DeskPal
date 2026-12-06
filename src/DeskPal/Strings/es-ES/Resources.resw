@@ -1603,6 +1603,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>No se pudieron guardar los ajustes. No se cambió nada.</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>Es posible que los ajustes no coincidan con lo que ves: la importación se guardó pero no se pudo deshacer. Reinicia Desk Pal y revísalos.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Ese no es un archivo de ajustes de Desk Pal válido. No se cambió nada.</value>
   </data>

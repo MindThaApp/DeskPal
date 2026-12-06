@@ -1625,6 +1625,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>Nie można zapisać ustawień. Nic nie zmieniono.</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>Ustawienia mogą nie zgadzać się z tym, co widzisz: import został zapisany, ale nie udało się go cofnąć. Uruchom Desk Pal ponownie i sprawdź je.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>To nie jest prawidłowy plik ustawień Desk Pal. Nic nie zmieniono.</value>
   </data>

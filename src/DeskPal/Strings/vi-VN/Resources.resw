@@ -1599,6 +1599,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>Không thể lưu cài đặt. Không có gì bị thay đổi.</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>Cài đặt có thể không khớp với những gì bạn thấy: bản nhập đã được lưu nhưng không thể hoàn tác. Hãy khởi động lại Desk Pal và kiểm tra.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Đây không phải tệp cài đặt Desk Pal hợp lệ. Không có gì bị thay đổi.</value>
   </data>

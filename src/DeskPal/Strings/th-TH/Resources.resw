@@ -1599,6 +1599,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>ไม่สามารถบันทึกการตั้งค่าได้ ไม่มีอะไรเปลี่ยนแปลง</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>การตั้งค่าอาจไม่ตรงกับที่คุณเห็น: บันทึกการนำเข้าแล้วแต่ย้อนกลับไม่ได้ โปรดรีสตาร์ท Desk Pal แล้วตรวจสอบ</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>นี่ไม่ใช่ไฟล์การตั้งค่า Desk Pal ที่ถูกต้อง ไม่มีอะไรเปลี่ยนแปลง</value>
   </data>

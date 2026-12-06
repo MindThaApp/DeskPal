@@ -1599,6 +1599,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>सेटिंग सहेजी नहीं जा सकीं। कुछ भी नहीं बदला गया।</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>सेटिंग्स आपको दिख रही चीज़ों से अलग हो सकती हैं: आयात सहेज लिया गया लेकिन वापस नहीं किया जा सका। Desk Pal को फिर से शुरू करें और उन्हें जाँचें।</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>यह मान्य Desk Pal सेटिंग फ़ाइल नहीं है। कुछ भी नहीं बदला गया।</value>
   </data>

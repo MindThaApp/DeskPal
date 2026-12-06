@@ -1599,6 +1599,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>Det gick inte att spara inställningarna. Ingenting ändrades.</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>Inställningarna stämmer kanske inte med det du ser: importen sparades men kunde inte ångras. Starta om Desk Pal och kontrollera dem.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Det är ingen giltig Desk Pal-inställningsfil. Ingenting ändrades.</value>
   </data>

@@ -1599,6 +1599,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>Pengaturan tidak dapat disimpan. Tidak ada yang diubah.</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>Pengaturan mungkin tidak sama dengan yang Anda lihat: impor sudah tersimpan tetapi tidak dapat dibatalkan. Mulai ulang Desk Pal dan periksa pengaturannya.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Itu bukan file pengaturan Desk Pal yang valid. Tidak ada yang diubah.</value>
   </data>

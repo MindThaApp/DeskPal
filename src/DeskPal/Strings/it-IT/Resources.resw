@@ -1603,6 +1603,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>Impossibile salvare le impostazioni. Non è stato modificato nulla.</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>Le impostazioni potrebbero non corrispondere a ciò che vedi: l’importazione è stata salvata ma non è stato possibile annullarla. Riavvia Desk Pal e controllale.</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>Questo non è un file di impostazioni di Desk Pal valido. Non è stato modificato nulla.</value>
   </data>

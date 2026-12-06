@@ -1625,6 +1625,9 @@
   <data name="Settings_ImportNotSaved" xml:space="preserve">
     <value>設定を保存できませんでした。何も変更されていません。</value>
   </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>設定が表示と一致していない可能性があります。インポートは保存されましたが、元に戻せませんでした。Desk Pal を再起動して確認してください。</value>
+  </data>
   <data name="Settings_ImportBad" xml:space="preserve">
     <value>有効な Desk Pal の設定ファイルではありません。何も変更されていません。</value>
   </data>
