@@ -1723,4 +1723,13 @@
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
     <value>Start/Stop focus session (Ctrl+Shift+F)</value>
   </data>
+  <data name="SnoozeBreak_AutomationName" xml:space="preserve">
+    <value>snooze break</value>
+  </data>
+  <data name="StartFocus_AutomationName" xml:space="preserve">
+    <value>start focus</value>
+  </data>
+  <data name="TakeBreak_AutomationName" xml:space="preserve">
+    <value>take break</value>
+  </data>
 </root>
