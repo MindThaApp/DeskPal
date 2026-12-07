@@ -1624,4 +1624,22 @@
   <data name="Palette_OpenSettings" xml:space="preserve">
     <value>Open settings</value>
   </data>
+  <data name="SnoozeBreak_HelpText" xml:space="preserve">
+    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+  </data>
+  <data name="SnoozeBreak_Tooltip" xml:space="preserve">
+    <value>Snooze break reminder</value>
+  </data>
+  <data name="StartFocus_HelpText" xml:space="preserve">
+    <value>Begins a focused work timer and tracks your daily streak.</value>
+  </data>
+  <data name="StartFocus_Tooltip" xml:space="preserve">
+    <value>Start a Pomodoro focus session</value>
+  </data>
+  <data name="TakeBreak_HelpText" xml:space="preserve">
+    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+  </data>
+  <data name="TakeBreak_Tooltip" xml:space="preserve">
+    <value>Start a wellness break now</value>
+  </data>
 </root>
