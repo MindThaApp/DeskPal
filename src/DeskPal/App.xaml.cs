@@ -160,8 +160,14 @@ public partial class App : Application
 
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
         _baseIcon = new Icon(iconPath);
+        // Deterministic per-install + data-root GUID keeps Explorer tray state stable across restarts while preventing
+        // Shell_NotifyIcon(NIM_ADD) collisions when side-by-side instances, debug profiles, or relocated binaries run.
+        var trayId = TrayStartupCoordinator.CreateInstallTrayId(
+            Environment.ProcessPath ?? AppContext.BaseDirectory,
+            AppData.Dir);
         _tray = new TaskbarIcon
         {
+            Id = trayId,
             ToolTipText = Loc.Get("App_TrayTooltip"),
             Icon = _baseIcon,
             NoLeftClickDelay = true,
@@ -422,12 +428,10 @@ public partial class App : Application
         Logger.Log($"tray icon registration attempt {_trayCoordinator.Attempts} failed: {err?.GetType().Name}: {err?.Message ?? "TryCreate returned false"}");
 
         if (outcome.ShouldScheduleRetry)
-        {
             ScheduleTrayRetry(outcome.RetryDelay);
-            return;
-        }
+        else
+            StopTrayRetryTimer();
 
-        StopTrayRetryTimer();
         if (outcome.ShouldReportFailure)
         {
             var ex = err ?? new InvalidOperationException("TrayIcon.ForceCreate did not create tray icon.");

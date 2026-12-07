@@ -1,4 +1,6 @@
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace DeskPal.Core;
 
@@ -18,27 +20,36 @@ public sealed record TrayAttemptOutcome(
     bool ShouldReportFailure);
 
 /// <summary>
-/// Coordinates bounded, non-blocking tray icon registration retries and MainWindow fallback
-/// when Shell_NotifyIcon / TrayIcon.ForceCreate fails transiently or persistently.
+/// Coordinates non-blocking tray icon registration retries (1 s, 2 s, 5 s, then every 30 s),
+/// MainWindow fallback, and deterministic per-install tray icon identity when Shell_NotifyIcon /
+/// TrayIcon.ForceCreate fails transiently or persistently.
 /// </summary>
 public sealed class TrayStartupCoordinator : IDisposable
 {
+    private static readonly Guid TrayNamespaceId = new("8F4D3C2B-6A1E-4E7B-9C5D-2A8E4F1B3D70");
+
     public static readonly IReadOnlyList<TimeSpan> DefaultRetryDelays =
     [
-        TimeSpan.FromMilliseconds(250),
-        TimeSpan.FromMilliseconds(750),
-        TimeSpan.FromMilliseconds(1500),
+        TimeSpan.FromSeconds(1),
+        TimeSpan.FromSeconds(2),
+        TimeSpan.FromSeconds(5),
     ];
 
+    public static readonly TimeSpan DefaultSteadyRetryDelay = TimeSpan.FromSeconds(30);
+
     private readonly IReadOnlyList<TimeSpan> _retryDelays;
+    private readonly TimeSpan _steadyRetryDelay;
     private int _retryIndex;
     private bool _fallbackSignalled;
     private bool _failureReported;
     private bool _disposed;
 
-    public TrayStartupCoordinator(IReadOnlyList<TimeSpan>? retryDelays = null)
+    public TrayStartupCoordinator(
+        IReadOnlyList<TimeSpan>? retryDelays = null,
+        TimeSpan? steadyRetryDelay = null)
     {
         _retryDelays = retryDelays ?? DefaultRetryDelays;
+        _steadyRetryDelay = steadyRetryDelay ?? DefaultSteadyRetryDelay;
     }
 
     public TrayRegistrationState State { get; private set; } = TrayRegistrationState.Pending;
@@ -51,7 +62,30 @@ public sealed class TrayStartupCoordinator : IDisposable
         exception is InvalidOperationException or COMException;
 
     /// <summary>
-    /// Runs one bounded registration attempt without throwing expected tray creation exceptions.
+    /// Derives a deterministic, non-empty GUID scoped to DeskPal's executable path and data directory.
+    /// Keeps an install's tray identity stable across restarts while avoiding duplicate-GUID collisions
+    /// across side-by-side instances, debug data roots, or relocated binaries.
+    /// </summary>
+    public static Guid CreateInstallTrayId(string? processPath, string? dataDir)
+    {
+        var normalizedProcess = NormalizeIdentityPart(processPath, fallback: "DeskPal");
+        var normalizedData = NormalizeIdentityPart(dataDir, fallback: "default");
+        var payload = Encoding.UTF8.GetBytes($"{normalizedProcess}\0{normalizedData}");
+        var input = new byte[16 + payload.Length];
+        TrayNamespaceId.TryWriteBytes(input.AsSpan(0, 16), bigEndian: true, out _);
+        payload.CopyTo(input, 16);
+
+        Span<byte> hash = stackalloc byte[32];
+        SHA256.HashData(input, hash);
+        Span<byte> uuid = hash[..16];
+        // Set RFC 9562 UUIDv8 + RFC 4122 variant bits so the derived GUID is always valid and non-empty.
+        uuid[6] = (byte)((uuid[6] & 0x0F) | 0x80);
+        uuid[8] = (byte)((uuid[8] & 0x3F) | 0x80);
+        return new Guid(uuid, bigEndian: true);
+    }
+
+    /// <summary>
+    /// Runs one registration attempt without throwing expected tray creation exceptions.
     /// </summary>
     public TrayAttemptOutcome TryAttempt(Func<bool> tryCreate)
     {
@@ -87,7 +121,8 @@ public sealed class TrayStartupCoordinator : IDisposable
         _fallbackSignalled = true;
         var reportFailure = !_failureReported;
         _failureReported = true;
-        return new(false, false, TimeSpan.Zero, openFallback, reportFailure);
+        var hasSteadyRetry = _steadyRetryDelay > TimeSpan.Zero;
+        return new(false, hasSteadyRetry, hasSteadyRetry ? _steadyRetryDelay : TimeSpan.Zero, openFallback, reportFailure);
     }
 
     /// <summary>
@@ -102,7 +137,7 @@ public sealed class TrayStartupCoordinator : IDisposable
     }
 
     /// <summary>
-    /// Resets bounded retry state when the shell broadcasts TaskbarCreated while the icon is not created.
+    /// Resets initial retry ramp when the shell broadcasts TaskbarCreated while the icon is not created.
     /// Returns true if the caller should run a fresh registration attempt.
     /// </summary>
     public bool PrepareForTaskbarCreated(bool isCurrentlyCreated)
@@ -129,5 +164,18 @@ public sealed class TrayStartupCoordinator : IDisposable
         State = TrayRegistrationState.Registered;
         LastError = null;
         _retryIndex = 0;
+    }
+
+    private static string NormalizeIdentityPart(string? value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return fallback;
+        var trimmed = value.Trim();
+        if (Path.IsPathRooted(trimmed))
+        {
+            try { trimmed = Path.GetFullPath(trimmed); }
+            catch { }
+        }
+        return trimmed.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).ToUpperInvariant();
     }
 }

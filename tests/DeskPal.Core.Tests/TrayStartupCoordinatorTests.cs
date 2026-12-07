@@ -24,6 +24,60 @@ public sealed class TrayStartupCoordinatorTests
     }
 
     [Fact]
+    public void DefaultBackoffUsesOneTwoFiveSecondsThenSteadyThirtySecondsAndOpensFallbackPromptly()
+    {
+        var coord = new TrayStartupCoordinator();
+
+        var o1 = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
+        var o2 = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
+        var o3 = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
+        var o4 = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
+        var o5 = coord.TryAttempt(() => false);
+        var o6 = coord.TryAttempt(() => false);
+
+        Assert.Equal(TimeSpan.FromSeconds(1), o1.RetryDelay);
+        Assert.True(o1.ShouldScheduleRetry);
+        Assert.False(o1.ShouldOpenMainFallback);
+        Assert.False(o1.ShouldReportFailure);
+
+        Assert.Equal(TimeSpan.FromSeconds(2), o2.RetryDelay);
+        Assert.True(o2.ShouldScheduleRetry);
+        Assert.False(o2.ShouldOpenMainFallback);
+        Assert.False(o2.ShouldReportFailure);
+
+        Assert.Equal(TimeSpan.FromSeconds(5), o3.RetryDelay);
+        Assert.True(o3.ShouldScheduleRetry);
+        Assert.False(o3.ShouldOpenMainFallback);
+        Assert.False(o3.ShouldReportFailure);
+
+        // Once the initial 1s/2s/5s ramp fails, MainWindow fallback + Sentry report fire once,
+        // while steady-state 30 s retries keep running until the shell/taskbar becomes available.
+        Assert.Equal(TrayRegistrationState.Unavailable, coord.State);
+        Assert.True(o4.ShouldScheduleRetry);
+        Assert.Equal(TimeSpan.FromSeconds(30), o4.RetryDelay);
+        Assert.True(o4.ShouldOpenMainFallback);
+        Assert.True(o4.ShouldReportFailure);
+
+        Assert.True(o5.ShouldScheduleRetry);
+        Assert.Equal(TimeSpan.FromSeconds(30), o5.RetryDelay);
+        Assert.False(o5.ShouldOpenMainFallback);
+        Assert.False(o5.ShouldReportFailure);
+
+        Assert.True(o6.ShouldScheduleRetry);
+        Assert.Equal(TimeSpan.FromSeconds(30), o6.RetryDelay);
+        Assert.False(o6.ShouldOpenMainFallback);
+        Assert.False(o6.ShouldReportFailure);
+
+        // Steady-state recovery still succeeds and stops further retries.
+        var recovered = coord.TryAttempt(() => true);
+        Assert.True(recovered.Succeeded);
+        Assert.False(recovered.ShouldScheduleRetry);
+        Assert.True(coord.IsRegistered);
+        Assert.True(coord.CanHideToTray);
+        Assert.Null(coord.LastError);
+    }
+
+    [Fact]
     public void TransientInvalidOperationExceptionSucceedsOnRetry()
     {
         var delays = new[] { TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(300) };
@@ -96,10 +150,10 @@ public sealed class TrayStartupCoordinatorTests
     }
 
     [Fact]
-    public void PersistentFailureExhaustsRetriesAndRequestsMainWindowFallbackOnce()
+    public void PersistentFailureRequestsFallbackAndReportOnceAcrossSteadyRetries()
     {
         var delays = new[] { TimeSpan.FromMilliseconds(250), TimeSpan.FromMilliseconds(750) };
-        var coord = new TrayStartupCoordinator(delays);
+        var coord = new TrayStartupCoordinator(delays, TimeSpan.FromSeconds(30));
 
         var o1 = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
         var o2 = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
@@ -109,7 +163,8 @@ public sealed class TrayStartupCoordinatorTests
         Assert.True(o2.ShouldScheduleRetry);
 
         Assert.False(o3.Succeeded);
-        Assert.False(o3.ShouldScheduleRetry);
+        Assert.True(o3.ShouldScheduleRetry);
+        Assert.Equal(TimeSpan.FromSeconds(30), o3.RetryDelay);
         Assert.True(o3.ShouldOpenMainFallback);
         Assert.True(o3.ShouldReportFailure);
         Assert.Equal(TrayRegistrationState.Unavailable, coord.State);
@@ -118,9 +173,11 @@ public sealed class TrayStartupCoordinatorTests
         Assert.Equal(3, coord.Attempts);
         Assert.NotNull(coord.LastError);
 
-        // An extra attempt after exhaustion does not spam fallback or failure reporting.
+        // Subsequent 30 s retries keep scheduling without spamming fallback or failure reporting.
         var o4 = coord.TryAttempt(() => false);
         Assert.False(o4.Succeeded);
+        Assert.True(o4.ShouldScheduleRetry);
+        Assert.Equal(TimeSpan.FromSeconds(30), o4.RetryDelay);
         Assert.False(o4.ShouldOpenMainFallback);
         Assert.False(o4.ShouldReportFailure);
     }
@@ -128,9 +185,10 @@ public sealed class TrayStartupCoordinatorTests
     [Fact]
     public void MarkCreatedTransitionsFromUnavailableToRegistered()
     {
-        var coord = new TrayStartupCoordinator([]);
+        var coord = new TrayStartupCoordinator([], TimeSpan.Zero);
         var failed = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
         Assert.True(failed.ShouldOpenMainFallback);
+        Assert.False(failed.ShouldScheduleRetry);
         Assert.False(coord.CanHideToTray);
 
         Assert.True(coord.MarkCreated());
@@ -147,15 +205,16 @@ public sealed class TrayStartupCoordinatorTests
     }
 
     [Fact]
-    public void PrepareForTaskbarCreatedResetsBoundedRetriesWithoutReopeningFallback()
+    public void PrepareForTaskbarCreatedResetsRampWithoutReopeningFallback()
     {
         var delays = new[] { TimeSpan.FromMilliseconds(100) };
-        var coord = new TrayStartupCoordinator(delays);
+        var coord = new TrayStartupCoordinator(delays, TimeSpan.FromSeconds(30));
 
         _ = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
         var exhausted = coord.TryAttempt(() => throw new InvalidOperationException("TryCreate failed."));
         Assert.True(exhausted.ShouldOpenMainFallback);
         Assert.True(exhausted.ShouldReportFailure);
+        Assert.Equal(TimeSpan.FromSeconds(30), exhausted.RetryDelay);
 
         Assert.True(coord.PrepareForTaskbarCreated(isCurrentlyCreated: false));
         Assert.Equal(TrayRegistrationState.Pending, coord.State);
@@ -164,10 +223,12 @@ public sealed class TrayStartupCoordinatorTests
         Assert.True(retryAfterReset.ShouldScheduleRetry);
         Assert.Equal(TimeSpan.FromMilliseconds(100), retryAfterReset.RetryDelay);
 
-        var exhaustedAgain = coord.TryAttempt(() => false);
-        Assert.False(exhaustedAgain.Succeeded);
-        Assert.False(exhaustedAgain.ShouldOpenMainFallback);
-        Assert.False(exhaustedAgain.ShouldReportFailure);
+        var steadyAgain = coord.TryAttempt(() => false);
+        Assert.False(steadyAgain.Succeeded);
+        Assert.True(steadyAgain.ShouldScheduleRetry);
+        Assert.Equal(TimeSpan.FromSeconds(30), steadyAgain.RetryDelay);
+        Assert.False(steadyAgain.ShouldOpenMainFallback);
+        Assert.False(steadyAgain.ShouldReportFailure);
     }
 
     [Fact]
@@ -209,5 +270,22 @@ public sealed class TrayStartupCoordinatorTests
         Assert.False(coord.MarkCreated());
         Assert.False(coord.PrepareForTaskbarCreated(isCurrentlyCreated: false));
         Assert.Equal(0, coord.Attempts);
+    }
+
+    [Fact]
+    public void CreateInstallTrayIdIsDeterministicUniqueAndNonEmpty()
+    {
+        var id1 = TrayStartupCoordinator.CreateInstallTrayId(@"C:\Program Files\DeskPal\DeskPal.exe", @"C:\Users\Alice\AppData\Roaming\DeskPal");
+        var id1Slash = TrayStartupCoordinator.CreateInstallTrayId(@"c:\program files\deskpal\DeskPal.exe", @"C:\Users\Alice\AppData\Roaming\DeskPal\");
+        var idDebug = TrayStartupCoordinator.CreateInstallTrayId(@"C:\Program Files\DeskPal\DeskPal.exe", @"C:\Users\Alice\AppData\Roaming\DeskPal\debug");
+        var idOtherBin = TrayStartupCoordinator.CreateInstallTrayId(@"C:\Temp\smoke\DeskPal.exe", @"C:\Users\Alice\AppData\Roaming\DeskPal");
+        var idFallback = TrayStartupCoordinator.CreateInstallTrayId(null, null);
+
+        Assert.NotEqual(Guid.Empty, id1);
+        Assert.NotEqual(Guid.Empty, idFallback);
+        Assert.Equal(id1, id1Slash);
+        Assert.NotEqual(id1, idDebug);
+        Assert.NotEqual(id1, idOtherBin);
+        Assert.NotEqual(id1, idFallback);
     }
 }
