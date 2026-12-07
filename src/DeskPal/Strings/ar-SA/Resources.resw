@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>التطور: قريبًا.</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>مسح السجل</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>امسح سجل الملاحظات المحلي على هذا الجهاز.</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>إرسال ملاحظات</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>لا توجد ملاحظات محفوظة على هذا الجهاز بعد.</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>سجل الملاحظات المحلي</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>تضمين لقطة لنافذة Desk Pal</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>يلتقط نافذة Desk Pal فقط، وليس الشاشة الكاملة أبداً.</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>شارك فكرة أو أبلغ عن مشكلة أو أخبرنا بما يعجبك…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>تقارير المطور متوقفة في إعدادات الخصوصية. سيتم حفظ ملاحظاتك محلياً على هذا الجهاز فقط.</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>الوجهة: السجل المحلي فقط (لا يتم الإرسال عبر الشبكة)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>الوجهة: قناة ملاحظات Desk Pal (مع إخفاء المسارات والبيانات الشخصية)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>اكتب ملاحظاتك أعلاه لمعاينة ما سيتم إرساله.</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>معاينة ما سيتم إرساله</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>الصفحة: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>لقطة الشاشة: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>غير مضمنة</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>نافذة Desk Pal فقط ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>النوع: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>الإصدار: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>حفظ محلياً</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>معاينة لقطة نافذة Desk Pal</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>تعذر الوصول إلى خدمة الملاحظات. تم حفظ إدخالك محلياً.</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>الملاحظات والتعلّم</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>محلي فقط</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>تم الإرسال</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>فكرة</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>اقترح ميزة أو تحسيناً.</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>إشادة</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>شارك شيئاً يعجبك في Desk Pal.</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>مشكلة</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>أبلغ عن خطأ أو شيء لم يعمل بشكل صحيح.</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>نوع الملاحظات</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>الحديقة</value>
   </data>

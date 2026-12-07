@@ -34,6 +34,8 @@ internal sealed class CrashReporting
 
     public static string ReleaseText => CrashReportRelease.Release(System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0", BetaTag);
 
+    public static CrashReportRedactor SharedRedactor => Redactor;
+
     private static readonly object Gate = new();
     private static readonly object ChainGate = new();
     private static Task _chain = Task.CompletedTask;
@@ -109,6 +111,7 @@ internal sealed class CrashReporting
         options.DisableAppDomainUnhandledExceptionCapture();
         options.DisableUnobservedTaskExceptionCapture();
         options.SetBeforeSend(BeforeSend);
+        options.SetBeforeSendFeedback(BeforeSendFeedback);
         options.SetBeforeBreadcrumb(RedactBreadcrumb);
         options.SetBeforeSendTransaction(static _ => null);
     });
@@ -139,6 +142,49 @@ internal sealed class CrashReporting
         });
         // A fatal crash ends the process next: let the event leave (or reach the outbox) first.
         if (!handled) SentrySdk.Flush(TimeSpan.FromSeconds(2));
+    }
+
+    public static Task<FeedbackSendOutcome> SendFeedbackAsync(FeedbackPayload payload, byte[]? screenshotPng)
+    {
+        ArgumentNullException.ThrowIfNull(payload);
+        if (!FeedbackPayloadBuilder.CanSendToDeveloper(_mode) || !IsRunning)
+        {
+            return Task.FromResult(FeedbackSendOutcome.SavedLocallyOnly);
+        }
+
+        return Task.Run(() =>
+        {
+            try
+            {
+                return CaptureFeedbackCore(payload, screenshotPng);
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                Logger.Log("feedback send failed: " + ex.GetType().Name);
+                return FeedbackSendOutcome.Failed;
+            }
+        });
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static FeedbackSendOutcome CaptureFeedbackCore(FeedbackPayload payload, byte[]? screenshotPng)
+    {
+        var feedback = new SentryFeedback(payload.FormattedMessage);
+        SentrySdk.CaptureFeedback(feedback, out var result, scope =>
+        {
+            scope.SetTag("feedback.type", FeedbackPayloadBuilder.FormatTypeTag(payload.Type));
+            if (!string.IsNullOrEmpty(payload.ActivePage))
+            {
+                scope.SetTag("feedback.page", payload.ActivePage);
+            }
+
+            if (payload.HasScreenshot && screenshotPng is { Length: > 0 })
+            {
+                scope.AddAttachment(screenshotPng, FeedbackPayloadBuilder.ScreenshotAttachmentName, AttachmentType.Default, "image/png");
+            }
+        });
+        SentrySdk.Flush(TimeSpan.FromSeconds(2));
+        return result == CaptureFeedbackResult.Success ? FeedbackSendOutcome.Sent : FeedbackSendOutcome.Failed;
     }
 
     public static void Breadcrumb(string message)
@@ -196,6 +242,29 @@ internal sealed class CrashReporting
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             // Unsure what is in it: it does not go.
+            return null;
+        }
+    }
+
+    private static SentryEvent? BeforeSendFeedback(SentryEvent evt, SentryHint hint)
+    {
+        try
+        {
+            if (!FeedbackPayloadBuilder.CanSendToDeveloper(_mode))
+            {
+                return null;
+            }
+
+            // Only our explicit Desk Pal window screenshot attachment is permitted.
+            var keep = hint.Attachments.Where(static a => a.FileName == FeedbackPayloadBuilder.ScreenshotAttachmentName).ToList();
+            hint.Attachments.Clear();
+            foreach (var attachment in keep) hint.Attachments.Add(attachment);
+
+            Redact(evt);
+            return evt;
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
             return null;
         }
     }

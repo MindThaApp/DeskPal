@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>进化：即将推出。</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>清除历史记录</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>清除此电脑上的本地反馈日志。</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>发送反馈</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>此电脑上尚未保存任何反馈。</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>本地反馈历史记录</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>包含 Desk Pal 窗口截图</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>仅截取此 Desk Pal 窗口，绝不截取整个屏幕。</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>分享想法、报告问题，或告诉我们哪些体验很好…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>隐私设置中已关闭开发者报告。您的反馈将仅保存在此电脑本地。</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>发送目标：仅本地历史记录（不会通过网络发送）</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>发送目标：Desk Pal 反馈通道（已隐藏路径与个人信息）</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>在上方输入反馈以预览将发送的内容。</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>将发送的内容预览</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>页面：{0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>截图：{0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>未包含</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>仅 Desk Pal 窗口（{0}）</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>类型：{0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>版本：{0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>仅本地保存</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Desk Pal 窗口截图预览</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>无法连接反馈服务。您的条目已保存在本地。</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>反馈与学习</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>仅本地</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>已发送</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>建议</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>提出功能或改进建议。</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>表扬</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>分享您喜欢 Desk Pal 的地方。</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>问题</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>报告错误或异常情况。</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>反馈类型</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>花园</value>
   </data>

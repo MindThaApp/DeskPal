@@ -33,6 +33,8 @@ public sealed partial class SettingsPage : Page
             _hub.Changed += Sync;
             Appearance.Applied -= RestyleCards;
             Appearance.Applied += RestyleCards;
+            FeedbackHistory.Changed -= RefreshFeedbackHistory;
+            FeedbackHistory.Changed += RefreshFeedbackHistory;
             Sync();
             RestyleCards();
         };
@@ -40,6 +42,7 @@ public sealed partial class SettingsPage : Page
         {
             _hub.Changed -= Sync;
             Appearance.Applied -= RestyleCards;
+            FeedbackHistory.Changed -= RefreshFeedbackHistory;
         };
     }
 
@@ -138,6 +141,9 @@ public sealed partial class SettingsPage : Page
         AddSwitch(Loc.Get("Settings_CrashReports"), Loc.Get("Settings_CrashReportsSub"),
             () => _s.CrashReports == CrashReportingMode.Always,
             b => { _s.CrashReports = b ? CrashReportingMode.Always : CrashReportingMode.Never; _hub.Commit(false); });
+
+        Root.Children.Add(Header(Loc.Get("Feedback_SettingsSection")));
+        AddFeedbackLearningCard();
 
         Root.Children.Add(Header(Loc.Get("Pro_Title")));
         AddProCard();
@@ -480,6 +486,80 @@ public sealed partial class SettingsPage : Page
             case ImportOutcome.NotSaved: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved")); break;
             default: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); break;
         }
+    }
+
+    private Action? _refreshFeedbackHistory;
+
+    private void RefreshFeedbackHistory() => DispatcherQueue.TryEnqueue(() => _refreshFeedbackHistory?.Invoke());
+
+    private void AddFeedbackLearningCard()
+    {
+        var send = IconButton("\uED15", Loc.Get("SendFeedback"), Loc.Get("SendFeedbackTip"));
+        send.Click += (_, _) => TickGuard.Run("settings-send-feedback", () =>
+            FeedbackDialog.Show(XamlRoot, _hub, _windowHandle?.Invoke() ?? 0, "settings"));
+
+        var clear = IconButton("\uE74D", Loc.Get("Feedback_ClearHistory"), Loc.Get("Feedback_ClearHistory_Tip"));
+        clear.Click += (_, _) => TickGuard.Run("settings-clear-feedback", () => FeedbackHistory.Clear());
+
+        var actions = new Grid { ColumnSpacing = 8 };
+        actions.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        actions.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(send, 0);
+        Grid.SetColumn(clear, 1);
+        actions.Children.Add(send);
+        actions.Children.Add(clear);
+
+        var historyHeader = new TextBlock
+        {
+            Text = Loc.Get("Feedback_HistoryHeader"),
+            FontWeight = FontWeights.SemiBold,
+        };
+        var list = new StackPanel { Spacing = 6 };
+
+        var content = new StackPanel { Spacing = 10 };
+        content.Children.Add(actions);
+        content.Children.Add(historyHeader);
+        content.Children.Add(list);
+        Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
+
+        void Render()
+        {
+            list.Children.Clear();
+            var entries = FeedbackHistory.Load();
+            clear.IsEnabled = entries.Count > 0;
+            if (entries.Count == 0)
+            {
+                list.Children.Add(Secondary(Loc.Get("Feedback_HistoryEmpty")));
+                return;
+            }
+
+            foreach (var entry in entries.Take(10))
+            {
+                var typeLabel = entry.Type switch
+                {
+                    FeedbackType.Problem => Loc.Get("Feedback_Type_Problem"),
+                    FeedbackType.Praise => Loc.Get("Feedback_Type_Praise"),
+                    _ => Loc.Get("Feedback_Type_Idea"),
+                };
+                var statusLabel = Loc.Get(entry.SentToDeveloper ? "Feedback_StatusSent" : "Feedback_StatusLocal");
+                var meta = Secondary(Loc.Format("Feedback_HistoryMeta",
+                    typeLabel,
+                    entry.TimestampUtc.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture),
+                    statusLabel));
+                var body = new TextBlock
+                {
+                    Text = entry.Message,
+                    TextWrapping = TextWrapping.Wrap,
+                };
+                var row = new StackPanel { Spacing = 2 };
+                row.Children.Add(meta);
+                row.Children.Add(body);
+                list.Children.Add(row);
+            }
+        }
+
+        _refreshFeedbackHistory = Render;
+        _syncs.Add(Render);
     }
 
     private void AddTourCard()

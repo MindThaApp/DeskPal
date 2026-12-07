@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>Evolution: kommer snart.</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>Rensa historik</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>Rensar din lokala feedbacklogg på den här datorn.</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>Skicka feedback</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>Ingen feedback sparad på den här datorn ännu.</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>Lokal feedbackhistorik</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>Bifoga skärmbild av Desk Pal-fönstret</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>Fångar endast detta Desk Pal-fönster, aldrig hela skärmen.</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>Dela en idé, rapportera ett problem eller berätta vad som fungerar bra…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>Utvecklarrapportering är avstängd i Sekretessinställningar. Din feedback sparas endast lokalt på den här datorn.</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>Destination: Endast lokal historik (skickas inte över nätverket)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>Destination: Desk Pals feedbackkanal (sökvägar och personuppgifter maskerade)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>Skriv din feedback ovan för att förhandsgranska vad som skickas.</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>Förhandsgranskning av vad som skickas</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>Sida: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>Skärmbild: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>Inte bifogad</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>Endast Desk Pal-fönster ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>Typ: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>Version: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>Spara lokalt</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Förhandsgranskning av skärmbild från Desk Pal-fönstret</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>Skicka</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>Kunde inte nå feedbacktjänsten. Din post sparades lokalt.</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>Feedback och lärande</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>Endast lokalt</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>Skickat</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>Idé</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>Föreslå en funktion eller förbättring.</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>Beröm</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>Dela något du gillar med Desk Pal.</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>Rapportera en bugg eller något som kändes fel.</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>Typ av feedback</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>Trädgård</value>
   </data>

@@ -260,7 +260,7 @@ public sealed class AboutPage : Page
         ToolTipService.SetToolTip(feedback, Loc.Get("SendFeedbackTip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(feedback, Loc.Get("SendFeedback"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(feedback, Loc.Get("SendFeedbackTip"));
-        feedback.Click += (_, _) => TickGuard.Run("about-feedback", () => FeedbackLink.Open());
+        feedback.Click += (_, _) => TickGuard.Run("about-feedback", () => ctx.Navigate("feedback"));
         var folder = new HyperlinkButton { Content = Loc.Get("About_DataFolder"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(folder, Loc.Get("About_DataFolder_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(folder, Loc.Get("About_DataFolder_Tip"));

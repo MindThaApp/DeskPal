@@ -52,7 +52,7 @@ public sealed partial class TrayMenuWindow : Window
 
         _animate = AddRow("", Loc.Get("Tray_AnimateIcon"), () => _ctx.ToggleAnimateTray(), keepOpen: true);
         _crash = AddRow("", Loc.Get("Tray_CrashReports"), () => _ctx.ToggleCrashReports(), keepOpen: true);
-        AddRow("", Loc.Get("SendFeedback"), () => FeedbackLink.Open());
+        AddRow("", Loc.Get("SendFeedback"), () => _ctx.OpenMain("feedback"));
         AddRow("", Loc.Get("Tray_Settings"), () => _ctx.OpenMain("settings"));
         AddRow("", Loc.Get("Tray_Exit"), () => _ctx.Exit(), into: ExitRows);
 

@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>Évolution : bientôt disponible.</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>Effacer l’historique</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>Efface votre journal local de commentaires sur ce PC.</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>Envoyer des commentaires</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>Aucun commentaire enregistré sur ce PC pour le moment.</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>Historique local des commentaires</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>Inclure une capture de la fenêtre Desk Pal</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>Capture uniquement cette fenêtre Desk Pal, jamais tout l’écran.</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>Partagez une idée, signalez un problème ou dites-nous ce qui fonctionne bien…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>Les rapports aux développeurs sont désactivés dans Confidentialité. Vos commentaires seront enregistrés uniquement sur ce PC.</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>Destination : Historique local uniquement (aucun envoi réseau)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>Destination : Canal de commentaires Desk Pal (chemins et données personnelles masqués)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>Saisissez votre commentaire ci-dessus pour prévisualiser l’envoi.</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>Aperçu de ce qui sera envoyé</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>Page : {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>Capture : {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>Non incluse</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>Fenêtre Desk Pal uniquement ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>Type : {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>Version : {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>Enregistrer localement</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Aperçu de la capture de la fenêtre Desk Pal</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>Impossible de joindre le service de commentaires. Votre entrée a été enregistrée localement.</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>Commentaires et apprentissage</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>Local uniquement</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>Envoyé</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>Idée</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>Suggérer une fonctionnalité ou une amélioration.</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>Compliment</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>Partager ce que vous aimez dans Desk Pal.</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>Problème</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>Signaler un bug ou un comportement inattendu.</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>Type de commentaire</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>Jardin</value>
   </data>

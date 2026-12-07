@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>Evrim: yakında.</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>Geçmişi temizle</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>Bu bilgisayardaki yerel geri bildirim günlüğünü temizler.</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>Geri bildirim gönder</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>Bu bilgisayarda henüz kayıtlı geri bildirim yok.</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>Yerel geri bildirim geçmişi</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>Desk Pal penceresinin ekran görüntüsünü ekle</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>Yalnızca bu Desk Pal penceresini yakalar, asla tam ekranı değil.</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>Bir fikir paylaşın, sorun bildirin veya nelerin iyi çalıştığını yazın…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>Geliştirici raporlaması Gizlilik ayarlarında kapalı. Geri bildiriminiz yalnızca bu bilgisayarda yerel olarak kaydedilecek.</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>Hedef: Yalnızca yerel geçmiş (ağ üzerinden gönderilmez)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>Hedef: Desk Pal geri bildirim kanalı (yollar ve kişisel bilgiler gizlendi)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>Gönderilecek içeriği önizlemek için yukarıya geri bildiriminizi yazın.</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>Gönderileceklerin önizlemesi</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>Sayfa: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>Ekran görüntüsü: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>Eklenmedi</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>Yalnızca Desk Pal penceresi ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>Tür: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>Sürüm: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>Yerel olarak kaydet</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Desk Pal pencere ekran görüntüsü önizlemesi</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>Gönder</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>Geri bildirim hizmetine ulaşılamadı. Kaydınız yerel olarak saklandı.</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>Geri bildirim ve öğrenme</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>Yalnızca yerel</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>Gönderildi</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>Fikir</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>Bir özellik veya iyileştirme önerin.</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>Övgü</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>Desk Pal hakkında beğendiğiniz bir şeyi paylaşın.</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>Sorun</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>Bir hata veya yanlış giden bir durumu bildirin.</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>Geri bildirim türü</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>Bahçe</value>
   </data>

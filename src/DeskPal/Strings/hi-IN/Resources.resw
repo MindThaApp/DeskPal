@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>विकास: जल्द आ रहा है।</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>इतिहास साफ़ करें</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>इस पीसी पर अपना स्थानीय फ़ीडबैक लॉग साफ़ करें।</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>फ़ीडबैक भेजें</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>इस पीसी पर अभी तक कोई फ़ीडबैक सहेजा नहीं गया है।</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>स्थानीय फ़ीडबैक इतिहास</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>Desk Pal विंडो का स्क्रीनशॉट शामिल करें</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>केवल यह Desk Pal विंडो कैप्चर करता है, कभी पूरी स्क्रीन नहीं।</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>कोई विचार साझा करें, समस्या बताएं, या बताएं कि क्या अच्छा काम कर रहा है…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>गोपनीयता सेटिंग्स में डेवलपर रिपोर्टिंग बंद है। आपका फ़ीडबैक केवल इस पीसी पर स्थानीय रूप से सहेजा जाएगा।</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>गंतव्य: केवल स्थानीय इतिहास (नेटवर्क पर नहीं भेजा गया)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>गंतव्य: Desk Pal फ़ीडबैक चैनल (पथ और व्यक्तिगत विवरण हटाए गए)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>क्या भेजा जाएगा इसका पूर्वावलोकन देखने के लिए ऊपर फ़ीडबैक लिखें।</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>भेजे जाने वाले डेटा का पूर्वावलोकन</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>पृष्ठ: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>स्क्रीनशॉट: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>शामिल नहीं</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>केवल Desk Pal विंडो ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>प्रकार: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>संस्करण: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>स्थानीय सहेजें</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Desk Pal विंडो स्क्रीनशॉट पूर्वावलोकन</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>भेजें</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>फ़ीडबैक सेवा तक नहीं पहुँच सके। आपकी प्रविष्टि स्थानीय रूप से सहेजी गई है।</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>फ़ीडबैक और सीखना</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>केवल स्थानीय</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>भेजा गया</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>विचार</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>किसी सुविधा या सुधार का सुझाव दें।</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>प्रशंसा</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>Desk Pal के बारे में अपनी पसंद की बात साझा करें।</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>समस्या</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>किसी बग या गड़बड़ी की रिपोर्ट करें।</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>फ़ीडबैक प्रकार</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>बगीचा</value>
   </data>

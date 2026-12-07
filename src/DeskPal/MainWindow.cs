@@ -56,6 +56,7 @@ public sealed class MainWindow : Window
         _nav.SelectedItem = _homeItem;
         AddShortcuts();
         AddSearchItem();
+        AddFeedbackItem();
 
         AppWindow.Closing += (_, e) =>
         {
@@ -141,6 +142,27 @@ public sealed class MainWindow : Window
         };
     }
 
+    // A visible way into the Send feedback dialog from every page in the main window chrome.
+    private void AddFeedbackItem()
+    {
+        var feedback = new NavigationViewItem
+        {
+            Content = Loc.Get("SendFeedback"),
+            Icon = new FontIcon { Glyph = "\uED15" },
+            SelectsOnInvoked = false,
+        };
+        Keys.Hint(feedback, Loc.Get("SendFeedbackTip"));
+        _nav.FooterMenuItems.Add(feedback);
+        _nav.ItemInvoked += (_, e) =>
+        {
+            if (ReferenceEquals(e.InvokedItemContainer, feedback))
+                TickGuard.Run("main-feedback", OpenFeedback);
+        };
+    }
+
+    private void OpenFeedback() =>
+        FeedbackDialog.Show(_nav.XamlRoot, _ctx.Hub, WindowNative.GetWindowHandle(this), _page);
+
     // Ctrl+1..9 jump to the nav pages in order (top items, then Pro and About); Ctrl+, opens Settings.
     private void AddShortcuts()
     {
@@ -187,6 +209,7 @@ public sealed class MainWindow : Window
         if (tag.IndexOf('#') is var hash and > 0) { section = tag[(hash + 1)..]; tag = tag[..hash]; }
         // The settings item only exists once the NavigationView has loaded, so an early request waits for Loaded.
         if (!_nav.IsLoaded) { _pendingPage = section is null ? tag : tag + "#" + section; return; }
+        if (tag == "feedback") { OpenFeedback(); return; }
         if (tag == "settings") _nav.SelectedItem = _nav.SettingsItem;
         else
             foreach (var o in _nav.MenuItems.Concat(_nav.FooterMenuItems))

@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>進化：近日公開です。</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>履歴を消去</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>この PC 上のローカル フィードバック履歴を消去します。</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>フィードバックを送信</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>この PC に保存されたフィードバックはまだありません。</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>ローカル フィードバック履歴</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>Desk Pal ウィンドウのスクリーンショットを含める</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>この Desk Pal ウィンドウのみをキャプチャします（画面全体は撮影しません）。</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>アイデアの提案、問題の報告、気に入っている点などを入力してください…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>プライバシー設定で開発者へのレポート送信がオフになっています。フィードバックはこの PC にローカル保存のみされます。</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>送信先: ローカル履歴のみ（ネットワーク送信なし）</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>送信先: Desk Pal フィードバック チャネル（パスと個人情報はマスク済み）</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>上にフィードバックを入力すると送信内容のプレビューが表示されます。</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>送信内容のプレビュー</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>ページ: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>スクリーンショット: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>含めない</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>Desk Pal ウィンドウのみ ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>種類: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>バージョン: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>ローカルに保存</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Desk Pal ウィンドウのスクリーンショット プレビュー</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>フィードバック サービスに接続できませんでした。内容はローカルに保存されました。</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>フィードバックと学習</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>ローカルのみ</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>送信済み</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>アイデア</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>機能や改善の提案を送ります。</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>称賛</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>Desk Pal の気に入っている点を共有します。</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>問題</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>バグや不具合を報告します。</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>フィードバックの種類</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>ガーデン</value>
   </data>

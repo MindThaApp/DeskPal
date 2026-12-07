@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>Ewolucja: wkrótce.</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>Wyczyść historię</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>Czyści lokalny dziennik opinii na tym komputerze.</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>Wyślij opinię</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>Na tym komputerze nie zapisano jeszcze żadnych opinii.</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>Lokalna historia opinii</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>Dołącz zrzut okna Desk Pal</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>Przechwytuje wyłącznie to okno Desk Pal, nigdy cały ekran.</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>Szczegóły</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>Podziel się pomysłem, zgłoś problem lub napisz, co działa dobrze…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>Raporty dla twórców są wyłączone w ustawieniach prywatności. Twoja opinia zostanie zapisana wyłącznie lokalnie na tym komputerze.</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>Cel: Tylko historia lokalna (bez wysyłania przez sieć)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>Cel: Kanał opinii Desk Pal (ścieżki i dane osobowe zanonimizowane)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>Wpisz opinię powyżej, aby zobaczyć podgląd tego, co zostanie wysłane.</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>Podgląd wysyłanych danych</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>Strona: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>Zrzut ekranu: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>Nie dołączono</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>Tylko okno Desk Pal ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>Typ: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>Wersja: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>Zapisz lokalnie</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Podgląd zrzutu okna Desk Pal</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>Wyślij</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>Nie udało się połączyć z usługą opinii. Wpis został zapisany lokalnie.</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>Opinie i uczenie się</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>Tylko lokalnie</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>Wysłano</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>Pomysł</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>Zaproponuj funkcję lub ulepszenie.</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>Pochwała</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>Podziel się tym, co lubisz w Desk Pal.</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>Zgłoś błąd lub coś, co nie zadziałało poprawnie.</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>Typ opinii</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>Ogród</value>
   </data>

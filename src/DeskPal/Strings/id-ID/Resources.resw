@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>Evolusi: segera hadir.</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>Hapus riwayat</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>Hapus log masukan lokal di PC ini.</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>Kirim masukan</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>Belum ada masukan yang disimpan di PC ini.</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>Riwayat masukan lokal</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>Sertakan tangkapan layar jendela Desk Pal</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>Hanya mengambil jendela Desk Pal ini, tidak pernah layar penuh.</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>Bagikan ide, laporkan masalah, atau beri tahu kami apa yang berjalan baik…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>Pelaporan pengembang dimatikan di pengaturan Privasi. Masukan Anda hanya akan disimpan secara lokal di PC ini.</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>Tujuan: Hanya riwayat lokal (tidak dikirim melalui jaringan)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>Tujuan: Saluran masukan Desk Pal (jalur dan data pribadi disamarkan)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>Ketik masukan di atas untuk melihat pratinjau yang akan dikirim.</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>Pratinjau yang akan dikirim</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>Halaman: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>Tangkapan layar: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>Tidak disertakan</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>Hanya jendela Desk Pal ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>Jenis: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>Versi: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>Simpan lokal</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Pratinjau tangkapan layar jendela Desk Pal</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>Kirim</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>Tidak dapat menjangkau layanan masukan. Entri Anda disimpan secara lokal.</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>Masukan &amp; pembelajaran</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>Lokal saja</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>Terkirim</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>Ide</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>Sarankan fitur atau peningkatan.</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>Pujian</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>Bagikan hal yang Anda sukai dari Desk Pal.</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>Masalah</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>Laporkan bug atau hal yang terasa salah.</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>Jenis masukan</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>Kebun</value>
   </data>

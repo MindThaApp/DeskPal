@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>進化：即將推出。</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>清除歷程記錄</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>清除此電腦上的本機意見回饋記錄。</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>傳送意見回饋</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>此電腦上尚未儲存任何意見回饋。</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>本機意見回饋歷程記錄</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>包含 Desk Pal 視窗螢幕擷取畫面</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>僅擷取此 Desk Pal 視窗，絕不擷取整個螢幕。</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>詳細資料</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>分享點子、回報問題，或告訴我們哪些地方很好用…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>隱私權設定中已關閉開發人員回報。您的意見回饋只會儲存在此電腦本機。</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>目的地：僅本機歷程記錄（不會透過網路傳送）</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>目的地：Desk Pal 意見回饋管道（已遮蔽路徑與個人資訊）</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>在上方輸入意見回饋以預覽將傳送的內容。</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>將傳送的內容預覽</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>頁面：{0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>螢幕擷取畫面：{0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>未包含</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>僅 Desk Pal 視窗（{0}）</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>類型：{0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>版本：{0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>儲存在本機</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Desk Pal 視窗螢幕擷取畫面預覽</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>傳送</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>無法連線至意見回饋服務。您的項目已儲存在本機。</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>意見回饋與學習</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>僅本機</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>已傳送</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>點子</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>建議功能或改進方向。</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>讚賞</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>分享您喜歡 Desk Pal 的地方。</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>問題</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>回報錯誤或異常狀況。</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>意見回饋類型</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>花園</value>
   </data>

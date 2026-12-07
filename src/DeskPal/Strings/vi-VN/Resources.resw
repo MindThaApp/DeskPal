@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>Tiến hóa: sắp ra mắt.</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>Xóa lịch sử</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>Xóa nhật ký phản hồi cục bộ trên máy tính này.</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>Gửi phản hồi</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>Chưa có phản hồi nào được lưu trên máy tính này.</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>Lịch sử phản hồi cục bộ</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>Kèm ảnh chụp cửa sổ Desk Pal</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>Chỉ chụp cửa sổ Desk Pal này, không bao giờ chụp toàn màn hình.</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>Chi tiết</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>Chia sẻ ý tưởng, báo lỗi hoặc cho chúng tôi biết điều hoạt động tốt…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>Báo cáo cho nhà phát triển đang tắt trong cài đặt Quyền riêng tư. Phản hồi của bạn sẽ chỉ được lưu cục bộ trên máy tính này.</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>Đích đến: Chỉ lịch sử cục bộ (không gửi qua mạng)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>Đích đến: Kênh phản hồi Desk Pal (đã ẩn đường dẫn và thông tin cá nhân)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>Nhập phản hồi ở trên để xem trước nội dung sẽ gửi.</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>Xem trước nội dung sẽ gửi</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>Trang: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>Ảnh chụp: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>Không đính kèm</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>Chỉ cửa sổ Desk Pal ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>Loại: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>Phiên bản: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>Lưu cục bộ</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>Xem trước ảnh chụp cửa sổ Desk Pal</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>Gửi</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>Không thể kết nối dịch vụ phản hồi. Mục của bạn đã được lưu cục bộ.</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>Phản hồi &amp; học hỏi</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>Chỉ cục bộ</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>Đã gửi</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>Ý tưởng</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>Đề xuất tính năng hoặc cải tiến.</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>Khen ngợi</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>Chia sẻ điều bạn thích ở Desk Pal.</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>Vấn đề</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>Báo lỗi hoặc điều hoạt động chưa đúng.</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>Loại phản hồi</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>Khu vườn</value>
   </data>

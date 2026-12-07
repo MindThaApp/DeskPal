@@ -132,7 +132,7 @@ internal static class CommandPaletteDialog
             case "sounds": ctx.Hub.InteractionSounds = !ctx.Hub.InteractionSounds; break;
             case "tour": TourWindow.Open(); break;
             case "whatsNew": WhatsNewWindow.Open(ctx.Navigate); break;
-            case "feedback": FeedbackLink.Open(); break;
+            case "feedback": ctx.Navigate("feedback"); break;
             case "settings": ctx.Navigate("settings"); break;
             default: if (id.StartsWith("go:")) ctx.Navigate(id[3..]); break;
         }

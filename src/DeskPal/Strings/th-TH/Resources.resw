@@ -170,6 +170,111 @@
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>วิวัฒนาการ: เร็ว ๆ นี้</value>
   </data>
+  <data name="Feedback_ClearHistory" xml:space="preserve">
+    <value>ล้างประวัติ</value>
+  </data>
+  <data name="Feedback_ClearHistory_Tip" xml:space="preserve">
+    <value>ล้างบันทึกความคิดเห็นภายในเครื่องบนพีซีนี้</value>
+  </data>
+  <data name="Feedback_DialogTitle" xml:space="preserve">
+    <value>ส่งความคิดเห็น</value>
+  </data>
+  <data name="Feedback_HistoryEmpty" xml:space="preserve">
+    <value>ยังไม่มีความคิดเห็นที่บันทึกไว้บนพีซีนี้</value>
+  </data>
+  <data name="Feedback_HistoryHeader" xml:space="preserve">
+    <value>ประวัติความคิดเห็นในเครื่อง</value>
+  </data>
+  <data name="Feedback_HistoryMeta" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot" xml:space="preserve">
+    <value>แนบภาพหน้าจอของหน้าต่าง Desk Pal</value>
+  </data>
+  <data name="Feedback_IncludeScreenshot_Tip" xml:space="preserve">
+    <value>จับภาพเฉพาะหน้าต่าง Desk Pal นี้เท่านั้น ไม่จับภาพทั้งหน้าจอ</value>
+  </data>
+  <data name="Feedback_MessageHeader" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="Feedback_MessagePlaceholder" xml:space="preserve">
+    <value>แบ่งปันไอเดีย แจ้งปัญหา หรือบอกสิ่งที่คุณชอบ…</value>
+  </data>
+  <data name="Feedback_OptOutNotice" xml:space="preserve">
+    <value>การรายงานถึงนักพัฒนาปิดอยู่ในการตั้งค่าความเป็นส่วนตัว ความคิดเห็นของคุณจะถูกบันทึกไว้ในเครื่องนี้เท่านั้น</value>
+  </data>
+  <data name="Feedback_PreviewChannelLocal" xml:space="preserve">
+    <value>ปลายทาง: ประวัติในเครื่องเท่านั้น (ไม่ส่งผ่านเครือข่าย)</value>
+  </data>
+  <data name="Feedback_PreviewChannelSentry" xml:space="preserve">
+    <value>ปลายทาง: ช่องทางความคิดเห็น Desk Pal (ปกปิดพาธและข้อมูลส่วนบุคคลแล้ว)</value>
+  </data>
+  <data name="Feedback_PreviewEmpty" xml:space="preserve">
+    <value>พิมพ์ความคิดเห็นด้านบนเพื่อดูตัวอย่างสิ่งที่จะส่ง</value>
+  </data>
+  <data name="Feedback_PreviewHeader" xml:space="preserve">
+    <value>ตัวอย่างสิ่งที่จะส่ง</value>
+  </data>
+  <data name="Feedback_PreviewPage" xml:space="preserve">
+    <value>หน้า: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshot" xml:space="preserve">
+    <value>ภาพหน้าจอ: {0}</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotNo" xml:space="preserve">
+    <value>ไม่ได้แนบ</value>
+  </data>
+  <data name="Feedback_PreviewScreenshotYes" xml:space="preserve">
+    <value>เฉพาะหน้าต่าง Desk Pal ({0})</value>
+  </data>
+  <data name="Feedback_PreviewType" xml:space="preserve">
+    <value>ประเภท: {0}</value>
+  </data>
+  <data name="Feedback_PreviewVersion" xml:space="preserve">
+    <value>เวอร์ชัน: {0}</value>
+  </data>
+  <data name="Feedback_SaveLocalButton" xml:space="preserve">
+    <value>บันทึกในเครื่อง</value>
+  </data>
+  <data name="Feedback_ScreenshotPreviewName" xml:space="preserve">
+    <value>ตัวอย่างภาพหน้าต่าง Desk Pal</value>
+  </data>
+  <data name="Feedback_SendButton" xml:space="preserve">
+    <value>ส่ง</value>
+  </data>
+  <data name="Feedback_SendFailedSavedLocal" xml:space="preserve">
+    <value>ไม่สามารถเชื่อมต่อบริการรับความคิดเห็นได้ รายการของคุณถูกบันทึกไว้ในเครื่องแล้ว</value>
+  </data>
+  <data name="Feedback_SettingsSection" xml:space="preserve">
+    <value>ความคิดเห็นและการเรียนรู้</value>
+  </data>
+  <data name="Feedback_StatusLocal" xml:space="preserve">
+    <value>ในเครื่องเท่านั้น</value>
+  </data>
+  <data name="Feedback_StatusSent" xml:space="preserve">
+    <value>ส่งแล้ว</value>
+  </data>
+  <data name="Feedback_Type_Idea" xml:space="preserve">
+    <value>ไอเดีย</value>
+  </data>
+  <data name="Feedback_Type_Idea_Tip" xml:space="preserve">
+    <value>เสนอฟีเจอร์หรือการปรับปรุง</value>
+  </data>
+  <data name="Feedback_Type_Praise" xml:space="preserve">
+    <value>คำชม</value>
+  </data>
+  <data name="Feedback_Type_Praise_Tip" xml:space="preserve">
+    <value>แบ่งปันสิ่งที่คุณชอบเกี่ยวกับ Desk Pal</value>
+  </data>
+  <data name="Feedback_Type_Problem" xml:space="preserve">
+    <value>ปัญหา</value>
+  </data>
+  <data name="Feedback_Type_Problem_Tip" xml:space="preserve">
+    <value>รายงานข้อผิดพลาดหรือสิ่งที่ไม่ปกติ</value>
+  </data>
+  <data name="Feedback_TypeHeader" xml:space="preserve">
+    <value>ประเภทความคิดเห็น</value>
+  </data>
   <data name="Garden_Title" xml:space="preserve">
     <value>สวน</value>
   </data>
