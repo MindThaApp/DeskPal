@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -1784,5 +1784,14 @@
   </data>
   <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>दैनिक वेलनेस स्कोर</value>
+  </data>
+  <data name="Settings_SectionsAccessible" xml:space="preserve">
+    <value>सेटिंग्स अनुभाग</value>
+  </data>
+  <data name="Eye_PillRoot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>आँखों के आराम की उलटी गिनती। बंद करने के लिए क्लिक करें</value>
+  </data>
+  <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>आँखों के आराम की प्रगति</value>
   </data>
 </root>

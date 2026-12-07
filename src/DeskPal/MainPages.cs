@@ -128,6 +128,7 @@ public sealed class BloopPage : Page
             row.Children.Add(button);
         }
         var sounds = new ToggleSwitch { Header = Loc.Get("Bloop_Sounds"), OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), IsOn = ctx.Hub.InteractionSounds };
+        AutomationProperties_SetName(sounds, Loc.Get("Bloop_Sounds"));
         sounds.Toggled += (_, _) => ctx.Hub.InteractionSounds = sounds.IsOn;
         ctx.Hub.Changed += () =>
         {

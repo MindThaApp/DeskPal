@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -1810,5 +1810,14 @@
   </data>
   <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>오늘의 웰니스 점수</value>
+  </data>
+  <data name="Settings_SectionsAccessible" xml:space="preserve">
+    <value>설정 섹션</value>
+  </data>
+  <data name="Eye_PillRoot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>눈 휴식 카운트다운. 클릭하여 닫기</value>
+  </data>
+  <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>눈 휴식 진행률</value>
   </data>
 </root>

@@ -25,7 +25,7 @@
                        VerticalAlignment="Center" />
             <Button x:Name="MoreButton" Grid.Column="1" Width="28" Height="24" Padding="0" Background="Transparent"
                     BorderThickness="0" x:Uid="Nudge_More">
-                <FontIcon Glyph="&#xE712;" FontSize="12" />
+                <FontIcon Glyph="&#xE712;" FontSize="12" AutomationProperties.AccessibilityView="Raw" />
                 <Button.Flyout>
                     <MenuFlyout Placement="BottomEdgeAlignedRight">
                         <MenuFlyoutItem x:Name="SkipItem" x:Uid="Nudge_Skip" Click="OnSkip" />
@@ -41,7 +41,7 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel x:Name="CountdownPanel" Orientation="Horizontal" Spacing="6" Visibility="Collapsed" VerticalAlignment="Center">
-                <ProgressRing x:Name="Ring" Width="16" Height="16" IsIndeterminate="False" Minimum="0" Maximum="100" />
+                <ProgressRing x:Name="Ring" Width="16" Height="16" IsIndeterminate="False" Minimum="0" Maximum="100" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock x:Name="CountdownText" VerticalAlignment="Center" FontSize="12" Opacity="0.75" />
                 <TextBlock x:Name="BonusHint" x:Uid="Nudge_BonusHintText" VerticalAlignment="Center" FontSize="12" Opacity="0.6" TextWrapping="Wrap" MaxWidth="150"
                            />
