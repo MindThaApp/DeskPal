@@ -19,7 +19,7 @@
             <AutoSuggestBox x:Name="Search" QueryIcon="Find" />
             <ListView x:Name="Sections" SelectionMode="Single" IsItemClickEnabled="True" />
         </StackPanel>
-        <ScrollViewer x:Name="Scroller" Grid.Column="1" VerticalScrollBarVisibility="Auto" IsTabStop="False">
+        <ScrollViewer x:Name="Scroller" Grid.Column="1" VerticalScrollBarVisibility="Auto">
             <StackPanel x:Name="Root" Padding="28,20,28,28" Spacing="8" MaxWidth="720" HorizontalAlignment="Stretch" />
         </ScrollViewer>
     </Grid>

@@ -42,7 +42,7 @@
         </Grid>
 
         <ScrollViewer x:Name="TileScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto"
-                      HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" IsTabStop="False"
+                      HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
                       RightTapped="OnTilesRightTapped">
             <Grid x:Name="TileGrid" ColumnSpacing="10" RowSpacing="10" />
         </ScrollViewer>
