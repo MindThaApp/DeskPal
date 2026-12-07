@@ -1755,51 +1755,51 @@
     <value>take break</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
-    <value>More pause options</value>
+    <value>その他の一時停止オプション</value>
   </data>
   <data name="Home_PauseMore.AutomationProperties.Name" xml:space="preserve">
-    <value>More pause options</value>
+    <value>その他の一時停止オプション</value>
   </data>
   <data name="Home_Pause30.Text" xml:space="preserve">
-    <value>Pause 30 min</value>
+    <value>30分間一時停止</value>
   </data>
   <data name="Home_Pause1h.Text" xml:space="preserve">
-    <value>Pause 1 hour</value>
+    <value>1時間一時停止</value>
   </data>
   <data name="Home_PauseTomorrow.Text" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>明日まで一時停止</value>
   </data>
   <data name="Home_WaterHeader.Text" xml:space="preserve">
-    <value>Water</value>
+    <value>水分</value>
   </data>
   <data name="Home_WaterAdd.Text" xml:space="preserve">
-    <value>Add a glass</value>
+    <value>1杯追加</value>
   </data>
   <data name="Home_WaterLine" xml:space="preserve">
-    <value>{0} of {1} ml today</value>
+    <value>今日は{1} mlのうち{0} ml</value>
   </data>
   <data name="Home_TipBar.Title" xml:space="preserve">
-    <value>New in Desk Pal</value>
+    <value>Desk Pal の新機能</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Press Ctrl+K or choose Search in the sidebar to find any action. You can now log water and pause for longer right here.</value>
+    <value>Ctrl+K を押すか、サイドバーの検索を選ぶと、あらゆる操作を探せます。ここで水分の記録や長めの一時停止もできるようになりました。</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
-    <value>Search</value>
+    <value>検索</value>
   </data>
   <data name="Nav_Search_Tip" xml:space="preserve">
-    <value>Search commands (Ctrl+K)</value>
+    <value>コマンドを検索 (Ctrl+K)</value>
   </data>
   <data name="Palette_Water" xml:space="preserve">
-    <value>Log a glass of water</value>
+    <value>水を1杯記録</value>
   </data>
   <data name="Palette_Pause1h" xml:space="preserve">
-    <value>Pause for 1 hour</value>
+    <value>1時間一時停止</value>
   </data>
   <data name="Palette_PauseTomorrow" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>明日まで一時停止</value>
   </data>
   <data name="Today_EmptyText" xml:space="preserve">
-    <value>Nothing done yet today. A short stretch is a good way to start.</value>
+    <value>今日はまだ何もしていません。軽いストレッチから始めましょう。</value>
   </data>
 </root>

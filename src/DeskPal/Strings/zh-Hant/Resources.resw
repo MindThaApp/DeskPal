@@ -1729,51 +1729,51 @@
     <value>take break</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
-    <value>More pause options</value>
+    <value>更多暫停選項</value>
   </data>
   <data name="Home_PauseMore.AutomationProperties.Name" xml:space="preserve">
-    <value>More pause options</value>
+    <value>更多暫停選項</value>
   </data>
   <data name="Home_Pause30.Text" xml:space="preserve">
-    <value>Pause 30 min</value>
+    <value>暫停 30 分鐘</value>
   </data>
   <data name="Home_Pause1h.Text" xml:space="preserve">
-    <value>Pause 1 hour</value>
+    <value>暫停 1 小時</value>
   </data>
   <data name="Home_PauseTomorrow.Text" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>暫停到明天</value>
   </data>
   <data name="Home_WaterHeader.Text" xml:space="preserve">
-    <value>Water</value>
+    <value>飲水</value>
   </data>
   <data name="Home_WaterAdd.Text" xml:space="preserve">
-    <value>Add a glass</value>
+    <value>新增一杯</value>
   </data>
   <data name="Home_WaterLine" xml:space="preserve">
-    <value>{0} of {1} ml today</value>
+    <value>今日 {0} / {1} 毫升</value>
   </data>
   <data name="Home_TipBar.Title" xml:space="preserve">
-    <value>New in Desk Pal</value>
+    <value>Desk Pal 新功能</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Press Ctrl+K or choose Search in the sidebar to find any action. You can now log water and pause for longer right here.</value>
+    <value>按 Ctrl+K 或在側邊欄選擇搜尋，即可找到任何動作。現在還可以在這裡記錄飲水並暫停更長時間。</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
-    <value>Search</value>
+    <value>搜尋</value>
   </data>
   <data name="Nav_Search_Tip" xml:space="preserve">
-    <value>Search commands (Ctrl+K)</value>
+    <value>搜尋命令 (Ctrl+K)</value>
   </data>
   <data name="Palette_Water" xml:space="preserve">
-    <value>Log a glass of water</value>
+    <value>記錄一杯水</value>
   </data>
   <data name="Palette_Pause1h" xml:space="preserve">
-    <value>Pause for 1 hour</value>
+    <value>暫停 1 小時</value>
   </data>
   <data name="Palette_PauseTomorrow" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>暫停到明天</value>
   </data>
   <data name="Today_EmptyText" xml:space="preserve">
-    <value>Nothing done yet today. A short stretch is a good way to start.</value>
+    <value>今天還沒有完成任何事。做個簡短的伸展是個好的開始。</value>
   </data>
 </root>

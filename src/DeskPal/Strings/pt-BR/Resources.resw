@@ -1733,51 +1733,51 @@
     <value>take break</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
-    <value>More pause options</value>
+    <value>Mais opções de pausa</value>
   </data>
   <data name="Home_PauseMore.AutomationProperties.Name" xml:space="preserve">
-    <value>More pause options</value>
+    <value>Mais opções de pausa</value>
   </data>
   <data name="Home_Pause30.Text" xml:space="preserve">
-    <value>Pause 30 min</value>
+    <value>Pausar por 30 min</value>
   </data>
   <data name="Home_Pause1h.Text" xml:space="preserve">
-    <value>Pause 1 hour</value>
+    <value>Pausar por 1 hora</value>
   </data>
   <data name="Home_PauseTomorrow.Text" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>Pausar até amanhã</value>
   </data>
   <data name="Home_WaterHeader.Text" xml:space="preserve">
-    <value>Water</value>
+    <value>Água</value>
   </data>
   <data name="Home_WaterAdd.Text" xml:space="preserve">
-    <value>Add a glass</value>
+    <value>Adicionar um copo</value>
   </data>
   <data name="Home_WaterLine" xml:space="preserve">
-    <value>{0} of {1} ml today</value>
+    <value>{0} de {1} ml hoje</value>
   </data>
   <data name="Home_TipBar.Title" xml:space="preserve">
-    <value>New in Desk Pal</value>
+    <value>Novo no Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Press Ctrl+K or choose Search in the sidebar to find any action. You can now log water and pause for longer right here.</value>
+    <value>Pressione Ctrl+K ou escolha Pesquisar na barra lateral para encontrar qualquer ação. Agora você também pode registrar água e pausar por mais tempo aqui mesmo.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
-    <value>Search</value>
+    <value>Pesquisar</value>
   </data>
   <data name="Nav_Search_Tip" xml:space="preserve">
-    <value>Search commands (Ctrl+K)</value>
+    <value>Pesquisar comandos (Ctrl+K)</value>
   </data>
   <data name="Palette_Water" xml:space="preserve">
-    <value>Log a glass of water</value>
+    <value>Registrar um copo de água</value>
   </data>
   <data name="Palette_Pause1h" xml:space="preserve">
-    <value>Pause for 1 hour</value>
+    <value>Pausar por 1 hora</value>
   </data>
   <data name="Palette_PauseTomorrow" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>Pausar até amanhã</value>
   </data>
   <data name="Today_EmptyText" xml:space="preserve">
-    <value>Nothing done yet today. A short stretch is a good way to start.</value>
+    <value>Nada feito ainda hoje. Um alongamento rápido é um bom começo.</value>
   </data>
 </root>

@@ -1729,51 +1729,51 @@
     <value>take break</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
-    <value>More pause options</value>
+    <value>अधिक विराम विकल्प</value>
   </data>
   <data name="Home_PauseMore.AutomationProperties.Name" xml:space="preserve">
-    <value>More pause options</value>
+    <value>अधिक विराम विकल्प</value>
   </data>
   <data name="Home_Pause30.Text" xml:space="preserve">
-    <value>Pause 30 min</value>
+    <value>30 मिनट के लिए रोकें</value>
   </data>
   <data name="Home_Pause1h.Text" xml:space="preserve">
-    <value>Pause 1 hour</value>
+    <value>1 घंटे के लिए रोकें</value>
   </data>
   <data name="Home_PauseTomorrow.Text" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>कल तक रोकें</value>
   </data>
   <data name="Home_WaterHeader.Text" xml:space="preserve">
-    <value>Water</value>
+    <value>पानी</value>
   </data>
   <data name="Home_WaterAdd.Text" xml:space="preserve">
-    <value>Add a glass</value>
+    <value>एक गिलास जोड़ें</value>
   </data>
   <data name="Home_WaterLine" xml:space="preserve">
-    <value>{0} of {1} ml today</value>
+    <value>आज {1} मि.ली. में से {0}</value>
   </data>
   <data name="Home_TipBar.Title" xml:space="preserve">
-    <value>New in Desk Pal</value>
+    <value>Desk Pal में नया</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Press Ctrl+K or choose Search in the sidebar to find any action. You can now log water and pause for longer right here.</value>
+    <value>किसी भी क्रिया को खोजने के लिए Ctrl+K दबाएँ या साइडबार में खोजें चुनें। अब आप यहीं पानी दर्ज कर सकते हैं और लंबे समय के लिए विराम भी ले सकते हैं।</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
-    <value>Search</value>
+    <value>खोजें</value>
   </data>
   <data name="Nav_Search_Tip" xml:space="preserve">
-    <value>Search commands (Ctrl+K)</value>
+    <value>कमांड खोजें (Ctrl+K)</value>
   </data>
   <data name="Palette_Water" xml:space="preserve">
-    <value>Log a glass of water</value>
+    <value>एक गिलास पानी दर्ज करें</value>
   </data>
   <data name="Palette_Pause1h" xml:space="preserve">
-    <value>Pause for 1 hour</value>
+    <value>1 घंटे के लिए रोकें</value>
   </data>
   <data name="Palette_PauseTomorrow" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>कल तक रोकें</value>
   </data>
   <data name="Today_EmptyText" xml:space="preserve">
-    <value>Nothing done yet today. A short stretch is a good way to start.</value>
+    <value>आज अभी तक कुछ नहीं हुआ। थोड़ी स्ट्रेचिंग शुरू करने का अच्छा तरीका है।</value>
   </data>
 </root>

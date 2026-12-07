@@ -1729,51 +1729,51 @@
     <value>take break</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
-    <value>More pause options</value>
+    <value>Opsi jeda lainnya</value>
   </data>
   <data name="Home_PauseMore.AutomationProperties.Name" xml:space="preserve">
-    <value>More pause options</value>
+    <value>Opsi jeda lainnya</value>
   </data>
   <data name="Home_Pause30.Text" xml:space="preserve">
-    <value>Pause 30 min</value>
+    <value>Jeda 30 menit</value>
   </data>
   <data name="Home_Pause1h.Text" xml:space="preserve">
-    <value>Pause 1 hour</value>
+    <value>Jeda 1 jam</value>
   </data>
   <data name="Home_PauseTomorrow.Text" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>Jeda sampai besok</value>
   </data>
   <data name="Home_WaterHeader.Text" xml:space="preserve">
-    <value>Water</value>
+    <value>Air</value>
   </data>
   <data name="Home_WaterAdd.Text" xml:space="preserve">
-    <value>Add a glass</value>
+    <value>Tambah segelas</value>
   </data>
   <data name="Home_WaterLine" xml:space="preserve">
-    <value>{0} of {1} ml today</value>
+    <value>{0} dari {1} ml hari ini</value>
   </data>
   <data name="Home_TipBar.Title" xml:space="preserve">
-    <value>New in Desk Pal</value>
+    <value>Baru di Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Press Ctrl+K or choose Search in the sidebar to find any action. You can now log water and pause for longer right here.</value>
+    <value>Tekan Ctrl+K atau pilih Cari di bilah samping untuk menemukan tindakan apa pun. Sekarang Anda juga bisa mencatat air minum dan menjeda lebih lama langsung di sini.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
-    <value>Search</value>
+    <value>Cari</value>
   </data>
   <data name="Nav_Search_Tip" xml:space="preserve">
-    <value>Search commands (Ctrl+K)</value>
+    <value>Cari perintah (Ctrl+K)</value>
   </data>
   <data name="Palette_Water" xml:space="preserve">
-    <value>Log a glass of water</value>
+    <value>Catat segelas air</value>
   </data>
   <data name="Palette_Pause1h" xml:space="preserve">
-    <value>Pause for 1 hour</value>
+    <value>Jeda selama 1 jam</value>
   </data>
   <data name="Palette_PauseTomorrow" xml:space="preserve">
-    <value>Pause until tomorrow</value>
+    <value>Jeda sampai besok</value>
   </data>
   <data name="Today_EmptyText" xml:space="preserve">
-    <value>Nothing done yet today. A short stretch is a good way to start.</value>
+    <value>Belum ada yang dilakukan hari ini. Peregangan singkat adalah awal yang baik.</value>
   </data>
 </root>
