@@ -31,3 +31,6 @@ One line per item: what, options, recommendation, what it blocks.
 - 2026-12-06: "go ahead on all" for the Desk Pal 2.0 plan waves, with building rather than testing. Source: owner.
 - 2026-11-16: Desk Pal Evolution base price is GBP 2.99. Owner words: "sorry can you change the price to 2.99gbp baseline?" Source: owner, Desk Pal session 2026-11-16.
 - 2026-12-06: Bloop sounds resynthesized soft and pentatonic; owner to listen and say which of the 8 still feel off. Options: tweak per sound / drop a sound. Recommend: listen first. Blocks: nothing.
+- 2026-12-07: 1.3.1 replaces 1.3.0 as the next update; it was never submitted, and 1.3.2.0 (adds the wave 2 translations) is the build that goes to the Store. Source: Orchestrator.
+- 2026-12-07: unreferenced Gemini fleet strings and helpers (PortalAppSettings, PortalErrorCode, Snooze/StartFocus/TakeBreak, Error_*) stay in for now as unused resources; remove later if still unused. Source: Orchestrator default.
+- 2026-12-07: no Personal build for Desk Pal; Store build only. Source: Orchestrator default.
