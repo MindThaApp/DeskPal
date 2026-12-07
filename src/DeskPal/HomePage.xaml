@@ -77,6 +77,7 @@
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="Home_TodayHeader" FontWeight="SemiBold" Opacity="0.8" />
                         <TextBlock x:Name="CountsText" FontSize="16" TextWrapping="Wrap" />
+                        <TextBlock x:Name="DailyScoreText" x:Uid="Home_DailyScore" Opacity="0.8" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
                 <Border x:Name="WaterCard" Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">

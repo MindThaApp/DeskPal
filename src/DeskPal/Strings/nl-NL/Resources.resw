@@ -1780,4 +1780,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>Vandaag nog niets gedaan. Even rekken is een goed begin.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>Dagelijkse welzijnsscore: {0}%</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Percentage van de rek-, oogpauze- en wandeldoelen van vandaag behaald.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dagelijkse welzijnsscore</value>
+  </data>
 </root>

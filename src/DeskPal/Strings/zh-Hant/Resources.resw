@@ -1776,4 +1776,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>今天還沒有完成任何事。做個簡短的伸展是個好的開始。</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>今日健康評分：{0}%</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>今日伸展、護眼休息與步行目標的完成百分比。</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>今日健康評分</value>
+  </data>
 </root>
