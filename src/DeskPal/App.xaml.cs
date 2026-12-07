@@ -30,13 +30,18 @@ public partial class App : Application
     private SettingsHub _hub = null!;
     private ProLicence? _pro;
     private bool _mainHooked;
+    private bool _perfStarted;
     private SettingsWindow? _settingsWindow;
     private CrashReportingMode _appliedCrashMode;
-    private CallMonitor _calls = null!;
+    private CallMonitor? _calls;
     private AutomationPortalLink? _link;
     private Icon? _baseIcon;
     private TrayIcons? _icons;
     private TrayAnimator? _anim;
+    private StartupDeferrer? _startupDeferrer;
+    private DispatcherQueueTimer? _deferFallbackTimer;
+    private bool _notificationsRegistered;
+    private bool _shuttingDown;
     private int _walkNudges;
     private DispatcherQueueTimer? _debugTrayTimer;
     private DispatcherQueueTimer? _debugPanelTimer;
@@ -55,6 +60,7 @@ public partial class App : Application
 
     public App()
     {
+        StartupPerfProbe.MarkMainEntry();
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
             LogCrash("domain unhandled (terminating=" + e.IsTerminating + ")", e.ExceptionObject as Exception,
                 source: "AppDomain.UnhandledException", handled: !e.IsTerminating);
@@ -65,7 +71,10 @@ public partial class App : Application
         };
 
         var sid = WindowsIdentity.GetCurrent().User?.Value ?? Environment.UserName;
-        var mutexName = "DeskPal-" + sid + (AppData.DebugSettings ? "-debug-settings" : AppData.DebugMain ? "-debug-main" : AppData.DebugQuickPanel ? "-debug-quickpanel" : AppData.DebugTrayMenu ? "-debug-traymenu" : AppData.IsDebugRun ? "-debug" : "");
+        var isolatedSuffix = AppData.HasCustomDataRoot || AppData.Offscreen
+            ? "-iso-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(AppData.Dir)))[..8]
+            : "";
+        var mutexName = "DeskPal-" + sid + (AppData.DebugSettings ? "-debug-settings" : AppData.DebugMain ? "-debug-main" : AppData.DebugQuickPanel ? "-debug-quickpanel" : AppData.DebugTrayMenu ? "-debug-traymenu" : AppData.IsDebugRun ? "-debug" : "") + isolatedSuffix;
         _instanceMutex = AppRestart.AcquireMutex(mutexName, out var created);
         if (!created)
         {
@@ -99,6 +108,7 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        StartupPerfProbe.Mark("onlaunched_start");
         // A tray app: closing the setup wizard or the keep-language prompt (the only windows open) must not end the process.
         DispatcherShutdownMode = DispatcherShutdownMode.OnExplicitShutdown;
         _dq = DispatcherQueue.GetForCurrentThread();
@@ -119,7 +129,7 @@ public partial class App : Application
         }
         // The pipeline check always sends: it only runs in the debug data root, with a test exception.
         Loc.Apply(_settings.Language);
-        CrashReporting.Apply(AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports);
+        StartupPerfProbe.Mark("settings_and_loc");
         var state = JsonFileStore.Load<DeskPalState>(AppData.StatePath, TimeProvider.System);
         if (JsonFileStore.IsWriteProtected(AppData.StatePath)) Logger.Log("state file could not be read; running on defaults and not saving over it");
         _ui = state.Ui ??= new MainWindowUi();
@@ -135,25 +145,92 @@ public partial class App : Application
         _hub.Changed += Appearance.Apply;
         _appliedCrashMode = _settings.CrashReports;
         _hub.Changed += OnSettingsChanged;
-        _calls = new CallMonitor(new RegistryCallDetector(), _scheduler, TimeProvider.System);
         _scheduler.Event += e => _dq.TryEnqueue(() => OnSchedulerEvent(e));
+        TourWindow.Configure(OpenMainPage);
+
+        _startupDeferrer = new StartupDeferrer(ex => Logger.Log("deferred startup failed: " + ex.Message));
+        SchedulePostPaintStartup();
+        if (IsNotificationActivated()) InitializeNotifications();
+
+        StartupPerfProbe.Mark("onlaunched_core_done");
+        var windowOpening = StartDebugTriggers() | HandleStartLink();
+        if (!windowOpening)
+        {
+            // Tray-only launch: no window paints on startup, so run deferred init right after OnLaunched yields.
+            _dq.TryEnqueue(DispatcherQueuePriority.Low, () => _startupDeferrer?.MarkFirstPaint());
+        }
+        else
+        {
+            // Safety net in case a startup window closes or hides before its first frame.
+            _deferFallbackTimer = _dq.CreateTimer();
+            _deferFallbackTimer.IsRepeating = false;
+            _deferFallbackTimer.Interval = TimeSpan.FromMilliseconds(1500);
+            _deferFallbackTimer.Tick += (_, _) => _startupDeferrer?.MarkFirstPaint();
+            _deferFallbackTimer.Start();
+        }
+    }
+
+    private void SchedulePostPaintStartup()
+    {
+        if (_startupDeferrer is null) return;
+        var crashMode = AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports;
+        _startupDeferrer.Schedule(ct => Task.Run(() =>
+        {
+            if (ct.IsCancellationRequested) return;
+            CrashReporting.Apply(crashMode);
+        }, ct));
+
+        _startupDeferrer.Schedule(ct =>
+        {
+            _dq.TryEnqueue(DispatcherQueuePriority.Low, () =>
+            {
+                if (_shuttingDown || ct.IsCancellationRequested) return;
+                InitializeNotifications();
+                InitializeTray(ct);
+                _dq.TryEnqueue(DispatcherQueuePriority.Low, () =>
+                {
+                    if (_shuttingDown || ct.IsCancellationRequested) return;
+                    InitializeBackgroundServices();
+                    Logger.Log("started");
+                    _ = RefreshProAsync(force: true);
+                    DeskPalProtocol.RegisterInBackground();
+                });
+            });
+            return Task.CompletedTask;
+        });
+    }
+
+    private static bool IsNotificationActivated()
+    {
         try
         {
-            _link = new AutomationPortalLink(_dq, _hub, _scheduler);
-            _hub.Link = _link;
-            _link.OpenPage = (page, _) => OpenMain(page);
-            _link.Start();
+            return PackagedApp.IsPackaged
+                && Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs()?.Kind
+                    == Microsoft.Windows.AppLifecycle.ExtendedActivationKind.AppNotification;
+        }
+        catch { return false; }
+    }
+
+    private void InitializeNotifications()
+    {
+        if (_notificationsRegistered || _shuttingDown) return;
+        _notificationsRegistered = true;
+        try
+        {
+            var manager = AppNotificationManager.Default;
+            manager.NotificationInvoked += OnNotificationInvoked;
+            manager.Register();
         }
         catch (Exception ex)
         {
-            Logger.Log("automation portal link failed: " + ex.Message);
-            CrashReporting.CaptureCrash(ex, "AutomationPortalLink", handled: true);
+            _notificationsRegistered = false;
+            Logger.Log("notification register failed: " + ex.Message);
         }
+    }
 
-        var manager = AppNotificationManager.Default;
-        manager.NotificationInvoked += OnNotificationInvoked;
-        manager.Register();
-
+    private void InitializeTray(CancellationToken ct = default)
+    {
+        if (_tray is not null || _shuttingDown) return;
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
         _baseIcon = new Icon(iconPath);
         _tray = new TaskbarIcon
@@ -165,54 +242,93 @@ public partial class App : Application
             DoubleClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-double-click", OnTrayDoubleClick))),
             RightClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-right-click", OnTrayRightClick))),
         };
-        _tray.ForceCreate();
+        try { _tray.ForceCreate(); }
+        catch (Exception ex) { Logger.Log("tray create failed: " + ex.Message); }
 
-        _icons = new TrayIcons();
-        _anim = new TrayAnimator(_dq, _tray, _icons,
+        var icons = new TrayIcons();
+        _icons = icons;
+        _anim = new TrayAnimator(_dq, _tray, icons,
             () => _settings.AnimateTray,
             () => !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow(),
             () => _scheduler.Holds.Any(h => h.Source == "dnd"));
-        _anim.Refresh();
 
-        _tickTimer = _dq.CreateTimer();
-        _tickTimer.Interval = TimeSpan.FromSeconds(5);
-        _tickTimer.Tick += (_, _) => TickGuard.Run("scheduler", () => { _scheduler.Tick(); _link?.Tick(); _pro?.Reevaluate(); CheckTrialNotice(); UpdateTray(); });
-        _tickTimer.Start();
-        if (!AppData.IsDebugRun) OfferRestore();
+        // Pre-render the resting SVG frames on a background thread so SkiaSharp/Svg.Skia never blocks the UI thread.
+        var restLoop = !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow() ? "sleep" : "idle-blink";
+        _ = Task.Run(() =>
+        {
+            if (ct.IsCancellationRequested || _shuttingDown) return;
+            icons.WarmLoop(restLoop);
+            if (ct.IsCancellationRequested || _shuttingDown) return;
+            _dq.TryEnqueue(DispatcherQueuePriority.Low, () =>
+            {
+                if (_shuttingDown || ct.IsCancellationRequested) return;
+                UpdateTray();
+                StartDebugTrayTimer();
+            });
+        }, ct);
+    }
 
-        _busyTimer = _dq.CreateTimer();
-        _busyTimer.Interval = TimeSpan.FromSeconds(30);
-        _busyTimer.Tick += (_, _) => TickGuard.Run("busy", CheckBusy);
-        _busyTimer.Start();
-        CheckBusy();
+    private void InitializeBackgroundServices()
+    {
+        if (_shuttingDown) return;
+        _calls ??= new CallMonitor(new RegistryCallDetector(), _scheduler, TimeProvider.System);
+        if (_link is null)
+        {
+            try
+            {
+                _link = new AutomationPortalLink(_dq, _hub, _scheduler);
+                _hub.Link = _link;
+                _link.OpenPage = (page, _) => OpenMain(page);
+                _link.Start();
+            }
+            catch (Exception ex)
+            {
+                Logger.Log("automation portal link failed: " + ex.Message);
+                CrashReporting.CaptureCrash(ex, "AutomationPortalLink", handled: true);
+            }
+        }
 
-        UpdateTray();
-        Logger.Log("started");
-        _ = RefreshProAsync(force: true);
-        TourWindow.Configure(OpenMainPage);
-        StartDebugTriggers();
-        DeskPalProtocol.RegisterInBackground();
-        HandleStartLink();
+        if (_tickTimer is null)
+        {
+            _tickTimer = _dq.CreateTimer();
+            _tickTimer.Interval = TimeSpan.FromSeconds(5);
+            _tickTimer.Tick += (_, _) => TickGuard.Run("scheduler", () => { _scheduler.Tick(); _link?.Tick(); _pro?.Reevaluate(); CheckTrialNotice(); UpdateTray(); });
+            _tickTimer.Start();
+        }
+        if (!AppData.IsIsolatedRun) OfferRestore();
+
+        if (_busyTimer is null)
+        {
+            _busyTimer = _dq.CreateTimer();
+            _busyTimer.Interval = TimeSpan.FromSeconds(30);
+            _busyTimer.Tick += (_, _) => TickGuard.Run("busy", CheckBusy);
+            _busyTimer.Start();
+            CheckBusy();
+        }
     }
 
     // Launched with a deskpal: link and no copy running: show the page. Only "open" does anything; other links open Home.
-    private void HandleStartLink()
+    private bool HandleStartLink()
     {
         var arg = PackagedApp.StartLinkArg();
-        if (arg is null) return;
+        if (arg is null) return false;
         var link = DeskPalLink.Parse(arg);
         if (!link.Supported) Logger.Log("unsupported link");
         OpenMain(link.Page);
+        return true;
     }
 
-    private void StartDebugTriggers()
+    private bool StartDebugTriggers()
     {
-        if (AppData.DebugSettings) OpenSettings();
-        if (AppData.DebugMain) OpenMain(AppData.DebugPage);
-        else if (!_ui.FirstRunShown) ShowWizard();
-        if (AppData.DebugTour >= 0) TourWindow.Open(AppData.DebugTour);
-        ShowKeepLanguagePrompt();
-        MaybeShowWhatsNew();
+        var openedWindow = false;
+        if (AppData.DebugSettings) { OpenSettings(); openedWindow = true; }
+        if (AppData.DebugMain) { OpenMain(AppData.DebugPage); openedWindow = true; }
+        else if (!_ui.FirstRunShown) { ShowWizard(); openedWindow = true; }
+#if DEBUG
+        if (AppData.DebugTour >= 0) { TourWindow.Open(AppData.DebugTour); openedWindow = true; }
+#endif
+        if (ShowKeepLanguagePrompt()) openedWindow = true;
+        if (MaybeShowWhatsNew()) openedWindow = true;
         if (AppData.DebugEyeCue)
         {
             _debugEyeTimer = _dq.CreateTimer();
@@ -245,20 +361,7 @@ public partial class App : Application
             crashTimer.Start();
             _debugCrashTimer = crashTimer;
         }
-        if (AppData.DebugTray && _icons is not null)
-        {
-            var loops = _icons.LoopNames.ToArray();
-            var next = 0;
-            _debugTrayTimer = _dq.CreateTimer();
-            _debugTrayTimer.Interval = TimeSpan.FromSeconds(4);
-            _debugTrayTimer.Tick += (_, _) => TickGuard.Run("debug-tray", () =>
-            {
-                var loop = loops[next++ % loops.Length];
-                Logger.Log("debug tray loop " + loop);
-                _anim?.Play(loop, 4000, force: true);
-            });
-            _debugTrayTimer.Start();
-        }
+        StartDebugTrayTimer();
         if (AppData.DebugQuickPanel || AppData.DebugTrayMenu)
         {
             _debugPanelTimer = _dq.CreateTimer();
@@ -299,6 +402,23 @@ public partial class App : Application
             });
             _debugApprovalTimer.Start();
         }
+        return openedWindow;
+    }
+
+    private void StartDebugTrayTimer()
+    {
+        if (!AppData.DebugTray || _icons is null || _debugTrayTimer is not null) return;
+        var loops = _icons.LoopNames.ToArray();
+        var next = 0;
+        _debugTrayTimer = _dq.CreateTimer();
+        _debugTrayTimer.Interval = TimeSpan.FromSeconds(4);
+        _debugTrayTimer.Tick += (_, _) => TickGuard.Run("debug-tray", () =>
+        {
+            var loop = loops[next++ % loops.Length];
+            Logger.Log("debug tray loop " + loop);
+            _anim?.Play(loop, 4000, force: true);
+        });
+        _debugTrayTimer.Start();
     }
 
     private void SetStyle(string style)
@@ -356,7 +476,7 @@ public partial class App : Application
         bool busy;
         try { busy = _busy.IsBusy(); }
         catch { busy = false; }
-        _calls.Poll();
+        _calls?.Poll();
         if (busy)
             _scheduler.StartHold("dnd", Loc.Get("Hold_Dnd"), TimeProvider.System.GetLocalNow().AddSeconds(75));
         else
@@ -792,29 +912,42 @@ public partial class App : Application
 
     private void OpenMain(string? page = null)
     {
-        _dq.TryEnqueue(() =>
+        if (_dq.HasThreadAccess)
+            OpenMainCore(page);
+        else
+            _dq.TryEnqueue(() => OpenMainCore(page));
+    }
+
+    private void OpenMainCore(string? page)
+    {
+        try
         {
-            try
+            Logger.Log("open main window");
+            var creating = _main is null;
+            _main ??= new MainWindow(
+                new MainContext(_scheduler, _hub, tag => _main?.Navigate(tag), ShowEyeCue, SaveState, _ui),
+                _ui, SaveState, ShowStillHereToast, () => _startupDeferrer?.MarkFirstPaint());
+            if (creating) StartupPerfProbe.Mark("mainwindow_created");
+            if (!_mainHooked)
             {
-                Logger.Log("open main window");
-                _main ??= new MainWindow(
-                    new MainContext(_scheduler, _hub, tag => _main?.Navigate(tag), ShowEyeCue, SaveState, _ui),
-                    _ui, SaveState, ShowStillHereToast);
-                if (!_mainHooked)
+                _mainHooked = true;
+                _main.Activated += (_, e) =>
                 {
-                    _mainHooked = true;
-                    _main.Activated += (_, e) =>
-                    {
-                        if (e.WindowActivationState != WindowActivationState.Deactivated) _ = RefreshProAsync(force: false);
-                    };
-                }
-                _main.ShowMain(page);
+                    if (e.WindowActivationState != WindowActivationState.Deactivated) _ = RefreshProAsync(force: false);
+                };
             }
-            catch (Exception ex)
+            _main.ShowMain(page);
+            if (creating) StartupPerfProbe.Mark("mainwindow_shown");
+            if (StartupPerfProbe.IsEnabled && !_perfStarted)
             {
-                Logger.Log("main window failed: " + ex.Message);
+                _perfStarted = true;
+                _ = StartupPerfProbe.RunAsync(_main, _main.WaitHomeReadyForPerfAsync, ExitApp);
             }
-        });
+        }
+        catch (Exception ex)
+        {
+            Logger.Log("main window failed: " + ex.Message);
+        }
     }
 
     private static void ShowStillHereToast()
@@ -861,10 +994,10 @@ public partial class App : Application
     private LanguageKeepWindow? _keepWindow;
     private WelcomeWizardWindow? _wizard;
 
-    private void ShowKeepLanguagePrompt()
+    private bool ShowKeepLanguagePrompt()
     {
         var decision = LanguageRevert.Evaluate(_settings, DateTimeOffset.Now);
-        if (decision.Action != RevertAction.AskToKeep) return;
+        if (decision.Action != RevertAction.AskToKeep) return false;
         _keepWindow = new LanguageKeepWindow(_settings,
             keep: () =>
             {
@@ -881,18 +1014,20 @@ public partial class App : Application
                 Shutdown(true, [AppRestart.LanguageSwitchedArg]);
             });
         _keepWindow.ShowPrompt(decision.Remaining);
+        return true;
     }
 
     private static string AppVersion => System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0";
 
     // Once after each update, never on a new install and never on top of the welcome or the language question.
-    private void MaybeShowWhatsNew()
+    private bool MaybeShowWhatsNew()
     {
-        if (AppData.DebugWhatsNew) { WhatsNewWindow.Open(OpenMainPage); return; }
-        if (AppData.IsDebugRun || _wizard is not null || _keepWindow is not null || !DeskPal.Core.WhatsNewPlan.ShouldShow(_ui.WhatsNewSeen, AppVersion, _ui.FirstRunShown)) return;
+        if (AppData.DebugWhatsNew) { WhatsNewWindow.Open(OpenMainPage); return true; }
+        if (AppData.IsIsolatedRun || _wizard is not null || _keepWindow is not null || !DeskPal.Core.WhatsNewPlan.ShouldShow(_ui.WhatsNewSeen, AppVersion, _ui.FirstRunShown)) return false;
         _ui.WhatsNewSeen = AppVersion;
         SaveState();
         WhatsNewWindow.Open(OpenMainPage);
+        return true;
     }
 
     private void OpenMainPage(string page) => OpenMain(page);
@@ -954,7 +1089,11 @@ public partial class App : Application
 
     private void Shutdown(bool restart, string[] restartArgs)
     {
+        _shuttingDown = true;
         HideAllWindows();
+        _deferFallbackTimer?.Stop();
+        _startupDeferrer?.Dispose();
+        _startupDeferrer = null;
         _tickTimer?.Stop();
         _busyTimer?.Stop();
         _debugEyeTimer?.Stop();
@@ -962,9 +1101,17 @@ public partial class App : Application
         _debugCrashTimer?.Stop();
         _debugTrayTimer?.Stop();
         _debugPanelTimer?.Stop();
-        AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
-        AppNotificationManager.Default.Unregister();
-        _tray?.Dispose();
+        if (_notificationsRegistered)
+        {
+            _notificationsRegistered = false;
+            try
+            {
+                AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
+                AppNotificationManager.Default.Unregister();
+            }
+            catch (Exception ex) { Logger.Log("notification unregister failed: " + ex.Message); }
+        }
+        try { _tray?.Dispose(); } catch (Exception ex) { Logger.Log("tray dispose failed: " + ex.Message); }
         _icons?.Dispose();
         _quick?.Close();
         _menu?.Close();

@@ -17,9 +17,9 @@
                     <Image x:Name="SproutImage" Width="96" Height="96" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                            Margin="0,0,-40,0" IsHitTestVisible="False" />
                     <!-- Wider than the stage so the 3D Sprout stands beside Bloop; Bloop stays centred at x = 160. -->
-                    <SwapChainPanel x:Name="LivePanel" Width="400" Height="320" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    <SwapChainPanel x:Name="LivePanel" x:Load="False" Width="400" Height="320" HorizontalAlignment="Left" VerticalAlignment="Top"
                                     Margin="0,0,-80,0" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
-                    <Border x:Name="SproutHit" Width="80" Height="120" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    <Border x:Name="SproutHit" x:Load="False" Width="80" Height="120" HorizontalAlignment="Left" VerticalAlignment="Top"
                             Margin="300,140,-80,0" Background="Transparent" Visibility="Collapsed"
                             PointerPressed="OnSproutPressed" x:Uid="Home_SproutHit" />
                 </Grid>
@@ -56,7 +56,7 @@
                         <Button x:Name="SettingsButton" x:Uid="Home_OpenSettings" Click="OnSettings" />
                     </StackPanel>
                 </StackPanel>
-                <Border x:Name="RecapCard" Visibility="Collapsed" Padding="16" CornerRadius="8" BorderThickness="1"
+                <Border x:Name="RecapCard" x:Load="False" Visibility="Collapsed" Padding="16" CornerRadius="8" BorderThickness="1"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="6">

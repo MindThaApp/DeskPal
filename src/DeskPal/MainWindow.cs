@@ -18,6 +18,7 @@ public sealed class MainWindow : Window
     private readonly MainWindowUi _ui;
     private readonly Action _saveUi;
     private readonly Action _firstClose;
+    private readonly Action? _onFirstPaint;
     private readonly NavigationView _nav = new();
     private readonly NavigationViewItem _homeItem = new() { Content = Loc.Get("Main_Nav_Home"), Icon = new SymbolIcon(Symbol.Home), Tag = "home" };
     private readonly HomePage _home;
@@ -25,13 +26,16 @@ public sealed class MainWindow : Window
     private string _page = "home";
     private bool _quit;
     private string? _pendingPage;
+    private EventHandler<object>? _firstPaintHandler;
+    private Action? _unsubscribePro;
 
-    public MainWindow(MainContext ctx, MainWindowUi ui, Action saveUi, Action firstClose)
+    public MainWindow(MainContext ctx, MainWindowUi ui, Action saveUi, Action firstClose, Action? onFirstPaint = null)
     {
         _ctx = ctx;
         _ui = ui;
         _saveUi = saveUi;
         _firstClose = firstClose;
+        _onFirstPaint = onFirstPaint;
         _home = new HomePage(ctx);
 
         Title = Loc.Get("Main_Title");
@@ -74,45 +78,75 @@ public sealed class MainWindow : Window
             if (e.DidVisibilityChange || e.DidPresenterChange) TickGuard.Run("main-visibility", UpdateSurface);
         };
         VisibilityChanged += (_, _) => TickGuard.Run("main-visibility", UpdateSurface);
+
+        if (_onFirstPaint is not null)
+        {
+            _firstPaintHandler = (_, _) =>
+            {
+                if (_firstPaintHandler is { } handler)
+                {
+                    Microsoft.UI.Xaml.Media.CompositionTarget.Rendering -= handler;
+                    _firstPaintHandler = null;
+                }
+                if (_quit) return;
+                DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+                {
+                    if (!_quit) _onFirstPaint();
+                });
+            };
+            Microsoft.UI.Xaml.Media.CompositionTarget.Rendering += _firstPaintHandler;
+        }
     }
 
     // A small Pro-coloured chip at the foot of the pane during the trial (and after it ends, until the summary is read).
-    // It opens the Pro page; the explanation sits in its tooltip.
+    // It opens the Pro page; the explanation sits in its tooltip. Built lazily so free runs skip ProMark/brush allocation pre-paint.
     private void BuildTrialChip()
     {
-        var label = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = ProMark.Foreground(), TextTrimming = TextTrimming.CharacterEllipsis };
-        var face = new Border
+        TextBlock? label = null;
+        Button? chip = null;
+
+        void EnsureBuilt()
         {
-            CornerRadius = new CornerRadius(8),
-            Padding = new Thickness(8, 4, 8, 5),
-            Background = ProMark.Background(),
-            Child = new StackPanel
+            if (chip is not null) return;
+            label = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = ProMark.Foreground(), TextTrimming = TextTrimming.CharacterEllipsis };
+            var face = new Border
             {
-                Orientation = Orientation.Horizontal,
-                Spacing = 6,
-                Children = { new FontIcon { Glyph = "", FontSize = 12, Foreground = ProMark.Foreground() }, label },
-            },
-        };
-        var chip = new Button
-        {
-            Content = face,
-            Padding = new Thickness(0),
-            Margin = new Thickness(12, 4, 12, 8),
-            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent),
-            BorderThickness = new Thickness(0),
-            HorizontalAlignment = HorizontalAlignment.Left,
-            Visibility = Visibility.Collapsed,
-        };
-        ToolTipService.SetToolTip(chip, Loc.Get("Pro_Chip_Tip"));
-        chip.Click += (_, _) => TickGuard.Run("main-trial-chip", () => Navigate("pro"));
-        _nav.PaneFooter = chip;
+                CornerRadius = new CornerRadius(8),
+                Padding = new Thickness(8, 4, 8, 5),
+                Background = ProMark.Background(),
+                Child = new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    Spacing = 6,
+                    Children = { new FontIcon { Glyph = "", FontSize = 12, Foreground = ProMark.Foreground() }, label },
+                },
+            };
+            chip = new Button
+            {
+                Content = face,
+                Padding = new Thickness(0),
+                Margin = new Thickness(12, 4, 12, 8),
+                Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent),
+                BorderThickness = new Thickness(0),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Visibility = Visibility.Collapsed,
+            };
+            ToolTipService.SetToolTip(chip, Loc.Get("Pro_Chip_Tip"));
+            chip.Click += (_, _) => TickGuard.Run("main-trial-chip", () => Navigate("pro"));
+            _nav.PaneFooter = chip;
+        }
 
         void Update()
         {
             var text = Pro.ChipText();
-            chip.Visibility = text is null ? Visibility.Collapsed : Visibility.Visible;
-            if (text is null) return;
-            label.Text = text;
+            if (text is null)
+            {
+                if (chip is not null) chip.Visibility = Visibility.Collapsed;
+                return;
+            }
+            EnsureBuilt();
+            chip!.Visibility = Visibility.Visible;
+            label!.Text = text;
             ToolTipService.SetToolTip(chip, text + ". " + Loc.Get("Pro_Chip_Tip"));
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(chip, text);
             // A narrow pane shows the star alone; the words appear with the open pane.
@@ -123,6 +157,7 @@ public sealed class MainWindow : Window
         _nav.PaneClosing += (_, _) => DispatcherQueue.TryEnqueue(Update);
         _nav.DisplayModeChanged += (_, _) => DispatcherQueue.TryEnqueue(Update);
         Pro.Changed += Update;
+        _unsubscribePro = () => Pro.Changed -= Update;
         _nav.Loaded += (_, _) => Update();
         Activated += (_, _) => Update();
         Update();
@@ -171,6 +206,10 @@ public sealed class MainWindow : Window
         };
     }
 
+    internal bool IsHomeLoadedForPerf => _home.IsLoaded;
+
+    internal Task WaitHomeReadyForPerfAsync() => _home.WaitReadyAsync();
+
     public void ShowMain(string? page = null)
     {
         if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } p) p.Restore();
@@ -205,6 +244,13 @@ public sealed class MainWindow : Window
     {
         SaveBounds();
         _quit = true;
+        if (_firstPaintHandler is { } handler)
+        {
+            Microsoft.UI.Xaml.Media.CompositionTarget.Rendering -= handler;
+            _firstPaintHandler = null;
+        }
+        _unsubscribePro?.Invoke();
+        _unsubscribePro = null;
         _home.SetActive(false);
         Close();
     }
@@ -235,6 +281,11 @@ public sealed class MainWindow : Window
     {
         var scale = GetDpiForWindow(WindowNative.GetWindowHandle(this)) / 96.0;
         var rect = new RectInt32(_ui.X, _ui.Y, _ui.Width, _ui.Height);
+        if (AppData.Offscreen)
+        {
+            AppWindow.MoveAndResize(new RectInt32(-32000, -32000, (int)(1000 * scale), (int)(700 * scale)));
+            return;
+        }
         if (AppData.DebugGesture is not null)
         {
             // Scripted gesture runs stay off the desktop; frames are checked through --debug-3d-dump.
@@ -257,6 +308,7 @@ public sealed class MainWindow : Window
 
     private void SaveBounds()
     {
+        if (AppData.Offscreen || AppData.DebugGesture is not null) return;
         if (AppWindow.Presenter is OverlappedPresenter { State: not OverlappedPresenterState.Restored }) return;
         var pos = AppWindow.Position;
         var size = AppWindow.Size;

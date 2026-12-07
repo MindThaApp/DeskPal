@@ -188,8 +188,9 @@ internal sealed class WelcomeWizardWindow : Window
         var h = Math.Min((int)(HeightDip * scale), work.Height);
         var x = work.X + (work.Width - w) / 2;
         var y = work.Y + (work.Height - h) / 2;
-        // UI checks only: DESKPAL_DEBUG_WINPOS=x,y keeps the test window off the owner's screen.
-        if (AppData.IsDebugRun && Environment.GetEnvironmentVariable("DESKPAL_DEBUG_WINPOS")?.Split(',') is [var px, var py]
+        // UI checks only: DESKPAL_DEBUG_WINPOS=x,y or --offscreen keeps the test window off the owner's screen.
+        if (AppData.Offscreen) { x = -32000; y = -32000; }
+        else if (AppData.IsDebugRun && Environment.GetEnvironmentVariable("DESKPAL_DEBUG_WINPOS")?.Split(',') is [var px, var py]
             && int.TryParse(px, out var dx) && int.TryParse(py, out var dy)) { x = dx; y = dy; }
         AppWindow.MoveAndResize(new RectInt32(x, y, w, h));
     }

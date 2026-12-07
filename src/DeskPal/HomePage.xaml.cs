@@ -32,6 +32,9 @@ public sealed partial class HomePage : Page
     private readonly Bloop2D _flat;
     private readonly BloopTouch _touch;
     private bool _debugGesturesStarted;
+    private readonly TaskCompletionSource _readyTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    internal Task WaitReadyAsync() => _readyTcs.Task;
 
     public HomePage(MainContext ctx)
     {
@@ -154,22 +157,27 @@ public sealed partial class HomePage : Page
     private void ShowRecap()
     {
         if (_ctx.Scheduler.LastWeekRecap(FirstDay) is not { } r) return;
+        var card = RecapCard ?? (Border)FindName(nameof(RecapCard));
         var lines = new List<string>();
         foreach (var (goal, key) in new[] { (StreakGoal.Stretch, "Streak_Kind_Stretch"), (StreakGoal.Eyes, "Streak_Kind_Eyes"), (StreakGoal.Walk, "Streak_Kind_Walk") })
             lines.Add(Loc.Format("Home_RecapLine", Loc.Get(key), r.Done(goal), r.GoalDays(goal)));
         lines.Add(Loc.Format("Home_RecapAllDays", r.AllDays));
         lines.Add(Loc.Format("Home_RecapBest", r.BestStreak));
         RecapLines.Text = string.Join(Environment.NewLine, lines);
-        RecapCard.Visibility = Visibility.Visible;
+        card.Visibility = Visibility.Visible;
     }
 
     private void OnLastWeek(object sender, RoutedEventArgs e) => ShowRecap();
 
     private void OnRecapDismiss(object sender, RoutedEventArgs e)
     {
-        RecapCard.Visibility = Visibility.Collapsed;
+        if (RecapCard is { } card) card.Visibility = Visibility.Collapsed;
         _ctx.Scheduler.MarkRecapShown(FirstDay);
     }
+
+    private SwapChainPanel EnsureLivePanel() => LivePanel ?? (SwapChainPanel)FindName(nameof(LivePanel));
+
+    private Border EnsureSproutHit() => SproutHit ?? (Border)FindName(nameof(SproutHit));
 
     private async Task LoadStyleAsync()
     {
@@ -178,18 +186,30 @@ public sealed partial class HomePage : Page
         var wantLive = style == "3d" && !Stage3D.Failed;
         if (!wantLive) _viewport?.Hide();
         _live = wantLive;
-        LivePanel.Visibility = wantLive ? Visibility.Visible : Visibility.Collapsed;
-        LivePanel.Opacity = 0;
+        if (wantLive)
+        {
+            var panel = EnsureLivePanel();
+            panel.Visibility = Visibility.Visible;
+            panel.Opacity = 0;
+        }
+        else if (LivePanel is { } existingPanel)
+        {
+            existingPanel.Visibility = Visibility.Collapsed;
+            existingPanel.Opacity = 0;
+        }
         Avatar.Opacity = 1;
         SproutImage.Opacity = 1;
-        SproutHit.Visibility = Visibility.Collapsed;
+        if (SproutHit is { } existingHit) existingHit.Visibility = Visibility.Collapsed;
         var lookKey = Looks.Current.Key;
         if (style != _style || lookKey != _lookKey || Avatar.Source is null)
         {
             _style = style;
             _lookKey = lookKey;
-            var bloop = await NudgeCardWindow.LoadAvatarAsync(style, "bloop-idle", 640);
-            var sprout = await NudgeCardWindow.LoadAvatarAsync(style, "sprout-mood-happy", 192);
+            var bloopTask = NudgeCardWindow.LoadAvatarAsync(style, "bloop-idle", 640);
+            var sproutTask = NudgeCardWindow.LoadAvatarAsync(style, "sprout-mood-happy", 192);
+            await Task.WhenAll(bloopTask, sproutTask);
+            var bloop = bloopTask.Result;
+            var sprout = sproutTask.Result;
             if (version != _loadVersion) return;
             Avatar.Source = bloop;
             _flat.ResetPictures();
@@ -197,17 +217,19 @@ public sealed partial class HomePage : Page
         }
         if (wantLive && _active)
         {
+            var panel = EnsureLivePanel();
             if (_viewport is null)
             {
-                _viewport = new LiveViewport(LivePanel, home: true, centerX: 160);
+                _viewport = new LiveViewport(panel, home: true, centerX: 160);
                 _viewport.FirstFrame += OnFirstFrame;
                 _viewport.Failed += () =>
                 {
                     _live = false;
-                    LivePanel.Visibility = Visibility.Collapsed;
-                    SproutHit.Visibility = Visibility.Collapsed;
+                    panel.Visibility = Visibility.Collapsed;
+                    if (SproutHit is { } h) h.Visibility = Visibility.Collapsed;
                     Avatar.Opacity = 1;
                     SproutImage.Opacity = 1;
+                    _readyTcs.TrySetResult();
                 };
                 ActualThemeChanged += (_, _) => TickGuard.Run("home-theme", () => { if (_viewport is { } v) v.Backdrop = Backdrop(); });
             }
@@ -215,7 +237,11 @@ public sealed partial class HomePage : Page
             _viewport.SproutStage = _ctx.Hub.Settings.SproutStage;
             _viewport.Show(XamlRoot?.RasterizationScale ?? 1.0);
         }
-        else if (_active) StartDebugGestures();
+        else if (_active)
+        {
+            StartDebugGestures();
+            _readyTcs.TrySetResult();
+        }
     }
 
     // The swap chain area shows the window backdrop directly: the NavigationView content layer (LayerFillColorDefault,
@@ -232,11 +258,12 @@ public sealed partial class HomePage : Page
     {
         var d = new Duration(Motion.Ms(150));
         var sb = new Storyboard();
-        Fade(LivePanel, 0, 1);
+        Fade(EnsureLivePanel(), 0, 1);
         Fade(Avatar, 1, 0);
         var sprout3d = _viewport?.HasSprout == true;
         if (sprout3d) Fade(SproutImage, 1, 0);
-        SproutHit.Visibility = sprout3d ? Visibility.Visible : Visibility.Collapsed;
+        if (sprout3d) EnsureSproutHit().Visibility = Visibility.Visible;
+        else if (SproutHit is { } hit) hit.Visibility = Visibility.Collapsed;
         Canvas.SetZIndex(SproutImage, sprout3d ? 0 : 1);
         sb.Begin();
 
@@ -249,6 +276,7 @@ public sealed partial class HomePage : Page
         }
 
         StartDebugGestures();
+        _readyTcs.TrySetResult();
         if (!AppData.DebugPoke || _debugPokes > 0) return;
         foreach (var at in new[] { 2.0, 5, 8, 11, 15 })
         {
@@ -269,7 +297,7 @@ public sealed partial class HomePage : Page
 
     // The live 3D Bloop once it is on screen, else the picture.
     private IBloopReactor? CurrentReactor() =>
-        _live && LivePanel.Visibility == Visibility.Visible && _viewport is { Ready: true } v ? v : _flat;
+        _live && LivePanel is { Visibility: Visibility.Visible } && _viewport is { Ready: true } v ? v : _flat;
 
     private void StartDebugGestures()
     {
@@ -294,7 +322,7 @@ public sealed partial class HomePage : Page
 
     private void Celebrate()
     {
-        if (_live && LivePanel.Visibility == Visibility.Visible) _viewport?.Play("celebrate");
+        if (_live && LivePanel is { Visibility: Visibility.Visible }) _viewport?.Play("celebrate");
     }
 
     // Debug pokes go through the same touch path as a real tap on the belly.
@@ -306,8 +334,8 @@ public sealed partial class HomePage : Page
 
     private void OnPointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (_viewport is null || !_live || LivePanel.Visibility != Visibility.Visible) return;
-        var p = e.GetCurrentPoint(LivePanel).Position;
+        if (_viewport is null || !_live || LivePanel is not { Visibility: Visibility.Visible } panel) return;
+        var p = e.GetCurrentPoint(panel).Position;
         _viewport.LookAt(new Vector2((float)((p.X - 160) / 450), (float)((p.Y - 140) / 300)));
     }
 

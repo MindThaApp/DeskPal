@@ -98,7 +98,7 @@ internal sealed class CrashReporting
         options.IsGlobalModeEnabled = true;
         var version = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0";
         options.Release = CrashReportRelease.Release(version, BetaTag);
-        options.Environment = CrashReportRelease.Environment(DevBuild || AppData.IsDebugRun);
+        options.Environment = CrashReportRelease.Environment(DevBuild || AppData.IsIsolatedRun);
         options.CacheDirectoryPath = OutboxFolder;
         options.InitCacheFlushTimeout = TimeSpan.Zero;
         options.ShutdownTimeout = TimeSpan.FromSeconds(2);

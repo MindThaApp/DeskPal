@@ -44,16 +44,25 @@ public static class AppData
 #endif
     // --debug-whatsnew: opens the What's new window at start (UI checks).
     public static readonly bool DebugWhatsNew = HasArg("--debug-whatsnew");
+    public static readonly bool Offscreen = HasArg("--offscreen")
+        || string.Equals(Environment.GetEnvironmentVariable("DESKPAL_OFFSCREEN"), "1", StringComparison.Ordinal);
+    private static readonly string? CustomDataRoot =
+        NonEmpty(ArgValue("--data-root="))
+        ?? NonEmpty(Environment.GetEnvironmentVariable("DESKPAL_DATA_ROOT"))
+        ?? NonEmpty(Environment.GetEnvironmentVariable("DESKPAL_DEBUG_DATA_DIR"));
+    public static readonly bool HasCustomDataRoot = CustomDataRoot is not null;
     public static readonly bool IsDebugRun = DebugWhatsNew || DebugSettings || DebugMain || DebugEyeCue || DebugNudge || DebugApproval || DebugCrash || DebugTray || DebugQuickPanel || DebugTrayMenu || Debug3D || DebugPoke || DebugPro || DebugTour >= 0 || DebugWizardPage >= 0 || DebugGesture is not null;
+    public static readonly bool IsIsolatedRun = IsDebugRun || HasCustomDataRoot || Offscreen
+        || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DESKPAL_PERF_TRACE"));
 
-    // Debug runs keep their own state and log so they never touch the real ones.
-    // DESKPAL_DEBUG_DATA_DIR moves the data root to a test folder. It wins even without a debug flag, so a mistyped
-    // flag in a test launch can never fall through to the real profile.
-    public static readonly string Dir = Environment.GetEnvironmentVariable("DESKPAL_DEBUG_DATA_DIR") is { Length: > 0 } custom
-        ? custom
-        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DeskPal", IsDebugRun ? "debug" : "");
+    // Debug and isolated runs keep their own state and log so they never touch the real ones.
+    // --data-root= / DESKPAL_DATA_ROOT / DESKPAL_DEBUG_DATA_DIR moves the data root to a test folder.
+    public static readonly string Dir = CustomDataRoot
+        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DeskPal", IsDebugRun ? "debug" : "");
     public static readonly string SettingsPath = Path.Combine(Dir, "settings.json");
     public static readonly string StatePath = Path.Combine(Dir, "state.json");
+
+    private static string? NonEmpty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
 
     private static string? ArgValue(string prefix) =>
         Environment.GetCommandLineArgs().Skip(1).FirstOrDefault(a => a.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))?[prefix.Length..];

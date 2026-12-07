@@ -12,8 +12,8 @@ public static class DeskPalProtocol
     // is absent, or when its command points to a DeskPal.exe that no longer exists. Never replaces a working registration, never deletes.
     public static void RegisterInBackground()
     {
-        // The Store package declares the scheme in its manifest; a packaged copy writes nothing to the registry.
-        if (AppData.IsDebugRun || PackagedApp.IsPackaged) return;
+        // The Store package declares the scheme in its manifest; a packaged or isolated copy writes nothing to the registry.
+        if (AppData.IsIsolatedRun || PackagedApp.IsPackaged) return;
         var exe = Environment.ProcessPath;
         if (string.IsNullOrEmpty(exe)) return;
         _ = Task.Run(() =>

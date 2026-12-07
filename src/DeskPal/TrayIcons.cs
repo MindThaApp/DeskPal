@@ -23,6 +23,8 @@ public sealed class TrayIcons : IDisposable
     private readonly Dictionary<string, LoopInfo> _loops = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, Icon[]> _icons = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<(Icon Icon, IntPtr Handle)> _owned = [];
+    private readonly object _renderGate = new();
+    private bool _disposed;
     private string _fill = "7FB3E8", _stroke = "5E93C8", _tintKey = "";
 
     // Bloop's body colours are authored in blue. They are re-tinted from the app accent and the taskbar theme
@@ -33,17 +35,21 @@ public sealed class TrayIcons : IDisposable
     // Old icons stay alive until Dispose because the tray may still be showing one of them.
     public bool SyncTint()
     {
-        var (r, g, b) = Appearance.AccentRgb();
-        var lightBar = TaskbarIsLight();
-        var key = $"{r:X2}{g:X2}{b:X2}{(lightBar ? 'L' : 'D')}";
-        if (key == _tintKey) return false;
-        _tintKey = key;
-        var (h, s, _) = ToHsl(r, g, b);
-        s = Math.Clamp(s, 0.45, 0.8);
-        _fill = FromHsl(h, s, lightBar ? 0.60 : 0.72);
-        _stroke = FromHsl(h, s, lightBar ? 0.36 : 0.54);
-        _icons.Clear();
-        return true;
+        lock (_renderGate)
+        {
+            if (_disposed) return false;
+            var (r, g, b) = Appearance.AccentRgb();
+            var lightBar = TaskbarIsLight();
+            var key = $"{r:X2}{g:X2}{b:X2}{(lightBar ? 'L' : 'D')}";
+            if (key == _tintKey) return false;
+            _tintKey = key;
+            var (h, s, _) = ToHsl(r, g, b);
+            s = Math.Clamp(s, 0.45, 0.8);
+            _fill = FromHsl(h, s, lightBar ? 0.60 : 0.72);
+            _stroke = FromHsl(h, s, lightBar ? 0.36 : 0.54);
+            _icons.Clear();
+            return true;
+        }
     }
 
     private static bool TaskbarIsLight()
@@ -99,19 +105,26 @@ public sealed class TrayIcons : IDisposable
 
     public LoopInfo? Info(string loop) => _loops.TryGetValue(loop, out var i) ? i : null;
 
+    /// <summary>Pre-renders a loop's SVG frames (safe to call from a background thread).</summary>
+    public void WarmLoop(string loop) => _ = Get(loop);
+
     public Icon[]? Get(string loop)
     {
-        if (_tintKey.Length == 0) SyncTint();
-        if (_icons.TryGetValue(loop, out var cached)) return cached;
-        if (!_loops.TryGetValue(loop, out var info)) return null;
-        var list = new List<Icon>();
-        for (var n = 1; n <= info.Frames; n++)
+        lock (_renderGate)
         {
-            var icon = Render(Path.Combine(_dir, $"{loop}-{n}.svg"));
-            if (icon is null) return null;
-            list.Add(icon);
+            if (_disposed) return null;
+            if (_tintKey.Length == 0) SyncTint();
+            if (_icons.TryGetValue(loop, out var cached)) return cached;
+            if (!_loops.TryGetValue(loop, out var info)) return null;
+            var list = new List<Icon>();
+            for (var n = 1; n <= info.Frames; n++)
+            {
+                var icon = Render(Path.Combine(_dir, $"{loop}-{n}.svg"));
+                if (icon is null) return null;
+                list.Add(icon);
+            }
+            return _icons[loop] = list.ToArray();
         }
-        return _icons[loop] = list.ToArray();
     }
 
     private Icon? Render(string path)
@@ -149,12 +162,16 @@ public sealed class TrayIcons : IDisposable
 
     public void Dispose()
     {
-        foreach (var (icon, handle) in _owned)
+        lock (_renderGate)
         {
-            icon.Dispose();
-            DestroyIcon(handle);
+            _disposed = true;
+            foreach (var (icon, handle) in _owned)
+            {
+                icon.Dispose();
+                DestroyIcon(handle);
+            }
+            _owned.Clear();
+            _icons.Clear();
         }
-        _owned.Clear();
-        _icons.Clear();
     }
 }

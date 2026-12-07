@@ -21,12 +21,15 @@ internal static class Loc
         {
             // Back to following Windows: drop any override left from an earlier language choice. Nothing to do (and the
             // setter throws unpackaged) when no override is set.
-            try
+            if (PackagedApp.IsPackaged)
             {
-                if (!string.IsNullOrEmpty(Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride))
-                    Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = "";
+                try
+                {
+                    if (!string.IsNullOrEmpty(Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride))
+                        Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = "";
+                }
+                catch (Exception ex) { Logger.Log("language override reset failed: " + ex.Message); }
             }
-            catch (Exception ex) { Logger.Log("language override reset failed: " + ex.Message); }
             return;
         }
         try
@@ -36,8 +39,11 @@ internal static class Loc
             CultureInfo.CurrentUICulture = culture;
         }
         catch (CultureNotFoundException) { return; }
-        try { Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag; }
-        catch (Exception ex) { Logger.Log("language override failed: " + ex.Message); }
+        if (PackagedApp.IsPackaged)
+        {
+            try { Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag; }
+            catch (Exception ex) { Logger.Log("language override failed: " + ex.Message); }
+        }
         _loader = null;
     }
 

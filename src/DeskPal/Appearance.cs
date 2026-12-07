@@ -63,14 +63,19 @@ internal static class Appearance
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DependencyObject, StrongBox> BaseSizes = new();
     private sealed class StrongBox(double v) { public readonly double Value = v; }
     private static readonly HashSet<FrameworkElement> ScaleQueued = [];
+    private static bool _everScaled;
 
     private static void QueueScale(FrameworkElement root)
     {
+        if (Current.TextStep == 0 && !_everScaled) return;
         if (!ScaleQueued.Add(root)) return;
         root.DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
             ScaleQueued.Remove(root);
-            try { ScaleTree(root, Current.TextStep); } catch (Exception ex) { Logger.Log("text scale failed: " + ex.Message); }
+            var step = Current.TextStep;
+            if (step == 0 && !_everScaled) return;
+            if (step != 0) _everScaled = true;
+            try { ScaleTree(root, step); } catch (Exception ex) { Logger.Log("text scale failed: " + ex.Message); }
         });
     }
 
@@ -126,16 +131,18 @@ internal static class Appearance
         _ => 8,
     };
 
+    private static readonly Windows.UI.ViewManagement.AccessibilitySettings AccessUi = new();
+
     private static bool HighContrast()
     {
-        try { return new AccessibilitySettings().HighContrast; } catch { return false; }
+        try { return AccessUi.HighContrast; } catch { return false; }
     }
 
     private static bool SystemIsDark()
     {
         try
         {
-            var c = new UISettings().GetColorValue(UIColorType.Background);
+            var c = AccentUi.GetColorValue(UIColorType.Background);
             return c.R + c.G + c.B < 384;
         }
         catch { return false; }
@@ -341,7 +348,8 @@ internal static class Appearance
     {
         var res = Application.Current.Resources;
         // Windows accent (and the high-contrast palette) is the framework's own, so the overrides are simply removed.
-        foreach (var k in AccentKeys) res.Remove(k);
+        if (_applied is not null || a.Accent != AccentChoice.Windows)
+            foreach (var k in AccentKeys) res.Remove(k);
         if (a.Accent != AccentChoice.Windows && !hc && Palette.TryGetValue(a.Accent, out var p))
         {
             // The light theme uses the darker shade so white text on accent fills keeps 4.5:1; the dark theme uses the lighter one.
