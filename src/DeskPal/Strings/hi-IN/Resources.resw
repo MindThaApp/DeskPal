@@ -894,6 +894,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Pro देखें</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>क्रैश रिपोर्ट चालू या बंद करने के लिए गोपनीयता सेटिंग्स खोलें।</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>अपने ब्राउज़र में Desk Pal गोपनीयता नीति खोलें।</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Desk Pal के इस संस्करण में क्या बदला है देखें।</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>थीम, एक्सेंट, मटीरियल, कोने, सघनता, टेक्स्ट आकार और गति को डिफ़ॉल्ट पर रीसेट करें।</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>खोज साफ़ करें</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>खोज बॉक्स साफ़ करें और सभी आइटम दिखाएँ।</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>सेटिंग्स खोलें (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>सभी रिमाइंडर को अनुशंसित डिफ़ॉल्ट पर रीसेट करें।</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>सेटिंग्स खोजें (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>स्ट्रीक</value>
   </data>

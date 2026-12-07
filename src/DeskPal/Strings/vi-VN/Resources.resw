@@ -894,6 +894,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Xem Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Mở cài đặt Quyền riêng tư để bật hoặc tắt báo cáo sự cố.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Mở chính sách quyền riêng tư của Desk Pal trong trình duyệt.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Xem những thay đổi trong phiên bản Desk Pal này.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Đặt lại chủ đề, màu nhấn, chất liệu, góc bo, mật độ, cỡ chữ và chuyển động về mặc định.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Xóa tìm kiếm</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Xóa ô tìm kiếm và hiển thị tất cả mục.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Mở cài đặt (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Đặt lại tất cả lời nhắc về mặc định được đề xuất.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Tìm cài đặt (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Chuỗi ngày</value>
   </data>

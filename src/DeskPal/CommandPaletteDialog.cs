@@ -25,8 +25,18 @@ internal static class CommandPaletteDialog
             AutomationProperties.SetName(box, Loc.Get("Palette_SearchName"));
             var list = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 280, IsItemClickEnabled = true };
             AutomationProperties.SetName(list, Loc.Get("Palette_ListName"));
-            var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, Opacity = 0.7, Visibility = Visibility.Collapsed, Margin = new Thickness(4, 8, 4, 0) };
-            var panel = new StackPanel { Spacing = 8, MinWidth = 380, Children = { box, list, empty } };
+            var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, Opacity = 0.7 };
+            var clear = new Button { Content = Loc.Get("Common_ClearSearch"), HorizontalAlignment = HorizontalAlignment.Left };
+            ToolTipService.SetToolTip(clear, Loc.Get("Common_ClearSearch_Tip"));
+            AutomationProperties.SetName(clear, Loc.Get("Common_ClearSearch"));
+            AutomationProperties.SetHelpText(clear, Loc.Get("Common_ClearSearch_Tip"));
+            var emptyPanel = new StackPanel { Spacing = 8, Visibility = Visibility.Collapsed, Margin = new Thickness(4, 8, 4, 0), Children = { empty, clear } };
+            clear.Click += (_, _) => TickGuard.Run("palette-clear", () =>
+            {
+                box.Text = "";
+                box.Focus(FocusState.Programmatic);
+            });
+            var panel = new StackPanel { Spacing = 8, MinWidth = 380, Children = { box, list, emptyPanel } };
             var dialog = new ContentDialog { XamlRoot = root, Content = panel, DefaultButton = ContentDialogButton.None };
 
             void Fill()
@@ -40,7 +50,7 @@ internal static class CommandPaletteDialog
                     list.Items.Add(item);
                 }
                 if (list.Items.Count > 0) list.SelectedIndex = 0;
-                empty.Visibility = shown.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                emptyPanel.Visibility = CommandPalette.IsEmptySearch(shown.Count, box.Text) ? Visibility.Visible : Visibility.Collapsed;
             }
             void Pick(object? row)
             {
@@ -93,6 +103,7 @@ internal static class CommandPaletteDialog
             Go("garden", "Main_Nav_Garden"),
             Go("bloop", "Main_Nav_Bloop"),
             Go("pro", "Main_Nav_Pro"),
+            Go("about", "Main_Nav_About"),
             Go("settings", "Settings_Title"),
             new("stretch", Loc.Get("Palette_Stretch")),
             new("eye", Loc.Get("Palette_Eye")),
@@ -100,6 +111,10 @@ internal static class CommandPaletteDialog
             new("water", Loc.Get("Palette_Water")),
             new("pause1h", Loc.Get("Palette_Pause1h")),
             new("pauseTomorrow", Loc.Get("Palette_PauseTomorrow")),
+            new("sounds", Loc.Get(ctx.Hub.InteractionSounds ? "Home_SoundsOff" : "Home_SoundsOn")),
+            new("tour", Loc.Get("Tour_Open")),
+            new("whatsNew", Loc.Get("About_WhatsNew")),
+            new("feedback", Loc.Get("SendFeedback")),
             new("settings", Loc.Get("Palette_OpenSettings")),
         ];
     }
@@ -114,6 +129,10 @@ internal static class CommandPaletteDialog
             case "water": ctx.Scheduler.LogWater(WaterTracking.GlassMl); ctx.SaveState(); break;
             case "pause1h": ctx.Scheduler.Execute(new PauseCommand(Minutes: 60)); break;
             case "pauseTomorrow": ctx.Scheduler.Execute(new PauseCommand(UntilTomorrow: true)); break;
+            case "sounds": ctx.Hub.InteractionSounds = !ctx.Hub.InteractionSounds; break;
+            case "tour": TourWindow.Open(); break;
+            case "whatsNew": WhatsNewWindow.Open(ctx.Navigate); break;
+            case "feedback": FeedbackLink.Open(); break;
             case "settings": ctx.Navigate("settings"); break;
             default: if (id.StartsWith("go:")) ctx.Navigate(id[3..]); break;
         }

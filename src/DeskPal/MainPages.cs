@@ -118,6 +118,7 @@ public sealed class BloopPage : Page
                 },
             };
             AutomationProperties_SetName(button, label);
+            ToolTipService.SetToolTip(button, note);
             var k = key;
             button.Click += (_, _) =>
             {
@@ -232,9 +233,15 @@ public sealed class AboutPage : Page
     {
         var mode = ctx.Hub.Settings.CrashReports switch { CrashReportingMode.Never => Loc.Get("About_CrashOff"), _ => Loc.Get("About_CrashOn") };
         var crash = new HyperlinkButton { Content = Loc.Format("About_CrashLink", mode), Padding = new Thickness(0) };
+        ToolTipService.SetToolTip(crash, Loc.Get("About_CrashLink_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(crash, Loc.Get("About_CrashLink_Tip"));
         crash.Click += (_, _) => ctx.Navigate("settings");
         var privacy = new HyperlinkButton { Content = Loc.Get("About_Privacy"), Padding = new Thickness(0), NavigateUri = new Uri("https://github.com/MindThaApp/desk-pal-privacy") };
+        ToolTipService.SetToolTip(privacy, Loc.Get("About_Privacy_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(privacy, Loc.Get("About_Privacy_Tip"));
         var whatsNew = new HyperlinkButton { Content = Loc.Get("About_WhatsNew"), Padding = new Thickness(0) };
+        ToolTipService.SetToolTip(whatsNew, Loc.Get("About_WhatsNew_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(whatsNew, Loc.Get("About_WhatsNew_Tip"));
         whatsNew.Click += (_, _) => TickGuard.Run("about-whats-new", () => WhatsNewWindow.Open(ctx.Navigate));
         var tour = new HyperlinkButton { Content = Loc.Get("Tour_Open"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(tour, Loc.Get("Tour_Open_Tip"));

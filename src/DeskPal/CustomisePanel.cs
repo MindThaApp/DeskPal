@@ -200,6 +200,7 @@ internal sealed partial class CustomisePanel : UserControl
             },
         };
         AutomationProperties.SetName(button, label);
+        ToolTipService.SetToolTip(button, label);
         return button;
     }
 

@@ -933,6 +933,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Pro を見る</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>プライバシー設定を開いてクラッシュレポートのオン/オフを切り替えます。</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>ブラウザーで Desk Pal のプライバシーポリシーを開きます。</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>このバージョンの Desk Pal の変更点を確認します。</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>テーマ、アクセント、マテリアル、角丸、密度、文字サイズ、モーションを既定値に戻します。</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>検索をクリア</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>検索ボックスを空にしてすべての項目を表示します。</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>設定を開く (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>すべてのリマインダーを推奨の既定値に戻します。</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>設定を検索 (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>連続記録</value>
   </data>

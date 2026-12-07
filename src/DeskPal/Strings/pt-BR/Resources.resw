@@ -911,6 +911,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Ver o Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Abra as configurações de Privacidade para ativar ou desativar os relatórios de falha.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Abra a política de privacidade do Desk Pal no navegador.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Veja o que mudou nesta versão do Desk Pal.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Redefine tema, destaque, material, cantos, densidade, tamanho do texto e movimento para o padrão.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Limpar busca</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Limpa a caixa de busca e mostra todos os itens.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Abrir configurações (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Redefine todos os lembretes para os padrões recomendados.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Buscar configurações (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Sequências</value>
   </data>

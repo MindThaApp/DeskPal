@@ -19,6 +19,9 @@ public static class CommandPalette
             .ToList();
     }
 
+    public static bool IsEmptySearch(int matchCount, string? query) =>
+        matchCount == 0 && !string.IsNullOrWhiteSpace(query);
+
     private static int Rank(PaletteCommand c, string q)
     {
         var cmp = StringComparison.CurrentCultureIgnoreCase;

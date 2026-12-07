@@ -894,6 +894,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Lihat Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Buka pengaturan Privasi untuk mengaktifkan atau menonaktifkan laporan kerusakan.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Buka kebijakan privasi Desk Pal di browser Anda.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Lihat apa yang berubah di versi Desk Pal ini.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Atur ulang tema, aksen, bahan, sudut, kepadatan, ukuran teks, dan gerakan ke bawaan.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Hapus pencarian</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Kosongkan kotak pencarian dan tampilkan semua item.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Buka pengaturan (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Atur ulang semua pengingat ke bawaan yang disarankan.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Cari pengaturan (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Rangkaian</value>
   </data>

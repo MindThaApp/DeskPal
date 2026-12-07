@@ -40,6 +40,13 @@ public sealed partial class HomePage : Page
         _flat = new Bloop2D(Avatar, Stage, () => _style, 640);
         _touch = new BloopTouch(Stage, CurrentReactor);
         UpdateSoundButton();
+        ToolTipService.SetToolTip(StretchButton, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetHelpText(StretchButton, Loc.Get("Quick_Tile_Stretch_Tip"));
+        ToolTipService.SetToolTip(EyeButton, Loc.Get("Quick_Tile_Eye_Tip"));
+        AutomationProperties.SetHelpText(EyeButton, Loc.Get("Quick_Tile_Eye_Tip"));
+        ToolTipService.SetToolTip(SettingsButton, Loc.Get("Home_OpenSettingsTip"));
+        AutomationProperties.SetHelpText(SettingsButton, Loc.Get("Home_OpenSettingsTip"));
+        AutomationProperties.SetAcceleratorKey(SettingsButton, "Ctrl+,");
         WaterUndo.Content = Loc.Get("Quick_WaterUndo");
         ShowCrashNotice();
         ShowDiscoverTip();
@@ -104,6 +111,8 @@ public sealed partial class HomePage : Page
         CountsText.Text = HomeInfo.CountsLine(s);
         DailyScoreText.Text = Loc.Format("Home_DailyScoreValue", s.DailyComplianceScore);
         PauseButton.Content = s.ManualHold is null ? Loc.Get("Common_Pause30") : Loc.Get("Common_Resume");
+        ToolTipService.SetToolTip(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
+        AutomationProperties.SetHelpText(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
         PauseMore.Visibility = s.ManualHold is null ? Visibility.Visible : Visibility.Collapsed;
         RefreshWater();
         RefreshStreaks(s);
@@ -274,7 +283,9 @@ public sealed partial class HomePage : Page
         var on = _ctx.Hub.InteractionSounds;
         SoundIcon.Glyph = on ? "\uE767" : "\uE74F";
         SoundText.Text = Loc.Get(on ? "Home_SoundsOn" : "Home_SoundsOff");
+        ToolTipService.SetToolTip(SoundButton, Loc.Get(on ? "Home_SoundsOn" : "Home_SoundsOff"));
         AutomationProperties.SetName(SoundButton, Loc.Get(on ? "Home_SoundsOnAccessible" : "Home_SoundsOffAccessible"));
+        AutomationProperties.SetHelpText(SoundButton, Loc.Get(on ? "Home_SoundsOnAccessible" : "Home_SoundsOffAccessible"));
     }
 
     private void OnToggleSound(object sender, RoutedEventArgs e) => _ctx.Hub.InteractionSounds = !_ctx.Hub.InteractionSounds;

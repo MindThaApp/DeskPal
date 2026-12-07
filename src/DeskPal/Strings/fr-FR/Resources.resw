@@ -911,6 +911,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Voir Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Ouvrir les paramètres de confidentialité pour activer ou désactiver les rapports de plantage.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Ouvrir la politique de confidentialité de Desk Pal dans votre navigateur.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Voir les nouveautés de cette version de Desk Pal.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Réinitialiser le thème, la couleur d&apos;accentuation, la matière, les coins, la densité, la taille du texte et le mouvement par défaut.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Vider la zone de recherche et afficher tous les éléments.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Ouvrir les paramètres (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Réinitialiser tous les rappels aux valeurs recommandées.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Rechercher dans les paramètres (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Séries</value>
   </data>

@@ -911,6 +911,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>See Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Open Privacy settings to turn crash reports on or off.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Open the Desk Pal privacy policy in your browser.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>See what changed in this version of Desk Pal.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Reset theme, accent, material, corners, density, text size, and motion to defaults.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Clear the search box and show all items.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Open settings (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Reset all reminders to the recommended defaults.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Search settings (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Streaks</value>
   </data>

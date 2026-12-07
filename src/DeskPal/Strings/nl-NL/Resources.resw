@@ -911,6 +911,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Bekijk Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Open Privacy-instellingen om crashrapporten in of uit te schakelen.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Open het privacybeleid van Desk Pal in je browser.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Bekijk wat er is veranderd in deze versie van Desk Pal.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Zet thema, accentkleur, materiaal, hoeken, dichtheid, tekstgrootte en beweging terug naar de standaardwaarden.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Zoekopdracht wissen</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Maak het zoekvak leeg en toon alle items.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Instellingen openen (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Zet alle herinneringen terug naar de aanbevolen standaardwaarden.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Instellingen doorzoeken (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Reeksen</value>
   </data>

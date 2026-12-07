@@ -894,6 +894,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>查看 Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>開啟隱私權設定以開啟或關閉當機報告。</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>在瀏覽器中開啟 Desk Pal 隱私權政策。</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>查看此版本 Desk Pal 的更新內容。</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>將佈景主題、強調色、材質、圓角、密度、文字大小與動態效果重設為預設值。</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>清除搜尋</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>清空搜尋方塊並顯示所有項目。</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>開啟設定 (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>將所有提醒重設為建議預設值。</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>搜尋設定 (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>連續紀錄</value>
   </data>
