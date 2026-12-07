@@ -181,6 +181,7 @@ public sealed partial class SettingsPage : Page
         };
         Search.PlaceholderText = Loc.Get("Settings_Search");
         AutomationProperties.SetName(Search, Loc.Get("Settings_Search"));
+        AutomationProperties.SetName(Sections, Loc.Get("Settings_SectionsAccessible"));
         Search.TextChanged += (_, _) => ApplyFilter(Search.Text);
         Search.QuerySubmitted += (_, _) => ApplyFilter(Search.Text);
         var find = new Microsoft.UI.Xaml.Input.KeyboardAccelerator { Key = Windows.System.VirtualKey.F, Modifiers = Windows.System.VirtualKeyModifiers.Control };

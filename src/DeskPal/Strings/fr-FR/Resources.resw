@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -1788,5 +1788,14 @@
   </data>
   <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Score bien-être du jour</value>
+  </data>
+  <data name="Settings_SectionsAccessible" xml:space="preserve">
+    <value>Sections des paramètres</value>
+  </data>
+  <data name="Eye_PillRoot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Compte à rebours de la pause visuelle. Cliquer pour fermer</value>
+  </data>
+  <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Progression de la pause visuelle</value>
   </data>
 </root>

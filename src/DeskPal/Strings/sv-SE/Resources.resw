@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -1784,5 +1784,14 @@
   </data>
   <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Daglig hälsopoäng</value>
+  </data>
+  <data name="Settings_SectionsAccessible" xml:space="preserve">
+    <value>Inställningsavsnitt</value>
+  </data>
+  <data name="Eye_PillRoot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Nedräkning för ögonpaus. Klicka för att stänga</value>
+  </data>
+  <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Förlopp för ögonpaus</value>
   </data>
 </root>
