@@ -39,4 +39,19 @@ public class CommandPaletteTests
 
     [Fact]
     public void IsCaseInsensitive() => Assert.Equal("pause", CommandPalette.Filter(Cmds, "PAUSE")[0].Id);
+
+    [Fact]
+    public void NullQuery_KeepsAllInOrder() =>
+        Assert.Equal(Cmds.Select(c => c.Id), CommandPalette.Filter(Cmds, null).Select(c => c.Id));
+
+    [Theory]
+    [InlineData(0, "zzz", true)]
+    [InlineData(0, " a ", true)]
+    [InlineData(0, "", false)]
+    [InlineData(0, "   ", false)]
+    [InlineData(0, null, false)]
+    [InlineData(1, "zzz", false)]
+    [InlineData(3, "", false)]
+    public void IsEmptySearch_ReflectsZeroMatchesWithNonBlankQuery(int count, string? query, bool expected) =>
+        Assert.Equal(expected, CommandPalette.IsEmptySearch(count, query));
 }

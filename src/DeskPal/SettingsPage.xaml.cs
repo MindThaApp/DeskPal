@@ -95,6 +95,8 @@ public sealed partial class SettingsPage : Page
 
         var resetAll = new Button { Content = Loc.Get("Settings_ResetAll"), Margin = new Thickness(0, 4, 0, 0) };
         AutomationProperties.SetName(resetAll, Loc.Get("Settings_ResetAllAccessible"));
+        ToolTipService.SetToolTip(resetAll, Loc.Get("Settings_ResetAllTip"));
+        AutomationProperties.SetHelpText(resetAll, Loc.Get("Settings_ResetAllTip"));
         resetAll.Click += (_, _) =>
         {
             _s.ResetRemindersToRecommended();
@@ -154,7 +156,8 @@ public sealed partial class SettingsPage : Page
     private sealed record Section(string Name, TextBlock Header, List<UIElement> Members);
 
     private readonly List<Section> _sections = [];
-    private readonly TextBlock _noMatch = new() { Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _noMatch = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly StackPanel _noMatchPanel = new() { Spacing = 8, Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed };
 
     private void BuildSections()
     {
@@ -171,7 +174,19 @@ public sealed partial class SettingsPage : Page
         }
         _noMatch.Text = Loc.Get("Settings_NoMatch");
         _noMatch.Style = (Style)Application.Current.Resources["SecondaryTextStyle"];
-        Root.Children.Add(_noMatch);
+        var clearSearch = new Button { Content = Loc.Get("Common_ClearSearch"), HorizontalAlignment = HorizontalAlignment.Left };
+        ToolTipService.SetToolTip(clearSearch, Loc.Get("Common_ClearSearch_Tip"));
+        AutomationProperties.SetName(clearSearch, Loc.Get("Common_ClearSearch"));
+        AutomationProperties.SetHelpText(clearSearch, Loc.Get("Common_ClearSearch_Tip"));
+        clearSearch.Click += (_, _) => TickGuard.Run("settings-clear-search", () =>
+        {
+            Search.Text = "";
+            ApplyFilter("");
+            Search.Focus(FocusState.Programmatic);
+        });
+        _noMatchPanel.Children.Add(_noMatch);
+        _noMatchPanel.Children.Add(clearSearch);
+        Root.Children.Add(_noMatchPanel);
 
         foreach (var sec in _sections) Sections.Items.Add(sec.Name);
         Sections.ItemClick += (_, e) =>
@@ -180,7 +195,10 @@ public sealed partial class SettingsPage : Page
             if (index >= 0) TickGuard.Run("settings-section", () => ScrollTo(_sections[index].Header));
         };
         Search.PlaceholderText = Loc.Get("Settings_Search");
+        ToolTipService.SetToolTip(Search, Loc.Get("Settings_SearchTip"));
         AutomationProperties.SetName(Search, Loc.Get("Settings_Search"));
+        AutomationProperties.SetHelpText(Search, Loc.Get("Settings_SearchTip"));
+        AutomationProperties.SetAcceleratorKey(Search, "Ctrl+F");
         AutomationProperties.SetName(Sections, Loc.Get("Settings_SectionsAccessible"));
         Search.TextChanged += (_, _) => ApplyFilter(Search.Text);
         Search.QuerySubmitted += (_, _) => ApplyFilter(Search.Text);
@@ -222,7 +240,7 @@ public sealed partial class SettingsPage : Page
             sec.Header.Visibility = shown > 0 ? Visibility.Visible : Visibility.Collapsed;
             any |= shown > 0;
         }
-        _noMatch.Visibility = any || query.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        _noMatchPanel.Visibility = CommandPalette.IsEmptySearch(any ? 1 : 0, query) ? Visibility.Visible : Visibility.Collapsed;
         if (query.Length == 0) Scroller.ChangeView(null, 0, null);
     }
 
@@ -289,6 +307,8 @@ public sealed partial class SettingsPage : Page
         // Only the Appearance values go back to their defaults; nothing else in the settings file is touched.
         var reset = new Button { Content = Loc.Get("Appearance_Reset"), Margin = new Thickness(0, 4, 0, 0) };
         AutomationProperties.SetName(reset, Loc.Get("Appearance_ResetAccessible"));
+        ToolTipService.SetToolTip(reset, Loc.Get("Appearance_ResetTip"));
+        AutomationProperties.SetHelpText(reset, Loc.Get("Appearance_ResetTip"));
         reset.Click += (_, _) =>
         {
             a.Reset();

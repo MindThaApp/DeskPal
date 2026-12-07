@@ -894,6 +894,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>عرض Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>افتح إعدادات الخصوصية لتشغيل تقارير الأعطال أو إيقافها.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>افتح سياسة خصوصية Desk Pal في متصفحك.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>اطّلع على ما تغيّر في هذا الإصدار من Desk Pal.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>أعد ضبط السمة ولون التمييز والمادة والزوايا والكثافة وحجم النص والحركة إلى الإعدادات الافتراضية.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>مسح البحث</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>امسح مربع البحث واعرض كل العناصر.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>فتح الإعدادات (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>أعد ضبط جميع التذكيرات إلى الإعدادات الموصى بها.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>البحث في الإعدادات (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>المتتاليات</value>
   </data>

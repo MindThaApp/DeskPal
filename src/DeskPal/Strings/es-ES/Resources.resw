@@ -911,6 +911,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Ver Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Abre la configuración de Privacidad para activar o desactivar los informes de errores.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Abre la política de privacidad de Desk Pal en tu navegador.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Consulta los cambios de esta versión de Desk Pal.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Restablece el tema, el acento, el material, las esquinas, la densidad, el tamaño de texto y el movimiento a los valores predeterminados.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Borrar búsqueda</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Vacía el cuadro de búsqueda y muestra todos los elementos.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Abrir configuración (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Restablece todos los recordatorios a los valores recomendados.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Buscar en configuración (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Rachas</value>
   </data>

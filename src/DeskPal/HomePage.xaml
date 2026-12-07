@@ -36,8 +36,8 @@
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="Home_QuickActionsHeader" FontWeight="SemiBold" Opacity="0.8" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Uid="Home_StretchNow" Style="{StaticResource AccentButtonStyle}" Click="OnStretchNow" />
-                        <Button x:Uid="Home_EyeNow" Click="OnEyeNow" />
+                        <Button x:Name="StretchButton" x:Uid="Home_StretchNow" Style="{StaticResource AccentButtonStyle}" Click="OnStretchNow" />
+                        <Button x:Name="EyeButton" x:Uid="Home_EyeNow" Click="OnEyeNow" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Name="PauseButton" Click="OnPause" />
@@ -53,7 +53,7 @@
                                 </MenuFlyout>
                             </DropDownButton.Flyout>
                         </DropDownButton>
-                        <Button x:Uid="Home_OpenSettings" Click="OnSettings" />
+                        <Button x:Name="SettingsButton" x:Uid="Home_OpenSettings" Click="OnSettings" />
                     </StackPanel>
                 </StackPanel>
                 <Border x:Name="RecapCard" Visibility="Collapsed" Padding="16" CornerRadius="8" BorderThickness="1"

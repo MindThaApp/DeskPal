@@ -894,6 +894,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Se Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Öppna sekretessinställningarna för att slå på eller av kraschrapporter.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Öppna Desk Pals sekretesspolicy i webbläsaren.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Se vad som har ändrats i den här versionen av Desk Pal.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Återställ tema, accent, material, hörn, täthet, textstorlek och rörelse till standard.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Rensa sökning</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Töm sökrutan och visa alla objekt.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Öppna inställningar (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Återställ alla påminnelser till rekommenderade standardvärden.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Sök i inställningar (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Streaks</value>
   </data>

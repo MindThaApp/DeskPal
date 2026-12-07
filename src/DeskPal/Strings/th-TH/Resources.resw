@@ -894,6 +894,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>ดู Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>เปิดการตั้งค่าความเป็นส่วนตัวเพื่อเปิดหรือปิดรายงานข้อขัดข้อง</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>เปิดนโยบายความเป็นส่วนตัวของ Desk Pal ในเบราว์เซอร์ของคุณ</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>ดูสิ่งที่เปลี่ยนแปลงใน Desk Pal เวอร์ชันนี้</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>รีเซ็ตธีม สีเน้น วัสดุ มุม ความหนาแน่น ขนาดข้อความ และการเคลื่อนไหวเป็นค่าเริ่มต้น</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>ล้างการค้นหา</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>ล้างช่องค้นหาและแสดงรายการทั้งหมด</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>เปิดการตั้งค่า (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>รีเซ็ตการแจ้งเตือนทั้งหมดเป็นค่าเริ่มต้นที่แนะนำ</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>ค้นหาการตั้งค่า (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>สถิติต่อเนื่อง</value>
   </data>

@@ -933,6 +933,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Открыть Pro</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Откройте настройки конфиденциальности, чтобы включить или отключить отчёты о сбоях.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Откройте политику конфиденциальности Desk Pal в браузере.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Посмотрите, что изменилось в этой версии Desk Pal.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Сбросить тему, акцент, материал, углы, плотность, размер текста и анимацию к значениям по умолчанию.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Очистить поиск</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Очистить поле поиска и показать все элементы.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Открыть настройки (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Сбросить все напоминания к рекомендуемым значениям.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Поиск по настройкам (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Серии</value>
   </data>

@@ -911,6 +911,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Pro ansehen</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Datenschutzeinstellungen öffnen, um Absturzberichte ein- oder auszuschalten.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Datenschutzrichtlinie von Desk Pal im Browser öffnen.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Änderungen in dieser Version von Desk Pal ansehen.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Design, Akzent, Material, Ecken, Dichte, Textgröße und Bewegung auf Standardwerte zurücksetzen.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Suche löschen</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Suchfeld leeren und alle Einträge anzeigen.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Einstellungen öffnen (Strg+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Alle Erinnerungen auf die empfohlenen Standards zurücksetzen.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Einstellungen durchsuchen (Strg+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Serien</value>
   </data>

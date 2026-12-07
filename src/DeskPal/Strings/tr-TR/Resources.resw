@@ -933,6 +933,33 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Pro'ya göz at</value>
   </data>
+  <data name="About_CrashLink_Tip" xml:space="preserve">
+    <value>Çökme raporlarını açmak veya kapatmak için Gizlilik ayarlarını açın.</value>
+  </data>
+  <data name="About_Privacy_Tip" xml:space="preserve">
+    <value>Desk Pal gizlilik ilkesini tarayıcınızda açın.</value>
+  </data>
+  <data name="About_WhatsNew_Tip" xml:space="preserve">
+    <value>Desk Pal uygulamasının bu sürümünde nelerin değiştiğini görün.</value>
+  </data>
+  <data name="Appearance_ResetTip" xml:space="preserve">
+    <value>Temayı, vurguyu, malzemeyi, köşeleri, yoğunluğu, metin boyutunu ve hareketi varsayılanlara sıfırlayın.</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Aramayı temizle</value>
+  </data>
+  <data name="Common_ClearSearch_Tip" xml:space="preserve">
+    <value>Arama kutusunu temizleyin ve tüm öğeleri gösterin.</value>
+  </data>
+  <data name="Home_OpenSettingsTip" xml:space="preserve">
+    <value>Ayarları aç (Ctrl+,)</value>
+  </data>
+  <data name="Settings_ResetAllTip" xml:space="preserve">
+    <value>Tüm hatırlatıcıları önerilen varsayılanlara sıfırlayın.</value>
+  </data>
+  <data name="Settings_SearchTip" xml:space="preserve">
+    <value>Ayarlarda ara (Ctrl+F)</value>
+  </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
     <value>Seriler</value>
   </data>
