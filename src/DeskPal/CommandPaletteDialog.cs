@@ -97,6 +97,9 @@ internal static class CommandPaletteDialog
             new("stretch", Loc.Get("Palette_Stretch")),
             new("eye", Loc.Get("Palette_Eye")),
             new("pause", Loc.Get(ctx.Scheduler.ManualHold is null ? "Common_Pause30" : "Common_Resume")),
+            new("water", Loc.Get("Palette_Water")),
+            new("pause1h", Loc.Get("Palette_Pause1h")),
+            new("pauseTomorrow", Loc.Get("Palette_PauseTomorrow")),
             new("settings", Loc.Get("Palette_OpenSettings")),
         ];
     }
@@ -108,6 +111,9 @@ internal static class CommandPaletteDialog
             case "stretch": ctx.Scheduler.Execute(new TestNudgeCommand()); break;
             case "eye": ctx.ShowEyeCue(); break;
             case "pause": ctx.Scheduler.Execute(ctx.Scheduler.ManualHold is null ? new PauseCommand(Minutes: 30) : new ResumeCommand()); break;
+            case "water": ctx.Scheduler.LogWater(WaterTracking.GlassMl); ctx.SaveState(); break;
+            case "pause1h": ctx.Scheduler.Execute(new PauseCommand(Minutes: 60)); break;
+            case "pauseTomorrow": ctx.Scheduler.Execute(new PauseCommand(UntilTomorrow: true)); break;
             case "settings": ctx.Navigate("settings"); break;
             default: if (id.StartsWith("go:")) ctx.Navigate(id[3..]); break;
         }

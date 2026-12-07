@@ -55,6 +55,7 @@ public sealed class MainWindow : Window
         Appearance.Register(this, _nav, Appearance.Role.Chrome);
         _nav.SelectedItem = _homeItem;
         AddShortcuts();
+        AddSearchItem();
 
         AppWindow.Closing += (_, e) =>
         {
@@ -125,6 +126,19 @@ public sealed class MainWindow : Window
         _nav.Loaded += (_, _) => Update();
         Activated += (_, _) => Update();
         Update();
+    }
+
+    // A visible way into the Ctrl+K palette: a pane item that opens it instead of selecting a page.
+    private void AddSearchItem()
+    {
+        var search = new NavigationViewItem { Content = Loc.Get("Nav_Search"), Icon = new SymbolIcon(Symbol.Find), SelectsOnInvoked = false };
+        Keys.Hint(search, Loc.Get("Nav_Search_Tip"));
+        _nav.MenuItems.Insert(0, search);
+        _nav.ItemInvoked += (_, e) =>
+        {
+            if (ReferenceEquals(e.InvokedItemContainer, search))
+                TickGuard.Run("main-search", () => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx));
+        };
     }
 
     // Ctrl+1..9 jump to the nav pages in order (top items, then Pro and About); Ctrl+, opens Settings.

@@ -179,6 +179,8 @@ public sealed class MainWindowUi
 {
     public bool FirstRunShown { get; set; }
     public bool CloseHintShown { get; set; }
+    // The one-time tip about search, longer pauses and the water card has been dismissed.
+    public bool DiscoverTipSeen { get; set; }
     // The version whose What's new was last shown; empty until the first run has finished.
     public string WhatsNewSeen { get; set; } = "";
     public int X { get; set; }

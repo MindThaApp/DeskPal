@@ -798,7 +798,7 @@ public partial class App : Application
             {
                 Logger.Log("open main window");
                 _main ??= new MainWindow(
-                    new MainContext(_scheduler, _hub, tag => _main?.Navigate(tag), ShowEyeCue),
+                    new MainContext(_scheduler, _hub, tag => _main?.Navigate(tag), ShowEyeCue, SaveState, _ui),
                     _ui, SaveState, ShowStillHereToast);
                 if (!_mainHooked)
                 {

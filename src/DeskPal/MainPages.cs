@@ -39,24 +39,16 @@ public sealed class TodayPage : Page
     private readonly TextBlock _stretch = PageKit.Body("");
     private readonly TextBlock _eyes = PageKit.Body("");
     private readonly TextBlock _walks = PageKit.Body("");
+    private readonly StackPanel _empty = new() { Spacing = 8, Margin = new Thickness(0, 12, 0, 0) };
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(5) };
 
     public TodayPage(MainContext ctx)
     {
         _ctx = ctx;
-        var history = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        foreach (var day in Enumerable.Range(0, 7).Select(i => DateTime.Today.AddDays(i - 6)))
-        {
-            history.Children.Add(new StackPanel
-            {
-                Spacing = 4,
-                Children =
-                {
-                    new Border { Width = 36, Height = 8, CornerRadius = new CornerRadius(4), Opacity = 0.25, Style = (Style)Application.Current.Resources["SubtleFillStyle"] },
-                    new TextBlock { Text = day.ToString("ddd"), FontSize = 12, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center },
-                },
-            });
-        }
+        var startStretch = new Button { Content = Loc.Get("Palette_Stretch"), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
+        startStretch.Click += (_, _) => TickGuard.Run("today-stretch", () => _ctx.Scheduler.Execute(new TestNudgeCommand()));
+        _empty.Children.Add(PageKit.Body(Loc.Get("Today_EmptyText"), 0.8));
+        _empty.Children.Add(startStretch);
         var body = new StackPanel
         {
             Children =
@@ -64,7 +56,7 @@ public sealed class TodayPage : Page
                 PageKit.Title(Loc.Get("Today_Title")),
                 PageKit.Heading(Loc.Get("Today_NextUp")), _next, _holds,
                 PageKit.Heading(Loc.Get("Today_DoneToday")), _stretch, _eyes, _walks,
-                PageKit.Heading(Loc.Get("Today_Last7")), history, PageKit.Body(Loc.Get("Today_HistoryComingSoon"), 0.7),
+                _empty,
             },
         };
         Content = PageKit.Scroll(body);
@@ -87,6 +79,7 @@ public sealed class TodayPage : Page
         _stretch.Text = Loc.Format("Today_Stretches", s.StretchesToday);
         _eyes.Text = Loc.Format("Today_EyeBreaks", s.EyeBreaksToday);
         _walks.Text = Loc.Format("Today_Walks", s.WalksToday);
+        _empty.Visibility = s.StretchesToday + s.EyeBreaksToday + s.WalksToday == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 }
 

@@ -32,6 +32,7 @@
             </StackPanel>
             <StackPanel x:Name="InfoColumn" Grid.Column="1" Spacing="12" MaxWidth="560" Padding="24,0,0,0">
                 <TextBlock x:Name="GreetingText" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <InfoBar x:Name="TipBar" x:Uid="Home_TipBar" IsOpen="False" IsClosable="True" Severity="Informational" Closed="OnTipClosed" />
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="Home_QuickActionsHeader" FontWeight="SemiBold" Opacity="0.8" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -40,6 +41,18 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Name="PauseButton" Click="OnPause" />
+                        <DropDownButton x:Name="PauseMore" x:Uid="Home_PauseMore" Padding="8,5">
+                            <DropDownButton.Content>
+                                <FontIcon Glyph="&#xE70D;" FontSize="12" />
+                            </DropDownButton.Content>
+                            <DropDownButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem x:Uid="Home_Pause30" Click="OnPause30" />
+                                    <MenuFlyoutItem x:Uid="Home_Pause1h" Click="OnPause1h" />
+                                    <MenuFlyoutItem x:Uid="Home_PauseTomorrow" Click="OnPauseTomorrow" />
+                                </MenuFlyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
                         <Button x:Uid="Home_OpenSettings" Click="OnSettings" />
                     </StackPanel>
                 </StackPanel>
@@ -64,6 +77,21 @@
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="Home_TodayHeader" FontWeight="SemiBold" Opacity="0.8" />
                         <TextBlock x:Name="CountsText" FontSize="16" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="WaterCard" Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                    <StackPanel Spacing="6">
+                        <TextBlock x:Uid="Home_WaterHeader" FontWeight="SemiBold" Opacity="0.8" />
+                        <TextBlock x:Name="WaterText" FontSize="16" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="WaterAdd" Click="OnWaterAdd">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                    <TextBlock x:Uid="Home_WaterAdd" />
+                                </StackPanel>
+                            </Button>
+                            <HyperlinkButton x:Name="WaterUndo" Click="OnWaterUndo" Visibility="Collapsed" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
                 <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
