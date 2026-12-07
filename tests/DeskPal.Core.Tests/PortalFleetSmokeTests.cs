@@ -1,13 +1,24 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using DeskPal.Services;
+using Xunit;
 
-namespace DeskPal.Tests;
+namespace DeskPal.Core.Tests;
 
-[TestClass]
-public sealed class PortalFleetSmokeTests
+public class PortalFleetSmokeTests
 {
-    [TestMethod]
-    public void SettingsDefaults_AreValid()
+    [Fact]
+    public void SettingsDefaultsAreValid()
     {
-        Assert.IsTrue(true);
+        var s = new PortalAppSettings();
+        Assert.Equal(25, s.BreakIntervalMin);
+        Assert.Equal(25, s.FocusDurationMin);
+        Assert.True(s.AlwaysOnTop);
+    }
+
+    [Fact]
+    public void SettingsValuesAreClamped()
+    {
+        var s = new PortalAppSettings { BreakIntervalMin = 1, FocusDurationMin = 999 };
+        Assert.Equal(5, s.BreakIntervalMin);
+        Assert.Equal(120, s.FocusDurationMin);
     }
 }
