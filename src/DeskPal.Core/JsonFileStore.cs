@@ -192,6 +192,8 @@ public static class JsonFileStore
                 var bestTime = mainTime;
                 foreach (var tmp in Directory.EnumerateFiles(dir, Path.GetFileName(path) + ".????????.tmp"))
                 {
+                    var stamp = Path.GetFileName(tmp)[^12..^4]; // only names this store wrote: eight hex digits
+                    if (!stamp.All(Uri.IsHexDigit)) continue;
                     var time = File.GetLastWriteTimeUtc(tmp);
                     if (time <= bestTime || time > DateTime.UtcNow.AddMinutes(5)) continue; // a future timestamp (clock error) would beat every later save
                     try

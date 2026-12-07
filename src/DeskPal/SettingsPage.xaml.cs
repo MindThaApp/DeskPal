@@ -17,10 +17,12 @@ public sealed partial class SettingsPage : Page
     private readonly DeskPalSettings _s;
     private readonly List<Action> _syncs = [];
     private bool _loading;
+    private readonly Func<nint>? _windowHandle;
 
-    public SettingsPage(SettingsHub hub)
+    public SettingsPage(SettingsHub hub, Func<nint>? windowHandle = null)
     {
         _hub = hub;
+        _windowHandle = windowHandle;
         _s = hub.Settings;
         InitializeComponent();
         Build();
@@ -130,13 +132,6 @@ public sealed partial class SettingsPage : Page
             () => _s.AllowExternalControl, b => { _s.AllowExternalControl = b; _hub.Commit(false); });
         AddAutomationPortalCard();
 
-        // Store build only (the portable build has no camera permission of its own); debug runs show it for checks.
-        if (DeskPal.Pose.StretchCoach.Available || AppData.IsDebugRun)
-        {
-            Root.Children.Add(Header(Loc.Get("Settings_Section_Stretch")));
-            AddStretchWithBloop();
-        }
-
         Root.Children.Add(Header(Loc.Get("Settings_Section_Privacy")));
         AddSwitch(Loc.Get("Settings_CrashReports"), Loc.Get("Settings_CrashReportsSub"),
             () => _s.CrashReports == CrashReportingMode.Always,
@@ -144,6 +139,12 @@ public sealed partial class SettingsPage : Page
 
         Root.Children.Add(Header(Loc.Get("Pro_Title")));
         AddProCard();
+
+        if (_windowHandle is not null)
+        {
+            Root.Children.Add(Header(Loc.Get("Settings_Section_Backup")));
+            AddBackup();
+        }
 
         Root.Children.Add(Header(Loc.Get("Settings_Section_Help")));
         AddTourCard();
@@ -311,49 +312,6 @@ public sealed partial class SettingsPage : Page
         }
     }
 
-    // Stretch with Bloop (Pro): off by default. Without Pro the section stays visible with the Pro mark, a short
-    // preview line and a link to the Pro page; the switch is disabled. The camera note is always shown.
-    private void AddStretchWithBloop()
-    {
-        var name = Loc.Get("Settings_StretchWithBloop");
-        var toggle = new ToggleSwitch { OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), MinWidth = 0, HorizontalAlignment = HorizontalAlignment.Right };
-        AutomationProperties.SetName(toggle, name);
-        toggle.Toggled += (_, _) =>
-        {
-            if (_loading) return;
-            _s.StretchWithBloop.Enabled = toggle.IsOn;
-            _hub.Commit(false);
-        };
-
-        var title = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-        title.Children.Add(new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 8,
-            Children = { new TextBlock { Text = name, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }, new ProBadge() },
-        });
-        title.Children.Add(Secondary(Loc.Get("Settings_StretchWithBloopSub")));
-        var proLink = new HyperlinkButton { Content = Loc.Get("Pro_SeeMore"), Padding = new Thickness(0) };
-        proLink.Click += (_, _) => TickGuard.Run("settings-stretch-pro", Pro.ShowOffer);
-        title.Children.Add(proLink);
-        Root.Children.Add(Card(title, toggle));
-
-        var privacy = new StackPanel { Spacing = 2 };
-        privacy.Children.Add(Secondary(Loc.Get("Settings_StretchPrivacy")));
-        var access = new HyperlinkButton { Content = Loc.Get("Settings_CameraAccess"), Padding = new Thickness(0) };
-        access.Click += (_, _) => TickGuard.Run("settings-camera-access", () => _ = Windows.System.Launcher.LaunchUriAsync(DeskPal.Pose.PoseSession.CameraPrivacySettings));
-        privacy.Children.Add(access);
-        Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = privacy });
-
-        _syncs.Add(() =>
-        {
-            // Locked: show Off without touching the saved choice, which comes back on purchase.
-            toggle.IsOn = _s.StretchWithBloop.Enabled && Pro.IsUnlocked;
-            toggle.IsEnabled = Pro.IsUnlocked;
-            proLink.Visibility = Pro.IsUnlocked ? Visibility.Collapsed : Visibility.Visible;
-        });
-    }
-
     // Status only, with a way to the Pro page; it follows the hub, which is told about every Pro change.
     private void AddProCard()
     {
@@ -401,6 +359,106 @@ public sealed partial class SettingsPage : Page
         catch (Exception ex) { Logger.Log("language dialog failed: " + ex.Message); }
         if (switchNow && _hub.ChangeLanguage is { } change) change(language.Tag, true);
         else picker.Select(CurrentLanguage());
+    }
+
+    private Button IconButton(string glyph, string label, string tip)
+    {
+        var b = new Button
+        {
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Children = { new FontIcon { Glyph = glyph, FontSize = 14 }, new TextBlock { Text = label } },
+            },
+        };
+        ToolTipService.SetToolTip(b, tip);
+        AutomationProperties.SetName(b, label);
+        AutomationProperties.SetHelpText(b, tip);
+        return b;
+    }
+
+    // Export writes a new file only; import parses and checks the whole file first, then goes through the hub's save.
+    private void AddBackup()
+    {
+        var export = IconButton("\uEDE1", Loc.Get("Settings_Export"), Loc.Get("Settings_ExportTip"));
+        var import = IconButton("\uE896", Loc.Get("Settings_Import"), Loc.Get("Settings_ImportTip"));
+        var note = new InfoBar { IsOpen = false, IsClosable = true, Margin = new Thickness(0, 4, 0, 0) };
+        void Say(InfoBarSeverity severity, string text) { note.Severity = severity; note.Message = text; note.IsOpen = true; }
+        var busy = false;
+        async Task Run(Func<Action<InfoBarSeverity, string>, Task> work, string what, InfoBarSeverity failSeverity, string failKey)
+        {
+            if (busy) return;
+            busy = true;
+            export.IsEnabled = import.IsEnabled = false;
+            try { await work(Say); }
+            catch (Exception ex) { Logger.Log($"settings {what} failed: " + ex.Message); Say(failSeverity, Loc.Get(failKey)); }
+            finally { busy = false; export.IsEnabled = import.IsEnabled = true; }
+        }
+        export.Click += async (_, _) => await Run(ExportAsync, "export", InfoBarSeverity.Error, "Settings_ExportFailed");
+        import.Click += async (_, _) => await Run(ImportAsync, "import", InfoBarSeverity.Warning, "Settings_ImportFailed");
+        Root.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { export, import } });
+        Root.Children.Add(note);
+    }
+
+    private async Task ExportAsync(Action<InfoBarSeverity, string> say)
+    {
+        var picker = new Windows.Storage.Pickers.FileSavePicker { SuggestedFileName = "DeskPal-settings" };
+        picker.FileTypeChoices.Add(Loc.Get("Settings_FileType"), [".json"]);
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, _windowHandle!());
+        var file = await picker.PickSaveFileAsync();
+        if (file is null) return;
+        // Places without a file system path (some cloud or library locations) cannot be written here.
+        if (string.IsNullOrEmpty(file.Path)) { say(InfoBarSeverity.Error, Loc.Get("Settings_ExportFailed")); return; }
+        var json = SettingsTransfer.Export(_s);
+        var path = await Task.Run(() => SettingsTransfer.WriteExportFile(file.Path, json));
+        say(InfoBarSeverity.Success, Loc.Format("Settings_ExportDone", Path.GetFileName(path)));
+    }
+
+    private async Task ImportAsync(Action<InfoBarSeverity, string> say)
+    {
+        var picker = new Windows.Storage.Pickers.FileOpenPicker();
+        picker.FileTypeFilter.Add(".json");
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, _windowHandle!());
+        var file = await picker.PickSingleFileAsync();
+        if (file is null) return;
+        if (string.IsNullOrEmpty(file.Path)) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); return; }
+        var path = file.Path;
+        var json = await Task.Run(async () =>
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            return await SettingsTransfer.ReadLimitedAsync(fs);
+        });
+        if (json is null || !SettingsTransfer.TryImport(json, _s, out var candidate, Pro.IsUnlocked))
+        {
+            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad"));
+            return;
+        }
+        if (JsonFileStore.IsWriteProtected(AppData.SettingsPath)) { say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved")); return; }
+
+        // The previous preferences go to a new app-owned file first; without it the import does not go ahead.
+        var before = SettingsTransfer.Snapshot(_s);
+        try { await Task.Run(() => SettingsTransfer.WriteBackup(AppData.SettingsPath, before, DateTime.Now)); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Logger.Log("settings backup before import failed: " + ex.Message);
+            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"));
+            return;
+        }
+
+        var outcome = SettingsTransfer.Apply(_s, candidate, () => _hub.Commit(true), out var error, () => _hub.LastSaveSucceeded);
+        if (error is not null) Logger.Log("settings import apply failed: " + error.Message);
+        Sync();
+        switch (outcome)
+        {
+            case ImportOutcome.Applied:
+                say(InfoBarSeverity.Success, Loc.Get("Settings_ImportDoneKept"));
+                await Task.Run(() => SettingsTransfer.PruneBackups(AppData.SettingsPath));
+                break;
+            case ImportOutcome.RollbackFailed: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportRollbackFailed")); break;
+            case ImportOutcome.NotSaved: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved")); break;
+            default: say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed")); break;
+        }
     }
 
     private void AddTourCard()

@@ -197,6 +197,17 @@ public class JsonFileStoreTests : IDisposable
     }
 
     [Fact]
+    public void ForeignNamedTempIsNotOffered()
+    {
+        File.WriteAllText(P, "{ \"Value\": 1 }");
+        var foreign = P + ".not-hex!.tmp";
+        File.WriteAllText(foreign, "{ \"Value\": 2 }");
+        File.SetLastWriteTimeUtc(foreign, DateTime.UtcNow.AddMinutes(5));
+        Assert.Null(JsonFileStore.FindNewerTemp<Doc>(P));
+        Assert.True(File.Exists(foreign));
+    }
+
+    [Fact]
     public void TempIsOfferedWhenMainIsMissing()
     {
         var tmp = P + ".cccccccc.tmp";

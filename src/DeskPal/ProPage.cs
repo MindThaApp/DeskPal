@@ -52,7 +52,7 @@ public sealed class ProPage : Page
         _summary.Visibility = Visibility.Collapsed;
 
         var adds = new StackPanel { Spacing = 6, Children = { Line(Loc.Get("Pro_Includes"), bold: true) } };
-        foreach (var key in new[] { "Pro_Feature_Custom", "Pro_Feature_Stretch", "Pro_Feature_Future" })
+        foreach (var key in new[] { "Pro_Feature_Custom", "Pro_Feature_Future" })
             adds.Children.Add(Bullet(Loc.Get(key)));
 
         var free = new StackPanel

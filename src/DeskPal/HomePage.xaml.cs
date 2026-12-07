@@ -14,7 +14,9 @@ public sealed record MainContext(
     NudgeScheduler Scheduler,
     SettingsHub Hub,
     Action<string> Navigate,
-    Action ShowEyeCue);
+    Action ShowEyeCue,
+    Action SaveState,
+    MainWindowUi Ui);
 
 public sealed partial class HomePage : Page
 {
@@ -38,7 +40,9 @@ public sealed partial class HomePage : Page
         _flat = new Bloop2D(Avatar, Stage, () => _style, 640);
         _touch = new BloopTouch(Stage, CurrentReactor);
         UpdateSoundButton();
+        WaterUndo.Content = Loc.Get("Quick_WaterUndo");
         ShowCrashNotice();
+        ShowDiscoverTip();
         _timer.Tick += (_, _) => TickGuard.Run("home-refresh", Refresh);
         _ctx.Hub.Changed += () => { UpdateSoundButton(); if (_active) TickGuard.Run("home-settings", () => { Refresh(); _ = LoadStyleAsync(); }); };
     }
@@ -99,6 +103,8 @@ public sealed partial class HomePage : Page
         HoldsText.Text = HomeInfo.HoldsLine(s);
         CountsText.Text = HomeInfo.CountsLine(s);
         PauseButton.Content = s.ManualHold is null ? Loc.Get("Common_Pause30") : Loc.Get("Common_Resume");
+        PauseMore.Visibility = s.ManualHold is null ? Visibility.Visible : Visibility.Collapsed;
+        RefreshWater();
         RefreshStreaks(s);
     }
 
@@ -304,6 +310,49 @@ public sealed partial class HomePage : Page
         _ctx.Scheduler.Execute(_ctx.Scheduler.ManualHold is null ? new PauseCommand(Minutes: 30) : new ResumeCommand());
         Refresh();
     }
+
+    private void OnPause30(object sender, RoutedEventArgs e) { _ctx.Scheduler.Execute(new PauseCommand(Minutes: 30)); Refresh(); }
+
+    private void OnPause1h(object sender, RoutedEventArgs e) { _ctx.Scheduler.Execute(new PauseCommand(Minutes: 60)); Refresh(); }
+
+    private void OnPauseTomorrow(object sender, RoutedEventArgs e) { _ctx.Scheduler.Execute(new PauseCommand(UntilTomorrow: true)); Refresh(); }
+
+    private void OnWaterAdd(object sender, RoutedEventArgs e) => TickGuard.Run("home-water-add", () =>
+    {
+        _ctx.Scheduler.LogWater(WaterTracking.GlassMl);
+        _ctx.SaveState();
+        WaterUndo.Visibility = Visibility.Visible;
+        RefreshWater();
+    });
+
+    private void OnWaterUndo(object sender, RoutedEventArgs e) => TickGuard.Run("home-water-undo", () =>
+    {
+        _ctx.Scheduler.UndoWater();
+        _ctx.SaveState();
+        WaterUndo.Visibility = Visibility.Collapsed;
+        RefreshWater();
+    });
+
+    private void RefreshWater()
+    {
+        // The card is always reachable; with water reminders off it still logs by hand.
+        WaterText.Text = Loc.Format("Home_WaterLine", _ctx.Scheduler.WaterMlToday, _ctx.Hub.Settings.WaterGoalMl);
+        ToolTipService.SetToolTip(WaterAdd, Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl));
+        AutomationProperties.SetName(WaterAdd, Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl));
+    }
+
+    // One-time pointer to the search button, longer pauses and the water card (the Ctrl+K palette is new in 1.3).
+    private void ShowDiscoverTip()
+    {
+        if (_ctx.Ui.DiscoverTipSeen || _ctx.Hub.Settings.CrashNoticePending) return;
+        TipBar.IsOpen = true;
+    }
+
+    private void OnTipClosed(InfoBar sender, InfoBarClosedEventArgs args) => TickGuard.Run("home-tip-closed", () =>
+    {
+        _ctx.Ui.DiscoverTipSeen = true;
+        _ctx.SaveState();
+    });
 
     private void OnSettings(object sender, RoutedEventArgs e) => _ctx.Navigate("settings");
 }

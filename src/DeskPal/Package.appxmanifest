@@ -8,7 +8,7 @@
   IgnorableNamespaces="uap desktop com rescap">
 
   <!-- Partner Center identity (Store ID 9P25MTVTB600). Store versions keep the fourth field at 0. -->
-  <Identity Name="34458MindtheApp.DeskPal" Publisher="CN=FE63C3BB-418B-484C-852F-E7985F260BC3" Version="1.2.2.0" />
+  <Identity Name="34458MindtheApp.DeskPal" Publisher="CN=FE63C3BB-418B-484C-852F-E7985F260BC3" Version="1.3.1.0" />
 
   <Properties>
     <DisplayName>Desk Pal</DisplayName>
@@ -18,10 +18,6 @@
 
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
-    <!-- C++ runtime (msvcp140/vcruntime140) for the on-device pose model runtime; the Store installs it with the app.
-         ONNX Runtime 1.32 needs msvcp140 14.40 or later. Framework 14.0.33728.0 carries msvcp140 14.40.33728;
-         older framework builds ship an older msvcp140 that the runtime can crash on. -->
-    <PackageDependency Name="Microsoft.VCLibs.140.00.UWPDesktop" MinVersion="14.0.33728.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
   </Dependencies>
 
   <Resources>
@@ -62,6 +58,5 @@
 
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
-    <DeviceCapability Name="webcam" />
   </Capabilities>
 </Package>

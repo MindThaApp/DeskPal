@@ -210,9 +210,6 @@ public partial class App : Application
         if (AppData.DebugSettings) OpenSettings();
         if (AppData.DebugMain) OpenMain(AppData.DebugPage);
         else if (!_ui.FirstRunShown) ShowWizard();
-#if DEBUG
-        if (AppData.DebugPose && AppData.DebugMain) Pose.PoseDebugRun.Start();
-#endif
         if (AppData.DebugTour >= 0) TourWindow.Open(AppData.DebugTour);
         ShowKeepLanguagePrompt();
         MaybeShowWhatsNew();
@@ -468,9 +465,7 @@ public partial class App : Application
             _card = new NudgeCardWindow(_router)
             {
                 HideSeconds = () => _settings.HideNudgeSeconds,
-                StretchWithBloopAllowed = () => Pose.StretchCoach.Available && _settings.StretchWithBloop.Enabled && Pro.IsUnlocked,
             };
-            _card.WatchGate(_hub);
             _card.Expired += id =>
             {
                 Logger.Log("card auto-hidden");
@@ -803,7 +798,7 @@ public partial class App : Application
             {
                 Logger.Log("open main window");
                 _main ??= new MainWindow(
-                    new MainContext(_scheduler, _hub, tag => _main?.Navigate(tag), ShowEyeCue),
+                    new MainContext(_scheduler, _hub, tag => _main?.Navigate(tag), ShowEyeCue, SaveState, _ui),
                     _ui, SaveState, ShowStillHereToast);
                 if (!_mainHooked)
                 {
@@ -924,8 +919,8 @@ public partial class App : Application
     }
     private void ExitApp() => Shutdown(false, []);
 
-    // Quitting looks instant: every window of this process is hidden before the work that has to finish (the camera
-    // release below can take up to 2 s on this thread).
+    // Quitting looks instant: every window of this process is hidden before the work that has to finish (the work
+    // below can take a moment).
     private static void HideAllWindows()
     {
         var pid = Environment.ProcessId;
@@ -979,7 +974,6 @@ public partial class App : Application
         _settingsWindow?.Quit();
         _toastTimer?.Stop();
         try { _link?.Dispose(); } catch (Exception ex) { Logger.Log("automation portal link stop failed: " + ex.Message); }
-        Pose.PoseSession.StopAllForExit();
         Logger.Log(restart ? "exit for restart" : "exit");
         if (restart && !AppRestart.Launch(restartArgs)) Logger.Log("restart did not start");
         Exit();

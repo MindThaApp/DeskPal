@@ -5,7 +5,7 @@ namespace DeskPal.Core;
 // Pip's skeleton: a small jointed figure with arms and legs, in the same space as Bloop (metres, Y up, facing +Z,
 // feet on y = 0, his left on +X). Every joint rests with no rotation, so a joint's rest frame lines up with the model
 // and bind space is just the rest position. Node names Bloop's springs and gestures use (root, body, jelly.*,
-// arm.*.1, hand.*, socket.head) mean the same thing here, so taps, pats, drags and the webcam mirror work on Pip too.
+// arm.*.1, hand.*, socket.head) mean the same thing here, so taps, pats, drags and the like work on Pip too.
 public readonly record struct PipJoint(string Name, int Parent, Vector3 Offset);
 
 public static class PipRig

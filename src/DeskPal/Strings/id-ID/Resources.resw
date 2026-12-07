@@ -842,9 +842,6 @@
   <data name="Pro_Feature_Custom" xml:space="preserve">
     <value>Tampilan sendiri: buat Bloop dan Desk Pal tampil sesukamu.</value>
   </data>
-  <data name="Pro_Feature_Stretch" xml:space="preserve">
-    <value>Meregang bersama Bloop (segera hadir).</value>
-  </data>
   <data name="Pro_Feature_Future" xml:space="preserve">
     <value>Setiap fitur Pro di masa depan, tanpa biaya tambahan.</value>
   </data>
@@ -1134,96 +1131,6 @@
   <data name="Appearance_ResetAccessible" xml:space="preserve">
     <value>Setel ulang pengaturan tampilan ke default</value>
   </data>
-  <data name="Settings_Section_Stretch" xml:space="preserve">
-    <value>Meregang bersama Bloop</value>
-  </data>
-  <data name="Settings_StretchWithBloop" xml:space="preserve">
-    <value>Pakai kamera saat meregang</value>
-  </data>
-  <data name="Settings_StretchWithBloopSub" xml:space="preserve">
-    <value>Lakukan peregangan di depan kameramu. Bloop menirumu, dan pengingat selesai saat kamu menahan pose.</value>
-  </data>
-  <data name="Settings_StretchPrivacy" xml:space="preserve">
-    <value>Kamera hanya dipakai saat peregangan yang kamu mulai. Video tetap di PC ini: tidak pernah direkam, disimpan, atau dikirim.</value>
-  </data>
-  <data name="Settings_CameraAccess" xml:space="preserve">
-    <value>Akses kamera</value>
-  </data>
-  <data name="Nudge_StretchWithBloop" xml:space="preserve">
-    <value>Meregang bersama Bloop</value>
-  </data>
-  <data name="Nudge_StopCamera" xml:space="preserve">
-    <value>Hentikan kamera</value>
-  </data>
-  <data name="Pose_CameraOn" xml:space="preserve">
-    <value>Kamera aktif · hanya di PC ini</value>
-  </data>
-  <data name="Pose_Starting" xml:space="preserve">
-    <value>Menyalakan kamera…</value>
-  </data>
-  <data name="Pose_GetReady" xml:space="preserve">
-    <value>Bersiaplah…</value>
-  </data>
-  <data name="Pose_HoldIt" xml:space="preserve">
-    <value>Tahan di situ</value>
-  </data>
-  <data name="Pose_WellDone" xml:space="preserve">
-    <value>Bagus sekali!</value>
-  </data>
-  <data name="Pose_Sides" xml:space="preserve">
-    <value>Kiri {0}% · Kanan {1}%</value>
-  </data>
-  <data name="Pose_NoCamera" xml:space="preserve">
-    <value>Kamera tidak ditemukan. Pilih Selesai setelah kamu meregang.</value>
-  </data>
-  <data name="Pose_CameraInUse" xml:space="preserve">
-    <value>Aplikasi lain sedang memakai kamera.</value>
-  </data>
-  <data name="Pose_CameraBlocked" xml:space="preserve">
-    <value>Windows memblokir akses kamera untuk Desk Pal.</value>
-  </data>
-  <data name="Pose_ModelUnavailable" xml:space="preserve">
-    <value>Peregangan dengan kamera belum tersedia saat ini.</value>
-  </data>
-  <data name="Pose_Failed" xml:space="preserve">
-    <value>Kamera tidak bisa dinyalakan.</value>
-  </data>
-  <data name="Pose_StoppedTimeout" xml:space="preserve">
-    <value>Kamera berhenti setelah 3 menit. Pilih Selesai setelah kamu meregang.</value>
-  </data>
-  <data name="Pose_StoppedLost" xml:space="preserve">
-    <value>Kamera berhenti bekerja.</value>
-  </data>
-  <data name="Pose_StoppedLocked" xml:space="preserve">
-    <value>Kamera berhenti karena PC-mu terkunci.</value>
-  </data>
-  <data name="Pose_StoppedGeneric" xml:space="preserve">
-    <value>Kamera berhenti.</value>
-  </data>
-  <data name="Pose_StepIntoView" xml:space="preserve">
-    <value>Masuk ke bingkai</value>
-  </data>
-  <data name="Pose_RaiseArms" xml:space="preserve">
-    <value>Angkat kedua lengan ke atas kepala</value>
-  </data>
-  <data name="Pose_LeanSideways" xml:space="preserve">
-    <value>Condongkan badan ke satu sisi</value>
-  </data>
-  <data name="Pose_ShrugHigher" xml:space="preserve">
-    <value>Angkat bahumu lebih tinggi</value>
-  </data>
-  <data name="Pose_TiltHead" xml:space="preserve">
-    <value>Miringkan kepala ke arah bahu</value>
-  </data>
-  <data name="Pose_TwistMore" xml:space="preserve">
-    <value>Putar sedikit lagi</value>
-  </data>
-  <data name="Pose_SwitchSides" xml:space="preserve">
-    <value>Sekarang sisi lainnya</value>
-  </data>
-  <data name="Pose_FaceCamera" xml:space="preserve">
-    <value>Hadap kamera</value>
-  </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
     <value>Hai, aku Bloop!</value>
   </data>
@@ -1440,12 +1347,6 @@
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
     <value>Pengaturan punya bagian Tampilan baru: tema, aksen, ukuran teks, sudut, kepadatan, dan gerakan.</value>
   </data>
-  <data name="WhatsNew_Card3_Title" xml:space="preserve">
-    <value>Peregangan bersama Bloop</value>
-  </data>
-  <data name="WhatsNew_Card3_Body" xml:space="preserve">
-    <value>Biarkan kamera menghitung peregangan Anda. Video tetap di PC Anda dan tidak pernah direkam.</value>
-  </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
     <value>Air (ml)</value>
   </data>
@@ -1507,7 +1408,7 @@
     <value>Percobaan Pro Anda telah berakhir</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>Kini nonaktif: tampilan kustom Anda dan Peregangan bersama Bloop. Pilihan Anda tersimpan dan kembali jika Anda membeli Pro.</value>
+    <value>Kini nonaktif: tampilan kustom Anda. Pilihan Anda tersimpan dan kembali jika Anda membeli Pro.</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
     <value>Tetap gratis: semua pengingat, waktu tenang, cincin target, rentetan, Bloop dan Sprout, empat tahap kebun, dan riwayat 7 hari.</value>
@@ -1649,5 +1550,230 @@
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Pulihkan</value>
+  </data>
+  <data name="Palette_Search" xml:space="preserve">
+    <value>Ketik perintah</value>
+  </data>
+  <data name="Palette_SearchName" xml:space="preserve">
+    <value>Pencarian perintah</value>
+  </data>
+  <data name="Palette_ListName" xml:space="preserve">
+    <value>Perintah</value>
+  </data>
+  <data name="Palette_Empty" xml:space="preserve">
+    <value>Tidak ada perintah yang cocok</value>
+  </data>
+  <data name="Palette_GoTo" xml:space="preserve">
+    <value>Buka {0}</value>
+  </data>
+  <data name="Settings_Section_Backup" xml:space="preserve">
+    <value>Cadangan</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Ekspor pengaturan</value>
+  </data>
+  <data name="Settings_ExportTip" xml:space="preserve">
+    <value>Menyimpan preferensi Anda ke file JSON baru. Lisensi, bahasa, dan persetujuan Automation Portal tidak disertakan.</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Impor pengaturan</value>
+  </data>
+  <data name="Settings_ImportTip" xml:space="preserve">
+    <value>Memuat preferensi dari file pengaturan Desk Pal. File diperiksa dulu; jika tidak valid, tidak ada yang berubah.</value>
+  </data>
+  <data name="Settings_FileType" xml:space="preserve">
+    <value>Pengaturan Desk Pal</value>
+  </data>
+  <data name="Settings_ExportDone" xml:space="preserve">
+    <value>Pengaturan disimpan ke {0}.</value>
+  </data>
+  <data name="Settings_ExportFailed" xml:space="preserve">
+    <value>Tidak dapat menyimpan file pengaturan.</value>
+  </data>
+  <data name="Settings_ImportDone" xml:space="preserve">
+    <value>Pengaturan diimpor.</value>
+  </data>
+  <data name="Settings_ImportDoneKept" xml:space="preserve">
+    <value>Pengaturan diimpor. Pengaturan Anda sebelumnya disimpan sebagai cadangan.</value>
+  </data>
+  <data name="Settings_ImportNotSaved" xml:space="preserve">
+    <value>Pengaturan tidak dapat disimpan. Tidak ada yang diubah.</value>
+  </data>
+  <data name="Settings_ImportRollbackFailed" xml:space="preserve">
+    <value>Pengaturan mungkin tidak sama dengan yang Anda lihat: impor sudah tersimpan tetapi tidak dapat dibatalkan. Mulai ulang Desk Pal dan periksa pengaturannya.</value>
+  </data>
+  <data name="Settings_ImportBad" xml:space="preserve">
+    <value>Itu bukan file pengaturan Desk Pal yang valid. Tidak ada yang diubah.</value>
+  </data>
+  <data name="Settings_ImportFailed" xml:space="preserve">
+    <value>Tidak dapat membaca file itu. Tidak ada yang diubah.</value>
+  </data>
+  <data name="Palette_Stretch" xml:space="preserve">
+    <value>Regangkan</value>
+  </data>
+  <data name="Palette_Eye" xml:space="preserve">
+    <value>Istirahat mata</value>
+  </data>
+  <data name="Palette_OpenSettings" xml:space="preserve">
+    <value>Buka pengaturan</value>
+  </data>
+  <data name="SnoozeBreak_HelpText" xml:space="preserve">
+    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+  </data>
+  <data name="SnoozeBreak_Tooltip" xml:space="preserve">
+    <value>Snooze break reminder</value>
+  </data>
+  <data name="StartFocus_HelpText" xml:space="preserve">
+    <value>Begins a focused work timer and tracks your daily streak.</value>
+  </data>
+  <data name="StartFocus_Tooltip" xml:space="preserve">
+    <value>Start a Pomodoro focus session</value>
+  </data>
+  <data name="TakeBreak_HelpText" xml:space="preserve">
+    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+  </data>
+  <data name="TakeBreak_Tooltip" xml:space="preserve">
+    <value>Start a wellness break now</value>
+  </data>
+  <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
+    <value>Keep the companion character visible above other windows.</value>
+  </data>
+  <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
+    <value>Always on top</value>
+  </data>
+  <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
+    <value>Minutes of work before suggesting a break.</value>
+  </data>
+  <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
+    <value>Break interval (minutes)</value>
+  </data>
+  <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
+    <value>Length of a Pomodoro focus session.</value>
+  </data>
+  <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
+    <value>Focus duration (minutes)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>You don&apos;t have permission to access this file or folder.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Check folder permissions or sign in with an administrator account.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Free up disk space or choose another drive.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Not enough disk space</value>
+  </data>
+  <data name="Error_DpFocusAssist_Message" xml:space="preserve">
+    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+  </data>
+  <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
+    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+  </data>
+  <data name="Error_DpFocusAssist_Title" xml:space="preserve">
+    <value>Notifications silenced</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>Another app is currently using this file.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Close the other app and try again.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>File is in use</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>This file has been moved or deleted since it was last listed.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Browse to the new location or check the Recycle Bin.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>Running on CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>Your settings file could not be read and has been restored to defaults.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Review your preferences in Settings.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Settings reset</value>
+  </data>
+  <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
+    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+  </data>
+  <data name="SnoozeBreak_AutomationName" xml:space="preserve">
+    <value>snooze break</value>
+  </data>
+  <data name="StartFocus_AutomationName" xml:space="preserve">
+    <value>start focus</value>
+  </data>
+  <data name="TakeBreak_AutomationName" xml:space="preserve">
+    <value>take break</value>
+  </data>
+  <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
+    <value>More pause options</value>
+  </data>
+  <data name="Home_PauseMore.AutomationProperties.Name" xml:space="preserve">
+    <value>More pause options</value>
+  </data>
+  <data name="Home_Pause30.Text" xml:space="preserve">
+    <value>Pause 30 min</value>
+  </data>
+  <data name="Home_Pause1h.Text" xml:space="preserve">
+    <value>Pause 1 hour</value>
+  </data>
+  <data name="Home_PauseTomorrow.Text" xml:space="preserve">
+    <value>Pause until tomorrow</value>
+  </data>
+  <data name="Home_WaterHeader.Text" xml:space="preserve">
+    <value>Water</value>
+  </data>
+  <data name="Home_WaterAdd.Text" xml:space="preserve">
+    <value>Add a glass</value>
+  </data>
+  <data name="Home_WaterLine" xml:space="preserve">
+    <value>{0} of {1} ml today</value>
+  </data>
+  <data name="Home_TipBar.Title" xml:space="preserve">
+    <value>New in Desk Pal</value>
+  </data>
+  <data name="Home_TipBar.Message" xml:space="preserve">
+    <value>Press Ctrl+K or choose Search in the sidebar to find any action. You can now log water and pause for longer right here.</value>
+  </data>
+  <data name="Nav_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Nav_Search_Tip" xml:space="preserve">
+    <value>Search commands (Ctrl+K)</value>
+  </data>
+  <data name="Palette_Water" xml:space="preserve">
+    <value>Log a glass of water</value>
+  </data>
+  <data name="Palette_Pause1h" xml:space="preserve">
+    <value>Pause for 1 hour</value>
+  </data>
+  <data name="Palette_PauseTomorrow" xml:space="preserve">
+    <value>Pause until tomorrow</value>
+  </data>
+  <data name="Today_EmptyText" xml:space="preserve">
+    <value>Nothing done yet today. A short stretch is a good way to start.</value>
   </data>
 </root>

@@ -1,71 +1,94 @@
 """Synthesizes Bloop's short interaction sounds into src/DeskPal/Assets/Sounds/ (mono, 16-bit, 22.05 kHz).
 
-Run: python tools/sounds/make_sounds.py
-Everything is built from sine sweeps, filtered noise and envelopes, so there are no recorded samples.
+Run: python tools/sounds/make_sounds.py   (needs numpy)
+Soft, warm voices built from sine/triangle oscillators with a few gentle harmonics, attack/decay envelopes,
+small pitch glides and low-pass smoothing; noise parts are band-limited. All pitched notes come from one
+C-major pentatonic set (C D E G A) so they never clash. Every file is DC-removed, faded at both ends,
+normalised to the same RMS and capped at -6 dBFS peak. No recorded samples, so everything is original.
 Each file is written to a temporary name first and only replaces the old copy of that same file.
 """
-import math
 import os
-import random
-import struct
 import wave
+
+import numpy as np
 
 RATE = 22050
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "DeskPal", "Assets", "Sounds")
+TARGET_RMS = 0.11   # about -19 dBFS
+PEAK_CAP = 0.5      # -6 dBFS
+
+# C-major pentatonic (Hz): C4 D4 E4 G4 A4 C5 D5 E5 G5 A5 C6
+C4, D4, E4, G4, A4 = 261.63, 293.66, 329.63, 392.00, 440.00
+C5, D5, E5, G5, A5, C6 = 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50
+
+rng = np.random.default_rng(7)
 
 
-def env(i, n, attack=0.01, release=0.6):
-    t = i / RATE
-    a = min(1.0, t / attack) if attack > 0 else 1.0
-    r = max(0.0, 1.0 - (i / n)) ** (1.0 / max(0.05, release))
-    return a * r
+def t_of(dur):
+    return np.arange(int(dur * RATE)) / RATE
 
 
-def sweep(dur, f0, f1, shape=1.0, vib=0.0, vib_rate=0.0, attack=0.008, release=0.5, harm=0.15):
-    n = int(dur * RATE)
-    out, ph = [], 0.0
-    for i in range(n):
-        x = i / n
-        f = f0 + (f1 - f0) * (x ** shape)
-        if vib:
-            f *= 1 + vib * math.sin(2 * math.pi * vib_rate * i / RATE)
-        ph += 2 * math.pi * f / RATE
-        s = math.sin(ph) + harm * math.sin(2 * ph)
-        out.append(s * env(i, n, attack, release))
+def adsr(n, attack=0.01, decay_tau=0.08, hold=0.0):
+    t = np.arange(n) / RATE
+    a = np.minimum(1.0, t / attack) ** 1.5
+    d = np.exp(-np.maximum(0.0, t - attack - hold) / decay_tau)
+    return a * d
+
+
+def glide(f_curve, harm=(1.0, 0.25, 0.08), tri=0.0):
+    """Oscillator following a per-sample frequency curve."""
+    ph = 2 * np.pi * np.cumsum(f_curve) / RATE
+    out = np.zeros_like(ph)
+    for k, a in enumerate(harm, start=1):
+        out += a * np.sin(k * ph)
+    if tri:
+        out += tri * (2 / np.pi) * np.arcsin(np.sin(ph))
     return out
 
 
-def noise(dur, lp=0.2, attack=0.004, release=0.4, seed=1, bend=0.0):
-    rnd = random.Random(seed)
-    n = int(dur * RATE)
-    out, y = [], 0.0
-    for i in range(n):
-        k = lp + bend * (i / n)
-        y += k * (rnd.uniform(-1, 1) - y)
-        out.append(y * env(i, n, attack, release) * 2.5)
+def lowpass(x, fc, order=3):
+    n = len(x)
+    size = 1 << int(np.ceil(np.log2(n * 2)))
+    f = np.fft.rfftfreq(size, 1 / RATE)
+    h = 1.0 / np.sqrt(1.0 + (f / fc) ** (2 * order))
+    return np.fft.irfft(np.fft.rfft(x, size) * h, size)[:n]
+
+
+def bandpass(x, lo, hi):
+    return lowpass(x, hi) - lowpass(x, lo)
+
+
+def noise(n):
+    return rng.standard_normal(n)
+
+
+def place(parts, total):
+    out = np.zeros(int(total * RATE))
+    for sig, off in parts:
+        o = int(off * RATE)
+        m = min(len(sig), len(out) - o)
+        out[o:o + m] += sig[:m]
     return out
 
 
-def mix(*parts):
-    n = max(len(p) for p, _ in parts)
-    out = [0.0] * n
-    for p, offset in parts:
-        o = int(offset * RATE)
-        for i, s in enumerate(p):
-            if o + i < n:
-                out[o + i] += s
-            else:
-                out.append(s)
-    return out
+def blip(f0, f1, dur, attack=0.008, tau=0.05, shape=0.6, harm=(1.0, 0.2, 0.06)):
+    t = t_of(dur)
+    x = (t / dur) ** shape
+    return glide(f0 + (f1 - f0) * x, harm) * adsr(len(t), attack, tau)
 
 
-def write(name, samples, peak=0.5):
-    m = max(1e-6, max(abs(s) for s in samples))
-    fade = int(0.004 * RATE)
-    data = bytearray()
-    for i, s in enumerate(samples):
-        g = min(1.0, (len(samples) - i) / fade)
-        data += struct.pack("<h", int(max(-1, min(1, s / m * peak * g)) * 32767))
+def finish(sig, name):
+    sig = sig - sig.mean()
+    fade = int(0.012 * RATE)
+    ramp = np.linspace(0, 1, fade) ** 2
+    sig[:fade] *= ramp
+    sig[-fade:] *= ramp[::-1]
+    sig = lowpass(sig, 4500, 2)
+    sig *= TARGET_RMS / max(1e-9, np.sqrt(np.mean(sig ** 2)))
+    pk = np.abs(sig).max()
+    if pk > PEAK_CAP:
+        sig *= PEAK_CAP / pk
+    data = (sig * 32767).astype("<i2").tobytes()
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name + ".wav")
     tmp = path + ".tmp"
@@ -73,31 +96,55 @@ def write(name, samples, peak=0.5):
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(RATE)
-        w.writeframes(bytes(data))
+        w.writeframes(data)
     os.replace(tmp, path)
-    print(f"{name}.wav {os.path.getsize(path)} bytes")
 
 
 def main():
-    # Soft wet squish: a falling low blip under a little filtered noise.
-    write("squish", mix((sweep(0.16, 420, 180, shape=0.6, release=0.35), 0), (noise(0.12, lp=0.08, seed=3), 0.0)))
-    # Boing: a spring-like rising wobble.
-    write("boing", sweep(0.42, 180, 520, shape=0.5, vib=0.12, vib_rate=18, release=0.7))
-    # Giggle: three quick chirps stepping up.
-    write("giggle", mix(*[(sweep(0.07, 700 + 90 * k, 950 + 90 * k, release=0.5, harm=0.3), 0.085 * k) for k in range(4)]))
-    # Pat / purr: a low gentle rumble with slow amplitude flutter.
-    purr = sweep(0.45, 120, 110, vib=0.03, vib_rate=6, attack=0.05, release=0.9, harm=0.4)
-    purr = [s * (0.6 + 0.4 * math.sin(2 * math.pi * 24 * i / RATE)) for i, s in enumerate(purr)]
-    write("purr", purr, peak=0.42)
-    # Whoosh: noise whose brightness rises then falls.
-    write("whoosh", noise(0.32, lp=0.03, bend=0.25, attack=0.08, release=0.5, seed=7), peak=0.4)
-    # High-five clap: two short bright noise bursts with a tiny tone.
-    write("clap", mix((noise(0.06, lp=0.7, seed=11, release=0.2), 0), (noise(0.05, lp=0.6, seed=12, release=0.2), 0.03),
-                      (sweep(0.12, 900, 1200, release=0.3), 0.01)))
-    # Hop: a quick upward blip.
-    write("hop", sweep(0.14, 300, 760, shape=0.7, release=0.45))
-    # Bonk: a soft hollow knock.
-    write("bonk", mix((sweep(0.12, 260, 200, release=0.3, harm=0.5), 0), (noise(0.03, lp=0.4, seed=5, release=0.2), 0)))
+    # Squish: quick downward chirp with a soft, filtered noise burst.
+    ch = blip(A4, G4 * 0.6, 0.18, attack=0.006, tau=0.06, shape=0.5)
+    nb = lowpass(noise(int(0.12 * RATE)), 700) * adsr(int(0.12 * RATE), 0.006, 0.03) * 4
+    finish(place([(ch, 0), (nb, 0)], 0.2), "squish")
+
+    # Boing: pitch rises then settles back, gentle decay.
+    t = t_of(0.45)
+    f = C4 + (G4 - C4) * np.sin(np.pi * np.minimum(1, t / 0.22) / 2) ** 2 * 1.0
+    f = np.where(t < 0.22, f, G4 - (G4 - E4) * (1 - np.exp(-(t - 0.22) / 0.08)))
+    f = f * (1 + 0.012 * np.sin(2 * np.pi * 14 * t) * np.exp(-t / 0.15))
+    finish(glide(f, (1.0, 0.3, 0.1), tri=0.2) * adsr(len(t), 0.012, 0.15), "boing")
+
+    # Giggle: three quick rising pentatonic blips.
+    notes = [E5, G5, A5]
+    finish(place([(blip(n * 0.97, n * 1.02, 0.1, 0.008, 0.035, 0.5, (1.0, 0.15, 0.04)), 0.095 * i)
+                  for i, n in enumerate(notes)], 0.4), "giggle")
+
+    # Purr: soft low hum, amplitude-modulated near 27 Hz, gentle fade in and out.
+    t = t_of(0.48)
+    car = glide(np.full(len(t), C4 / 2), (1.0, 0.5, 0.2))
+    am = 0.55 + 0.45 * np.sin(2 * np.pi * 27 * t)
+    env = np.sin(np.pi * np.minimum(1, t / t[-1])) ** 0.8
+    finish(lowpass(car * am * env, 900), "purr")
+
+    # Whoosh: band-passed noise with a smooth swell.
+    n = int(0.4 * RATE)
+    t = np.arange(n) / RATE
+    sw = np.sin(np.pi * t / t[-1]) ** 2
+    w = bandpass(noise(n), 300, 2600) * sw
+    finish(w, "whoosh")
+
+    # Clap: two soft filtered noise taps.
+    def tap(d):
+        k = int(d * RATE)
+        return bandpass(noise(k), 500, 3000) * adsr(k, 0.004, 0.018)
+    finish(place([(tap(0.12), 0), (tap(0.12), 0.07)], 0.2), "clap")
+
+    # Hop: tiny rising blip.
+    finish(blip(C5, G5, 0.12, 0.008, 0.045, 0.6), "hop")
+
+    # Bonk: soft rounded thud with fast decay.
+    t = t_of(0.2)
+    f = G4 / 2 * (1 + 0.5 * np.exp(-t / 0.03))
+    finish(glide(f, (1.0, 0.2)) * adsr(len(t), 0.006, 0.05), "bonk")
 
 
 if __name__ == "__main__":
