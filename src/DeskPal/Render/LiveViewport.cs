@@ -533,7 +533,7 @@ internal sealed class LiveViewport : IDisposable, IBloopReactor
         _teardownTimer.Stop();
         _sleepTimer.Stop();
         Stage3D.MarkFailed(where, ex);
-        try { ReleaseGpu(); } catch { }
+        try { ReleaseGpu(); } catch (Exception releaseEx) { Logger.Log("gpu release after 3d failure failed: " + releaseEx.Message); }
         Failed?.Invoke();
     }
 
@@ -872,7 +872,7 @@ internal sealed class LiveViewport : IDisposable, IBloopReactor
     {
         if (_swap is not null)
         {
-            try { SetPanelSwapChain(IntPtr.Zero); } catch { }
+            try { SetPanelSwapChain(IntPtr.Zero); } catch (Exception swapEx) { Logger.Log("swap chain detach failed: " + swapEx.Message); }
         }
         _dsv?.Dispose(); _dsv = null;
         _depth?.Dispose(); _depth = null;

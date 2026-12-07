@@ -366,7 +366,7 @@ internal sealed class Stage3D : IDisposable
             Context.ClearState();
             Context.Flush();
         }
-        catch { }
+        catch (Exception ex) { Logger.Log("3d context clear failed: " + ex.Message); }
         foreach (var hat in _hats.Values) hat?.Dispose();
         _hats.Clear();
         _pip?.Dispose();
