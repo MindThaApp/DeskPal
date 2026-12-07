@@ -1802,4 +1802,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>오늘은 아직 한 게 없어요. 가벼운 스트레칭으로 시작해 보세요.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>오늘의 웰니스 점수: {0}%</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>오늘 완료한 스트레칭, 눈 휴식 및 걷기 목표의 비율입니다.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>오늘의 웰니스 점수</value>
+  </data>
 </root>

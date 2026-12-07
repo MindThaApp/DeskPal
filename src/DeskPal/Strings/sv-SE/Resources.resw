@@ -1776,4 +1776,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>Inget gjort ännu i dag. Lite stretching är en bra början.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>Daglig hälsopoäng: {0} %</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Andel av dagens mål för stretching, ögonpauser och promenader som uppnåtts.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Daglig hälsopoäng</value>
+  </data>
 </root>

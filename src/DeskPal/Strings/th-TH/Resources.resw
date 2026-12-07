@@ -1776,4 +1776,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>วันนี้ยังไม่ได้ทำอะไรเลย ยืดเส้นสั้นๆ เป็นการเริ่มต้นที่ดี</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>คะแนนสุขภาพประจำวัน: {0}%</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>เปอร์เซ็นต์ของเป้าหมายการยืดเส้น พักสายตา และเดินที่ทำสำเร็จวันนี้</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>คะแนนสุขภาพประจำวัน</value>
+  </data>
 </root>

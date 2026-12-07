@@ -1776,4 +1776,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>Hôm nay chưa làm gì. Giãn cơ nhẹ là cách khởi đầu tốt.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>Điểm sức khỏe hôm nay: {0}%</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tỷ lệ mục tiêu giãn cơ, nghỉ mắt và đi bộ đã hoàn thành hôm nay.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Điểm sức khỏe hôm nay</value>
+  </data>
 </root>

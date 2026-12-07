@@ -94,6 +94,25 @@ public static class StreakMath
             days.Count(d => d.Met(StreakGoal.Walk)), days.Count(d => d.Met(StreakGoal.All)), best);
     }
 
+    /// <summary>
+    /// Computes a 0–100 daily wellness compliance score across all configured goals on <paramref name="day"/>.
+    /// </summary>
+    public static int DailyComplianceScore(DayRecord? day)
+    {
+        if (day is null) return 0;
+        double totalRatio = 0;
+        int activeGoals = 0;
+        foreach (var kind in DayRecord.Kinds)
+        {
+            var goal = day.Goal(kind);
+            if (goal <= 0) continue;
+            activeGoals++;
+            totalRatio += Math.Clamp(day.Done(kind) / (double)goal, 0.0, 1.0);
+        }
+
+        return activeGoals == 0 ? 0 : (int)Math.Round((totalRatio / activeGoals) * 100.0);
+    }
+
     private static List<DayRecord> Ordered(IEnumerable<DayRecord> past, DayRecord? today)
     {
         var byDate = new Dictionary<DateOnly, DayRecord>();

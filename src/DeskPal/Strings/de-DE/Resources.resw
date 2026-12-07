@@ -1780,4 +1780,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>Heute noch nichts erledigt. Eine kurze Dehnübung ist ein guter Anfang.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>Tages-Wellnesswert: {0} %</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Prozentsatz der heute erreichten Dehn-, Augenpausen- und Gehziele.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tages-Wellnesswert</value>
+  </data>
 </root>

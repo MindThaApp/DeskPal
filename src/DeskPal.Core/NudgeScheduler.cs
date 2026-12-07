@@ -405,6 +405,20 @@ public sealed class NudgeScheduler : ICommandRouter
         };
     }
 
+    /// <summary>Today's 0–100 wellness compliance score across all active daily goals.</summary>
+    public int DailyComplianceScore
+    {
+        get
+        {
+            lock (_gate)
+            {
+                var now = Now;
+                return StreakMath.DailyComplianceScore(
+                    RecordFor(DateOnly.FromDateTime(now.LocalDateTime), ManualHold is not null));
+            }
+        }
+    }
+
     // Current and best streaks per goal and overall. Updates the stored bests; a new best is reported until acknowledged.
     public StreakSummary Streaks
     {

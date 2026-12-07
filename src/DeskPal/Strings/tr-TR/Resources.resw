@@ -1802,4 +1802,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>Bugün henüz bir şey yapılmadı. Kısa bir esneme güzel bir başlangıçtır.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>Günlük sağlık puanı: %{0}</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bugün tamamlanan esneme, göz molası ve yürüyüş hedeflerinin yüzdesi.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Günlük sağlık puanı</value>
+  </data>
 </root>

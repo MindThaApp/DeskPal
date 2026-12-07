@@ -1780,4 +1780,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>Rien de fait aujourd'hui. Un petit étirement est une bonne façon de commencer.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>Score bien-être du jour : {0} %</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pourcentage des objectifs d&apos;étirement, de pause visuelle et de marche atteints aujourd&apos;hui.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Score bien-être du jour</value>
+  </data>
 </root>

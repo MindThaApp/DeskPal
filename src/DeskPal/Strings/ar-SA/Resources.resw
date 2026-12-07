@@ -1776,4 +1776,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>لم تنجز شيئاً اليوم بعد. تمدد قصير هو بداية جيدة.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>درجة العافية اليومية: {0}%</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>نسبة أهداف التمدد وإراحة العينين والمشي المكتملة اليوم.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>درجة العافية اليومية</value>
+  </data>
 </root>

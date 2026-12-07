@@ -1780,4 +1780,13 @@
   <data name="Today_EmptyText" xml:space="preserve">
     <value>Nada feito ainda hoje. Um alongamento rápido é um bom começo.</value>
   </data>
+  <data name="Home_DailyScoreValue" xml:space="preserve">
+    <value>Pontuação diária de bem-estar: {0}%</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Porcentagem das metas diárias de alongamento, pausa visual e caminhada concluídas.</value>
+  </data>
+  <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Pontuação diária de bem-estar</value>
+  </data>
 </root>

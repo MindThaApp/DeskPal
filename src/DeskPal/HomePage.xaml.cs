@@ -102,6 +102,7 @@ public sealed partial class HomePage : Page
         NextText.Text = HomeInfo.NextUp(s);
         HoldsText.Text = HomeInfo.HoldsLine(s);
         CountsText.Text = HomeInfo.CountsLine(s);
+        DailyScoreText.Text = Loc.Format("Home_DailyScoreValue", s.DailyComplianceScore);
         PauseButton.Content = s.ManualHold is null ? Loc.Get("Common_Pause30") : Loc.Get("Common_Resume");
         PauseMore.Visibility = s.ManualHold is null ? Visibility.Visible : Visibility.Collapsed;
         RefreshWater();
