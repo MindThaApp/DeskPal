@@ -22,7 +22,11 @@ public partial class App : Application
     private NudgeScheduler _scheduler = null!;
     private ICommandRouter _router = null!;
     private readonly IBusyStateProvider _busy = new ShellBusyStateProvider();
+    private readonly TrayStartupCoordinator _trayCoordinator = new();
     private TaskbarIcon? _tray;
+    private DispatcherQueueTimer? _trayRetryTimer;
+    private bool _trayHooksAttached;
+    private bool _shuttingDown;
     private NudgeCardWindow? _card;
     private EyeCuePillWindow? _pill;
     private MainWindow? _main;
@@ -165,13 +169,15 @@ public partial class App : Application
             DoubleClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-double-click", OnTrayDoubleClick))),
             RightClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-right-click", OnTrayRightClick))),
         };
-        _tray.ForceCreate();
+        AttachTrayHooks(_tray);
 
         _icons = new TrayIcons();
         _anim = new TrayAnimator(_dq, _tray, _icons,
             () => _settings.AnimateTray,
             () => !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow(),
             () => _scheduler.Holds.Any(h => h.Source == "dnd"));
+
+        RunTrayRegistrationAttempt(initial: true);
         _anim.Refresh();
 
         _tickTimer = _dq.CreateTimer();
@@ -363,9 +369,132 @@ public partial class App : Application
             _scheduler.EndHold("dnd");
     }
 
+    private void AttachTrayHooks(TaskbarIcon tray)
+    {
+        if (_trayHooksAttached || tray.TrayIcon is not { } ti) return;
+        ti.Created += OnTrayIconCreated;
+        ti.MessageWindow.TaskbarCreated += OnTaskbarCreated;
+        _trayHooksAttached = true;
+    }
+
+    private void DetachTrayHooks(TaskbarIcon? tray)
+    {
+        if (!_trayHooksAttached || tray is null) return;
+        _trayHooksAttached = false;
+        try
+        {
+            if (tray.TrayIcon is { IsDisposed: false } ti)
+            {
+                ti.Created -= OnTrayIconCreated;
+                if (!ti.MessageWindow.IsDisposed)
+                    ti.MessageWindow.TaskbarCreated -= OnTaskbarCreated;
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.Log("tray hook detach failed: " + ex.Message);
+        }
+    }
+
+    private void RunTrayRegistrationAttempt(bool initial)
+    {
+        if (_shuttingDown || _tray is null || _tray.IsDisposed) return;
+
+        var outcome = _trayCoordinator.TryAttempt(() =>
+        {
+            if (_tray.IsCreated) return true;
+            _tray.ForceCreate(enablesEfficiencyMode: _main is null && _wizard is null);
+            return _tray.IsCreated;
+        });
+
+        if (outcome.Succeeded)
+        {
+            StopTrayRetryTimer();
+            if (!initial)
+            {
+                Logger.Log($"tray icon registered after {_trayCoordinator.Attempts} attempt(s)");
+                UpdateTray();
+            }
+            return;
+        }
+
+        var err = _trayCoordinator.LastError;
+        Logger.Log($"tray icon registration attempt {_trayCoordinator.Attempts} failed: {err?.GetType().Name}: {err?.Message ?? "TryCreate returned false"}");
+
+        if (outcome.ShouldScheduleRetry)
+        {
+            ScheduleTrayRetry(outcome.RetryDelay);
+            return;
+        }
+
+        StopTrayRetryTimer();
+        if (outcome.ShouldReportFailure)
+        {
+            var ex = err ?? new InvalidOperationException("TrayIcon.ForceCreate did not create tray icon.");
+            CrashReporting.CaptureCrash(ex, "TrayIcon.ForceCreate", handled: true);
+        }
+        if (outcome.ShouldOpenMainFallback && _wizard is null && !_shuttingDown)
+        {
+            Logger.Log("tray icon unavailable; opening main window fallback");
+            OpenMain();
+        }
+    }
+
+    private void ScheduleTrayRetry(TimeSpan delay)
+    {
+        if (_shuttingDown) return;
+        if (_trayRetryTimer is null)
+        {
+            _trayRetryTimer = _dq.CreateTimer();
+            _trayRetryTimer.IsRepeating = false;
+            _trayRetryTimer.Tick += OnTrayRetryTick;
+        }
+        _trayRetryTimer.Stop();
+        _trayRetryTimer.Interval = delay;
+        _trayRetryTimer.Start();
+    }
+
+    private void StopTrayRetryTimer() => _trayRetryTimer?.Stop();
+
+    private void OnTrayRetryTick(DispatcherQueueTimer sender, object args) =>
+        TickGuard.Run("tray-retry", () => RunTrayRegistrationAttempt(initial: false));
+
+    private void OnTrayIconCreated(object? sender, EventArgs e)
+    {
+        if (_shuttingDown) return;
+        if (_trayCoordinator.MarkCreated())
+        {
+            _dq.TryEnqueue(() =>
+            {
+                if (_shuttingDown) return;
+                StopTrayRetryTimer();
+                Logger.Log("tray icon created");
+                UpdateTray();
+            });
+        }
+    }
+
+    private void OnTaskbarCreated(object? sender, EventArgs e)
+    {
+        if (_shuttingDown) return;
+        _dq.TryEnqueue(() =>
+        {
+            if (_shuttingDown || _tray is null || _tray.IsDisposed) return;
+            if (_trayCoordinator.PrepareForTaskbarCreated(_tray.IsCreated))
+            {
+                Logger.Log("taskbar created; retrying tray icon registration");
+                RunTrayRegistrationAttempt(initial: false);
+            }
+            else
+            {
+                UpdateTray();
+            }
+        });
+    }
+
     private void UpdateTray()
     {
-        if (_tray is null) return;
+        if (_shuttingDown || _tray is null || _tray.IsDisposed) return;
         var now = TimeProvider.System.GetLocalNow();
         string text;
         var manual = _scheduler.ManualHold;
@@ -380,7 +509,14 @@ public partial class App : Application
             text = Loc.Format("Tray_Tooltip_Next", HomeInfo.KindName(next.Kind), next.At.ToString("HH:mm"));
         else
             text = Loc.Get("App_TrayTooltip");
-        _tray.ToolTipText = text;
+        try
+        {
+            _tray.ToolTipText = text;
+        }
+        catch (Exception ex) when (TrayStartupCoordinator.IsExpectedCreationException(ex))
+        {
+            Logger.Log("tray tooltip update failed: " + ex.Message);
+        }
         if (_quick?.IsOpen == true) _quick.Refresh();
         if (_menu?.IsOpen == true) _menu.Refresh();
         _icons?.SyncTint();
@@ -794,12 +930,15 @@ public partial class App : Application
     {
         _dq.TryEnqueue(() =>
         {
+            if (_shuttingDown) return;
             try
             {
                 Logger.Log("open main window");
                 _main ??= new MainWindow(
                     new MainContext(_scheduler, _hub, tag => _main?.Navigate(tag), ShowEyeCue, SaveState, _ui),
-                    _ui, SaveState, ShowStillHereToast);
+                    _ui, SaveState, ShowStillHereToast,
+                    canHideToTray: () => _trayCoordinator.CanHideToTray || (_tray?.IsCreated ?? false),
+                    exitApp: ExitApp);
                 if (!_mainHooked)
                 {
                     _mainHooked = true;
@@ -903,6 +1042,7 @@ public partial class App : Application
         _wizard = new WelcomeWizardWindow(_hub, applied, AppData.DebugWizardPage >= 0 ? AppData.DebugWizardPage : AppRestart.HasArg(AppRestart.WizardResumeArg) ? 1 : 0,
             finished: () =>
             {
+                _wizard = null;
                 _ui.WhatsNewSeen = AppVersion;
                 _ui.FirstRunShown = true;
                 SaveState();
@@ -910,9 +1050,12 @@ public partial class App : Application
             },
             closed: () =>
             {
+                _wizard = null;
                 _ui.WhatsNewSeen = AppVersion;
                 _ui.FirstRunShown = true;
                 SaveState();
+                if (!_trayCoordinator.CanHideToTray && !(_tray?.IsCreated ?? false) && !_shuttingDown)
+                    OpenMain();
             },
             tryStretch: () => _router.Execute(new TestNudgeCommand()));
         _wizard.Activate();
@@ -954,6 +1097,15 @@ public partial class App : Application
 
     private void Shutdown(bool restart, string[] restartArgs)
     {
+        _shuttingDown = true;
+        _trayCoordinator.Dispose();
+        if (_trayRetryTimer is not null)
+        {
+            _trayRetryTimer.Stop();
+            _trayRetryTimer.Tick -= OnTrayRetryTick;
+            _trayRetryTimer = null;
+        }
+        DetachTrayHooks(_tray);
         HideAllWindows();
         _tickTimer?.Stop();
         _busyTimer?.Stop();
@@ -964,7 +1116,11 @@ public partial class App : Application
         _debugPanelTimer?.Stop();
         AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
         AppNotificationManager.Default.Unregister();
+        _anim?.Dispose();
         _tray?.Dispose();
+        _tray = null;
+        try { _baseIcon?.Dispose(); } catch { }
+        _baseIcon = null;
         _icons?.Dispose();
         _quick?.Close();
         _menu?.Close();

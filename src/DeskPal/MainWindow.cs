@@ -18,6 +18,8 @@ public sealed class MainWindow : Window
     private readonly MainWindowUi _ui;
     private readonly Action _saveUi;
     private readonly Action _firstClose;
+    private readonly Func<bool> _canHideToTray;
+    private readonly Action _exitApp;
     private readonly NavigationView _nav = new();
     private readonly NavigationViewItem _homeItem = new() { Content = Loc.Get("Main_Nav_Home"), Icon = new SymbolIcon(Symbol.Home), Tag = "home" };
     private readonly HomePage _home;
@@ -25,13 +27,22 @@ public sealed class MainWindow : Window
     private string _page = "home";
     private bool _quit;
     private string? _pendingPage;
+    private Action? _updateTrialChip;
 
-    public MainWindow(MainContext ctx, MainWindowUi ui, Action saveUi, Action firstClose)
+    public MainWindow(
+        MainContext ctx,
+        MainWindowUi ui,
+        Action saveUi,
+        Action firstClose,
+        Func<bool>? canHideToTray = null,
+        Action? exitApp = null)
     {
         _ctx = ctx;
         _ui = ui;
         _saveUi = saveUi;
         _firstClose = firstClose;
+        _canHideToTray = canHideToTray ?? (() => true);
+        _exitApp = exitApp ?? (() => { });
         _home = new HomePage(ctx);
 
         Title = Loc.Get("Main_Title");
@@ -61,12 +72,28 @@ public sealed class MainWindow : Window
         {
             if (_quit) return;
             e.Cancel = true;
+            if (!_canHideToTray())
+            {
+                _quit = true;
+                SaveBounds();
+                _home.SetActive(false);
+                DispatcherQueue.TryEnqueue(() => _exitApp());
+                return;
+            }
             HideMain();
             if (!_ui.CloseHintShown)
             {
                 _ui.CloseHintShown = true;
                 _saveUi();
                 TickGuard.Run("main-close-hint", _firstClose);
+            }
+        };
+        Closed += (_, _) =>
+        {
+            if (_updateTrialChip is { } handler)
+            {
+                Pro.Changed -= handler;
+                _updateTrialChip = null;
             }
         };
         AppWindow.Changed += (_, e) =>
@@ -122,7 +149,8 @@ public sealed class MainWindow : Window
         _nav.PaneOpening += (_, _) => DispatcherQueue.TryEnqueue(Update);
         _nav.PaneClosing += (_, _) => DispatcherQueue.TryEnqueue(Update);
         _nav.DisplayModeChanged += (_, _) => DispatcherQueue.TryEnqueue(Update);
-        Pro.Changed += Update;
+        _updateTrialChip = Update;
+        Pro.Changed += _updateTrialChip;
         _nav.Loaded += (_, _) => Update();
         Activated += (_, _) => Update();
         Update();

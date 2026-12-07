@@ -4,7 +4,7 @@ using Microsoft.UI.Dispatching;
 
 namespace DeskPal;
 
-public sealed class TrayAnimator
+public sealed class TrayAnimator : IDisposable
 {
     private readonly TaskbarIcon _tray;
     private readonly TrayIcons _icons;
@@ -18,6 +18,7 @@ public sealed class TrayAnimator
     private long _endTick;
     private bool _blinking;
     private bool _force;
+    private bool _disposed;
     private Icon? _shown;
 
     public TrayAnimator(DispatcherQueue dq, TaskbarIcon tray, TrayIcons icons,
@@ -30,11 +31,12 @@ public sealed class TrayAnimator
         _held = held;
         _timer = dq.CreateTimer();
         _timer.IsRepeating = false;
-        _timer.Tick += (_, _) => TickGuard.Run("tray-animator", OnTick);
+        _timer.Tick += OnTimerTick;
     }
 
     public void Stop()
     {
+        if (_disposed) return;
         _timer.Stop();
         _loop = null;
         ShowRest();
@@ -42,6 +44,7 @@ public sealed class TrayAnimator
 
     public void Play(string loop, int durationMs, bool force = false)
     {
+        if (_disposed) return;
         if (!force && (!_animate() || _held() || !Motion.Enabled)) return;
         var frames = _icons.Get(loop);
         var info = _icons.Info(loop);
@@ -60,11 +63,16 @@ public sealed class TrayAnimator
     // Called from the periodic tray refresh so the resting icon follows working hours and pauses.
     public void Refresh()
     {
+        if (_disposed) return;
         if (_loop is null) ShowRest();
     }
 
+    private void OnTimerTick(DispatcherQueueTimer sender, object args) =>
+        TickGuard.Run("tray-animator", OnTick);
+
     private void OnTick()
     {
+        if (_disposed) return;
         if (_loop is not null)
         {
             if (Environment.TickCount64 >= _endTick || (!_force && (!_animate() || _held())))
@@ -119,7 +127,7 @@ public sealed class TrayAnimator
 
     private void Show(Icon icon)
     {
-        if (ReferenceEquals(_shown, icon)) return;
+        if (_disposed || _tray.IsDisposed || ReferenceEquals(_shown, icon)) return;
         // Assigning TaskbarIcon.Icon disposes the previous Icon, so swap the shown handle instead.
         try
         {
@@ -127,6 +135,14 @@ public sealed class TrayAnimator
             _shown = icon;
         }
         catch (Exception ex) { Logger.Log("tray icon swap failed: " + ex.Message); }
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        _timer.Stop();
+        _timer.Tick -= OnTimerTick;
     }
 }
 
