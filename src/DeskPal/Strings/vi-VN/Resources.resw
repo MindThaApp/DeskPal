@@ -1635,4 +1635,22 @@
   <data name="TakeBreak_Tooltip" xml:space="preserve">
     <value>Start a wellness break now</value>
   </data>
+  <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
+    <value>Keep the companion character visible above other windows.</value>
+  </data>
+  <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
+    <value>Always on top</value>
+  </data>
+  <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
+    <value>Minutes of work before suggesting a break.</value>
+  </data>
+  <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
+    <value>Break interval (minutes)</value>
+  </data>
+  <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
+    <value>Length of a Pomodoro focus session.</value>
+  </data>
+  <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
+    <value>Focus duration (minutes)</value>
+  </data>
 </root>
