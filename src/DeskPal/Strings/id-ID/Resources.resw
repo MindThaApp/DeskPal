@@ -1116,6 +1116,12 @@
   <data name="Appearance_Density_Compact" xml:space="preserve">
     <value>Ringkas</value>
   </data>
+  <data name="Appearance_Density_Dense" xml:space="preserve">
+    <value>Padat</value>
+  </data>
+  <data name="Appearance_Density_Spacious" xml:space="preserve">
+    <value>Lega</value>
+  </data>
   <data name="Appearance_TextSize" xml:space="preserve">
     <value>Ukuran teks</value>
   </data>

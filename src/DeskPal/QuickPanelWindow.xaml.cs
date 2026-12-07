@@ -25,12 +25,18 @@ public sealed partial class QuickPanelWindow : Window
     private readonly TrayContext _ctx;
     private readonly TrayPanelHost _host;
     private readonly (ProgressRing Ring, TextBlock Count, TextBlock Name)[] _stats;
+    private readonly MenuFlyout _densityFlyout;
+    private bool _densityMenuOpen;
 
     public QuickPanelWindow(TrayContext ctx)
     {
         _ctx = ctx;
         InitializeComponent();
         Appearance.Register(this, Root, Appearance.Role.Surface);
+        _densityFlyout = Appearance.BuildDensityMenu(_ctx.Hub);
+        _densityFlyout.Opening += OnDensityMenuOpening;
+        _densityFlyout.Closed += OnDensityMenuClosed;
+        HeaderGrid.ContextFlyout = _densityFlyout;
         Keys.Wire(Root, null, () => { if (_tiles.Values.FirstOrDefault() is { } first) Keys.Invoke(first); });
         Root.KeyDown += OnRootKeyDown;
         InitEditBar();
@@ -38,13 +44,49 @@ public sealed partial class QuickPanelWindow : Window
         BuildWater();
         _host = new TrayPanelHost(this, Root, 320);
         _host.EscapeIntercept = () => { if (!_edit) return false; SetEdit(false); return true; };
-        _host.KeepOnFocusLoss = () => _edit;
+        _host.KeepOnFocusLoss = () => _edit || _densityMenuOpen;
         _settleTimer.Tick += (_, _) => { _settleTimer.Stop(); TickGuard.Run("quick-settle", _host.Relayout); };
         _host.Placed += p => TickGuard.Run("quick-bloop-place", () => BloopStage.Move(this, p));
         _host.Hidden += () => TickGuard.Run("quick-bloop-leave", () => BloopStage.Release(this));
         _host.Hidden += () => { _edit = false; UpdateEditButton(); };
-        Closed += (_, _) => BloopStage.CloseAll();
+        Appearance.Applied += OnAppearanceApplied;
+        Closed += (_, _) =>
+        {
+            Appearance.Applied -= OnAppearanceApplied;
+            _densityFlyout.Opening -= OnDensityMenuOpening;
+            _densityFlyout.Closed -= OnDensityMenuClosed;
+            BloopStage.CloseAll();
+        };
         SoundButton.Visibility = SoundsSetting is null ? Visibility.Collapsed : Visibility.Visible;
+        ApplyDensity();
+    }
+
+    private void OnDensityMenuOpening(object? sender, object e) => _densityMenuOpen = true;
+    private void OnDensityMenuClosed(object? sender, object e) => _densityMenuOpen = false;
+
+    private void OnAppearanceApplied() => TickGuard.Run("quick-appearance", () =>
+    {
+        ApplyDensity();
+        if (IsOpen) Refresh();
+    });
+
+    private void ApplyDensity()
+    {
+        var d = Appearance.Density;
+        Root.Padding = new Thickness(d.PanelPadding);
+        Root.RowSpacing = d.RowSpacing;
+        TileGrid.ColumnSpacing = d.TileGap;
+        TileGrid.RowSpacing = d.TileGap;
+        EditActionRow.Spacing = d.ActionGap;
+        EditStepperRow.Spacing = d.ActionGap;
+        Appearance.StyleIconButton(SoundButton, SoundIcon);
+        Appearance.StyleButton(HideShowButton, HideShowIcon);
+        Appearance.StyleButton(EarlierButton, EarlierIcon);
+        Appearance.StyleButton(LaterButton, LaterIcon);
+        Appearance.StyleIconButton(ColumnsFewer, ColumnsFewerIcon);
+        Appearance.StyleIconButton(ColumnsMore, ColumnsMoreIcon);
+        Appearance.StyleIconButton(RowsFewer, RowsFewerIcon);
+        Appearance.StyleIconButton(RowsMore, RowsMoreIcon);
     }
 
     // Bloop sits in its own clear window beside the card (shared with the nudge card), so the card holds only text
@@ -109,8 +151,11 @@ public sealed partial class QuickPanelWindow : Window
 
     public void Refresh()
     {
+        ApplyDensity();
         var tiles = _ctx.Hub.Settings.TrayTiles;
-        _host.WidthDip = Math.Max(320, 32 + tiles.Columns * TileMinWidth + (tiles.Columns - 1) * 10) + 50 * Math.Max(0, Appearance.TextStep);
+        var d = Appearance.Density;
+        var minPanelWidth = (int)Math.Ceiling(2 * d.PanelPadding + tiles.Columns * d.TileMinWidth + Math.Max(0, tiles.Columns - 1) * d.TileGap);
+        _host.WidthDip = Math.Max(300, minPanelWidth) + 50 * Math.Max(0, Appearance.TextStep);
         var s = _ctx.Scheduler;
         StatusText.Text = HomeInfo.Status(s, TimeProvider.System.GetLocalNow());
         SubText.Text = s.Holds.Count > 0 && s.ManualHold is not null ? HomeInfo.HoldsLine(s) : HomeInfo.Greeting(DateTime.Now.Hour);
@@ -214,9 +259,6 @@ public sealed partial class QuickPanelWindow : Window
 
     // ---- Tiles ----
 
-    private const int TileMinWidth = 96;
-    private const int TileGap = 10;
-
     private readonly Dictionary<string, Button> _tiles = [];
     private readonly Dictionary<string, TextBlock> _tileLabels = [];
     private readonly Dictionary<string, FontIcon> _tileIcons = [];
@@ -287,7 +329,7 @@ public sealed partial class QuickPanelWindow : Window
         var list = Tiles.Visible(TileAvailable, _edit);
         if (_selected is not null && !list.Contains(_selected)) _selected = null;
         if (_edit && _selected is null && list.Count > 0) _selected = list[0];
-        var sig = $"{string.Join(',', list)}|{string.Join(',', Tiles.Hidden)}|{Tiles.Columns}|{Tiles.Rows}|{_edit}|{_selected}|{paused}";
+        var sig = $"{string.Join(',', list)}|{string.Join(',', Tiles.Hidden)}|{Tiles.Columns}|{Tiles.Rows}|{_edit}|{_selected}|{paused}|{_ctx.Hub.Settings.Appearance.Density}|{Appearance.TextStep}";
         if (sig != _tileSignature)
         {
             _tileSignature = sig;
@@ -308,24 +350,25 @@ public sealed partial class QuickPanelWindow : Window
         _tileIcons.Clear();
         var cols = Tiles.Columns;
         for (var c = 0; c < cols; c++) TileGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        var d = Appearance.Density;
         var rows = TrayTileSettings.RowsFor(list.Count, cols);
-        var tileHeight = 96 + 6 * Math.Max(0, Appearance.TextStep);
+        var tileHeight = d.TileHeight + 6 * Math.Max(0, Appearance.TextStep);
         for (var r = 0; r < rows; r++) TileGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(tileHeight) });
         var accent = (Windows.UI.Color)Application.Current.Resources["SystemAccentColor"];
         for (var i = 0; i < list.Count; i++)
         {
             var id = list[i];
             var hidden = Tiles.IsHidden(id);
-            var icon = new FontIcon { Glyph = TileGlyph(id, paused), FontSize = 22, HorizontalAlignment = HorizontalAlignment.Center };
-            var label = new TextBlock { Text = TileLabel(id, paused), FontSize = 13, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+            var icon = new FontIcon { Glyph = TileGlyph(id, paused), FontSize = d.TileIconSize, HorizontalAlignment = HorizontalAlignment.Center };
+            var label = new TextBlock { Text = TileLabel(id, paused), FontSize = d.TileLabelFontSize, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                 TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
             var selected = _edit && id == _selected;
             var tile = new Button
             {
-                Content = new StackPanel { Spacing = 8, VerticalAlignment = VerticalAlignment.Center, Children = { icon, label } },
+                Content = new StackPanel { Spacing = d.TileContentSpacing, VerticalAlignment = VerticalAlignment.Center, Children = { icon, label } },
                 HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Center,
-                CornerRadius = new CornerRadius(20), Padding = new Thickness(16, 14, 16, 14),
+                CornerRadius = new CornerRadius(d.TileCornerRadius), Padding = new Thickness(d.TilePaddingH, d.TilePaddingV, d.TilePaddingH, d.TilePaddingV),
                 BorderThickness = new Thickness(selected ? 2 : 1),
                 BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(selected ? accent : Windows.UI.Color.FromArgb(0x30, 0x80, 0x80, 0x80)),
                 Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(selected ? Windows.UI.Color.FromArgb(0x33, accent.R, accent.G, accent.B) : Windows.UI.Color.FromArgb(0x1A, 0x80, 0x80, 0x80)),
@@ -346,7 +389,7 @@ public sealed partial class QuickPanelWindow : Window
         }
         // The window shows whole rows only; a taller grid scrolls between them.
         var shown = Tiles.VisibleRows(list.Count);
-        TileScroll.Height = shown * tileHeight + Math.Max(0, shown - 1) * TileGap;
+        TileScroll.Height = shown * tileHeight + Math.Max(0, shown - 1) * d.TileGap;
         TileScroll.VerticalScrollBarVisibility = rows > shown ? ScrollBarVisibility.Visible : ScrollBarVisibility.Auto;
         if (hadFocus is not null && _tiles.TryGetValue(hadFocus, out var again)) again.Focus(FocusState.Programmatic);
     }

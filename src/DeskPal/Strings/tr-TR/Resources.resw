@@ -1155,6 +1155,12 @@
   <data name="Appearance_Density_Compact" xml:space="preserve">
     <value>Kompakt</value>
   </data>
+  <data name="Appearance_Density_Dense" xml:space="preserve">
+    <value>Yoğun</value>
+  </data>
+  <data name="Appearance_Density_Spacious" xml:space="preserve">
+    <value>Ferah</value>
+  </data>
   <data name="Appearance_TextSize" xml:space="preserve">
     <value>Metin boyutu</value>
   </data>

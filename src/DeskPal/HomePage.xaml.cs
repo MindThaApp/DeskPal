@@ -50,8 +50,45 @@ public sealed partial class HomePage : Page
         WaterUndo.Content = Loc.Get("Quick_WaterUndo");
         ShowCrashNotice();
         ShowDiscoverTip();
+        GreetingText.ContextFlyout = Appearance.BuildDensityMenu(_ctx.Hub);
+        QuickActionsPanel.ContextFlyout = Appearance.BuildDensityMenu(_ctx.Hub);
+        ApplyDensity();
+        Loaded += (_, _) =>
+        {
+            Appearance.Applied -= ApplyDensity;
+            Appearance.Applied += ApplyDensity;
+            ApplyDensity();
+        };
+        Unloaded += (_, _) => Appearance.Applied -= ApplyDensity;
         _timer.Tick += (_, _) => TickGuard.Run("home-refresh", Refresh);
         _ctx.Hub.Changed += () => { UpdateSoundButton(); if (_active) TickGuard.Run("home-settings", () => { Refresh(); _ = LoadStyleAsync(); }); };
+    }
+
+    private void ApplyDensity()
+    {
+        var d = Appearance.Density;
+        InfoColumn.Spacing = Appearance.RowSpacing;
+        QuickActionsPanel.Spacing = d.ActionGap;
+        ActionRow1.Spacing = d.ActionGap;
+        ActionRow2.Spacing = d.ActionGap;
+        WaterActionRow.Spacing = d.ActionGap;
+        Appearance.StyleButton(SoundButton, SoundIcon);
+        Appearance.StyleButton(StretchButton);
+        Appearance.StyleButton(EyeButton);
+        Appearance.StyleButton(PauseButton);
+        Appearance.StyleButton(SettingsButton);
+        Appearance.StyleButton(WaterAdd, WaterAddIcon);
+        Appearance.StyleButton(RecapDismissButton);
+        PauseMore.MinHeight = d.ButtonMinHeight;
+        PauseMore.Padding = Appearance.ButtonPadding;
+        Appearance.SetScaledFontSize(PauseMoreIcon, Math.Max(10, d.ButtonIconSize - 1));
+        var pad = Appearance.CardPadding;
+        var rad = Appearance.CardRadius;
+        foreach (var card in new[] { RecapCard, NextUpCard, TodayCard, WaterCard, StreakCard })
+        {
+            card.Padding = pad;
+            card.CornerRadius = rad;
+        }
     }
 
     // Shown once to a user whose old "ask first" crash setting moved to On: the same pre-ticked option, no focus taken.

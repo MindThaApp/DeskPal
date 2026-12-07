@@ -30,7 +30,7 @@ public static class SettingsTransfer
     {
         WriteIndented = true,
         MaxDepth = 16,
-        Converters = { new JsonStringEnumConverter(allowIntegerValues: false) },
+        Converters = { new DensityChoiceConverter(), new JsonStringEnumConverter(allowIntegerValues: false) },
     };
 
     private sealed class Document

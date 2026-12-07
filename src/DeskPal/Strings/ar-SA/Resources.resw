@@ -1116,6 +1116,12 @@
   <data name="Appearance_Density_Compact" xml:space="preserve">
     <value>مدمجة</value>
   </data>
+  <data name="Appearance_Density_Dense" xml:space="preserve">
+    <value>مكثّف</value>
+  </data>
+  <data name="Appearance_Density_Spacious" xml:space="preserve">
+    <value>واسع</value>
+  </data>
   <data name="Appearance_TextSize" xml:space="preserve">
     <value>حجم النص</value>
   </data>

@@ -94,9 +94,18 @@ internal static class Appearance
         }
     }
 
+    public static void SetScaledFontSize(DependencyObject d, double baseSize)
+    {
+        BaseSizes.AddOrUpdate(d, new StrongBox(baseSize));
+        var target = Math.Max(8, baseSize + Current.TextStep);
+        if (d is TextBlock t) { if (Math.Abs(t.FontSize - target) > 0.01) t.FontSize = target; }
+        else if (d is Control c && Math.Abs(c.FontSize - target) > 0.01) c.FontSize = target;
+    }
+
     public static int TextStep => Current.TextStep;
     public static double BaseSize => 14 + Current.TextStep;
     public static double SmallSize => 12 + Current.TextStep;
+    public static DensityTokens Density => DensityTokens.For(Current.Density);
 
     public static CornerRadius CardRadius => Current.Corners switch
     {
@@ -112,19 +121,64 @@ internal static class Appearance
         _ => new CornerRadius(4),
     };
 
-    public static Thickness CardPadding => Current.Density switch
-    {
-        DensityChoice.Comfortable => new Thickness(20, 16, 20, 16),
-        DensityChoice.Compact => new Thickness(12, 6, 12, 6),
-        _ => new Thickness(16, 12, 16, 12),
-    };
+    public static Thickness CardPadding => new(Density.CardPaddingH, Density.CardPaddingV, Density.CardPaddingH, Density.CardPaddingV);
 
-    public static double RowSpacing => Current.Density switch
+    public static double RowSpacing => Density.RowSpacing;
+
+    public static Thickness ButtonPadding => new(Density.ButtonPaddingH, Density.ButtonPaddingV, Density.ButtonPaddingH, Density.ButtonPaddingV);
+
+    public static void StyleButton(Button b, FontIcon? icon = null)
     {
-        DensityChoice.Comfortable => 12,
-        DensityChoice.Compact => 4,
-        _ => 8,
-    };
+        var d = Density;
+        b.MinHeight = d.ButtonMinHeight;
+        b.Padding = ButtonPadding;
+        SetScaledFontSize(b, d.ButtonFontSize);
+        if (b.Content is StackPanel sp) sp.Spacing = d.ButtonContentSpacing;
+        if (icon is not null) SetScaledFontSize(icon, d.ButtonIconSize);
+    }
+
+    public static void StyleIconButton(Button b, FontIcon? icon = null)
+    {
+        var d = Density;
+        b.Width = d.IconButtonSize;
+        b.Height = d.IconButtonSize;
+        b.MinWidth = 0;
+        b.MinHeight = 0;
+        b.Padding = new Thickness(0);
+        if (icon is not null) SetScaledFontSize(icon, d.ButtonIconSize);
+    }
+
+    // Shared 4-item density radio menu for right-clicking headers and action bars.
+    public static MenuFlyout BuildDensityMenu(SettingsHub hub)
+    {
+        var flyout = new MenuFlyout();
+        var items = new List<(DensityChoice Choice, RadioMenuFlyoutItem Item)>(4);
+        foreach (var (choice, key) in new[]
+        {
+            (DensityChoice.Dense, "Appearance_Density_Dense"),
+            (DensityChoice.Compact, "Appearance_Density_Compact"),
+            (DensityChoice.Comfortable, "Appearance_Density_Comfortable"),
+            (DensityChoice.Spacious, "Appearance_Density_Spacious"),
+        })
+        {
+            var item = new RadioMenuFlyoutItem { Text = Loc.Get(key), GroupName = "Density" };
+            var picked = choice;
+            item.Click += (_, _) =>
+            {
+                if (hub.Settings.Appearance.Density == picked) return;
+                hub.Settings.Appearance.Density = picked;
+                hub.Commit(false);
+            };
+            flyout.Items.Add(item);
+            items.Add((choice, item));
+        }
+        flyout.Opening += (_, _) =>
+        {
+            var current = hub.Settings.Appearance.Density;
+            foreach (var (choice, item) in items) item.IsChecked = current == choice;
+        };
+        return flyout;
+    }
 
     private static bool HighContrast()
     {

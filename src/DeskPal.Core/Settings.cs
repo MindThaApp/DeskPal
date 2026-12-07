@@ -12,7 +12,7 @@ public enum WaterMode { WithBreaks, Hourly, Off }
 
 public sealed class DeskPalSettings
 {
-    public const int CurrentVersion = 3;
+    public const int CurrentVersion = 4;
 
     public const int RecommendedMovementMinutes = 30;
     public const int MovementMin = 15;

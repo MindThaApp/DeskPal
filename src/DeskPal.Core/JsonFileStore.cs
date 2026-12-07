@@ -20,7 +20,7 @@ public static class JsonFileStore
     private static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
-        Converters = { new JsonStringEnumConverter() },
+        Converters = { new DensityChoiceConverter(), new JsonStringEnumConverter() },
     };
 
     private static readonly ConcurrentDictionary<string, object> Locks = new(StringComparer.OrdinalIgnoreCase);

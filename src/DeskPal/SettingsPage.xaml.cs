@@ -295,8 +295,8 @@ public sealed partial class SettingsPage : Page
             Names("Appearance_Material_", "Mica", "Acrylic", "Solid"));
         Pick("Appearance_Corners", [CornerChoice.Rounded, CornerChoice.Square, CornerChoice.ExtraRound], () => a.Corners, v => a.Corners = v,
             Names("Appearance_Corners_", "Rounded", "Square", "ExtraRound"));
-        Pick("Appearance_Density", [DensityChoice.Standard, DensityChoice.Comfortable, DensityChoice.Compact], () => a.Density, v => a.Density = v,
-            Names("Appearance_Density_", "Standard", "Comfortable", "Compact"));
+        Pick("Appearance_Density", [DensityChoice.Dense, DensityChoice.Compact, DensityChoice.Comfortable, DensityChoice.Spacious], () => a.Density, v => a.Density = v,
+            Names("Appearance_Density_", "Dense", "Compact", "Comfortable", "Spacious"));
         AddChoice(Loc.Get("Appearance_TextSize"), Loc.Get("Appearance_TextSizeSub"),
             Names("Appearance_TextSize_", "Smaller", "Default", "Large", "Larger", "Largest"),
             () => Math.Clamp(a.TextStep - AppearanceSettings.TextStepMin, 0, AppearanceSettings.TextStepMax - AppearanceSettings.TextStepMin),
@@ -318,19 +318,38 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(reset);
     }
 
-    // Cards follow corners and density live; their text follows the text size through Appearance.
+    // Cards and action buttons follow corners and density live; their text follows the text size through Appearance.
     private void RestyleCards()
     {
         Root.Spacing = Appearance.RowSpacing;
         foreach (var child in Root.Children)
         {
+            if (child is Button btn)
+            {
+                Appearance.StyleButton(btn, btn.Content is StackPanel sp ? sp.Children.OfType<FontIcon>().FirstOrDefault() : null);
+                continue;
+            }
             if (child is not Border b) continue;
             b.CornerRadius = Appearance.CardRadius;
             b.Padding = Appearance.CardPadding;
             // The control column grows with the text step so combo text never clips.
             if (b.Child is Grid { ColumnDefinitions.Count: 2 } g)
                 g.ColumnDefinitions[1].Width = new GridLength(ControlColumnWidth + 36 * Math.Max(0, Appearance.TextStep));
+            RestyleButtonsIn(b.Child);
         }
+    }
+
+    private static void RestyleButtonsIn(UIElement? node)
+    {
+        if (node is Button btn)
+        {
+            Appearance.StyleButton(btn, btn.Content is StackPanel sp ? sp.Children.OfType<FontIcon>().FirstOrDefault() : null);
+            return;
+        }
+        if (node is Panel panel)
+            foreach (var child in panel.Children) RestyleButtonsIn(child);
+        else if (node is Border border)
+            RestyleButtonsIn(border.Child);
     }
 
     // Status only, with a way to the Pro page; it follows the hub, which is told about every Pro change.

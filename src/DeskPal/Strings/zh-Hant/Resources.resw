@@ -1116,6 +1116,12 @@
   <data name="Appearance_Density_Compact" xml:space="preserve">
     <value>精簡</value>
   </data>
+  <data name="Appearance_Density_Dense" xml:space="preserve">
+    <value>密集</value>
+  </data>
+  <data name="Appearance_Density_Spacious" xml:space="preserve">
+    <value>寬敞</value>
+  </data>
   <data name="Appearance_TextSize" xml:space="preserve">
     <value>文字大小</value>
   </data>

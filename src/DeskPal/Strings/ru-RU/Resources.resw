@@ -1155,6 +1155,12 @@
   <data name="Appearance_Density_Compact" xml:space="preserve">
     <value>Компактная</value>
   </data>
+  <data name="Appearance_Density_Dense" xml:space="preserve">
+    <value>Плотный</value>
+  </data>
+  <data name="Appearance_Density_Spacious" xml:space="preserve">
+    <value>Просторный</value>
+  </data>
   <data name="Appearance_TextSize" xml:space="preserve">
     <value>Размер текста</value>
   </data>

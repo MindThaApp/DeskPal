@@ -1155,6 +1155,12 @@
   <data name="Appearance_Density_Compact" xml:space="preserve">
     <value>간결하게</value>
   </data>
+  <data name="Appearance_Density_Dense" xml:space="preserve">
+    <value>조밀하게</value>
+  </data>
+  <data name="Appearance_Density_Spacious" xml:space="preserve">
+    <value>넓게</value>
+  </data>
   <data name="Appearance_TextSize" xml:space="preserve">
     <value>텍스트 크기</value>
   </data>

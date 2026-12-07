@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" ColumnSpacing="8">
+        <Grid x:Name="HeaderGrid" Grid.Row="0" ColumnSpacing="8" Background="Transparent">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -48,7 +48,7 @@
         </ScrollViewer>
 
         <StackPanel x:Name="EditBar" Grid.Row="3" Spacing="6" Visibility="Collapsed">
-            <StackPanel Orientation="Horizontal" Spacing="6">
+            <StackPanel x:Name="EditActionRow" Orientation="Horizontal" Spacing="6">
                 <Button x:Name="HideShowButton" Click="OnToggleTile" Padding="10,4">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon x:Name="HideShowIcon" FontSize="14" Glyph="&#xED1A;" AutomationProperties.AccessibilityView="Raw" />
@@ -57,26 +57,26 @@
                 </Button>
                 <Button x:Name="EarlierButton" Click="OnMoveEarlier" Padding="10,4">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon FontSize="14" Glyph="&#xE76B;" AutomationProperties.AccessibilityView="Raw" />
+                        <FontIcon x:Name="EarlierIcon" FontSize="14" Glyph="&#xE76B;" AutomationProperties.AccessibilityView="Raw" />
                         <TextBlock x:Name="EarlierLabel" FontSize="12" />
                     </StackPanel>
                 </Button>
                 <Button x:Name="LaterButton" Click="OnMoveLater" Padding="10,4">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon FontSize="14" Glyph="&#xE76C;" AutomationProperties.AccessibilityView="Raw" />
+                        <FontIcon x:Name="LaterIcon" FontSize="14" Glyph="&#xE76C;" AutomationProperties.AccessibilityView="Raw" />
                         <TextBlock x:Name="LaterLabel" FontSize="12" />
                     </StackPanel>
                 </Button>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Spacing="6">
+            <StackPanel x:Name="EditStepperRow" Orientation="Horizontal" Spacing="6">
                 <TextBlock x:Name="ColumnsLabel" FontSize="12" VerticalAlignment="Center" />
-                <Button x:Name="ColumnsFewer" Click="OnColumnsFewer" Width="32" Height="32" Padding="0"><FontIcon FontSize="12" Glyph="&#xE738;" AutomationProperties.AccessibilityView="Raw" /></Button>
+                <Button x:Name="ColumnsFewer" Click="OnColumnsFewer" Width="32" Height="32" Padding="0"><FontIcon x:Name="ColumnsFewerIcon" FontSize="12" Glyph="&#xE738;" AutomationProperties.AccessibilityView="Raw" /></Button>
                 <TextBlock x:Name="ColumnsValue" FontSize="12" VerticalAlignment="Center" MinWidth="14" TextAlignment="Center" />
-                <Button x:Name="ColumnsMore" Click="OnColumnsMore" Width="32" Height="32" Padding="0"><FontIcon FontSize="12" Glyph="&#xE710;" AutomationProperties.AccessibilityView="Raw" /></Button>
+                <Button x:Name="ColumnsMore" Click="OnColumnsMore" Width="32" Height="32" Padding="0"><FontIcon x:Name="ColumnsMoreIcon" FontSize="12" Glyph="&#xE710;" AutomationProperties.AccessibilityView="Raw" /></Button>
                 <TextBlock x:Name="RowsLabel" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0" />
-                <Button x:Name="RowsFewer" Click="OnRowsFewer" Width="32" Height="32" Padding="0"><FontIcon FontSize="12" Glyph="&#xE738;" AutomationProperties.AccessibilityView="Raw" /></Button>
+                <Button x:Name="RowsFewer" Click="OnRowsFewer" Width="32" Height="32" Padding="0"><FontIcon x:Name="RowsFewerIcon" FontSize="12" Glyph="&#xE738;" AutomationProperties.AccessibilityView="Raw" /></Button>
                 <TextBlock x:Name="RowsValue" FontSize="12" VerticalAlignment="Center" MinWidth="14" TextAlignment="Center" />
-                <Button x:Name="RowsMore" Click="OnRowsMore" Width="32" Height="32" Padding="0"><FontIcon FontSize="12" Glyph="&#xE710;" AutomationProperties.AccessibilityView="Raw" /></Button>
+                <Button x:Name="RowsMore" Click="OnRowsMore" Width="32" Height="32" Padding="0"><FontIcon x:Name="RowsMoreIcon" FontSize="12" Glyph="&#xE710;" AutomationProperties.AccessibilityView="Raw" /></Button>
             </StackPanel>
         </StackPanel>
 

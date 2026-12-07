@@ -1116,6 +1116,12 @@
   <data name="Appearance_Density_Compact" xml:space="preserve">
     <value>Gọn</value>
   </data>
+  <data name="Appearance_Density_Dense" xml:space="preserve">
+    <value>Dày đặc</value>
+  </data>
+  <data name="Appearance_Density_Spacious" xml:space="preserve">
+    <value>Rộng rãi</value>
+  </data>
   <data name="Appearance_TextSize" xml:space="preserve">
     <value>Cỡ chữ</value>
   </data>

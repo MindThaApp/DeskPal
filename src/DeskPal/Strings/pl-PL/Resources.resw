@@ -1155,6 +1155,12 @@
   <data name="Appearance_Density_Compact" xml:space="preserve">
     <value>Zwarta</value>
   </data>
+  <data name="Appearance_Density_Dense" xml:space="preserve">
+    <value>Gęsty</value>
+  </data>
+  <data name="Appearance_Density_Spacious" xml:space="preserve">
+    <value>Przestronny</value>
+  </data>
   <data name="Appearance_TextSize" xml:space="preserve">
     <value>Rozmiar tekstu</value>
   </data>

@@ -33,17 +33,17 @@
             <StackPanel x:Name="InfoColumn" Grid.Column="1" Spacing="12" MaxWidth="560" Padding="24,0,0,0">
                 <TextBlock x:Name="GreetingText" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <InfoBar x:Name="TipBar" x:Uid="Home_TipBar" IsOpen="False" IsClosable="True" Severity="Informational" Closed="OnTipClosed" />
-                <StackPanel Spacing="8">
+                <StackPanel x:Name="QuickActionsPanel" Spacing="6" Background="Transparent">
                     <TextBlock x:Uid="Home_QuickActionsHeader" FontWeight="SemiBold" Opacity="0.8" />
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel x:Name="ActionRow1" Orientation="Horizontal" Spacing="6">
                         <Button x:Name="StretchButton" x:Uid="Home_StretchNow" Style="{StaticResource AccentButtonStyle}" Click="OnStretchNow" />
                         <Button x:Name="EyeButton" x:Uid="Home_EyeNow" Click="OnEyeNow" />
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel x:Name="ActionRow2" Orientation="Horizontal" Spacing="6">
                         <Button x:Name="PauseButton" Click="OnPause" />
                         <DropDownButton x:Name="PauseMore" x:Uid="Home_PauseMore" Padding="8,5">
                             <DropDownButton.Content>
-                                <FontIcon Glyph="&#xE70D;" FontSize="12" AutomationProperties.AccessibilityView="Raw" />
+                                <FontIcon x:Name="PauseMoreIcon" Glyph="&#xE70D;" FontSize="12" AutomationProperties.AccessibilityView="Raw" />
                             </DropDownButton.Content>
                             <DropDownButton.Flyout>
                                 <MenuFlyout>
@@ -56,38 +56,38 @@
                         <Button x:Name="SettingsButton" x:Uid="Home_OpenSettings" Click="OnSettings" />
                     </StackPanel>
                 </StackPanel>
-                <Border x:Name="RecapCard" Visibility="Collapsed" Padding="16" CornerRadius="8" BorderThickness="1"
+                <Border x:Name="RecapCard" Visibility="Collapsed" Padding="12,8" CornerRadius="8" BorderThickness="1"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="6">
                         <TextBlock x:Uid="Home_RecapTitle" FontWeight="SemiBold" />
                         <TextBlock x:Uid="Home_RecapIntro" TextWrapping="Wrap" Opacity="0.8" />
                         <TextBlock x:Name="RecapLines" TextWrapping="Wrap" />
-                        <Button x:Uid="Home_RecapDismiss" Click="OnRecapDismiss" HorizontalAlignment="Left" Margin="0,4,0,0" />
+                        <Button x:Name="RecapDismissButton" x:Uid="Home_RecapDismiss" Click="OnRecapDismiss" HorizontalAlignment="Left" Margin="0,4,0,0" />
                     </StackPanel>
                 </Border>
-                <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                <Border x:Name="NextUpCard" Padding="12,8" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="Home_NextUpHeader" FontWeight="SemiBold" Opacity="0.8" />
                         <TextBlock x:Name="NextText" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
                         <TextBlock x:Name="HoldsText" TextWrapping="Wrap" Opacity="0.8" />
                     </StackPanel>
                 </Border>
-                <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                <Border x:Name="TodayCard" Padding="12,8" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="Home_TodayHeader" FontWeight="SemiBold" Opacity="0.8" />
                         <TextBlock x:Name="CountsText" FontSize="16" TextWrapping="Wrap" />
                         <TextBlock x:Name="DailyScoreText" x:Uid="Home_DailyScore" Opacity="0.8" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
-                <Border x:Name="WaterCard" Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                <Border x:Name="WaterCard" Padding="12,8" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="6">
                         <TextBlock x:Uid="Home_WaterHeader" FontWeight="SemiBold" Opacity="0.8" />
                         <TextBlock x:Name="WaterText" FontSize="16" TextWrapping="Wrap" />
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+                        <StackPanel x:Name="WaterActionRow" Orientation="Horizontal" Spacing="6">
                             <Button x:Name="WaterAdd" Click="OnWaterAdd">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon Glyph="&#xE710;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                    <FontIcon x:Name="WaterAddIcon" Glyph="&#xE710;" FontSize="13" AutomationProperties.AccessibilityView="Raw" />
                                     <TextBlock x:Uid="Home_WaterAdd" />
                                 </StackPanel>
                             </Button>
@@ -95,7 +95,7 @@
                         </StackPanel>
                     </StackPanel>
                 </Border>
-                <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                <Border x:Name="StreakCard" Padding="12,8" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="Home_StreakHeader" FontWeight="SemiBold" Opacity="0.8" />
                         <TextBlock x:Name="StreakOverall" FontSize="16" TextWrapping="Wrap" />
