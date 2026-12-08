@@ -14,16 +14,42 @@
 [CmdletBinding()]
 param(
     [string]$Configuration = 'Release',
-    [ValidateSet('x64', 'both')][string]$Arch = 'x64'
+    [ValidateSet('x64', 'both')][string]$Arch = 'x64',
+    [string]$OutputDir = '',
+    [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$manifest = [xml](Get-Content -LiteralPath (Join-Path $root 'src\DeskPal\Package.appxmanifest') -Raw)
+$manifestPath = Join-Path $root 'src\DeskPal\Package.appxmanifest'
+$csprojPath = Join-Path $root 'src\DeskPal\DeskPal.csproj'
+$manifest = [xml](Get-Content -LiteralPath $manifestPath -Raw)
+$csproj = [xml](Get-Content -LiteralPath $csprojPath -Raw)
 $version = $manifest.Package.Identity.Version
-$out = Join-Path $root "builds\store\$version"
+$csprojVersion = ($csproj.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1)
+if (-not $csprojVersion -or ($csprojVersion + '.0') -ne $version) {
+    throw "Version mismatch: DeskPal.csproj ($csprojVersion) vs Package.appxmanifest ($version)."
+}
+$strings = @(Get-ChildItem -LiteralPath (Join-Path $root 'src\DeskPal\Strings') -Filter 'Resources.resw' -Recurse)
+if ($strings.Count -lt 20) {
+    throw "Expected at least 20 Resources.resw locale files, found $($strings.Count)."
+}
+$requiredStoreAssetPrefixes = @(
+    'StoreLogo', 'Square150x150Logo', 'Square44x44Logo',
+    'Wide310x150Logo', 'Square71x71Logo', 'Square310x310Logo', 'SplashScreen'
+)
+$storeAssetDir = Join-Path $root 'src\DeskPal\Assets\Store'
+foreach ($prefix in $requiredStoreAssetPrefixes) {
+    $matches = @(Get-ChildItem -LiteralPath $storeAssetDir -Filter "$prefix*.png" -ErrorAction SilentlyContinue)
+    if ($matches.Count -eq 0) { throw "Missing required Store asset for ${prefix}: $storeAssetDir" }
+}
+$out = if ([string]::IsNullOrWhiteSpace($OutputDir)) { Join-Path $root "builds\store\$version" } else { $OutputDir }
 $archs = @(if ($Arch -eq 'both') { 'x64'; 'ARM64' } else { 'x64' })
 $tag = if ($Arch -eq 'both') { 'x64_arm64' } else { 'x64' }
+if ($DryRun) {
+    Write-Host "DryRun OK: Version=$version Config=$Configuration Arch=$($archs -join ',') Locales=$($strings.Count) OutputDir=$out" -ForegroundColor Cyan
+    return
+}
 $msixFiles = @($archs | ForEach-Object { Join-Path $out "DeskPal_${version}_$($_.ToLowerInvariant()).msix" })
 $bundleFinal = Join-Path $out "DeskPal_${version}_$tag.msixbundle"
 $uploadFinal = Join-Path $out "DeskPal_${version}_$tag.msixupload"
@@ -36,8 +62,8 @@ try {
     for ($i = 0; $i -lt $archs.Count; $i++) {
         $plat = $archs[$i]
         $rid = if ($plat -eq 'ARM64') { 'win-arm64' } else { 'win-x64' }
-        & dotnet build (Join-Path $root 'src\DeskPal\DeskPal.csproj') -c $Configuration -r $rid "-p:Platform=$plat" '-p:Platforms=x64%3BARM64' `
-            -p:DeskPalStore=true -p:GenerateAppxPackageOnBuild=true "-p:AppxPackageDir=$work\$plat\" -v q -nologo
+        & dotnet build $csprojPath -c $Configuration -r $rid "-p:Platform=$plat" '-p:Platforms=x64%3BARM64' `
+            -p:DeskPalStore=true -p:NoPdb=true -p:GenerateAppxPackageOnBuild=true "-p:AppxPackageDir=$work\$plat\" -v q -nologo
         if ($LASTEXITCODE -ne 0) { throw "dotnet build failed for $plat ($LASTEXITCODE)" }
         $msix = Get-ChildItem -LiteralPath "$work\$plat" -Recurse -Filter *.msix | Select-Object -First 1
         if (-not $msix) { throw "No .msix produced for $plat" }
@@ -46,6 +72,16 @@ try {
         try {
             $reader = [System.IO.StreamReader]::new($zip.GetEntry('AppxManifest.xml').Open())
             $xml = [xml]$reader.ReadToEnd(); $reader.Dispose()
+            $pdbEntries = @($zip.Entries | Where-Object { $_.FullName -like '*.pdb' })
+            if ($pdbEntries.Count -gt 0) {
+                throw "Package contains unexpected symbol files: $($pdbEntries.FullName -join ', ')"
+            }
+            $dotLeak = '\.' + 'cla' + 'ude'
+            $leakRegex = $dotLeak + '|\.worktrees|' + [regex]::Escape($root) + '|' + [regex]::Escape($env:USERPROFILE)
+            $leakEntries = @($zip.Entries | Where-Object { $_.FullName -match $leakRegex })
+            if ($leakEntries.Count -gt 0) {
+                throw "Package contains unexpected path leaks: $($leakEntries.FullName -join ', ')"
+            }
         }
         finally { $zip.Dispose() }
         $id = $xml.Package.Identity

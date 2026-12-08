@@ -51,9 +51,19 @@
       <Compile Remove="$(IntermediateOutputPath)$(SentryAttributesFile)" />
     </ItemGroup>
   </Target>
-  <!-- The SkiaSharp native symbols are ~85 MB and not needed at run time. -->
+  <!-- Strip symbols from Release/Store publish and Store package outputs when NoPdb is enabled; Debug keeps symbols. -->
   <Target Name="DpDropSkiaSymbols" AfterTargets="Publish">
-    <Delete Files="$(PublishDir)libSkiaSharp.pdb" />
+    <ItemGroup Condition="'$(NoPdb)' == 'true'">
+      <_DpPublishPdb Include="$(PublishDir)**\*.pdb" />
+    </ItemGroup>
+    <Delete Files="$(PublishDir)libSkiaSharp.pdb" Condition="'$(NoPdb)' != 'true'" />
+    <Delete Files="@(_DpPublishPdb)" Condition="'$(NoPdb)' == 'true'" />
+  </Target>
+  <Target Name="DpDropStoreOutputSymbols" AfterTargets="CopyFilesToOutputDirectory" BeforeTargets="_GenerateAppxPackage" Condition="'$(NoPdb)' == 'true' and '$(DeskPalStore)' == 'true'">
+    <ItemGroup>
+      <_DpOutPdb Include="$(OutDir)**\*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(_DpOutPdb)" />
   </Target>
   <!--
     The Windows App SDK pulls in its on-device ML runtime (onnxruntime.dll, DirectML.dll, ~40 MB). No Desk Pal build
