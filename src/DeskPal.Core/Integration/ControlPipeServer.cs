@@ -21,6 +21,7 @@ public sealed class ControlPipeServer : IDisposable
     private readonly CancellationTokenSource _stop = new();
     private readonly SemaphoreSlim _slots = new(MaxConcurrent);
     private Task? _loop;
+    private int _disposed;
 
     public ControlPipeServer(string name, Func<string, CallerInfo, Task<ControlReply>> handler, Action<Exception, string>? onError = null)
     {
@@ -170,6 +171,7 @@ public sealed class ControlPipeServer : IDisposable
 
     public void Dispose()
     {
+        if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
         _stop.Cancel();
         try { _loop?.Wait(500); } catch { }
         _stop.Dispose();

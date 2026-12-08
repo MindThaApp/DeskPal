@@ -124,6 +124,7 @@ public sealed class AutomationPortalForwarder : IDisposable
     private readonly object _lock = new();
     private DateOnly _skippedDate;
     private int _skipped;
+    private int _disposed;
 
     public AutomationPortalForwarder(AutomationPortalClient client, Func<bool> enabled, TimeProvider time, Action<string>? log = null)
     {
@@ -213,6 +214,7 @@ public sealed class AutomationPortalForwarder : IDisposable
 
     public void Dispose()
     {
+        if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
         _stop.Cancel();
         _queue.Writer.TryComplete();
         try { _loop.Wait(500); } catch { }

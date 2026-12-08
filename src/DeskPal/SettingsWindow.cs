@@ -1,5 +1,6 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Portal.Shell.Flyouts;
 using Windows.Graphics;
 
 namespace DeskPal;
@@ -36,6 +37,7 @@ public sealed class SettingsWindow : Window
     public void Quit()
     {
         _quit = true;
+        FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);
         Close();
     }
 }

@@ -147,6 +147,7 @@ internal sealed class WelcomeHero : Grid
     {
         _bubbleTimer?.Stop();
         _closed = true;
-        _viewport?.Hide();
+        _viewport?.Dispose();
+        _viewport = null;
     }
 }

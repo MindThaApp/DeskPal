@@ -55,7 +55,8 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
         _crash = AddRow("", Loc.Get("Tray_CrashReports"), () => _ctx.ToggleCrashReports(), keepOpen: true);
         AddRow("", Loc.Get("SendFeedback"), () => FeedbackLink.Open());
         AddRow("", Loc.Get("Tray_Settings"), () => _ctx.OpenMain("settings"));
-        AddRow("", Loc.Get("Tray_Exit"), () => _ctx.Exit(), into: ExitRows);
+        var exitButton = AddRow("", Loc.Get("Tray_Exit"), () => _ctx.Exit(), into: ExitRows).Button;
+        AutomationProperties.SetAutomationId(exitButton, "TrayExitButton");
 
         var controller = InitializeFlyout(Root);
         _host = new TrayPanelHost(this, Root, 340, controller);
@@ -81,7 +82,11 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
 
     public void HidePanel() => _host.Hide();
 
-    public void QuitPanel() => _host.Quit();
+    public void QuitPanel()
+    {
+        FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);
+        _host.Quit();
+    }
 
     public void Refresh()
     {

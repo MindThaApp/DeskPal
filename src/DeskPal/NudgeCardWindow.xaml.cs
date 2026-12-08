@@ -231,6 +231,8 @@ public sealed partial class NudgeCardWindow : Window
     public void Quit()
     {
         _quit = true;
+        foreach (var t in _debugTimers) t.Stop();
+        _debugTimers.Clear();
         HideCard();
         _lifecycle.Dispose();
         try { Close(); } catch { }

@@ -63,7 +63,7 @@ internal static class PageKit
     }
 }
 
-public sealed class TodayPage : Page
+public sealed class TodayPage : Page, IDisposable
 {
     private readonly MainContext _ctx;
     private readonly TextBlock _next = PageKit.Body("");
@@ -122,6 +122,12 @@ public sealed class TodayPage : Page
             _timer.Stop();
         };
         _timer.Tick += (_, _) => TickGuard.Run("today-refresh", Refresh);
+    }
+
+    public void Dispose()
+    {
+        Appearance.Applied -= Restyle;
+        _timer.Stop();
     }
 
     private static Border MakeCard(UIElement child) => new()

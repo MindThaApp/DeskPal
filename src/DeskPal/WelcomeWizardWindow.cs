@@ -43,6 +43,7 @@ internal sealed class WelcomeWizardWindow : Window
     private bool _finishedClicked;
     private bool _stacked;
     private Action? _refreshDay;
+    private Microsoft.UI.Dispatching.DispatcherQueueTimer? _debugPokeTimer;
 
     public WelcomeWizardWindow(SettingsHub hub, string appliedLanguage, int startPage, Action finished, Action closed, Action tryStretch)
     {
@@ -252,11 +253,23 @@ internal sealed class WelcomeWizardWindow : Window
     private void DebugPoke()
     {
         if (!AppData.DebugPoke || _page != Pages - 1) return;
+        _debugPokeTimer?.Stop();
         var t = DispatcherQueue.CreateTimer();
         t.IsRepeating = false;
         t.Interval = TimeSpan.FromSeconds(5);
         t.Tick += (_, _) => TickGuard.Run("wizard-debug-poke", _hero.Poke);
+        _debugPokeTimer = t;
         t.Start();
+    }
+
+    public void Quit()
+    {
+        _closeHandled = true;
+        _debugPokeTimer?.Stop();
+        _debugPokeTimer = null;
+        _hero.Stop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);
+        try { Close(); } catch { }
     }
 
     private void Finish()

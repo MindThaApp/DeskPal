@@ -56,6 +56,9 @@ public partial class App : Application
     private DispatcherQueueTimer? _debugApprovalTimer;
     private ApprovalCardWindow? _debugApprovalCard;
     private DispatcherQueueTimer? _debugCrashTimer;
+    private readonly List<DispatcherQueueTimer> _debugBloopTimers = [];
+    private readonly CancellationTokenSource _shutdownCts = new();
+    private bool _shuttingDown;
 
     public App()
     {
@@ -323,6 +326,7 @@ public partial class App : Application
     {
         _dq.TryEnqueue(() =>
         {
+            if (_shuttingDown) return;
             try
             {
                 _settingsWindow ??= new SettingsWindow(_hub);
@@ -394,6 +398,7 @@ public partial class App : Application
 
     private void ScheduleTrayRetry(TimeSpan delay, Action retry)
     {
+        if (_shuttingDown) return;
         _pendingTrayRetry = retry;
         if (_trayRetryTimer is null)
         {
@@ -401,6 +406,7 @@ public partial class App : Application
             _trayRetryTimer.IsRepeating = false;
             _trayRetryTimer.Tick += (_, _) => TickGuard.Run("tray-retry", () =>
             {
+                if (_shuttingDown) return;
                 var next = _pendingTrayRetry;
                 _pendingTrayRetry = null;
                 next?.Invoke();
@@ -413,9 +419,19 @@ public partial class App : Application
 
     private void AttachTray(TaskbarIcon tray)
     {
+        if (_shuttingDown)
+        {
+            try { tray.Dispose(); } catch { }
+            return;
+        }
         if (!_dq.HasThreadAccess)
         {
             _dq.TryEnqueue(() => AttachTray(tray));
+            return;
+        }
+        if (_shuttingDown)
+        {
+            try { tray.Dispose(); } catch { }
             return;
         }
         _tray = tray;
@@ -430,6 +446,7 @@ public partial class App : Application
 
     private void UpdateTray()
     {
+        if (_shuttingDown) return;
         if (_quick?.IsOpen == true) _quick.Refresh();
         if (_menu?.IsOpen == true) _menu.Refresh();
         if (_tray is null) return;
@@ -455,6 +472,7 @@ public partial class App : Application
 
     private void OnSchedulerEvent(SchedulerEvent e)
     {
+        if (_shuttingDown) return;
         Logger.Log($"{e.Type} {e.Nudge?.Title ?? e.Hold?.Source}");
         switch (e.Type)
         {
@@ -526,6 +544,7 @@ public partial class App : Application
 
     private Task ShowCardAsync(Nudge nudge)
     {
+        if (_shuttingDown) return Task.CompletedTask;
         if (_card is null)
         {
             _card = new NudgeCardWindow(_router)
@@ -652,6 +671,7 @@ public partial class App : Application
 
     private void ShowEyeCue()
     {
+        if (_shuttingDown) return;
         try
         {
             if (_pill is null)
@@ -678,6 +698,7 @@ public partial class App : Application
     // The quick panel opens on the first click; a double-click hides it again and opens the main window.
     private void OnTrayLeftClick()
     {
+        if (_shuttingDown) return;
         if (Environment.TickCount64 - _lastDoubleClickTick < GetDoubleClickTime() + 250) return;
         if (_quick is not null)
         {
@@ -695,6 +716,7 @@ public partial class App : Application
 
     private void OnTrayDoubleClick()
     {
+        if (_shuttingDown) return;
         _lastDoubleClickTick = Environment.TickCount64;
         _quick?.HidePanel();
         _menu?.HidePanel();
@@ -703,6 +725,7 @@ public partial class App : Application
 
     private void OnTrayRightClick()
     {
+        if (_shuttingDown) return;
         if (_menu is not null)
         {
             switch (_menu.HandleTrayClick())
@@ -719,6 +742,7 @@ public partial class App : Application
 
     private void ShowQuick()
     {
+        if (_shuttingDown) return;
         try
         {
             _quick ??= new QuickPanelWindow(PanelContext());
@@ -739,7 +763,8 @@ public partial class App : Application
             var timer = _dq.CreateTimer();
             timer.IsRepeating = false;
             timer.Interval = TimeSpan.FromSeconds(seconds);
-            timer.Tick += (_, _) => { timer.Stop(); TickGuard.Run(name, action); };
+            _debugBloopTimers.Add(timer);
+            timer.Tick += (_, _) => { timer.Stop(); _debugBloopTimers.Remove(timer); TickGuard.Run(name, action); };
             timer.Start();
         }
         if (AppData.DebugBloopActivate)
@@ -755,6 +780,7 @@ public partial class App : Application
 
     private void ShowMenu()
     {
+        if (_shuttingDown) return;
         try
         {
             _menu ??= new TrayMenuWindow(PanelContext());
@@ -862,7 +888,8 @@ public partial class App : Application
 
     private async Task RefreshProAsync(bool force)
     {
-        try { if (_pro is not null) await _pro.RefreshAsync(force); }
+        try { if (_pro is not null && !_shuttingDown) await _pro.RefreshAsync(force, _shutdownCts.Token); }
+        catch (OperationCanceledException) when (_shuttingDown) { }
         catch (Exception ex) { Logger.Log("pro refresh failed: " + ex.Message); }
     }
 
@@ -872,6 +899,7 @@ public partial class App : Application
     {
         _dq.TryEnqueue(() =>
         {
+            if (_shuttingDown) return;
             try
             {
                 Logger.Log("open main window");
@@ -885,6 +913,15 @@ public partial class App : Application
                     {
                         if (e.WindowActivationState != WindowActivationState.Deactivated) _ = RefreshProAsync(force: false);
                     };
+                    if (AppData.IsDebugRun && (s_debugShowTrayMenuMsg != 0 || s_debugShowPaletteMsg != 0))
+                    {
+                        var hwnd = MainWindowHandle();
+                        if (hwnd != 0)
+                        {
+                            SetWindowSubclass(hwnd, s_debugMainProc, new UIntPtr(201), IntPtr.Zero);
+                            _main.Closed += (_, _) => RemoveWindowSubclass(hwnd, s_debugMainProc, new UIntPtr(201));
+                        }
+                    }
                 }
                 _main.ShowMain(page);
             }
@@ -1030,36 +1067,133 @@ public partial class App : Application
     [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
     private static extern bool ShowWindow(nint hwnd, int command);
 
+    private static readonly uint s_debugShowTrayMenuMsg = AppData.IsDebugRun ? RegisterWindowMessageW("DeskPal.Debug.ShowTrayMenu") : 0;
+    private static readonly uint s_debugShowPaletteMsg = AppData.IsDebugRun ? RegisterWindowMessageW("DeskPal.Debug.ShowCommandPalette") : 0;
+    private delegate IntPtr SubclassProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam, UIntPtr id, UIntPtr data);
+    private static readonly SubclassProc s_debugMainProc = DebugMainProc;
+
+    private static IntPtr DebugMainProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam, UIntPtr id, UIntPtr data)
+    {
+        if (Current is App app && !app._shuttingDown)
+        {
+            if (s_debugShowTrayMenuMsg != 0 && msg == s_debugShowTrayMenuMsg)
+            {
+                app._dq.TryEnqueue(app.ShowMenu);
+                return IntPtr.Zero;
+            }
+            if (s_debugShowPaletteMsg != 0 && msg == s_debugShowPaletteMsg)
+            {
+                app._dq.TryEnqueue(() => app._main?.ShowCommandPalette());
+                return IntPtr.Zero;
+            }
+        }
+        return DefSubclassProc(hWnd, msg, wParam, lParam);
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern uint RegisterWindowMessageW(string lpString);
+
+    [System.Runtime.InteropServices.DllImport("comctl32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool SetWindowSubclass(IntPtr hWnd, SubclassProc proc, UIntPtr id, IntPtr data);
+
+    [System.Runtime.InteropServices.DllImport("comctl32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool RemoveWindowSubclass(IntPtr hWnd, SubclassProc proc, UIntPtr id);
+
+    [System.Runtime.InteropServices.DllImport("comctl32.dll")]
+    private static extern IntPtr DefSubclassProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    private static void ReleaseInstanceMutex()
+    {
+        var mutex = Interlocked.Exchange(ref _instanceMutex, null);
+        if (mutex is null) return;
+        try { mutex.ReleaseMutex(); } catch { }
+        try { mutex.Dispose(); } catch { }
+    }
+
     private void Shutdown(bool restart, string[] restartArgs)
     {
+        if (_shuttingDown) return;
+        _shuttingDown = true;
+
         HideAllWindows();
+        _shutdownCts.Cancel();
         _tickTimer?.Stop();
+        _tickTimer = null;
         _busyTimer?.Stop();
+        _busyTimer = null;
         _trayCreator?.Cancel();
         _pendingTrayRetry = null;
         _trayRetryTimer?.Stop();
-        _debugEyeTimer?.Stop();
-        _debugNudgeTimer?.Stop();
-        _debugCrashTimer?.Stop();
-        _debugTrayTimer?.Stop();
-        _debugPanelTimer?.Stop();
-        AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
-        AppNotificationManager.Default.Unregister();
-        FlyoutInstanceRegistry.Shared.DismissAll(FlyoutDismissReason.ProgrammaticHide);
-        _tray?.Dispose();
-        _icons?.Dispose();
-        _quick?.QuitPanel();
-        _menu?.QuitPanel();
-        _card?.Quit();
-        _pill?.Quit();
-        _debugApprovalCard?.Quit();
-        BloopStage.CloseAll();
-        _main?.Quit();
-        _settingsWindow?.Quit();
+        _trayRetryTimer = null;
         _toastTimer?.Stop();
+        _toastTimer = null;
+        _toastNudgeId = null;
+        _debugEyeTimer?.Stop();
+        _debugEyeTimer = null;
+        _debugNudgeTimer?.Stop();
+        _debugNudgeTimer = null;
+        _debugCrashTimer?.Stop();
+        _debugCrashTimer = null;
+        _debugTrayTimer?.Stop();
+        _debugTrayTimer = null;
+        _debugPanelTimer?.Stop();
+        _debugPanelTimer = null;
+        foreach (var t in _debugBloopTimers) t.Stop();
+        _debugBloopTimers.Clear();
+
+        try
+        {
+            AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
+            AppNotificationManager.Default.Unregister();
+        }
+        catch (Exception ex) { Logger.Log("notification unregister failed: " + ex.Message); }
+
+        FlyoutInstanceRegistry.Shared.DismissAll(FlyoutDismissReason.ProgrammaticHide);
+
+        _anim?.Dispose();
+        _anim = null;
+        try { _tray?.Dispose(); }
+        catch (Exception ex) { Logger.Log("tray dispose failed: " + ex.Message); }
+        _tray = null;
+        try { _baseIcon?.Dispose(); } catch { }
+        _baseIcon = null;
+        try { _icons?.Dispose(); } catch { }
+        _icons = null;
+
+        _quick?.QuitPanel();
+        _quick = null;
+        _menu?.QuitPanel();
+        _menu = null;
+        _card?.Quit();
+        _card = null;
+        _pill?.Quit();
+        _pill = null;
+        _debugApprovalCard?.Quit();
+        _debugApprovalCard = null;
+        BloopStage.CloseAll();
+        TourWindow.CloseOpen();
+        WhatsNewWindow.CloseOpen();
+        _keepWindow?.Quit();
+        _keepWindow = null;
+        _wizard?.Quit();
+        _wizard = null;
+        _main?.Quit();
+        _main = null;
+        _settingsWindow?.Quit();
+        _settingsWindow = null;
+
         try { _link?.Dispose(); } catch (Exception ex) { Logger.Log("automation portal link stop failed: " + ex.Message); }
+        _link = null;
+        BloopSounds.Shutdown();
+        CrashReporting.Shutdown();
+        ReleaseInstanceMutex();
+
         Logger.Log(restart ? "exit for restart" : "exit");
         if (restart && !AppRestart.Launch(restartArgs)) Logger.Log("restart did not start");
+        _shutdownCts.Dispose();
+        Environment.ExitCode = 0;
         Exit();
     }
 }

@@ -33,6 +33,27 @@ internal static class BloopSounds
         _scheduler = scheduler;
     }
 
+    public static void Shutdown()
+    {
+        for (var i = 0; i < _voices.Length; i++)
+        {
+            var voice = _voices[i];
+            _voices[i] = null;
+            if (voice is null) continue;
+            try { voice.Stop(); } catch { }
+            try { voice.DestroyVoice(); } catch { }
+            try { voice.Dispose(); } catch { }
+        }
+        _buffers.Clear();
+        try { _master?.DestroyVoice(); } catch { }
+        try { _master?.Dispose(); } catch { }
+        _master = null;
+        try { _engine?.Dispose(); } catch { }
+        _engine = null;
+        _hub = null;
+        _scheduler = null;
+    }
+
     public static void Play(string name)
     {
         try
