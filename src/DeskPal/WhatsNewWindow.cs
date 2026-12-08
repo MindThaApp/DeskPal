@@ -31,12 +31,20 @@ internal sealed class WhatsNewWindow : Window
         _open.Activate();
     }
 
+    public static void CloseOpen()
+    {
+        if (_open is not { } w) return;
+        _open = null;
+        w.Quit();
+    }
+
     private readonly StackPanel _cards = new() { Spacing = 10 };
     private readonly Grid _root = new() { Padding = new Thickness(Pad, 20, Pad, 20), RowSpacing = 16 };
     private readonly Button _done;
     private readonly Button _tour;
     private readonly TextBlock _title;
     private readonly Action<string> _navigate;
+    private readonly Microsoft.UI.Dispatching.DispatcherQueueTimer _fitTimer;
 
     public WhatsNewWindow(Action<string> navigate)
     {
@@ -101,13 +109,23 @@ internal sealed class WhatsNewWindow : Window
         Fit();
         // Text scaling and font loading settle after the first layout, so fit again once it has.
         var dq = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
-        var timer = dq.CreateTimer();
-        timer.Interval = TimeSpan.FromMilliseconds(200);
-        timer.IsRepeating = false;
-        timer.Tick += (_, _) => TickGuard.Run("whatsnew-fit", Fit);
-        _root.Loaded += (_, _) => timer.Start();
+        _fitTimer = dq.CreateTimer();
+        _fitTimer.Interval = TimeSpan.FromMilliseconds(200);
+        _fitTimer.IsRepeating = false;
+        _fitTimer.Tick += (_, _) => TickGuard.Run("whatsnew-fit", Fit);
+        _root.Loaded += (_, _) => _fitTimer.Start();
         Appearance.Applied += Refit;
-        Closed += (_, _) => Appearance.Applied -= Refit;
+        Closed += (_, _) =>
+        {
+            _fitTimer.Stop();
+            Appearance.Applied -= Refit;
+        };
+    }
+
+    private void Quit()
+    {
+        _fitTimer.Stop();
+        try { Close(); } catch { }
     }
 
     private void Refit() => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => TickGuard.Run("whatsnew-fit", Fit));

@@ -42,6 +42,7 @@ internal sealed class CrashReporting
     private static readonly string OutboxFolder = Path.Combine(AppData.Dir, "CrashReports", "Outbox");
     private static IDisposable? _sdk;
     private static CrashReportingMode _mode = CrashReportingMode.Never;
+    private static bool _shutDown;
 
     // Only our own field: reading it never loads the SDK.
     public static bool IsRunning => _sdk is not null;
@@ -66,6 +67,7 @@ internal sealed class CrashReporting
     {
         lock (Gate)
         {
+            if (_shutDown) return;
             if (_sdk is not null && _mode == mode) return;
             _mode = mode;
             _sdk?.Dispose();
@@ -84,6 +86,17 @@ internal sealed class CrashReporting
             {
                 Logger.Log("crash reporting failed to start: " + ex.GetType().Name);
             }
+        }
+    }
+
+    public static void Shutdown()
+    {
+        lock (Gate)
+        {
+            _shutDown = true;
+            try { _sdk?.Dispose(); }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { Logger.Log("crash reporting shutdown failed: " + ex.GetType().Name); }
+            _sdk = null;
         }
     }
 

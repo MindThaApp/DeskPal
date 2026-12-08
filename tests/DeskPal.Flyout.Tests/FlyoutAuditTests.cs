@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -8,9 +9,106 @@ using System.Windows.Interop;
 
 namespace DeskPal.Flyout.Tests;
 
-public class FlyoutAuditTests
+public sealed class UiSmokeLockFixture : IDisposable
 {
     private const string UiSmokeLockName = @"Global\PortalMarathonUiSmokeLock";
+    private readonly Thread? _staThread;
+    private readonly BlockingCollection<(Action Work, TaskCompletionSource Done)>? _queue;
+    private readonly ManualResetEventSlim? _ready;
+    private Exception? _initError;
+
+    public UiSmokeLockFixture()
+    {
+        if (!OwnerAwayFlagExists()) return;
+
+        _queue = new BlockingCollection<(Action, TaskCompletionSource)>();
+        _ready = new ManualResetEventSlim(false);
+        _staThread = new Thread(RunLoop) { IsBackground = true };
+        _staThread.SetApartmentState(ApartmentState.STA);
+        _staThread.Start();
+        _ready.Wait();
+        if (_initError is not null)
+            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(_initError).Throw();
+    }
+
+    public void Run(Action action)
+    {
+        if (_queue is null) return;
+        var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _queue.Add((action, tcs));
+        tcs.Task.GetAwaiter().GetResult();
+    }
+
+    private void RunLoop()
+    {
+        var waitSeconds = int.TryParse(Environment.GetEnvironmentVariable("DESKPAL_UI_LOCK_WAIT_SECONDS"), out var s) && s > 0
+            ? s
+            : 1500;
+        using var uiLock = new Mutex(false, UiSmokeLockName);
+        var acquired = false;
+        try
+        {
+            try { acquired = uiLock.WaitOne(TimeSpan.FromSeconds(waitSeconds)); }
+            catch (AbandonedMutexException) { acquired = true; }
+            if (!acquired)
+                throw new TimeoutException($"Timed out waiting for {UiSmokeLockName}.");
+            var holdWatchdog = Stopwatch.StartNew();
+            _ready!.Set();
+
+            foreach (var (work, tcs) in _queue!.GetConsumingEnumerable())
+            {
+                try
+                {
+                    work();
+                    if (holdWatchdog.Elapsed > TimeSpan.FromSeconds(180))
+                        throw new TimeoutException($"UIA smoke suite exceeded 180s lock-hold watchdog ({holdWatchdog.Elapsed.TotalSeconds:F1}s).");
+                    tcs.SetResult();
+                }
+                catch (Exception ex)
+                {
+                    tcs.SetException(ex);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _initError = ex;
+            _ready!.Set();
+        }
+        finally
+        {
+            if (acquired)
+            {
+                try { uiLock.ReleaseMutex(); } catch { }
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_queue is null) return;
+        _queue.CompleteAdding();
+        _staThread?.Join(TimeSpan.FromSeconds(10));
+        _queue.Dispose();
+        _ready?.Dispose();
+    }
+
+    internal static bool OwnerAwayFlagExists()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var docs = Path.Combine(dir.FullName, "docs");
+            if (Directory.Exists(docs) && Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).Any())
+                return true;
+            dir = dir.Parent;
+        }
+        return false;
+    }
+}
+
+public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSmokeLockFixture>
+{
 
     [Fact]
     public void QuickPanel_InsideClickPreserved_OutsideActivationDismisses_ZeroGhostWindows()
@@ -126,57 +224,76 @@ public class FlyoutAuditTests
         });
     }
 
-    private static void RunIfOwnerAway(Action action)
+    [Fact]
+    public void TrayExit_ClosesMainWindowWithDialogQuickPanelAndEyePill_ZeroExitCodeAndZeroLeftoverProcs()
     {
-        if (!OwnerAwayFlagExists())
-            return;
-
-        Exception? threadEx = null;
-        var waitSeconds = int.TryParse(Environment.GetEnvironmentVariable("DESKPAL_UI_LOCK_WAIT_SECONDS"), out var s) && s > 0
-            ? s
-            : 1500;
-        var thread = new Thread(() =>
+        RunIfOwnerAway(() =>
         {
-            using var uiLock = new Mutex(false, UiSmokeLockName);
-            var acquired = false;
+            var exe = FindDeskPalExe();
+            using var tempDir = new TempDataDir();
+            using var proc = LaunchDeskPal(
+                exe,
+                "--debug-main --debug-quickpanel --debug-eyecue --debug-gesture=none",
+                tempDir.Path,
+                winPos: (-6000, 100));
+
             try
             {
-                try { acquired = uiLock.WaitOne(TimeSpan.FromSeconds(waitSeconds)); }
-                catch (AbandonedMutexException) { acquired = true; }
-                Assert.True(acquired, $"Timed out waiting for {UiSmokeLockName}.");
-                action();
-            }
-            catch (Exception ex)
-            {
-                threadEx = ex;
+                var mainHwnd = WaitForWindowWithAutomationId(proc.Id, "MainNavSearch", TimeSpan.FromSeconds(15));
+                Assert.NotEqual(IntPtr.Zero, mainHwnd);
+
+                var quickHwnd = WaitForWindowWithAutomationId(proc.Id, "EditButton", TimeSpan.FromSeconds(15));
+                Assert.NotEqual(IntPtr.Zero, quickHwnd);
+                Assert.NotEqual(mainHwnd, quickHwnd);
+
+                var pillHwnd = WaitForWindowWithAutomationId(proc.Id, "Bar", TimeSpan.FromSeconds(15));
+                Assert.NotEqual(IntPtr.Zero, pillHwnd);
+                Assert.NotEqual(mainHwnd, pillHwnd);
+                Assert.NotEqual(quickHwnd, pillHwnd);
+
+                Assert.True(IsWindowVisible(mainHwnd), "MainWindow should be open simultaneously.");
+                Assert.True(IsWindowVisible(quickHwnd), "QuickPanelWindow should be open simultaneously.");
+                Assert.True(IsWindowVisible(pillHwnd), "EyeCuePillWindow should be open simultaneously.");
+
+                // Open CommandPaletteDialog (ContentDialog) inside MainWindow so MainWindow holds an active modal dialog.
+                var mainRoot = AutomationElement.FromHandle(mainHwnd);
+                var showPaletteMsg = RegisterWindowMessageW("DeskPal.Debug.ShowCommandPalette");
+                Assert.NotEqual(0u, showPaletteMsg);
+                Assert.True(PostMessageW(mainHwnd, showPaletteMsg, IntPtr.Zero, IntPtr.Zero));
+                var paletteBox = WaitForChildByAutomationId(mainRoot, "CommandPaletteSearchBox", TimeSpan.FromSeconds(5));
+                Assert.NotNull(paletteBox);
+
+                // Open TrayMenuWindow via the debug-only window message and click Exit via UIA.
+                var showMenuMsg = RegisterWindowMessageW("DeskPal.Debug.ShowTrayMenu");
+                Assert.NotEqual(0u, showMenuMsg);
+                Assert.True(PostMessageW(mainHwnd, showMenuMsg, IntPtr.Zero, IntPtr.Zero));
+
+                var menuHwnd = WaitForWindowWithAutomationId(proc.Id, "TrayExitButton", TimeSpan.FromSeconds(10));
+                Assert.NotEqual(IntPtr.Zero, menuHwnd);
+
+                var menuRoot = AutomationElement.FromHandle(menuHwnd);
+                var exitButton = WaitForChildByAutomationId(menuRoot, "TrayExitButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(exitButton);
+                Assert.Equal("Exit", exitButton!.Current.Name);
+                InvokeElement(exitButton);
+
+                var exited = proc.WaitForExit(15_000);
+                Assert.True(exited, "DeskPal process did not exit within 15s after invoking tray Exit.");
+                Assert.Equal(0, proc.ExitCode);
+
+                var remainingWindows = WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5));
+                Assert.Empty(remainingWindows);
+                Assert.Empty(FindUiaTopLevelWindows(proc.Id));
+                Assert.Equal(0, CountRunningProcessesById(proc.Id));
             }
             finally
             {
-                if (acquired)
-                {
-                    try { uiLock.ReleaseMutex(); } catch { }
-                }
+                StopProcessCleanly(proc);
             }
         });
-        thread.SetApartmentState(ApartmentState.STA);
-        thread.Start();
-        thread.Join();
-        if (threadEx is not null)
-            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(threadEx).Throw();
     }
 
-    private static bool OwnerAwayFlagExists()
-    {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            var docs = Path.Combine(dir.FullName, "docs");
-            if (Directory.Exists(docs) && Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).Any())
-                return true;
-            dir = dir.Parent;
-        }
-        return false;
-    }
+    private void RunIfOwnerAway(Action action) => smokeLock.Run(action);
 
     private static string RepoRoot()
     {
@@ -196,7 +313,7 @@ public class FlyoutAuditTests
         throw new FileNotFoundException("Built DeskPal.exe not found in Release or Debug x64 output.", release);
     }
 
-    private static Process LaunchDeskPal(string exe, string arg, string dataDir)
+    private static Process LaunchDeskPal(string exe, string arg, string dataDir, (int X, int Y)? winPos = null)
     {
         var psi = new ProcessStartInfo(exe, arg)
         {
@@ -204,7 +321,43 @@ public class FlyoutAuditTests
             WorkingDirectory = Path.GetDirectoryName(exe)!,
         };
         psi.Environment["DESKPAL_DEBUG_DATA_DIR"] = dataDir;
+        if (winPos is { } pos)
+            psi.Environment["DESKPAL_DEBUG_WINPOS"] = $"{pos.X},{pos.Y}";
         return Process.Start(psi) ?? throw new InvalidOperationException("Failed to start DeskPal.");
+    }
+
+    private static int CountRunningProcessesById(int pid)
+    {
+        foreach (var p in Process.GetProcessesByName("DeskPal"))
+        {
+            using (p)
+            {
+                if (p.Id == pid) return 1;
+            }
+        }
+        return 0;
+    }
+
+    private static IntPtr WaitForWindowWithAutomationId(int pid, string automationId, TimeSpan timeout)
+    {
+        var sw = Stopwatch.StartNew();
+        while (sw.Elapsed < timeout)
+        {
+            foreach (var (hwnd, _) in GetVisibleTopLevelWindows(pid))
+            {
+                try
+                {
+                    var el = AutomationElement.FromHandle(hwnd);
+                    var found = el.FindFirst(
+                        TreeScope.Descendants,
+                        new PropertyCondition(AutomationElement.AutomationIdProperty, automationId));
+                    if (found is not null) return hwnd;
+                }
+                catch { }
+            }
+            Thread.Sleep(100);
+        }
+        return IntPtr.Zero;
     }
 
     private static void StopProcessCleanly(Process proc)
@@ -399,6 +552,9 @@ public class FlyoutAuditTests
 
     [DllImport("user32.dll")]
     private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern uint RegisterWindowMessageW(string lpString);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

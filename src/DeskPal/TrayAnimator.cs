@@ -4,7 +4,7 @@ using Microsoft.UI.Dispatching;
 
 namespace DeskPal;
 
-public sealed class TrayAnimator
+public sealed class TrayAnimator : IDisposable
 {
     private readonly TaskbarIcon _tray;
     private readonly TrayIcons _icons;
@@ -19,6 +19,7 @@ public sealed class TrayAnimator
     private bool _blinking;
     private bool _force;
     private Icon? _shown;
+    private bool _disposed;
 
     public TrayAnimator(DispatcherQueue dq, TaskbarIcon tray, TrayIcons icons,
         Func<bool> animate, Func<bool> sleeping, Func<bool> held)
@@ -35,6 +36,7 @@ public sealed class TrayAnimator
 
     public void Stop()
     {
+        if (_disposed) return;
         _timer.Stop();
         _loop = null;
         ShowRest();
@@ -42,6 +44,7 @@ public sealed class TrayAnimator
 
     public void Play(string loop, int durationMs, bool force = false)
     {
+        if (_disposed) return;
         if (!force && (!_animate() || _held() || !Motion.Enabled)) return;
         var frames = _icons.Get(loop);
         var info = _icons.Info(loop);
@@ -60,11 +63,22 @@ public sealed class TrayAnimator
     // Called from the periodic tray refresh so the resting icon follows working hours and pauses.
     public void Refresh()
     {
+        if (_disposed) return;
         if (_loop is null) ShowRest();
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        _timer.Stop();
+        _loop = null;
+        _shown = null;
     }
 
     private void OnTick()
     {
+        if (_disposed) return;
         if (_loop is not null)
         {
             if (Environment.TickCount64 >= _endTick || (!_force && (!_animate() || _held())))
@@ -119,7 +133,7 @@ public sealed class TrayAnimator
 
     private void Show(Icon icon)
     {
-        if (ReferenceEquals(_shown, icon)) return;
+        if (_disposed || ReferenceEquals(_shown, icon)) return;
         // Assigning TaskbarIcon.Icon disposes the previous Icon, so swap the shown handle instead.
         try
         {

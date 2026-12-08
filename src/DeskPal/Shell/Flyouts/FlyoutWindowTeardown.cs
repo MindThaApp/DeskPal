@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using DeskPal;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
 namespace Portal.Shell.Flyouts;
@@ -158,6 +159,29 @@ internal static class FlyoutWindowTeardown
     public static bool IsWindowVisibleNative(IntPtr hwnd) => hwnd != IntPtr.Zero && IsWindowVisible(hwnd);
 
     public static IntPtr GetForegroundNative() => GetForegroundWindow();
+
+    /// <summary>
+    /// Dismisses any open ContentDialog or Popup hosted under <paramref name="xamlRoot"/> before closing its owner window.
+    /// </summary>
+    public static void CloseOpenPopups(XamlRoot? xamlRoot)
+    {
+        if (xamlRoot is null) return;
+        try
+        {
+            foreach (var popup in VisualTreeHelper.GetOpenPopupsForXamlRoot(xamlRoot).ToArray())
+            {
+                if (popup.Child is ContentDialog dialog)
+                {
+                    try { dialog.Hide(); } catch { }
+                }
+                else
+                {
+                    try { popup.IsOpen = false; } catch { }
+                }
+            }
+        }
+        catch { }
+    }
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hWnd, int attribute, ref int value, int size);

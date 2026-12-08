@@ -136,6 +136,7 @@ internal sealed class BloopBuddyWindow : Window
     private Func<Vector2>? _debugCursor;
     private int _debugTicks;
     private double _debugTickLog;
+    private readonly List<DispatcherQueueTimer> _debugTimers = [];
     private readonly WindowLifecycleSubclass _lifecycle;
     private bool _quit;
 
@@ -385,7 +386,8 @@ internal sealed class BloopBuddyWindow : Window
         var rel = DispatcherQueue.CreateTimer();
         rel.IsRepeating = false;
         rel.Interval = TimeSpan.FromMilliseconds(1500);
-        rel.Tick += (_, _) => TickGuard.Run("bloop-debug-activate-release", () => { rel.Stop(); Release(); });
+        _debugTimers.Add(rel);
+        rel.Tick += (_, _) => TickGuard.Run("bloop-debug-activate-release", () => { rel.Stop(); _debugTimers.Remove(rel); Release(); });
         rel.Start();
     }
 
@@ -472,7 +474,11 @@ internal sealed class BloopBuddyWindow : Window
     public void Quit()
     {
         _quit = true;
+        foreach (var t in _debugTimers) t.Stop();
+        _debugTimers.Clear();
         HideNow();
+        _viewport?.Dispose();
+        _viewport = null;
         _lifecycle.Dispose();
         try { Close(); } catch { }
     }
@@ -492,9 +498,11 @@ internal sealed class BloopBuddyWindow : Window
         var release = DispatcherQueue.CreateTimer();
         release.IsRepeating = false;
         release.Interval = TimeSpan.FromMilliseconds(1100);
+        _debugTimers.Add(release);
         release.Tick += (_, _) => TickGuard.Run("bloop-debug-release", () =>
         {
             release.Stop();
+            _debugTimers.Remove(release);
             Release();
             _debugCursor = null;
         });

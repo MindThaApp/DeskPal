@@ -116,6 +116,13 @@ internal sealed class LanguageKeepWindow : Window
         if (_previous is not null) _oldCountdown.Text = _previous.CountdownFor(seconds);
     }
 
+    public void Quit()
+    {
+        _done = true;
+        _timer.Stop();
+        try { Close(); } catch { }
+    }
+
     private void Finish(Action action)
     {
         if (_done) return;

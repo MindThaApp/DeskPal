@@ -19,6 +19,7 @@ public sealed class AutomationPortalLink : IControlHost, IDisposable
     private readonly Queue<CallerInfo> _askQueue = new();
     private ApprovalCardWindow? _card;
     private string? _asking;
+    private bool _disposed;
 
     public AutomationPortalLink(DispatcherQueue dq, SettingsHub hub, NudgeScheduler scheduler)
     {
@@ -145,11 +146,16 @@ public sealed class AutomationPortalLink : IControlHost, IDisposable
 
     public void Dispose()
     {
+        if (_disposed) return;
+        _disposed = true;
         _server.Dispose();
         _forwarder.Dispose();
+        _askQueue.Clear();
+        _asking = null;
         foreach (var tcs in _pending.Values) tcs.TrySetResult(null);
         _pending.Clear();
         _card?.Quit();
+        _card = null;
     }
 
     // ---- links that lead to Automation Portal (owner rule in docs/INTEGRATION-AUTOMATION-PORTAL.md) ----

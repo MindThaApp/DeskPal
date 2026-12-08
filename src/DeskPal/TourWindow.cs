@@ -36,6 +36,13 @@ internal sealed class TourWindow : Window
         _open.Activate();
     }
 
+    public static void CloseOpen()
+    {
+        if (_open is not { } w) return;
+        _open = null;
+        w.Quit();
+    }
+
     private readonly TourFlow _flow;
     private readonly Grid _root = new() { Padding = new Thickness(Pad), RowSpacing = 14 };
     private readonly FontIcon _glyph = new() { FontSize = 26 };
@@ -46,6 +53,7 @@ internal sealed class TourWindow : Window
     private readonly Button _back, _next, _show, _skip;
     private readonly TextBlock _nextLabel = new();
     private readonly FontIcon _nextIcon = new() { Glyph = "", FontSize = 14 };
+    private readonly Microsoft.UI.Dispatching.DispatcherQueueTimer _fitTimer;
     private bool _first = true;
 
     public TourWindow(TourFlow flow)
@@ -107,13 +115,23 @@ internal sealed class TourWindow : Window
 
         Render();
         var dq = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
-        var timer = dq.CreateTimer();
-        timer.Interval = TimeSpan.FromMilliseconds(200);
-        timer.IsRepeating = false;
-        timer.Tick += (_, _) => TickGuard.Run("tour-fit", Fit);
-        _root.Loaded += (_, _) => timer.Start();
+        _fitTimer = dq.CreateTimer();
+        _fitTimer.Interval = TimeSpan.FromMilliseconds(200);
+        _fitTimer.IsRepeating = false;
+        _fitTimer.Tick += (_, _) => TickGuard.Run("tour-fit", Fit);
+        _root.Loaded += (_, _) => _fitTimer.Start();
         Appearance.Applied += Refit;
-        Closed += (_, _) => Appearance.Applied -= Refit;
+        Closed += (_, _) =>
+        {
+            _fitTimer.Stop();
+            Appearance.Applied -= Refit;
+        };
+    }
+
+    private void Quit()
+    {
+        _fitTimer.Stop();
+        try { Close(); } catch { }
     }
 
     private static void Place(Grid grid, UIElement e, int col)

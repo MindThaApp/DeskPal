@@ -92,7 +92,14 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
 
     public void HidePanel() { _edit = false; _host.Hide(); }
 
-    public void QuitPanel() { _edit = false; _host.Quit(); }
+    public void QuitPanel()
+    {
+        _edit = false;
+        _settleTimer.Stop();
+        _undoTimer.Stop();
+        FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);
+        _host.Quit();
+    }
 
     private void CancelPanelAnimations()
     {

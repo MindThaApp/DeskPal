@@ -4,6 +4,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Portal.Shell.Flyouts;
 using Windows.Graphics;
 using Windows.System;
 using WinRT.Interop;
@@ -147,6 +148,7 @@ public sealed class MainWindow : Window
     {
         var search = new NavigationViewItem { Content = Loc.Get("Nav_Search"), Icon = new SymbolIcon(Symbol.Find), SelectsOnInvoked = false };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(search, Loc.Get("Nav_Search"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(search, "MainNavSearch");
         Keys.Annotate(search, Loc.Get("Nav_Search_Tip"), "Ctrl+K");
         _nav.MenuItems.Insert(0, search);
         _nav.ItemInvoked += (_, e) =>
@@ -219,12 +221,16 @@ public sealed class MainWindow : Window
         UpdateSurface();
     }
 
+    public void ShowCommandPalette() => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx);
+
     public void Quit()
     {
         SaveBounds();
         _quit = true;
+        FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);
         _home.SetActive(false);
         _home.Dispose();
+        _todayPage?.Dispose();
         Close();
     }
 
@@ -263,6 +269,12 @@ public sealed class MainWindow : Window
     {
         var scale = GetDpiForWindow(WindowNative.GetWindowHandle(this)) / 96.0;
         var rect = new RectInt32(_ui.X, _ui.Y, _ui.Width, _ui.Height);
+        if (AppData.IsDebugRun && Environment.GetEnvironmentVariable("DESKPAL_DEBUG_WINPOS")?.Split(',') is [var px, var py]
+            && int.TryParse(px, out var dx) && int.TryParse(py, out var dy))
+        {
+            AppWindow.MoveAndResize(new RectInt32(dx, dy, (int)(1000 * scale), (int)(700 * scale)));
+            return;
+        }
         if (AppData.DebugGesture is not null)
         {
             // Scripted gesture runs stay off the desktop; frames are checked through --debug-3d-dump.

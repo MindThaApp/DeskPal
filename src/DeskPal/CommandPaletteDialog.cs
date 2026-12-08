@@ -23,6 +23,7 @@ internal static class CommandPaletteDialog
             PaletteCommand? chosen = null;
             var box = new TextBox { PlaceholderText = Loc.Get("Palette_Search"), FontSize = 14 };
             AutomationProperties.SetName(box, Loc.Get("Palette_SearchName"));
+            AutomationProperties.SetAutomationId(box, "CommandPaletteSearchBox");
             var list = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 280, IsItemClickEnabled = true };
             AutomationProperties.SetName(list, Loc.Get("Palette_ListName"));
             var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, TextWrapping = TextWrapping.Wrap, Opacity = 0.7 };
