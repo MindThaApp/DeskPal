@@ -130,6 +130,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         SoundIcon.Glyph = on ? "" : "";
         var name = Loc.Get(on ? "Quick_SoundsOnAccessible" : "Quick_SoundsOffAccessible");
         AutomationProperties.SetName(SoundButton, name);
+        AutomationProperties.SetHelpText(SoundButton, name);
         ToolTipService.SetToolTip(SoundButton, Loc.Get(on ? "Home_SoundsOn" : "Home_SoundsOff"));
     }
 
@@ -140,6 +141,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         var s = _ctx.Scheduler;
         StatusText.Text = HomeInfo.Status(s, TimeProvider.System.GetLocalNow());
         SubText.Text = s.Holds.Count > 0 && s.ManualHold is not null ? HomeInfo.HoldsLine(s) : HomeInfo.Greeting(DateTime.Now.Hour);
+        UpdateStatusAction(s);
         var goals = DailyGoals.For(_ctx.Hub.Settings);
         SetStat(_stats[0], s.StretchesToday, goals.Stretches);
         SetStat(_stats[1], s.EyeBreaksToday, goals.EyeBreaks);
@@ -249,6 +251,43 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
     {
         HidePanel();
         _ctx.OpenMain(null);
+    });
+
+    private void UpdateStatusAction(NudgeScheduler s)
+    {
+        if (s.ManualHold is not null)
+        {
+            StatusActionLink.Content = Loc.Get("Common_Resume");
+            StatusActionLink.Tag = "resume";
+            Tip(StatusActionLink, Loc.Get("Quick_ResumeAccessible"), Loc.Get("Quick_Tile_Pause_Tip"));
+            StatusActionLink.Visibility = Visibility.Visible;
+        }
+        else if (s.NextDue is null && s.Holds.Count == 0)
+        {
+            StatusActionLink.Content = Loc.Get("Home_OpenSettings.Content");
+            StatusActionLink.Tag = "settings";
+            Tip(StatusActionLink, Loc.Get("Home_OpenSettings.Content"), Loc.Get("Home_OpenSettingsTip"));
+            StatusActionLink.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            StatusActionLink.Tag = null;
+            StatusActionLink.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void OnStatusAction(object sender, RoutedEventArgs e) => TickGuard.Run("quick-status-action", () =>
+    {
+        if (StatusActionLink.Tag as string == "resume")
+        {
+            _ctx.Scheduler.Execute(new ResumeCommand());
+            Refresh();
+        }
+        else if (StatusActionLink.Tag as string == "settings")
+        {
+            HidePanel();
+            _ctx.OpenMain("settings");
+        }
     });
 
     // ---- Tiles ----

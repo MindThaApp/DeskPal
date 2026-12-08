@@ -72,6 +72,7 @@ internal sealed class WhatsNewWindow : Window
         _cards.Children.Add(new TextBlock { Text = Loc.Get("WhatsNew_Thanks"), TextWrapping = TextWrapping.Wrap, Opacity = 0.85, Margin = new Thickness(0, 4, 0, 0) });
 
         _done = new Button { Content = Loc.Get("WhatsNew_Done"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], HorizontalAlignment = HorizontalAlignment.Right };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(_done, Loc.Get("WhatsNew_Done"));
         _done.Click += (_, _) => Close();
         var tour = new Button
         {
@@ -84,6 +85,7 @@ internal sealed class WhatsNewWindow : Window
             HorizontalAlignment = HorizontalAlignment.Left,
         };
         ToolTipService.SetToolTip(tour, Loc.Get("Tour_Open_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(tour, Loc.Get("Tour_Open"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(tour, Loc.Get("Tour_Open_Tip"));
         tour.Click += (_, _) => TickGuard.Run("whatsnew-tour", () => { TourWindow.Open(); Close(); });
         Grid.SetRow(tour, 2);

@@ -752,7 +752,7 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>Overschakelen naar {0}?</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
     <value>Desk Pal start opnieuw op. Je krijgt de vraag of je de nieuwe taal wilt houden. Reageer je niet, dan gaat het na 30 seconden vanzelf terug.</value>
@@ -772,7 +772,7 @@
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
     <value>Desk Pal staat nu in het {0}.</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>Terug in {0} seconden.</value>
@@ -1814,7 +1814,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1823,7 +1823,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1835,7 +1835,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1953,5 +1953,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Voortgang oogpauze</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>Probeer deze actie opnieuw.</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Desk Pal opnieuw starten</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>Start Desk Pal nu opnieuw.</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>Downloaden uit Microsoft Store</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>Open Desk Pal in de Microsoft Store.</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>Start je gratis Pro-proefperiode van 7 dagen.</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>Koop Desk Pal Evolution (eenmalige aankoop).</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>Controleer je Microsoft Store-account op een eerdere aankoop.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>Deze proefsamenvatting sluiten.</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>Bewaar deze stijl voor wanneer Pro is ontgrendeld en bekijk Pro-opties.</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>Systeemvakpictogram kon niet worden gemaakt</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal kon het pictogram niet aan het systeemvak toevoegen. Probeer het opnieuw zodra Windows Verkenner gereed is.</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>Open Automation Portal.</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>Download Automation Portal uit de Microsoft Store.</value>
   </data>
 </root>

@@ -742,28 +742,6 @@
   <data name="Settings_WorkingHoursSub" xml:space="preserve">
     <value>알림은 이 요일과 시간에만 와요</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="Settings_Section_Language" xml:space="preserve">
     <value>언어</value>
     <comment>Section heading</comment>
@@ -774,7 +752,7 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>{0}(으)로 바꿀까요?</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
     <value>Desk Pal이 다시 시작돼요. 새 언어를 유지할지 물어보고, 30초 안에 답하지 않으면 자동으로 이전 언어로 돌아가요.</value>
@@ -794,7 +772,7 @@
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
     <value>Desk Pal이 이제 {0}(으)로 표시돼요.</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>{0}초 후에 되돌아가요.</value>
@@ -1836,7 +1814,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1845,7 +1823,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1857,7 +1835,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1975,5 +1953,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>눈 휴식 진행률</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>다시 시도</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>이 작업을 다시 시도합니다.</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Desk Pal 다시 시작</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>지금 Desk Pal을 다시 시작합니다.</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>Microsoft Store에서 받기</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>Microsoft Store에서 Desk Pal을 엽니다.</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>7일 무료 Pro 체험을 시작합니다.</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>Desk Pal Evolution을 구매합니다(일회성 구매).</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>Microsoft Store 계정에서 기존 구매 내역을 확인합니다.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>이 체험 요약을 닫습니다.</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>Pro 잠금 해제 시 사용할 이 모양을 저장하고 Pro 옵션을 봅니다.</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>트레이 아이콘을 만들 수 없습니다</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal이 시스템 트레이에 아이콘을 추가하지 못했습니다. Windows 탐색기가 준비되면 다시 시도하세요.</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>Automation Portal을 엽니다.</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>Microsoft Store에서 Automation Portal을 받습니다.</value>
   </data>
 </root>

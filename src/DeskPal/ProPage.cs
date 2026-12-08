@@ -2,6 +2,7 @@ using DeskPal.Core;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
@@ -10,8 +11,16 @@ namespace DeskPal;
 // The Desk Pal Evolution (Pro) page: status, what Pro adds, what always stays free, and the trial / buy / restore buttons.
 public sealed class ProPage : Page
 {
+    private const string StoreProductUrl = "ms-windows-store://pdp/?ProductId=9P25MTVTB600";
+    private const string WebProductUrl = "https://apps.microsoft.com/detail/9P25MTVTB600";
+
     private readonly TextBlock _status = Line("");
-    private readonly TextBlock _message = Secondary("");
+    private readonly InfoBar _messageBar = new()
+    {
+        IsOpen = false,
+        IsClosable = true,
+        Visibility = Visibility.Collapsed,
+    };
     private readonly Button _try = new() { Content = Loc.Get("Pro_TryFree"), Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
     private readonly Button _buy = new();
     private readonly Button _restore = new() { Content = Loc.Get("Pro_Restore") };
@@ -31,6 +40,28 @@ public sealed class ProPage : Page
         Grid.SetColumn(badge, 1);
         title.Children.Add(badge);
 
+        ToolTipService.SetToolTip(_try, Loc.Get("Pro_TryFree_Tip"));
+        AutomationProperties.SetName(_try, Loc.Get("Pro_TryFree"));
+        AutomationProperties.SetHelpText(_try, Loc.Get("Pro_TryFree_Tip"));
+        AutomationProperties.SetAutomationId(_try, "ProTryButton");
+
+        ToolTipService.SetToolTip(_buy, Loc.Get("Pro_Buy_Tip"));
+        AutomationProperties.SetHelpText(_buy, Loc.Get("Pro_Buy_Tip"));
+        AutomationProperties.SetAutomationId(_buy, "ProBuyButton");
+
+        ToolTipService.SetToolTip(_restore, Loc.Get("Pro_Restore_Tip"));
+        AutomationProperties.SetName(_restore, Loc.Get("Pro_Restore"));
+        AutomationProperties.SetHelpText(_restore, Loc.Get("Pro_Restore_Tip"));
+        AutomationProperties.SetAutomationId(_restore, "ProRestoreButton");
+
+        AutomationProperties.SetAutomationId(_messageBar, "ProMessageBar");
+        AutomationProperties.SetLiveSetting(_messageBar, AutomationLiveSetting.Polite);
+        _messageBar.Closed += (_, _) =>
+        {
+            _messageBar.Visibility = Visibility.Collapsed;
+            _messageBar.ActionButton = null;
+        };
+
         // Stacked, so long translations never push a button off the card.
         foreach (var b in new[] { _try, _buy, _restore }) b.MinWidth = 180;
         var buttons = new StackPanel { Spacing = 8, Children = { _try, _buy, _restore, _busy } };
@@ -38,11 +69,15 @@ public sealed class ProPage : Page
         var statusCard = Card(new StackPanel
         {
             Spacing = 10,
-            Children = { _status, buttons, _message, Secondary(Loc.Get("Pro_OneTime")) },
+            Children = { _status, buttons, _messageBar, Secondary(Loc.Get("Pro_OneTime")) },
         });
 
         // Shown once after the trial ended without a purchase: what stopped and what stays free.
         var gotIt = new Button { Content = Loc.Get("Pro_Expiry_Dismiss"), HorizontalAlignment = HorizontalAlignment.Left };
+        ToolTipService.SetToolTip(gotIt, Loc.Get("Pro_Expiry_Dismiss_Tip"));
+        AutomationProperties.SetName(gotIt, Loc.Get("Pro_Expiry_Dismiss"));
+        AutomationProperties.SetHelpText(gotIt, Loc.Get("Pro_Expiry_Dismiss_Tip"));
+        AutomationProperties.SetAutomationId(gotIt, "ProExpiryDismissButton");
         gotIt.Click += (_, _) => TickGuard.Run("pro-summary-dismiss", () =>
         {
             _summaryDismissed = true;
@@ -115,12 +150,33 @@ public sealed class ProPage : Page
         _ => Loc.Get("Pro_Status_Free"),
     };
 
+    private void ShowMessage(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null)
+    {
+        _messageBar.Severity = severity;
+        _messageBar.Message = text;
+        if (onAction is not null && actionLabel is not null)
+        {
+            var action = new Button { Content = actionLabel };
+            ToolTipService.SetToolTip(action, actionTip ?? actionLabel);
+            AutomationProperties.SetName(action, actionLabel);
+            AutomationProperties.SetHelpText(action, actionTip ?? actionLabel);
+            AutomationProperties.SetAutomationId(action, "ProMessageActionButton");
+            action.Click += (_, _) => onAction();
+            _messageBar.ActionButton = action;
+        }
+        else _messageBar.ActionButton = null;
+        _messageBar.Visibility = Visibility.Visible;
+        _messageBar.IsOpen = true;
+    }
+
     private void StartTrial()
     {
         if (Pro.Licence is { } licence)
         {
-            if (licence.TryStartTrial(out var saveFailed)) _message.Text = Loc.Get("Pro_Msg_TrialStarted");
-            else if (saveFailed) _message.Text = Loc.Get("Pro_Msg_TrialSaveFailed");
+            if (licence.TryStartTrial(out var saveFailed))
+                ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_TrialStarted"));
+            else if (saveFailed)
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_TrialSaveFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => TickGuard.Run("pro-retry-trial", StartTrial));
         }
         Update();
     }
@@ -140,24 +196,31 @@ public sealed class ProPage : Page
         if (_working || Pro.Licence is not { } licence) return;
         if (!PackagedApp.IsPackaged)
         {
-            _message.Text = Loc.Get("Pro_Msg_NoStore");
+            ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NoStore"), Loc.Get("Pro_OpenStore"), Loc.Get("Pro_OpenStore_Tip"), () => TickGuard.Run("pro-open-store", OpenStorePage));
             return;
         }
         SetWorking(true);
         try
         {
             var outcome = await licence.PurchaseAsync();
-            _message.Text = outcome switch
+            switch (outcome)
             {
-                ProPurchaseOutcome.Succeeded or ProPurchaseOutcome.AlreadyPurchased => Loc.Get("Pro_Msg_Thanks"),
-                ProPurchaseOutcome.NotPurchased => Loc.Get("Pro_Msg_NotPurchased"),
-                _ => Loc.Get("Pro_Msg_StoreError"),
-            };
+                case ProPurchaseOutcome.Succeeded:
+                case ProPurchaseOutcome.AlreadyPurchased:
+                    ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_Thanks"));
+                    break;
+                case ProPurchaseOutcome.NotPurchased:
+                    ShowMessage(InfoBarSeverity.Warning, Loc.Get("Pro_Msg_NotPurchased"), Loc.Get("Pro_Buy"), Loc.Get("Pro_Buy_Tip"), () => _ = BuyAsync());
+                    break;
+                default:
+                    ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
+                    break;
+            }
         }
         catch (Exception ex)
         {
             Logger.Log("pro purchase failed: " + ex.Message);
-            _message.Text = Loc.Get("Pro_Msg_StoreError");
+            ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
         }
         finally { SetWorking(false); }
     }
@@ -167,23 +230,45 @@ public sealed class ProPage : Page
         if (_working || Pro.Licence is not { } licence) return;
         if (!PackagedApp.IsPackaged)
         {
-            _message.Text = Loc.Get("Pro_Msg_NoStore");
+            ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NoStore"), Loc.Get("Pro_OpenStore"), Loc.Get("Pro_OpenStore_Tip"), () => TickGuard.Run("pro-open-store", OpenStorePage));
             return;
         }
         SetWorking(true);
         try
         {
             await licence.RefreshAsync(force: true);
-            _message.Text = licence.Current.Tier == ProTier.Owned ? Loc.Get("Pro_Msg_Restored")
-                : licence.LastStoreAnswer == StoreOwnership.Unknown ? Loc.Get("Pro_Msg_StoreError")
-                : Loc.Get("Pro_Msg_NothingToRestore");
+            if (licence.Current.Tier == ProTier.Owned)
+                ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_Restored"));
+            else if (licence.LastStoreAnswer == StoreOwnership.Unknown)
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
+            else
+                ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NothingToRestore"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
         }
         catch (Exception ex)
         {
             Logger.Log("pro restore failed: " + ex.Message);
-            _message.Text = Loc.Get("Pro_Msg_StoreError");
+            ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
         }
         finally { SetWorking(false); }
+    }
+
+    private static void OpenStorePage()
+    {
+        if (!TryShell(StoreProductUrl)) TryShell(WebProductUrl);
+    }
+
+    private static bool TryShell(string target)
+    {
+        try
+        {
+            using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(target) { UseShellExecute = true });
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Logger.Log("pro store link failed: " + ex.GetType().Name);
+            return false;
+        }
     }
 
     private void SetWorking(bool working)

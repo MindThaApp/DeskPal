@@ -74,7 +74,16 @@ internal sealed partial class CustomisePanel : UserControl
             Looks.Save(s => { s.Set(keep.Colour); s.Set(keep.Hat); s.Set(keep.Pot); });
             Pro.ShowOffer();
         };
+        ToolTipService.SetToolTip(_keep, Loc.Get("Custom_Keep_Tip"));
+        AutomationProperties.SetName(_keep, Loc.Get("Custom_Keep"));
+        AutomationProperties.SetHelpText(_keep, Loc.Get("Custom_Keep_Tip"));
+        AutomationProperties.SetAutomationId(_keep, "CustomiseKeepButton");
+
         _seePro.Click += (_, _) => Pro.ShowOffer();
+        ToolTipService.SetToolTip(_seePro, Loc.Get("Pro_SeeMore_Tip"));
+        AutomationProperties.SetName(_seePro, Loc.Get("Pro_SeeMore"));
+        AutomationProperties.SetHelpText(_seePro, Loc.Get("Pro_SeeMore_Tip"));
+        AutomationProperties.SetAutomationId(_seePro, "CustomiseSeeProButton");
 
         var preview = new Border
         {

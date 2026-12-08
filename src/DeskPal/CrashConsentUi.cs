@@ -11,7 +11,7 @@ internal static class CrashConsentUi
 {
     public const string PrivacyUrl = "https://github.com/MindThaApp/desk-pal-privacy#crash-reports";
 
-    public static UIElement Build(SettingsHub hub)
+    public static UIElement Build(SettingsHub hub, Action? openPrivacySettings = null)
     {
         var s = hub.Settings;
         // The box sits on the first text line; clicking the sentence toggles it too. "What's sent" follows below, outside
@@ -54,11 +54,34 @@ internal static class CrashConsentUi
             Content = Loc.Get("Crash_WhatsSent"),
             NavigateUri = new Uri(PrivacyUrl),
             Padding = new Thickness(0),
-            Margin = new Thickness(28, 2, 0, 0),
         };
+        AutomationProperties.SetName(link, Loc.Get("Crash_WhatsSent"));
+        var links = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 12,
+            Margin = new Thickness(28, 2, 0, 0),
+            Children = { link },
+        };
+        if (openPrivacySettings is not null)
+        {
+            var settingsLabel = Loc.Get("Home_OpenSettings.Content");
+            var settingsTip = Loc.Get("About_CrashLink_Tip");
+            var settingsLink = new HyperlinkButton
+            {
+                Content = settingsLabel,
+                Padding = new Thickness(0),
+            };
+            ToolTipService.SetToolTip(settingsLink, settingsTip);
+            AutomationProperties.SetName(settingsLink, settingsLabel);
+            AutomationProperties.SetHelpText(settingsLink, settingsTip);
+            AutomationProperties.SetAutomationId(settingsLink, "CrashNoticeSettingsLink");
+            settingsLink.Click += (_, _) => TickGuard.Run("crash-notice-settings", openPrivacySettings);
+            links.Children.Add(settingsLink);
+        }
         var panel = new StackPanel { Spacing = 0 };
         panel.Children.Add(row);
-        panel.Children.Add(link);
+        panel.Children.Add(links);
         return panel;
     }
 }

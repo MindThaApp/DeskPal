@@ -739,7 +739,7 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>要切換為 {0} 嗎？</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
     <value>Desk Pal 將會重新啟動。系統會詢問你是否保留新語言，若 30 秒內沒有回應，會自動還原。</value>
@@ -759,7 +759,7 @@
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
     <value>Desk Pal 現在以{0}顯示。</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>{0} 秒後還原。</value>
@@ -1810,7 +1810,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1819,7 +1819,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1831,7 +1831,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1949,5 +1949,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>護眼休息進度</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>再次嘗試此操作。</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>重新啟動 Desk Pal</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>立即重新啟動 Desk Pal。</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>從 Microsoft Store 取得</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>在 Microsoft Store 中開啟 Desk Pal。</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>開始免費試用 7 天 Pro。</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>購買 Desk Pal Evolution（一次性買斷）。</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>在您的 Microsoft Store 帳戶中檢查現有購買項目。</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>關閉此試用摘要。</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>儲存此外觀以待解鎖 Pro 後使用，並檢視 Pro 選項。</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>無法建立系統匣圖示</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal 無法將圖示新增至系統匣。請在 Windows 檔案總管就緒後重試。</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>開啟 Automation Portal。</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>從 Microsoft Store 取得 Automation Portal。</value>
   </data>
 </root>

@@ -742,28 +742,6 @@
   <data name="Settings_WorkingHoursSub" xml:space="preserve">
     <value>Przypomnienia przychodzą tylko w te dni i godziny</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="Settings_Section_Language" xml:space="preserve">
     <value>Język</value>
     <comment>Section heading</comment>
@@ -774,7 +752,7 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>Przełączyć na: {0}?</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
     <value>Desk Pal uruchomi się ponownie. Zapytamy, czy chcesz zostawić nowy język. Jeśli nie odpowiesz, po 30 sekundach wróci poprzedni.</value>
@@ -794,7 +772,7 @@
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
     <value>Desk Pal wyświetla teraz język: {0}.</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>Powrót za {0} s.</value>
@@ -1836,7 +1814,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1845,7 +1823,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1857,7 +1835,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1975,5 +1953,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Postęp przerwy dla oczu</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>Spróbuj ponownie</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>Wykonaj tę akcję ponownie.</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Uruchom ponownie Desk Pal</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>Uruchom ponownie Desk Pal teraz.</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>Pobierz z Microsoft Store</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>Otwórz Desk Pal w Microsoft Store.</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>Rozpocznij 7-dniowy bezpłatny okres próbny Pro.</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>Kup Desk Pal Evolution (zakup jednorazowy).</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>Sprawdź konto Microsoft Store pod kątem wcześniejszego zakupu.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>Zamknij to podsumowanie okresu próbnego.</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>Zapisz ten wygląd na czas odblokowania Pro i zobacz opcje Pro.</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>Nie udało się utworzyć ikony w zasobniku</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal nie mógł dodać swojej ikony do zasobnika systemowego. Spróbuj ponownie, gdy Eksplorator Windows będzie gotowy.</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>Otwórz Automation Portal.</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>Pobierz Automation Portal z Microsoft Store.</value>
   </data>
 </root>

@@ -50,12 +50,23 @@ public sealed class MainWindow : Window
         _nav.ExpandedModeThresholdWidth = 900;
         _nav.IsBackButtonVisible = NavigationViewBackButtonVisible.Collapsed;
         _nav.IsSettingsVisible = true;
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(_homeItem, "MainNavHome");
         _nav.MenuItems.Add(_homeItem);
-        _nav.MenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_Today"), Icon = new SymbolIcon(Symbol.Calendar), Tag = "today" });
-        _nav.MenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_Bloop"), Icon = new SymbolIcon(Symbol.Emoji2), Tag = "bloop" });
-        _nav.MenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_Garden"), Icon = new SymbolIcon(Symbol.Favorite), Tag = "garden" });
-        _nav.FooterMenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_Pro"), Icon = new SymbolIcon(Symbol.OutlineStar), Tag = "pro" });
-        _nav.FooterMenuItems.Add(new NavigationViewItem { Content = Loc.Get("Main_Nav_About"), Icon = new SymbolIcon(Symbol.Help), Tag = "about" });
+        var todayItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_Today"), Icon = new SymbolIcon(Symbol.Calendar), Tag = "today" };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(todayItem, "MainNavToday");
+        _nav.MenuItems.Add(todayItem);
+        var bloopItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_Bloop"), Icon = new SymbolIcon(Symbol.Emoji2), Tag = "bloop" };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(bloopItem, "MainNavBloop");
+        _nav.MenuItems.Add(bloopItem);
+        var gardenItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_Garden"), Icon = new SymbolIcon(Symbol.Favorite), Tag = "garden" };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(gardenItem, "MainNavGarden");
+        _nav.MenuItems.Add(gardenItem);
+        var proItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_Pro"), Icon = new SymbolIcon(Symbol.OutlineStar), Tag = "pro" };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(proItem, "MainNavPro");
+        _nav.FooterMenuItems.Add(proItem);
+        var aboutItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_About"), Icon = new SymbolIcon(Symbol.Help), Tag = "about" };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(aboutItem, "MainNavAbout");
+        _nav.FooterMenuItems.Add(aboutItem);
         BuildTrialChip();
         _nav.SelectionChanged += (_, e) =>
             TickGuard.Run("main-nav", () => Show(e.IsSettingsSelected ? "settings" : (e.SelectedItem as NavigationViewItem)?.Tag as string ?? "home"));
@@ -187,7 +198,11 @@ public sealed class MainWindow : Window
                 _pendingPage = null;
                 TickGuard.Run("main-pending-nav", () => Navigate(pending));
             }
-            if (_nav.SettingsItem is NavigationViewItem s) Keys.Annotate(s, s.Content?.ToString() ?? "", "Ctrl+,");
+            if (_nav.SettingsItem is NavigationViewItem s)
+            {
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(s, "MainNavSettings");
+                Keys.Annotate(s, s.Content?.ToString() ?? "", "Ctrl+,");
+            }
         };
     }
 

@@ -742,28 +742,6 @@
   <data name="Settings_WorkingHoursSub" xml:space="preserve">
     <value>Hatırlatmalar yalnızca bu gün ve saatlerde gelir</value>
   </data>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   <data name="Settings_Section_Language" xml:space="preserve">
     <value>Dil</value>
     <comment>Section heading</comment>
@@ -774,7 +752,7 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>{0} diline geçilsin mi?</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
     <value>Desk Pal yeniden başlayacak. Yeni dili tutmak isteyip istemediğin sorulacak; yanıt vermezsen 30 saniye sonra kendiliğinden eski dile döner.</value>
@@ -794,7 +772,7 @@
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
     <value>Desk Pal artık {0} dilinde.</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>{0} saniye içinde geri dönülüyor.</value>
@@ -809,7 +787,7 @@
     <comment>Return to the previous language</comment>
   </data>
   <data name="Wizard_WindowTitle" xml:space="preserve">
-    <value>Desk Pal&apos;e hoş geldin</value>
+    <value>Desk Pal'e hoş geldin</value>
     <comment>Setup window title</comment>
   </data>
   <data name="Wizard_Step" xml:space="preserve">
@@ -817,7 +795,7 @@
     <comment>Setup progress; {0} is the current step, {1} the number of steps</comment>
   </data>
   <data name="Wizard_Language_Sub" xml:space="preserve">
-    <value>Desk Pal&apos;in konuşacağı dili seç. Başka bir dil seçersen Desk Pal yeniden başlar.</value>
+    <value>Desk Pal'in konuşacağı dili seç. Başka bir dil seçersen Desk Pal yeniden başlar.</value>
     <comment>Setup page 1 text</comment>
   </data>
   <data name="Wizard_Hours_Title" xml:space="preserve">
@@ -825,7 +803,7 @@
     <comment>Setup page 2 heading</comment>
   </data>
   <data name="Wizard_Hours_Sub" xml:space="preserve">
-    <value>Bloop seni yalnızca çalışma saatlerinde dürter. Günleri daha sonra Ayarlar&apos;dan seçebilirsin.</value>
+    <value>Bloop seni yalnızca çalışma saatlerinde dürter. Günleri daha sonra Ayarlar'dan seçebilirsin.</value>
     <comment>Setup page 2 text</comment>
   </data>
   <data name="Wizard_Back" xml:space="preserve">
@@ -1072,7 +1050,7 @@
     <value>Geçen haftanın özetini gizle.</value>
   </data>
   <data name="Pro_SeeMore_Tip" xml:space="preserve">
-    <value>Pro özelliklerini ve lisans durumunu görmek için Desk Pal Evolution&apos;ı açın.</value>
+    <value>Pro özelliklerini ve lisans durumunu görmek için Desk Pal Evolution'ı açın.</value>
   </data>
   <data name="Quick_OpenLink_Tip" xml:space="preserve">
     <value>Ana Desk Pal penceresini aç.</value>
@@ -1204,7 +1182,7 @@
     <value>Tema</value>
   </data>
   <data name="Appearance_ThemeSub" xml:space="preserve">
-    <value>Açık, koyu veya Windows&apos;u izle.</value>
+    <value>Açık, koyu veya Windows'u izle.</value>
   </data>
   <data name="Appearance_Theme_System" xml:space="preserve">
     <value>Windows</value>
@@ -1312,7 +1290,7 @@
     <value>Pencerelerdeki ve kartlardaki animasyonlar.</value>
   </data>
   <data name="Appearance_Motion_FollowWindows" xml:space="preserve">
-    <value>Windows&apos;u izle</value>
+    <value>Windows'u izle</value>
   </data>
   <data name="Appearance_Motion_Reduced" xml:space="preserve">
     <value>Azaltılmış</value>
@@ -1351,10 +1329,10 @@
     <value>Şimdi bir esneme dene</value>
   </data>
   <data name="Wizard_Try_Poke" xml:space="preserve">
-    <value>Bloop&apos;a merhaba de</value>
+    <value>Bloop'a merhaba de</value>
   </data>
   <data name="Wizard_Try_Sent" xml:space="preserve">
-    <value>Bloop&apos;un hatırlatması ekranında. Tamam&apos;a dokun ya da kendiliğinden kaybolmasını bekle.</value>
+    <value>Bloop'un hatırlatması ekranında. Tamam'a dokun ya da kendiliğinden kaybolmasını bekle.</value>
   </data>
   <data name="Wizard_Try_Tray" xml:space="preserve">
     <value>Beni saatin yanındaki bildirim alanında bulabilirsin.</value>
@@ -1369,7 +1347,7 @@
     <value>Önerilen ayarlarla başla</value>
   </data>
   <data name="Wizard_Hero_Name" xml:space="preserve">
-    <value>Bloop, senin Desk Pal&apos;in. Merhaba demek için tıkla.</value>
+    <value>Bloop, senin Desk Pal'in. Merhaba demek için tıkla.</value>
   </data>
   <data name="Wizard_Hero_Hi" xml:space="preserve">
     <value>Hihi, merhaba!</value>
@@ -1836,7 +1814,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1845,7 +1823,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1857,7 +1835,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1975,5 +1953,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Göz molası ilerlemesi</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>Bu işlemi yeniden dene.</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Desk Pal'i yeniden başlat</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>Desk Pal'i şimdi yeniden başlat.</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>Microsoft Store'dan edin</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>Desk Pal'i Microsoft Store'da aç.</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>7 günlük ücretsiz Pro denemenizi başlatın.</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>Desk Pal Evolution'ı satın al (tek seferlik satın alma).</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>Mevcut bir satın alma için Microsoft Store hesabınızı kontrol edin.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>Bu deneme özetini kapat.</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>Pro kilidi açıldığında kullanmak üzere bu görünümü kaydet ve Pro seçeneklerini gör.</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>Sistem tepsisi simgesi oluşturulamadı</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal simgesini sistem tepsisine ekleyemedi. Windows Gezgini hazır olduğunda yeniden deneyin.</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>Automation Portal'ı aç.</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>Automation Portal'ı Microsoft Store'dan edin.</value>
   </data>
 </root>

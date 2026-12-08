@@ -739,7 +739,7 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>สลับเป็น{0}ไหม</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
     <value>Desk Pal จะเริ่มต้นใหม่ ระบบจะถามว่าคุณต้องการใช้ภาษาใหม่ต่อหรือไม่ หากไม่ตอบใน 30 วินาที ระบบจะเปลี่ยนกลับให้เอง</value>
@@ -759,7 +759,7 @@
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
     <value>ตอนนี้ Desk Pal แสดงเป็น{0}</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>จะเปลี่ยนกลับใน {0} วินาที</value>
@@ -1810,7 +1810,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1819,7 +1819,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1831,7 +1831,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1949,5 +1949,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>ความคืบหน้าการพักสายตา</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>ลองทำรายการนี้อีกครั้ง</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>รีสตาร์ต Desk Pal</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>รีสตาร์ต Desk Pal ทันที</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>รับจาก Microsoft Store</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>เปิด Desk Pal ใน Microsoft Store</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>เริ่มทดลองใช้ Pro ฟรี 7 วัน</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>ซื้อ Desk Pal Evolution (ซื้อครั้งเดียว)</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>ตรวจสอบบัญชี Microsoft Store ของคุณสำหรับการซื้อที่มีอยู่</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>ปิดสรุปการทดลองใช้นี้</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>บันทึกลุคนี้ไว้ใช้เมื่อปลดล็อก Pro และดูตัวเลือก Pro</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>ไม่สามารถสร้างไอคอนถาดระบบได้</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal ไม่สามารถเพิ่มไอคอนลงในถาดระบบได้ ลองอีกครั้งเมื่อ Windows Explorer พร้อม</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>เปิด Automation Portal</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>รับ Automation Portal จาก Microsoft Store</value>
   </data>
 </root>

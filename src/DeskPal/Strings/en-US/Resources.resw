@@ -752,10 +752,10 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>Switch to {0}?</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
-    <value>Desk Pal will restart. You will be asked to keep the new language, and it goes back by itself after 30 seconds if you don&apos;t.</value>
+    <value>Desk Pal will restart. You will be asked to keep the new language, and it goes back by itself after 30 seconds if you don't.</value>
     <comment>Confirm dialog text</comment>
   </data>
   <data name="Language_SwitchButton" xml:space="preserve">
@@ -772,7 +772,7 @@
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
     <value>Desk Pal now shows {0}.</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>Going back in {0} seconds.</value>
@@ -1041,13 +1041,13 @@
     <value>Current stage</value>
   </data>
   <data name="Home_LastWeekLink_Tip" xml:space="preserve">
-    <value>View last week&apos;s summary.</value>
+    <value>View last week's summary.</value>
   </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Open settings (Ctrl+,)</value>
   </data>
   <data name="Home_RecapDismiss_Tip" xml:space="preserve">
-    <value>Hide last week&apos;s summary.</value>
+    <value>Hide last week's summary.</value>
   </data>
   <data name="Pro_SeeMore_Tip" xml:space="preserve">
     <value>Open Desk Pal Evolution to view Pro features and licence status.</value>
@@ -1305,7 +1305,7 @@
     <value>Reset appearance settings to their defaults</value>
   </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
-    <value>Hi, I&apos;m Bloop!</value>
+    <value>Hi, I'm Bloop!</value>
   </data>
   <data name="Wizard_Rhythm_Label" xml:space="preserve">
     <value>How often should I nudge you to move?</value>
@@ -1332,7 +1332,7 @@
     <value>Say hi to Bloop</value>
   </data>
   <data name="Wizard_Try_Sent" xml:space="preserve">
-    <value>Bloop&apos;s reminder is on your screen. Tap Done on it, or let it fade away.</value>
+    <value>Bloop's reminder is on your screen. Tap Done on it, or let it fade away.</value>
   </data>
   <data name="Wizard_Try_Tray" xml:space="preserve">
     <value>Find me in the tray by the clock.</value>
@@ -1817,7 +1817,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1826,7 +1826,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1838,7 +1838,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1943,7 +1943,7 @@
     <value>Daily wellness score: {0}%</value>
   </data>
   <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
-    <value>Percentage of today&apos;s stretch, eye-break, and walk goals completed.</value>
+    <value>Percentage of today's stretch, eye-break, and walk goals completed.</value>
   </data>
   <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Daily wellness score</value>
@@ -1956,5 +1956,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Eye break progress</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>Try this action again.</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Restart Desk Pal</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>Restart Desk Pal now.</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>Get from Microsoft Store</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>Open Desk Pal in the Microsoft Store.</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>Start your free 7-day Pro trial.</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>Buy Desk Pal Evolution (one-time purchase).</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>Check your Microsoft Store account for an existing purchase.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>Dismiss this trial summary.</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>Save this look for when Pro is unlocked and view Pro options.</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>Tray icon couldn't be created</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal couldn't add its icon to the system tray. Retry once Windows Explorer is ready.</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>Open Automation Portal.</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>Get Automation Portal from the Microsoft Store.</value>
   </data>
 </root>
