@@ -78,12 +78,13 @@ internal sealed class LanguagePicker : ListView
         AutomationProperties.SetAccessibilityView(flag, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         if (File.Exists(flagPath)) flag.Source = new BitmapImage(new Uri(flagPath)) { DecodePixelWidth = 80 };
         var names = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        names.Children.Add(new TextBlock { Text = language.NativeName });
+        names.Children.Add(new TextBlock { Text = language.NativeName, TextWrapping = TextWrapping.Wrap });
         if (language.EnglishName != language.NativeName)
             names.Children.Add(new TextBlock
             {
                 Text = language.EnglishName,
                 FontSize = 12,
+                TextWrapping = TextWrapping.Wrap,
                 Style = (Style)Application.Current.Resources["SecondaryTextStyle"],
             });
         Grid.SetColumn(names, 1);

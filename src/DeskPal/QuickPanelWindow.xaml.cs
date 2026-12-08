@@ -152,7 +152,15 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
             Style = (Style)Application.Current.Resources["ProgressRingTrackStyle"] };
         var count = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         Typography.SetNumeralAlignment(count, FontNumeralAlignment.Tabular);
-        var label = new TextBlock { Text = name, FontSize = 12, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center };
+        var label = new TextBlock
+        {
+            Text = name,
+            FontSize = 12,
+            Opacity = 0.7,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            TextWrapping = TextWrapping.Wrap,
+            TextAlignment = TextAlignment.Center,
+        };
         var face = new Grid { Width = 46, Height = 46 };
         face.Children.Add(ring);
         face.Children.Add(count);
@@ -238,7 +246,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
 
     // ---- Tiles ----
 
-    private const int TileMinWidth = 96;
+    private const int TileMinWidth = 104;
     private const int TileGap = 10;
 
     private readonly Dictionary<string, Button> _tiles = [];
@@ -280,6 +288,8 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
     {
         EarlierLabel.Text = Loc.Get("Quick_Edit_Earlier");
         LaterLabel.Text = Loc.Get("Quick_Edit_Later");
+        EarlierIcon.Glyph = Loc.IsRightToLeft ? "\uE76C" : "\uE76B";
+        LaterIcon.Glyph = Loc.IsRightToLeft ? "\uE76B" : "\uE76C";
         ColumnsLabel.Text = Loc.Get("Quick_Edit_Columns");
         RowsLabel.Text = Loc.Get("Quick_Edit_Rows");
         Tip(EarlierButton, Loc.Get("Quick_Edit_Earlier"), Loc.Get("Quick_Edit_Earlier_Tip"));
@@ -335,13 +345,14 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         var cols = Tiles.Columns;
         for (var c = 0; c < cols; c++) TileGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         var rows = TrayTileSettings.RowsFor(list.Count, cols);
-        var tileHeight = 96 + 6 * Math.Max(0, Appearance.TextStep);
+        var tileHeight = 98 + 8 * Math.Max(0, Appearance.TextStep);
         for (var r = 0; r < rows; r++) TileGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(tileHeight) });
         for (var i = 0; i < list.Count; i++)
         {
             var id = list[i];
             var hidden = Tiles.IsHidden(id);
             var icon = new FontIcon { Glyph = TileGlyph(id, paused), FontSize = 22, HorizontalAlignment = HorizontalAlignment.Center };
+            AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
             var label = new TextBlock { Text = TileLabel(id, paused), FontSize = 13, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                 TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
             var selected = _edit && id == _selected;
@@ -351,7 +362,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
                 Style = (Style)Application.Current.Resources[selected ? "QuickTileSelectedStyle" : "QuickTileStyle"],
                 HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Center,
-                Padding = new Thickness(16, 14, 16, 14),
+                Padding = new Thickness(10, 12, 10, 12),
                 BorderThickness = new Thickness(selected ? 2 : 1),
                 Opacity = hidden ? 0.45 : 1,
                 Tag = id,
@@ -399,6 +410,10 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         ColumnsMore.IsEnabled = Tiles.Columns < TrayTileSettings.ColumnsMax;
         RowsFewer.IsEnabled = Tiles.Rows > TrayTileSettings.RowsMin;
         RowsMore.IsEnabled = Tiles.Rows < TrayTileSettings.RowsMax;
+        var stackSteppers = _host.WidthDip < 380;
+        EditSizeGrid.ColumnDefinitions[1].Width = stackSteppers ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        Grid.SetRow(RowsStepper, stackSteppers ? 1 : 0);
+        Grid.SetColumn(RowsStepper, stackSteppers ? 0 : 1);
     }
 
     private void SaveTiles()

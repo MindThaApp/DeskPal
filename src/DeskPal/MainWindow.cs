@@ -45,6 +45,8 @@ public sealed class MainWindow : Window
         RestoreBounds();
 
         _nav.PaneDisplayMode = NavigationViewPaneDisplayMode.Auto;
+        _nav.CompactModeThresholdWidth = 640;
+        _nav.ExpandedModeThresholdWidth = 900;
         _nav.IsBackButtonVisible = NavigationViewBackButtonVisible.Collapsed;
         _nav.IsSettingsVisible = true;
         _nav.MenuItems.Add(_homeItem);
@@ -56,6 +58,8 @@ public sealed class MainWindow : Window
         BuildTrialChip();
         _nav.SelectionChanged += (_, e) =>
             TickGuard.Run("main-nav", () => Show(e.IsSettingsSelected ? "settings" : (e.SelectedItem as NavigationViewItem)?.Tag as string ?? "home"));
+        _nav.DisplayModeChanged += (_, _) => UpdateMinimalContentPadding();
+        _nav.Loaded += (_, _) => UpdateMinimalContentPadding();
         Content = _nav;
         Appearance.Register(this, _nav, Appearance.Role.Chrome);
         _nav.SelectedItem = _homeItem;
@@ -86,6 +90,8 @@ public sealed class MainWindow : Window
     private void BuildTrialChip()
     {
         var label = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = ProMark.Foreground(), TextTrimming = TextTrimming.CharacterEllipsis };
+        var trialIcon = new FontIcon { Glyph = "", FontSize = 12, Foreground = ProMark.Foreground() };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAccessibilityView(trialIcon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         var face = new Border
         {
             CornerRadius = new CornerRadius(8),
@@ -95,7 +101,7 @@ public sealed class MainWindow : Window
             {
                 Orientation = Orientation.Horizontal,
                 Spacing = 6,
-                Children = { new FontIcon { Glyph = "", FontSize = 12, Foreground = ProMark.Foreground() }, label },
+                Children = { trialIcon, label },
             },
         };
         var chip = new Button
@@ -235,7 +241,16 @@ public sealed class MainWindow : Window
             "settings" => _settingsPage ??= new SettingsPage(_ctx.Hub, () => WindowNative.GetWindowHandle(this)),
             _ => _home,
         };
+        UpdateMinimalContentPadding();
         UpdateSurface();
+    }
+
+    private void UpdateMinimalContentPadding()
+    {
+        if (_nav.Content is FrameworkElement page)
+            page.Margin = _nav.DisplayMode == NavigationViewDisplayMode.Minimal
+                ? new Thickness(0, 46, 0, 0)
+                : new Thickness(0);
     }
 
     private void UpdateSurface()
