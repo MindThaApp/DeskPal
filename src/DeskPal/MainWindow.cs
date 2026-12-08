@@ -21,6 +21,11 @@ public sealed class MainWindow : Window
     private readonly NavigationView _nav = new();
     private readonly NavigationViewItem _homeItem = new() { Content = Loc.Get("Main_Nav_Home"), Icon = new SymbolIcon(Symbol.Home), Tag = "home" };
     private readonly HomePage _home;
+    private TodayPage? _todayPage;
+    private BloopPage? _bloopPage;
+    private GardenPage? _gardenPage;
+    private AboutPage? _aboutPage;
+    private ProPage? _proPage;
     private SettingsPage? _settingsPage;
     private string _page = "home";
     private bool _quit;
@@ -123,7 +128,9 @@ public sealed class MainWindow : Window
         _nav.PaneOpening += (_, _) => DispatcherQueue.TryEnqueue(Update);
         _nav.PaneClosing += (_, _) => DispatcherQueue.TryEnqueue(Update);
         _nav.DisplayModeChanged += (_, _) => DispatcherQueue.TryEnqueue(Update);
-        Pro.Changed += Update;
+        Action onProChanged = () => DispatcherQueue.TryEnqueue(Update);
+        Pro.Changed += onProChanged;
+        Closed += (_, _) => Pro.Changed -= onProChanged;
         _nav.Loaded += (_, _) => Update();
         Activated += (_, _) => Update();
         Update();
@@ -211,6 +218,7 @@ public sealed class MainWindow : Window
         SaveBounds();
         _quit = true;
         _home.SetActive(false);
+        _home.Dispose();
         Close();
     }
 
@@ -219,11 +227,11 @@ public sealed class MainWindow : Window
         _page = tag;
         _nav.Content = tag switch
         {
-            "today" => new TodayPage(_ctx),
-            "bloop" => new BloopPage(_ctx),
-            "garden" => new GardenPage(_ctx),
-            "about" => new AboutPage(_ctx),
-            "pro" => new ProPage(_ctx),
+            "today" => _todayPage ??= new TodayPage(_ctx),
+            "bloop" => _bloopPage ??= new BloopPage(_ctx),
+            "garden" => _gardenPage ??= new GardenPage(_ctx),
+            "about" => _aboutPage ??= new AboutPage(_ctx),
+            "pro" => _proPage ??= new ProPage(_ctx),
             "settings" => _settingsPage ??= new SettingsPage(_ctx.Hub, () => WindowNative.GetWindowHandle(this)),
             _ => _home,
         };

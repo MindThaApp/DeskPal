@@ -17,7 +17,7 @@ public sealed record MainContext(
     Action SaveState,
     MainWindowUi Ui);
 
-public sealed partial class HomePage : Page
+public sealed partial class HomePage : Page, IDisposable
 {
     private readonly MainContext _ctx;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(5) };
@@ -59,7 +59,27 @@ public sealed partial class HomePage : Page
         ShowCrashNotice();
         ShowDiscoverTip();
         _timer.Tick += (_, _) => TickGuard.Run("home-refresh", Refresh);
-        _ctx.Hub.Changed += () => { UpdateSoundButton(); if (_active) TickGuard.Run("home-settings", () => { Refresh(); _ = LoadStyleAsync(); }); };
+        Loaded += (_, _) =>
+        {
+            _ctx.Hub.Changed -= OnHubChanged;
+            _ctx.Hub.Changed += OnHubChanged;
+            UpdateSoundButton();
+        };
+        Unloaded += (_, _) => _ctx.Hub.Changed -= OnHubChanged;
+    }
+
+    private void OnHubChanged()
+    {
+        UpdateSoundButton();
+        if (_active) TickGuard.Run("home-settings", () => { Refresh(); _ = LoadStyleAsync(); });
+    }
+
+    public void Dispose()
+    {
+        _ctx.Hub.Changed -= OnHubChanged;
+        _timer.Stop();
+        _viewport?.Dispose();
+        _viewport = null;
     }
 
     // Shown once to a user whose old "ask first" crash setting moved to On: the same pre-ticked option, no focus taken.
