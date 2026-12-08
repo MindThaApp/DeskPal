@@ -752,10 +752,10 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>Passer en {0} ?</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
-    <value>Desk Pal va redémarrer. Nous vous demanderons si vous souhaitez garder la nouvelle langue ; sans réponse, l&apos;ancienne revient toute seule après 30 secondes.</value>
+    <value>Desk Pal va redémarrer. Nous vous demanderons si vous souhaitez garder la nouvelle langue ; sans réponse, l'ancienne revient toute seule après 30 secondes.</value>
     <comment>Confirm dialog text</comment>
   </data>
   <data name="Language_SwitchButton" xml:space="preserve">
@@ -771,8 +771,8 @@
     <comment>Title of the window shown after a language switch</comment>
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
-    <value>Desk Pal s&apos;affiche maintenant en {0}.</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <value>Desk Pal s'affiche maintenant en {0}.</value>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>Retour en arrière dans {0} secondes.</value>
@@ -1029,7 +1029,7 @@
     <value>Voir les nouveautés de cette version de Desk Pal.</value>
   </data>
   <data name="Appearance_ResetTip" xml:space="preserve">
-    <value>Réinitialiser le thème, la couleur d&apos;accentuation, la matière, les coins, la densité, la taille du texte et le mouvement par défaut.</value>
+    <value>Réinitialiser le thème, la couleur d'accentuation, la matière, les coins, la densité, la taille du texte et le mouvement par défaut.</value>
   </data>
   <data name="Common_ClearSearch" xml:space="preserve">
     <value>Effacer la recherche</value>
@@ -1050,16 +1050,16 @@
     <value>Masquer le résumé de la semaine dernière.</value>
   </data>
   <data name="Pro_SeeMore_Tip" xml:space="preserve">
-    <value>Ouvrez Desk Pal Evolution pour voir les fonctionnalités Pro et l&apos;état de la licence.</value>
+    <value>Ouvrez Desk Pal Evolution pour voir les fonctionnalités Pro et l'état de la licence.</value>
   </data>
   <data name="Quick_OpenLink_Tip" xml:space="preserve">
     <value>Ouvrir la fenêtre principale de Desk Pal.</value>
   </data>
   <data name="Quick_WaterUndo_Tip" xml:space="preserve">
-    <value>Annuler le dernier verre d&apos;eau enregistré.</value>
+    <value>Annuler le dernier verre d'eau enregistré.</value>
   </data>
   <data name="Settings_RemoveApp_Tip" xml:space="preserve">
-    <value>Supprimez cette application pour qu&apos;elle demande à nouveau l&apos;autorisation la prochaine fois.</value>
+    <value>Supprimez cette application pour qu'elle demande à nouveau l'autorisation la prochaine fois.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Réinitialiser tous les rappels aux valeurs recommandées.</value>
@@ -1194,10 +1194,10 @@
     <value>Sombre</value>
   </data>
   <data name="Appearance_Accent" xml:space="preserve">
-    <value>Couleur d&apos;accentuation</value>
+    <value>Couleur d'accentuation</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>Suit la couleur d&apos;accentuation de Windows, sauf si vous en choisissez une.</value>
+    <value>Suit la couleur d'accentuation de Windows, sauf si vous en choisissez une.</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Accentuation Windows</value>
@@ -1251,7 +1251,7 @@
     <value>Densité</value>
   </data>
   <data name="Appearance_DensitySub" xml:space="preserve">
-    <value>Espace à l&apos;intérieur des cartes de paramètres.</value>
+    <value>Espace à l'intérieur des cartes de paramètres.</value>
   </data>
   <data name="Appearance_Density_Standard" xml:space="preserve">
     <value>Standard</value>
@@ -1266,7 +1266,7 @@
     <value>Taille du texte</value>
   </data>
   <data name="Appearance_TextSizeSub" xml:space="preserve">
-    <value>S&apos;ajoute à la taille du texte de Windows.</value>
+    <value>S'ajoute à la taille du texte de Windows.</value>
   </data>
   <data name="Appearance_TextSize_Smaller" xml:space="preserve">
     <value>Plus petite</value>
@@ -1299,10 +1299,10 @@
     <value>Désactivées</value>
   </data>
   <data name="Appearance_Reset" xml:space="preserve">
-    <value>Rétablir l&apos;apparence par défaut</value>
+    <value>Rétablir l'apparence par défaut</value>
   </data>
   <data name="Appearance_ResetAccessible" xml:space="preserve">
-    <value>Rétablir les paramètres d&apos;apparence par défaut</value>
+    <value>Rétablir les paramètres d'apparence par défaut</value>
   </data>
   <data name="Wizard_Hello_Title" xml:space="preserve">
     <value>Salut, je suis Bloop !</value>
@@ -1317,7 +1317,7 @@
     <value>Toutes les {0} minutes (recommandé)</value>
   </data>
   <data name="Wizard_Rhythm_Note" xml:space="preserve">
-    <value>Les pauses pour les yeux et les rappels d&apos;eau suivent le mouvement.</value>
+    <value>Les pauses pour les yeux et les rappels d'eau suivent le mouvement.</value>
   </data>
   <data name="Wizard_Try_Title" xml:space="preserve">
     <value>Découvrez Bloop en action</value>
@@ -1332,16 +1332,16 @@
     <value>Dire bonjour à Bloop</value>
   </data>
   <data name="Wizard_Try_Sent" xml:space="preserve">
-    <value>Le rappel de Bloop s&apos;affiche à l&apos;écran. Touchez Fait, ou laissez-le disparaître tout seul.</value>
+    <value>Le rappel de Bloop s'affiche à l'écran. Touchez Fait, ou laissez-le disparaître tout seul.</value>
   </data>
   <data name="Wizard_Try_Tray" xml:space="preserve">
-    <value>Retrouvez-moi dans la zone de notification, près de l&apos;horloge.</value>
+    <value>Retrouvez-moi dans la zone de notification, près de l'horloge.</value>
   </data>
   <data name="Wizard_Try_Pro" xml:space="preserve">
-    <value>Evolution est gratuit 7 jours ; ce que vous utilisez aujourd&apos;hui reste gratuit.</value>
+    <value>Evolution est gratuit 7 jours ; ce que vous utilisez aujourd'hui reste gratuit.</value>
   </data>
   <data name="Wizard_Skip" xml:space="preserve">
-    <value>Passer pour l&apos;instant</value>
+    <value>Passer pour l'instant</value>
   </data>
   <data name="Wizard_Recommended" xml:space="preserve">
     <value>Commencer avec les paramètres recommandés</value>
@@ -1814,7 +1814,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1823,7 +1823,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1835,7 +1835,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1940,7 +1940,7 @@
     <value>Score bien-être du jour : {0} %</value>
   </data>
   <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
-    <value>Pourcentage des objectifs d&apos;étirement, de pause visuelle et de marche atteints aujourd&apos;hui.</value>
+    <value>Pourcentage des objectifs d'étirement, de pause visuelle et de marche atteints aujourd'hui.</value>
   </data>
   <data name="Home_DailyScore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Score bien-être du jour</value>
@@ -1953,5 +1953,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Progression de la pause visuelle</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>Réessayer cette action.</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Redémarrer Desk Pal</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>Redémarrer Desk Pal maintenant.</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>Obtenir dans le Microsoft Store</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>Ouvrir Desk Pal dans le Microsoft Store.</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>Commencez votre essai gratuit de 7 jours de Pro.</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>Acheter Desk Pal Evolution (achat unique).</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>Vérifier votre compte Microsoft Store pour un achat existant.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>Fermer ce résumé d'essai.</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>Enregistrer cette apparence pour Pro et voir les options Pro.</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>Impossible de créer l'icône de la barre d'état</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal n'a pas pu ajouter son icône à la barre d'état système. Réessayez lorsque l'Explorateur Windows est prêt.</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>Ouvrir Automation Portal.</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>Obtenir Automation Portal dans le Microsoft Store.</value>
   </data>
 </root>

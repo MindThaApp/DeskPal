@@ -191,6 +191,7 @@ internal sealed class TourWindow : Window
         _nextIcon.Glyph = _flow.IsLast ? "" : "";
         Keys.Annotate(_next, _nextLabel.Text, "Enter");
         AutomationProperties.SetName(_next, _nextLabel.Text);
+        AutomationProperties.SetHelpText(_next, _nextLabel.Text);
         _dots.Children.Clear();
         for (var i = 0; i < _flow.Count; i++)
             _dots.Children.Add(new Border

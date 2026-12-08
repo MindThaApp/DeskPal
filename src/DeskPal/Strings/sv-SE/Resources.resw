@@ -1810,7 +1810,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1819,7 +1819,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1831,7 +1831,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1949,5 +1949,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Förlopp för ögonpaus</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>Försök med den här åtgärden igen.</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Starta om Desk Pal</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>Starta om Desk Pal nu.</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>Hämta från Microsoft Store</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>Öppna Desk Pal i Microsoft Store.</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>Starta din kostnadsfria 7-dagars provperiod av Pro.</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>Köp Desk Pal Evolution (engångsköp).</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>Kontrollera ditt Microsoft Store-konto efter ett befintligt köp.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>Stäng den här sammanfattningen av provperioden.</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>Spara det här utseendet tills Pro låses upp och visa Pro-alternativ.</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>Det gick inte att skapa aktivitetsfältsikonen</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal kunde inte lägga till sin ikon i systemfältet. Försök igen när Utforskaren är redo.</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>Öppna Automation Portal.</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>Hämta Automation Portal från Microsoft Store.</value>
   </data>
 </root>

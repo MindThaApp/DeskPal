@@ -22,6 +22,7 @@ internal sealed class WeeklyTrendsView : UserControl
     private readonly StackPanel _cardBody;
     private readonly TextBlock _rangeText;
     private readonly StackPanel _emptyPanel;
+    private readonly StackPanel _emptyActions;
     private readonly StackPanel _dataPanel;
     private readonly Grid _headerGrid;
     private readonly Grid _kpiGrid;
@@ -83,12 +84,66 @@ internal sealed class WeeklyTrendsView : UserControl
         ToolTipService.SetToolTip(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
         AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetAutomationId(startStretch, "TrendsEmptyStretchButton");
         startStretch.Click += (_, _) => TickGuard.Run("trends-empty-stretch", () => _ctx.Scheduler.Execute(new TestNudgeCommand()));
+
+        var startEye = new Button
+        {
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 6,
+                Children =
+                {
+                    DecorativeIcon("\uE7B3", 13),
+                    new TextBlock { Text = Loc.Get("Home_EyeNow.Content"), TextWrapping = TextWrapping.Wrap },
+                },
+            },
+        };
+        ToolTipService.SetToolTip(startEye, Loc.Get("Quick_Tile_Eye_Tip"));
+        AutomationProperties.SetName(startEye, Loc.Get("Home_EyeNow.Content"));
+        AutomationProperties.SetHelpText(startEye, Loc.Get("Quick_Tile_Eye_Tip"));
+        AutomationProperties.SetAutomationId(startEye, "TrendsEmptyEyeButton");
+        startEye.Click += (_, _) => TickGuard.Run("trends-empty-eye", () => _ctx.ShowEyeCue());
+
+        var waterTip = Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl);
+        var logWater = new Button
+        {
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Content = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 6,
+                Children =
+                {
+                    DecorativeIcon("\uE710", 13),
+                    new TextBlock { Text = Loc.Get("Home_WaterAdd.Text"), TextWrapping = TextWrapping.Wrap },
+                },
+            },
+        };
+        ToolTipService.SetToolTip(logWater, waterTip);
+        AutomationProperties.SetName(logWater, Loc.Get("Home_WaterAdd.Text"));
+        AutomationProperties.SetHelpText(logWater, waterTip);
+        AutomationProperties.SetAutomationId(logWater, "TrendsEmptyWaterButton");
+        logWater.Click += (_, _) => TickGuard.Run("trends-empty-water", () =>
+        {
+            _ctx.Scheduler.LogWater(WaterTracking.GlassMl);
+            _ctx.SaveState();
+            Refresh(_ctx.Scheduler.WeeklyTrends());
+        });
+
+        _emptyActions = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 8,
+            Children = { startStretch, startEye, logWater },
+        };
         _emptyPanel = new StackPanel
         {
             Spacing = 8,
             Visibility = Visibility.Collapsed,
-            Children = { emptyHeader, emptyText, startStretch },
+            Children = { emptyHeader, emptyText, _emptyActions },
         };
 
         _kpiGrid = new Grid { ColumnSpacing = 8, RowSpacing = 8 };
@@ -436,5 +491,6 @@ internal sealed class WeeklyTrendsView : UserControl
         _chartGrid.ColumnSpacing = narrowChart ? 2 : Math.Max(4, Appearance.RowSpacing - 2);
         var margin = narrowChart ? new Thickness(2, 0, 2, 0) : new Thickness(6, 0, 6, 0);
         foreach (var bar in _chartBars) bar.Margin = margin;
+        _emptyActions.Orientation = width < 480 ? Orientation.Vertical : Orientation.Horizontal;
     }
 }

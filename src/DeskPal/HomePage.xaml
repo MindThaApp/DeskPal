@@ -37,7 +37,30 @@
             <StackPanel x:Name="InfoColumn" Grid.Row="0" Grid.Column="1" Spacing="12" MaxWidth="560" Padding="24,0,0,0">
                 <TextBlock x:Name="GreetingText" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"
                            AutomationProperties.HeadingLevel="Level1" />
-                <InfoBar x:Name="TipBar" x:Uid="Home_TipBar" IsOpen="False" IsClosable="True" Severity="Informational" Closed="OnTipClosed" />
+                <InfoBar x:Name="TipBar" x:Uid="Home_TipBar" IsOpen="False" IsClosable="True" Severity="Informational" Closed="OnTipClosed">
+                    <InfoBar.ActionButton>
+                        <Button x:Name="TipSearchButton" AutomationProperties.AutomationId="HomeTipBarSearchButton" Click="OnTipSearch" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+                <InfoBar x:Name="TrayFailedBar" AutomationProperties.AutomationId="HomeTrayFailedBar" AutomationProperties.LiveSetting="Polite"
+                         IsOpen="False" Visibility="Collapsed" IsClosable="True" Severity="Warning" Closed="OnStatusBarClosed">
+                    <InfoBar.ActionButton>
+                        <Button x:Name="TrayRetryButton" AutomationProperties.AutomationId="HomeTrayRetryButton" Click="OnTrayRetry" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+                <InfoBar x:Name="SaveBlockedBar" AutomationProperties.AutomationId="HomeSaveBlockedBar" AutomationProperties.LiveSetting="Polite"
+                         IsOpen="False" Visibility="Collapsed" IsClosable="True" Severity="Warning" Closed="OnStatusBarClosed">
+                    <InfoBar.ActionButton>
+                        <Button x:Name="SaveRetryButton" AutomationProperties.AutomationId="HomeSaveRetryButton" Click="OnSaveRetry" />
+                    </InfoBar.ActionButton>
+                    <HyperlinkButton x:Name="SaveFolderLink" Padding="0,0,0,8" AutomationProperties.AutomationId="HomeSaveFolderLink" Click="OnOpenDataFolder" />
+                </InfoBar>
+                <InfoBar x:Name="RestoreBar" AutomationProperties.AutomationId="HomeRestoreBar" AutomationProperties.LiveSetting="Polite"
+                         IsOpen="False" Visibility="Collapsed" IsClosable="True" Severity="Informational" Closed="OnStatusBarClosed">
+                    <InfoBar.ActionButton>
+                        <Button x:Name="RestoreButton" AutomationProperties.AutomationId="HomeRestoreButton" Click="OnRestorePending" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="Home_QuickActionsHeader" FontWeight="SemiBold" Opacity="0.8" TextWrapping="Wrap"
                                AutomationProperties.HeadingLevel="Level2" />
@@ -79,6 +102,10 @@
                         <TextBlock x:Uid="Home_NextUpHeader" FontWeight="SemiBold" Opacity="0.8" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock x:Name="NextText" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
                         <TextBlock x:Name="HoldsText" TextWrapping="Wrap" Opacity="0.8" />
+                        <StackPanel x:Name="NextUpActionsRow" Orientation="Horizontal" Spacing="8" Margin="0,4,0,0" Visibility="Collapsed">
+                            <Button x:Name="NextUpResumeButton" AutomationProperties.AutomationId="HomeNextUpResumeButton" Click="OnNextUpResume" Visibility="Collapsed" />
+                            <Button x:Name="NextUpSettingsButton" AutomationProperties.AutomationId="HomeNextUpSettingsButton" Click="OnSettings" Visibility="Collapsed" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
                 <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">

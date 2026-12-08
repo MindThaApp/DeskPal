@@ -40,28 +40,37 @@ public sealed partial class HomePage : Page, IDisposable
         _touch = new BloopTouch(Stage, CurrentReactor);
         UpdateSoundButton();
         ToolTipService.SetToolTip(StretchButton, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetName(StretchButton, Loc.Get("Home_StretchNow.Content"));
         AutomationProperties.SetHelpText(StretchButton, Loc.Get("Quick_Tile_Stretch_Tip"));
         ToolTipService.SetToolTip(EyeButton, Loc.Get("Quick_Tile_Eye_Tip"));
+        AutomationProperties.SetName(EyeButton, Loc.Get("Home_EyeNow.Content"));
         AutomationProperties.SetHelpText(EyeButton, Loc.Get("Quick_Tile_Eye_Tip"));
         ToolTipService.SetToolTip(SettingsButton, Loc.Get("Home_OpenSettingsTip"));
+        AutomationProperties.SetName(SettingsButton, Loc.Get("Home_OpenSettings.Content"));
         AutomationProperties.SetHelpText(SettingsButton, Loc.Get("Home_OpenSettingsTip"));
         AutomationProperties.SetAcceleratorKey(SettingsButton, "Ctrl+,");
         ToolTipService.SetToolTip(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink_Tip"));
+        AutomationProperties.SetName(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink.Content"));
         AutomationProperties.SetHelpText(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink_Tip"));
         ToolTipService.SetToolTip(LastWeekLink, Loc.Get("Home_LastWeekLink_Tip"));
+        AutomationProperties.SetName(LastWeekLink, Loc.Get("Home_LastWeekLink.Content"));
         AutomationProperties.SetHelpText(LastWeekLink, Loc.Get("Home_LastWeekLink_Tip"));
         ToolTipService.SetToolTip(RecapDismiss, Loc.Get("Home_RecapDismiss_Tip"));
+        AutomationProperties.SetName(RecapDismiss, Loc.Get("Home_RecapDismiss.Content"));
         AutomationProperties.SetHelpText(RecapDismiss, Loc.Get("Home_RecapDismiss_Tip"));
         WaterUndo.Content = Loc.Get("Quick_WaterUndo");
         ToolTipService.SetToolTip(WaterUndo, Loc.Get("Quick_WaterUndo_Tip"));
         AutomationProperties.SetName(WaterUndo, Loc.Get("Quick_WaterUndo"));
         AutomationProperties.SetHelpText(WaterUndo, Loc.Get("Quick_WaterUndo_Tip"));
+        ConfigureStatusBars();
         ShowCrashNotice();
         ShowDiscoverTip();
         WrapButtonLabel(StretchButton);
         WrapButtonLabel(EyeButton);
         WrapButtonLabel(SettingsButton);
         WrapButtonLabel(RecapDismiss);
+        WrapButtonLabel(NextUpResumeButton);
+        WrapButtonLabel(NextUpSettingsButton);
         _timer.Tick += (_, _) => TickGuard.Run("home-refresh", Refresh);
         Loaded += (_, _) =>
         {
@@ -130,6 +139,7 @@ public sealed partial class HomePage : Page, IDisposable
         var narrowActions = width < 480;
         QuickActionsRow1.Orientation = width < 400 ? Orientation.Vertical : Orientation.Horizontal;
         QuickActionsRow2.Orientation = narrowActions ? Orientation.Vertical : Orientation.Horizontal;
+        NextUpActionsRow.Orientation = narrowActions ? Orientation.Vertical : Orientation.Horizontal;
         WaterActionsRow.Orientation = width < 400 ? Orientation.Vertical : Orientation.Horizontal;
         StreakLinksRow.Orientation = width < 420 ? Orientation.Vertical : Orientation.Horizontal;
     }
@@ -155,8 +165,9 @@ public sealed partial class HomePage : Page, IDisposable
         if (!s.CrashNoticePending) return;
         var panel = new StackPanel { Spacing = 6 };
         panel.Children.Add(new TextBlock { Text = Loc.Get("Crash_NoticeTitle"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        panel.Children.Add(CrashConsentUi.Build(_ctx.Hub));
+        panel.Children.Add(CrashConsentUi.Build(_ctx.Hub, () => _ctx.Navigate("settings#" + Loc.Get("Settings_Section_Privacy"))));
         var done = new Button { Content = Loc.Get("Crash_NoticeDone"), HorizontalAlignment = HorizontalAlignment.Left };
+        AutomationProperties.SetName(done, Loc.Get("Crash_NoticeDone"));
         var card = new Border
         {
             Padding = new Thickness(16),
@@ -203,11 +214,19 @@ public sealed partial class HomePage : Page, IDisposable
         HoldsText.Text = HomeInfo.HoldsLine(s);
         CountsText.Text = HomeInfo.CountsLine(s);
         DailyScoreText.Text = Loc.Format("Home_DailyScoreValue", s.DailyComplianceScore);
-        PauseButton.Content = s.ManualHold is null ? Loc.Get("Common_Pause30") : Loc.Get("Common_Resume");
+        var pauseLabel = s.ManualHold is null ? Loc.Get("Common_Pause30") : Loc.Get("Common_Resume");
+        PauseButton.Content = pauseLabel;
         WrapButtonLabel(PauseButton);
         ToolTipService.SetToolTip(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
+        AutomationProperties.SetName(PauseButton, pauseLabel);
         AutomationProperties.SetHelpText(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
         PauseMore.Visibility = s.ManualHold is null ? Visibility.Visible : Visibility.Collapsed;
+        var showResume = s.ManualHold is not null;
+        var showOpenSettings = !showResume && s.NextDue is null && s.Holds.Count == 0;
+        NextUpResumeButton.Visibility = showResume ? Visibility.Visible : Visibility.Collapsed;
+        NextUpSettingsButton.Visibility = showOpenSettings ? Visibility.Visible : Visibility.Collapsed;
+        NextUpActionsRow.Visibility = showResume || showOpenSettings ? Visibility.Visible : Visibility.Collapsed;
+        RefreshStatusBars();
         RefreshWater();
         RefreshStreaks(s);
     }
@@ -435,9 +454,112 @@ public sealed partial class HomePage : Page, IDisposable
     {
         // The card is always reachable; with water reminders off it still logs by hand.
         WaterText.Text = Loc.Format("Home_WaterLine", _ctx.Scheduler.WaterMlToday, _ctx.Hub.Settings.WaterGoalMl);
-        ToolTipService.SetToolTip(WaterAdd, Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl));
-        AutomationProperties.SetName(WaterAdd, Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl));
+        var waterTip = Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl);
+        ToolTipService.SetToolTip(WaterAdd, waterTip);
+        AutomationProperties.SetName(WaterAdd, waterTip);
+        AutomationProperties.SetHelpText(WaterAdd, waterTip);
     }
+
+    private bool _trayBarDismissed;
+    private bool _saveBarDismissed;
+    private bool _restoreBarDismissed;
+
+    private void ConfigureStatusBars()
+    {
+        var searchLabel = Loc.Get("Nav_Search");
+        var searchTip = Loc.Get("Nav_Search_Tip");
+        TipSearchButton.Content = searchLabel;
+        ToolTipService.SetToolTip(TipSearchButton, searchTip);
+        AutomationProperties.SetName(TipSearchButton, searchLabel);
+        AutomationProperties.SetHelpText(TipSearchButton, searchTip);
+        AutomationProperties.SetAcceleratorKey(TipSearchButton, "Ctrl+K");
+
+        TrayFailedBar.Title = Loc.Get("Home_TrayFailed_Title");
+        TrayFailedBar.Message = Loc.Get("Home_TrayFailed_Body");
+        TrayRetryButton.Content = Loc.Get("Common_Retry");
+        ToolTipService.SetToolTip(TrayRetryButton, Loc.Get("Common_Retry_Tip"));
+        AutomationProperties.SetName(TrayRetryButton, Loc.Get("Common_Retry"));
+        AutomationProperties.SetHelpText(TrayRetryButton, Loc.Get("Common_Retry_Tip"));
+
+        SaveBlockedBar.Title = Loc.Get("SaveBlocked_Title");
+        SaveBlockedBar.Message = Loc.Get("SaveBlocked_Body");
+        SaveRetryButton.Content = Loc.Get("Common_Retry");
+        ToolTipService.SetToolTip(SaveRetryButton, Loc.Get("Common_Retry_Tip"));
+        AutomationProperties.SetName(SaveRetryButton, Loc.Get("Common_Retry"));
+        AutomationProperties.SetHelpText(SaveRetryButton, Loc.Get("Common_Retry_Tip"));
+        SaveFolderLink.Content = Loc.Get("About_DataFolder");
+        ToolTipService.SetToolTip(SaveFolderLink, Loc.Get("About_DataFolder_Tip"));
+        AutomationProperties.SetName(SaveFolderLink, Loc.Get("About_DataFolder"));
+        AutomationProperties.SetHelpText(SaveFolderLink, Loc.Get("About_DataFolder_Tip"));
+
+        RestoreBar.Title = Loc.Get("Restore_Title");
+        RestoreBar.Message = Loc.Get("Restore_Body");
+        RestoreButton.Content = Loc.Get("Restore_Button");
+        ToolTipService.SetToolTip(RestoreButton, Loc.Get("Restore_Button"));
+        AutomationProperties.SetName(RestoreButton, Loc.Get("Restore_Button"));
+        AutomationProperties.SetHelpText(RestoreButton, Loc.Get("Restore_Body"));
+
+        NextUpResumeButton.Content = Loc.Get("Common_Resume");
+        ToolTipService.SetToolTip(NextUpResumeButton, Loc.Get("Quick_Tile_Pause_Tip"));
+        AutomationProperties.SetName(NextUpResumeButton, Loc.Get("Quick_ResumeAccessible"));
+        AutomationProperties.SetHelpText(NextUpResumeButton, Loc.Get("Quick_Tile_Pause_Tip"));
+
+        NextUpSettingsButton.Content = Loc.Get("Home_OpenSettings.Content");
+        ToolTipService.SetToolTip(NextUpSettingsButton, Loc.Get("Home_OpenSettingsTip"));
+        AutomationProperties.SetName(NextUpSettingsButton, Loc.Get("Home_OpenSettings.Content"));
+        AutomationProperties.SetHelpText(NextUpSettingsButton, Loc.Get("Home_OpenSettingsTip"));
+    }
+
+    private void RefreshStatusBars()
+    {
+        if (!_ctx.Hub.TrayIconFailed) _trayBarDismissed = false;
+        var showTray = _ctx.Hub.TrayIconFailed && !_trayBarDismissed;
+        TrayFailedBar.IsOpen = showTray;
+        TrayFailedBar.Visibility = showTray ? Visibility.Visible : Visibility.Collapsed;
+
+        if (!_ctx.Hub.SaveBlocked) _saveBarDismissed = false;
+        var showSave = _ctx.Hub.SaveBlocked && !_saveBarDismissed;
+        SaveBlockedBar.IsOpen = showSave;
+        SaveBlockedBar.Visibility = showSave ? Visibility.Visible : Visibility.Collapsed;
+
+        var pendingRestore = _ctx.Hub.HasPendingRestore?.Invoke() == true;
+        var showRestore = pendingRestore && !_restoreBarDismissed;
+        RestoreBar.IsOpen = showRestore;
+        RestoreBar.Visibility = showRestore ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OnStatusBarClosed(InfoBar sender, InfoBarClosedEventArgs args)
+    {
+        sender.Visibility = Visibility.Collapsed;
+        if (ReferenceEquals(sender, TrayFailedBar)) _trayBarDismissed = true;
+        else if (ReferenceEquals(sender, SaveBlockedBar)) _saveBarDismissed = true;
+        else if (ReferenceEquals(sender, RestoreBar)) _restoreBarDismissed = true;
+    }
+
+    private void OnTipSearch(object sender, RoutedEventArgs e) => TickGuard.Run("home-tip-search", () =>
+    {
+        if (XamlRoot is { } root) CommandPaletteDialog.Show(root, _ctx);
+    });
+
+    private void OnTrayRetry(object sender, RoutedEventArgs e) => TickGuard.Run("home-tray-retry", () => _ctx.Hub.RetryTray?.Invoke());
+
+    private void OnSaveRetry(object sender, RoutedEventArgs e) => TickGuard.Run("home-save-retry", () =>
+    {
+        _ctx.Hub.Commit(true);
+        RefreshStatusBars();
+    });
+
+    private void OnOpenDataFolder(object sender, RoutedEventArgs e) =>
+        TickGuard.Run("home-data-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir));
+
+    private void OnRestorePending(object sender, RoutedEventArgs e) =>
+        TickGuard.Run("home-restore", () => _ctx.Hub.RestorePending?.Invoke());
+
+    private void OnNextUpResume(object sender, RoutedEventArgs e) => TickGuard.Run("home-nextup-resume", () =>
+    {
+        _ctx.Scheduler.Execute(new ResumeCommand());
+        Refresh();
+    });
 
     // One-time pointer to the search button, longer pauses and the water card (the Ctrl+K palette is new in 1.3).
     private void ShowDiscoverTip()

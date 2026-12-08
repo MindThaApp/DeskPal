@@ -752,7 +752,7 @@
   </data>
   <data name="Language_SwitchTitle" xml:space="preserve">
     <value>¿Cambiar a {0}?</value>
-    <comment>Confirm dialog title; {0} is the language&apos;s own name</comment>
+    <comment>Confirm dialog title; {0} is the language's own name</comment>
   </data>
   <data name="Language_SwitchBody" xml:space="preserve">
     <value>Desk Pal se reiniciará. Te preguntaremos si quieres conservar el nuevo idioma; si no respondes, volverá al anterior solo a los 30 segundos.</value>
@@ -772,7 +772,7 @@
   </data>
   <data name="Language_Keep_Body" xml:space="preserve">
     <value>Desk Pal ahora está en {0}.</value>
-    <comment>{0} is the new language&apos;s own name</comment>
+    <comment>{0} is the new language's own name</comment>
   </data>
   <data name="Language_Keep_Countdown" xml:space="preserve">
     <value>Volviendo al anterior en {0} segundos.</value>
@@ -1814,7 +1814,7 @@
     <value>Focus duration (minutes)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don&apos;t have permission to access this file or folder.</value>
+    <value>You don't have permission to access this file or folder.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
     <value>Check folder permissions or sign in with an administrator account.</value>
@@ -1823,7 +1823,7 @@
     <value>Access denied</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+    <value>There isn't enough free space on the destination drive to complete this operation.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
     <value>Free up disk space or choose another drive.</value>
@@ -1835,7 +1835,7 @@
     <value>Windows Focus Assist is active, so break notifications are paused.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off &apos;Respect Windows Focus Assist&apos; in Settings.</value>
+    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
     <value>Notifications silenced</value>
@@ -1953,5 +1953,50 @@
   </data>
   <data name="Eye_PillBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Progreso del descanso visual</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Common_Retry_Tip" xml:space="preserve">
+    <value>Intenta esta acción de nuevo.</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Reiniciar Desk Pal</value>
+  </data>
+  <data name="Common_Restart_Tip" xml:space="preserve">
+    <value>Reiniciar Desk Pal ahora.</value>
+  </data>
+  <data name="Pro_OpenStore" xml:space="preserve">
+    <value>Obtener en Microsoft Store</value>
+  </data>
+  <data name="Pro_OpenStore_Tip" xml:space="preserve">
+    <value>Abrir Desk Pal en Microsoft Store.</value>
+  </data>
+  <data name="Pro_TryFree_Tip" xml:space="preserve">
+    <value>Inicia tu prueba gratuita de 7 días de Pro.</value>
+  </data>
+  <data name="Pro_Buy_Tip" xml:space="preserve">
+    <value>Compra Desk Pal Evolution (pago único).</value>
+  </data>
+  <data name="Pro_Restore_Tip" xml:space="preserve">
+    <value>Comprueba si tu cuenta de Microsoft Store tiene una compra anterior.</value>
+  </data>
+  <data name="Pro_Expiry_Dismiss_Tip" xml:space="preserve">
+    <value>Cerrar este resumen de la prueba.</value>
+  </data>
+  <data name="Custom_Keep_Tip" xml:space="preserve">
+    <value>Guarda este aspecto para cuando Pro esté desbloqueado y ve las opciones de Pro.</value>
+  </data>
+  <data name="Home_TrayFailed_Title" xml:space="preserve">
+    <value>No se pudo crear el icono de la bandeja</value>
+  </data>
+  <data name="Home_TrayFailed_Body" xml:space="preserve">
+    <value>Desk Pal no pudo añadir su icono a la bandeja del sistema. Reinténtalo cuando el Explorador de Windows esté listo.</value>
+  </data>
+  <data name="Settings_OpenPortal_Tip" xml:space="preserve">
+    <value>Abrir Automation Portal.</value>
+  </data>
+  <data name="Settings_GetPortal_Tip" xml:space="preserve">
+    <value>Obtener Automation Portal en Microsoft Store.</value>
   </data>
 </root>

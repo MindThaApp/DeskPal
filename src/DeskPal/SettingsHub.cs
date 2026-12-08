@@ -18,6 +18,31 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
     // Saves the new language and restarts Desk Pal. With revert the user must confirm within 30 seconds after the restart.
     public Action<string, bool>? ChangeLanguage { get; set; }
 
+    // Retries creating the system tray icon if startup retries exhausted.
+    public Action? RetryTray { get; set; }
+
+    // Restarts Desk Pal (e.g. after a settings rollback failure or restore).
+    public Action? RestartApp { get; set; }
+
+    // Checks for and restores newer unsaved temp files on startup.
+    public Func<bool>? HasPendingRestore { get; set; }
+    public Action? RestorePending { get; set; }
+
+    // True when settings could not be read/written cleanly and changes may not persist.
+    public bool SaveBlocked { get; private set; } = JsonFileStore.IsWriteProtected(AppData.SettingsPath);
+
+    // System tray icon status, updated by App so pages can show a Retry action when creation exhausts.
+    public bool TrayIconCreated { get; private set; }
+    public bool TrayIconFailed { get; private set; }
+
+    public void SetTrayStatus(bool created, bool failed)
+    {
+        if (TrayIconCreated == created && TrayIconFailed == failed) return;
+        TrayIconCreated = created;
+        TrayIconFailed = failed;
+        Changed?.Invoke();
+    }
+
     // Bloop's interaction sounds. Setting it saves and tells every view (speaker toggles bind to this).
     public bool InteractionSounds
     {
@@ -44,6 +69,7 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
         try { JsonFileStore.Save(AppData.SettingsPath, Settings); }
         catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); SaveFailed?.Invoke(); }
         LastSaveSucceeded = saved;
+        SaveBlocked = !saved || JsonFileStore.IsWriteProtected(AppData.SettingsPath);
         if (reminders) scheduler.ApplySettings();
         Changed?.Invoke();
         return saved;

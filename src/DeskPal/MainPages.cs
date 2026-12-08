@@ -72,6 +72,9 @@ public sealed class TodayPage : Page, IDisposable
     private readonly TextBlock _eyes = PageKit.Body("");
     private readonly TextBlock _walks = PageKit.Body("");
     private readonly StackPanel _empty = new() { Spacing = 8, Margin = new Thickness(0, 12, 0, 0) };
+    private readonly StackPanel _nextActions = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 6, 0, 0), Visibility = Visibility.Collapsed };
+    private readonly Button _resumeButton;
+    private readonly Button _openSettingsButton;
     private readonly WeeklyTrendsView _trends;
     private readonly Border _nextCard;
     private readonly Border _doneCard;
@@ -90,10 +93,35 @@ public sealed class TodayPage : Page, IDisposable
         ToolTipService.SetToolTip(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
         AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetAutomationId(startStretch, "TodayEmptyStretchButton");
         startStretch.Click += (_, _) => TickGuard.Run("today-stretch", () => _ctx.Scheduler.Execute(new TestNudgeCommand()));
         _empty.Children.Add(PageKit.Body(Loc.Get("Today_EmptyText"), 0.8));
         _empty.Children.Add(startStretch);
-        _nextCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_NextUp")), _next, _holds } });
+
+        _resumeButton = new Button { Content = Loc.Get("Common_Resume"), Visibility = Visibility.Collapsed };
+        PageKit.WrapButtonContent(_resumeButton);
+        ToolTipService.SetToolTip(_resumeButton, Loc.Get("Quick_Tile_Pause_Tip"));
+        AutomationProperties.SetName(_resumeButton, Loc.Get("Quick_ResumeAccessible"));
+        AutomationProperties.SetHelpText(_resumeButton, Loc.Get("Quick_Tile_Pause_Tip"));
+        AutomationProperties.SetAutomationId(_resumeButton, "TodayNextUpResumeButton");
+        _resumeButton.Click += (_, _) => TickGuard.Run("today-resume", () =>
+        {
+            _ctx.Scheduler.Execute(new ResumeCommand());
+            Refresh();
+        });
+
+        _openSettingsButton = new Button { Content = Loc.Get("Home_OpenSettings.Content"), Visibility = Visibility.Collapsed };
+        PageKit.WrapButtonContent(_openSettingsButton);
+        ToolTipService.SetToolTip(_openSettingsButton, Loc.Get("Home_OpenSettingsTip"));
+        AutomationProperties.SetName(_openSettingsButton, Loc.Get("Home_OpenSettings.Content"));
+        AutomationProperties.SetHelpText(_openSettingsButton, Loc.Get("Home_OpenSettingsTip"));
+        AutomationProperties.SetAutomationId(_openSettingsButton, "TodayNextUpSettingsButton");
+        _openSettingsButton.Click += (_, _) => TickGuard.Run("today-open-settings", () => _ctx.Navigate("settings"));
+
+        _nextActions.Children.Add(_resumeButton);
+        _nextActions.Children.Add(_openSettingsButton);
+
+        _nextCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_NextUp")), _next, _holds, _nextActions } });
         _doneCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_DoneToday")), _stretch, _eyes, _walks, _empty } });
         var body = new StackPanel
         {
@@ -159,6 +187,11 @@ public sealed class TodayPage : Page, IDisposable
         else _next.Text = Loc.Get("Home_NextNothing");
         var holds = s.Holds;
         _holds.Text = holds.Count == 0 ? Loc.Get("Home_NoHolds") : Loc.Format("Home_Holding", string.Join(", ", holds.Select(h => h.Reason)));
+        var showResume = s.ManualHold is not null;
+        var showSettings = !showResume && s.NextDue is null && holds.Count == 0;
+        _resumeButton.Visibility = showResume ? Visibility.Visible : Visibility.Collapsed;
+        _openSettingsButton.Visibility = showSettings ? Visibility.Visible : Visibility.Collapsed;
+        _nextActions.Visibility = showResume || showSettings ? Visibility.Visible : Visibility.Collapsed;
         _stretch.Text = Loc.Format("Today_Stretches", s.StretchesToday);
         _eyes.Text = Loc.Format("Today_EyeBreaks", s.EyeBreaksToday);
         _walks.Text = Loc.Format("Today_Walks", s.WalksToday);
@@ -365,6 +398,7 @@ public sealed class GardenPage : Page
         ToolTipService.SetToolTip(stretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(stretch, Loc.Get("Palette_Stretch"));
         AutomationProperties.SetHelpText(stretch, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetAutomationId(stretch, "GardenStretchButton");
         stretch.Click += (_, _) => TickGuard.Run("garden-stretch", () => ctx.Scheduler.Execute(new TestNudgeCommand()));
 
         var goToday = new Button
@@ -375,6 +409,7 @@ public sealed class GardenPage : Page
         ToolTipService.SetToolTip(goToday, Loc.Get("Home_WeeklyTrendsLink_Tip"));
         AutomationProperties.SetName(goToday, Loc.Format("Palette_GoTo", Loc.Get("Main_Nav_Today")));
         AutomationProperties.SetHelpText(goToday, Loc.Get("Home_WeeklyTrendsLink_Tip"));
+        AutomationProperties.SetAutomationId(goToday, "GardenTodayButton");
         goToday.Click += (_, _) => TickGuard.Run("garden-today", () => ctx.Navigate("today"));
 
         var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { stretch, goToday } };
@@ -415,14 +450,26 @@ public sealed class GardenPage : Page
         void UpdateStages()
         {
             var active = Math.Clamp(ctx.Hub.Settings.SproutStage, 1, 4);
-            foreach (var (s, card, badge) in stageCards)
+            for (var idx = 0; idx < stageCards.Count; idx++)
             {
+                var (s, card, badge) = stageCards[idx];
+                var label = stages[idx].Label;
                 var isCurrent = s == active;
                 card.CornerRadius = Appearance.CardRadius;
                 card.BorderThickness = new Thickness(isCurrent ? 2 : 1);
                 badge.Visibility = isCurrent ? Visibility.Visible : Visibility.Collapsed;
-                if (isCurrent) card.BorderBrush = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
-                else card.ClearValue(Border.BorderBrushProperty);
+                if (isCurrent)
+                {
+                    card.BorderBrush = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
+                    ToolTipService.SetToolTip(card, $"{label} — {Loc.Get("Garden_CurrentStage")}");
+                    AutomationProperties.SetName(card, $"{label} ({Loc.Get("Garden_CurrentStage")})");
+                }
+                else
+                {
+                    card.ClearValue(Border.BorderBrushProperty);
+                    ToolTipService.SetToolTip(card, label);
+                    AutomationProperties.SetName(card, label);
+                }
             }
         }
         void OnLook() => TickGuard.Run("garden-look", () => Pictures(ctx.Hub.Settings.AvatarStyle, images));
@@ -473,13 +520,16 @@ public sealed class AboutPage : Page
         crash.Click += (_, _) => ctx.Navigate("settings");
         var privacy = new HyperlinkButton { Content = Loc.Get("About_Privacy"), Padding = new Thickness(0), NavigateUri = new Uri("https://github.com/MindThaApp/desk-pal-privacy") };
         ToolTipService.SetToolTip(privacy, Loc.Get("About_Privacy_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(privacy, Loc.Get("About_Privacy"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(privacy, Loc.Get("About_Privacy_Tip"));
         var whatsNew = new HyperlinkButton { Content = Loc.Get("About_WhatsNew"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(whatsNew, Loc.Get("About_WhatsNew_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(whatsNew, Loc.Get("About_WhatsNew"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(whatsNew, Loc.Get("About_WhatsNew_Tip"));
         whatsNew.Click += (_, _) => TickGuard.Run("about-whats-new", () => WhatsNewWindow.Open(ctx.Navigate));
         var tour = new HyperlinkButton { Content = Loc.Get("Tour_Open"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(tour, Loc.Get("Tour_Open_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(tour, Loc.Get("Tour_Open"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(tour, Loc.Get("Tour_Open_Tip"));
         tour.Click += (_, _) => TickGuard.Run("about-tour", () => TourWindow.Open());
         var feedback = new Button
@@ -498,13 +548,16 @@ public sealed class AboutPage : Page
         feedback.Click += (_, _) => TickGuard.Run("about-feedback", () => FeedbackLink.Open());
         var folder = new HyperlinkButton { Content = Loc.Get("About_DataFolder"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(folder, Loc.Get("About_DataFolder_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(folder, Loc.Get("About_DataFolder"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(folder, Loc.Get("About_DataFolder_Tip"));
         folder.Click += (_, _) => TickGuard.Run("about-data-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir));
         var licenceText = PageKit.Body("", 0.8);
         void Refresh()
         {
             var m = ctx.Hub.Settings.CrashReports switch { CrashReportingMode.Never => Loc.Get("About_CrashOff"), _ => Loc.Get("About_CrashOn") };
-            crash.Content = Loc.Format("About_CrashLink", m);
+            var crashLabel = Loc.Format("About_CrashLink", m);
+            crash.Content = crashLabel;
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(crash, crashLabel);
             licenceText.Text = Loc.Format("About_Licence", ProPage.StatusText(Pro.State));
         }
         void OnChanged() => TickGuard.Run("about-refresh", Refresh);

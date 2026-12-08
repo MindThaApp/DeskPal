@@ -293,6 +293,207 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         });
     }
 
+    [Fact]
+    public void MainWindow_StatusAndEmptyStateActionButtons_HaveUiaNamesHelpTextAndKeyboardTabReachability()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindDeskPalExe();
+            using var tempDir = new TempDataDir(discoverTipSeen: false);
+            using var proc = LaunchDeskPal(
+                exe,
+                "--debug-main --debug-gesture=none",
+                tempDir.Path,
+                winPos: (-6000, 100));
+
+            try
+            {
+                var mainHwnd = WaitForWindowWithAutomationId(proc.Id, "MainNavHome", TimeSpan.FromSeconds(15));
+                Assert.NotEqual(IntPtr.Zero, mainHwnd);
+                var mainRoot = AutomationElement.FromHandle(mainHwnd);
+
+                // 1. HomePage: TipBar Search action button + Pause/NextUp Resume action button.
+                var tipSearch = WaitForChildByAutomationId(mainRoot, "HomeTipBarSearchButton", TimeSpan.FromSeconds(8));
+                Assert.NotNull(tipSearch);
+                AssertActionButtonAccessible(tipSearch!, "HomeTipBarSearchButton");
+
+                var pauseBtn = WaitForChildByAutomationId(mainRoot, "PauseButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(pauseBtn);
+                AssertActionButtonAccessible(pauseBtn!, "PauseButton");
+                InvokeElement(pauseBtn!);
+
+                var nextUpResume = WaitForChildByAutomationId(mainRoot, "HomeNextUpResumeButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(nextUpResume);
+                AssertActionButtonAccessible(nextUpResume!, "HomeNextUpResumeButton");
+                InvokeElement(nextUpResume!);
+                Assert.True(WaitForChildGoneByAutomationId(mainRoot, "HomeNextUpResumeButton", TimeSpan.FromSeconds(5)),
+                    "HomeNextUpResumeButton should collapse once reminders are resumed.");
+
+                // 2. TodayPage + WeeklyTrendsView empty state: all mentioned actions present with UIA + Tab reachability.
+                SelectNavItem(mainRoot, "MainNavToday");
+                var todayStretch = WaitForChildByAutomationId(mainRoot, "TodayEmptyStretchButton", TimeSpan.FromSeconds(8));
+                Assert.NotNull(todayStretch);
+                AssertActionButtonAccessible(todayStretch!, "TodayEmptyStretchButton");
+
+                var trendsStretch = WaitForChildByAutomationId(mainRoot, "TrendsEmptyStretchButton", TimeSpan.FromSeconds(5));
+                var trendsEye = WaitForChildByAutomationId(mainRoot, "TrendsEmptyEyeButton", TimeSpan.FromSeconds(5));
+                var trendsWater = WaitForChildByAutomationId(mainRoot, "TrendsEmptyWaterButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(trendsStretch);
+                Assert.NotNull(trendsEye);
+                Assert.NotNull(trendsWater);
+                AssertActionButtonAccessible(trendsStretch!, "TrendsEmptyStretchButton");
+                AssertActionButtonAccessible(trendsEye!, "TrendsEmptyEyeButton");
+                AssertActionButtonAccessible(trendsWater!, "TrendsEmptyWaterButton");
+
+                InvokeElement(trendsWater!);
+                Assert.True(WaitForChildGoneByAutomationId(mainRoot, "TrendsEmptyWaterButton", TimeSpan.FromSeconds(5)),
+                    "Trends empty state should transition to trend view after logging water.");
+
+                // 3. GardenPage action buttons.
+                SelectNavItem(mainRoot, "MainNavGarden");
+                var gardenStretch = WaitForChildByAutomationId(mainRoot, "GardenStretchButton", TimeSpan.FromSeconds(8));
+                var gardenToday = WaitForChildByAutomationId(mainRoot, "GardenTodayButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(gardenStretch);
+                Assert.NotNull(gardenToday);
+                AssertActionButtonAccessible(gardenStretch!, "GardenStretchButton");
+                AssertActionButtonAccessible(gardenToday!, "GardenTodayButton");
+
+                // 4. ProPage: buttons + unpackaged Store error InfoBar with "Get from Microsoft Store" action button.
+                SelectNavItem(mainRoot, "MainNavPro");
+                var proTry = WaitForChildByAutomationId(mainRoot, "ProTryButton", TimeSpan.FromSeconds(8));
+                var proBuy = WaitForChildByAutomationId(mainRoot, "ProBuyButton", TimeSpan.FromSeconds(5));
+                var proRestore = WaitForChildByAutomationId(mainRoot, "ProRestoreButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(proTry);
+                Assert.NotNull(proBuy);
+                Assert.NotNull(proRestore);
+                AssertActionButtonAccessible(proTry!, "ProTryButton");
+                AssertActionButtonAccessible(proBuy!, "ProBuyButton");
+                AssertActionButtonAccessible(proRestore!, "ProRestoreButton");
+
+                InvokeElement(proBuy!);
+                var proMsgAction = WaitForChildByAutomationId(mainRoot, "ProMessageActionButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(proMsgAction);
+                AssertActionButtonAccessible(proMsgAction!, "ProMessageActionButton");
+
+                // 5. SettingsPage: Automation Portal link, Tour, Export/Import, and Search no-match Clear button.
+                SelectNavItem(mainRoot, "MainNavSettings");
+                var portalLink = WaitForChildByAutomationId(mainRoot, "SettingsAutomationPortalLink", TimeSpan.FromSeconds(10));
+                Assert.NotNull(portalLink);
+                AssertActionButtonAccessible(portalLink!, "SettingsAutomationPortalLink");
+
+                var tourBtn = WaitForChildByAutomationId(mainRoot, "SettingsTourButton", TimeSpan.FromSeconds(5));
+                var proOpenBtn = WaitForChildByAutomationId(mainRoot, "SettingsProOpenButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(tourBtn);
+                Assert.NotNull(proOpenBtn);
+                AssertActionButtonAccessible(tourBtn!, "SettingsTourButton");
+                AssertActionButtonAccessible(proOpenBtn!, "SettingsProOpenButton");
+
+                var searchBox = WaitForChildByAutomationId(mainRoot, "SettingsSearchBox", TimeSpan.FromSeconds(5));
+                Assert.NotNull(searchBox);
+                SetTextBoxValue(searchBox!, "zzznomatch999");
+
+                var clearSearch = WaitForChildByAutomationId(mainRoot, "SettingsClearSearchButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(clearSearch);
+                AssertActionButtonAccessible(clearSearch!, "SettingsClearSearchButton");
+                InvokeElement(clearSearch!);
+                Assert.True(WaitForChildGoneByAutomationId(mainRoot, "SettingsClearSearchButton", TimeSpan.FromSeconds(5)),
+                    "SettingsClearSearchButton should collapse after clearing search.");
+            }
+            finally
+            {
+                StopProcessCleanly(proc);
+                Assert.Equal(0, CountRunningProcessesById(proc.Id));
+            }
+        });
+    }
+
+    [Fact]
+    public void QuickPanel_PausedStatusAction_HasUiaAndResumes()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindDeskPalExe();
+            var until = DateTimeOffset.UtcNow.AddMinutes(30).ToString("O");
+            var stateJson = "{\"Holds\":[{\"Source\":\"manual\",\"Reason\":\"Paused\",\"Until\":\"" + until + "\",\"Seated\":false}],\"Ui\":{\"FirstRunShown\":true,\"DiscoverTipSeen\":true,\"WhatsNewSeen\":\"1.3.4\"}}";
+            using var tempDir = new TempDataDir(stateJson: stateJson);
+            using var proc = LaunchDeskPal(
+                exe,
+                "--debug-quickpanel --debug-gesture=none",
+                tempDir.Path,
+                winPos: (-6000, 100));
+
+            try
+            {
+                var quickHwnd = WaitForWindowWithAutomationId(proc.Id, "QuickStatusActionButton", TimeSpan.FromSeconds(15));
+                Assert.NotEqual(IntPtr.Zero, quickHwnd);
+                var quickRoot = AutomationElement.FromHandle(quickHwnd);
+
+                var statusAction = WaitForChildByAutomationId(quickRoot, "QuickStatusActionButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(statusAction);
+                AssertActionButtonAccessible(statusAction!, "QuickStatusActionButton");
+
+                InvokeElement(statusAction!);
+                Assert.True(WaitForChildGoneByAutomationId(quickRoot, "QuickStatusActionButton", TimeSpan.FromSeconds(5)),
+                    "QuickStatusActionButton (Resume) should collapse once reminders are resumed.");
+            }
+            finally
+            {
+                StopProcessCleanly(proc);
+                Assert.Equal(0, CountRunningProcessesById(proc.Id));
+            }
+        });
+    }
+
+    private static void AssertActionButtonAccessible(AutomationElement element, string label)
+    {
+        Assert.True(element.Current.IsEnabled, $"{label} should be enabled.");
+        Assert.True(element.Current.IsKeyboardFocusable, $"{label} should be keyboard Tab reachable (IsKeyboardFocusable).");
+        Assert.False(string.IsNullOrWhiteSpace(element.Current.Name), $"{label} must expose a non-empty UIA Name.");
+        Assert.False(string.IsNullOrWhiteSpace(element.Current.HelpText), $"{label} must expose a non-empty UIA HelpText.");
+        Assert.True(element.TryGetCurrentPattern(InvokePattern.Pattern, out _), $"{label} must support InvokePattern.");
+    }
+
+    private static void SelectNavItem(AutomationElement mainRoot, string automationId)
+    {
+        var item = WaitForChildByAutomationId(mainRoot, automationId, TimeSpan.FromSeconds(8));
+        Assert.NotNull(item);
+        if (item!.TryGetCurrentPattern(SelectionItemPattern.Pattern, out var selObj) && selObj is SelectionItemPattern sel)
+        {
+            sel.Select();
+            return;
+        }
+        InvokeElement(item);
+    }
+
+    private static void SetTextBoxValue(AutomationElement container, string text)
+    {
+        var edit = container.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Edit)) ?? container;
+        if (edit.TryGetCurrentPattern(ValuePattern.Pattern, out var valObj) && valObj is ValuePattern val)
+        {
+            val.SetValue(text);
+            return;
+        }
+        throw new InvalidOperationException($"Element '{container.Current.AutomationId}' does not support ValuePattern.");
+    }
+
+    private static bool WaitForChildGoneByAutomationId(AutomationElement root, string automationId, TimeSpan timeout)
+    {
+        var sw = Stopwatch.StartNew();
+        while (sw.Elapsed < timeout)
+        {
+            try
+            {
+                var found = root.FindFirst(
+                    TreeScope.Descendants,
+                    new PropertyCondition(AutomationElement.AutomationIdProperty, automationId));
+                if (found is null) return true;
+            }
+            catch { return true; }
+            Thread.Sleep(75);
+        }
+        return false;
+    }
+
     private void RunIfOwnerAway(Action action) => smokeLock.Run(action);
 
     private static string RepoRoot()
@@ -510,16 +711,17 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     {
         public string Path { get; }
 
-        public TempDataDir()
+        public TempDataDir(bool discoverTipSeen = true, string settingsJson = """{"CrashReports":"Never"}""", string? stateJson = null)
         {
             Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "deskpal-flyout-audit-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(Path);
             File.WriteAllText(
                 System.IO.Path.Combine(Path, "settings.json"),
-                """{"CrashReports":"Never"}""");
+                settingsJson);
+            var tipFlag = discoverTipSeen ? "true" : "false";
             File.WriteAllText(
                 System.IO.Path.Combine(Path, "state.json"),
-                """{"Ui":{"FirstRunShown":true,"DiscoverTipSeen":true,"WhatsNewSeen":"1.3.4"}}""");
+                stateJson ?? ("{\"Ui\":{\"FirstRunShown\":true,\"DiscoverTipSeen\":" + tipFlag + ",\"WhatsNewSeen\":\"1.3.4\"}}"));
         }
 
         public void Dispose()

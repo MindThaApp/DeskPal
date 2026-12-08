@@ -136,6 +136,10 @@ public partial class App : Application
         _hub.SaveFailed += () => _dq.TryEnqueue(ShowSaveFailedNotice);
         StartPro();
         _hub.ChangeLanguage = ChangeLanguage;
+        _hub.RetryTray = RetryTrayIconCreation;
+        _hub.RestartApp = () => Shutdown(true, []);
+        _hub.HasPendingRestore = HasPendingRestoreFiles;
+        _hub.RestorePending = RestoreUnsavedChanges;
         BloopSounds.Attach(_hub, _scheduler);
         Looks.Attach(_hub);
         Appearance.Attach(_settings);
@@ -392,8 +396,45 @@ public partial class App : Application
             {
                 Logger.Log($"tray icon create exhausted after {attempts} attempts: {ex.Message}");
                 CrashReporting.CaptureCrash(ex, "TrayIcon.ForceCreate", handled: true);
+                _dq.TryEnqueue(() =>
+                {
+                    if (_shuttingDown) return;
+                    _hub.SetTrayStatus(created: false, failed: true);
+                    ShowTrayFailedNotice();
+                    if (!AppData.DebugQuickPanel && !AppData.DebugTrayMenu && !AppData.DebugSettings
+                        && _main is not { AppWindow.IsVisible: true } && _wizard is null)
+                        OpenMain("home");
+                });
             });
         _trayCreator.Start();
+    }
+
+    private void RetryTrayIconCreation()
+    {
+        if (_shuttingDown || _tray is not null) return;
+        _trayCreator?.Cancel();
+        _pendingTrayRetry = null;
+        _trayRetryTimer?.Stop();
+        _hub.SetTrayStatus(created: false, failed: false);
+        StartTrayIconCreation();
+    }
+
+    private void ShowTrayFailedNotice()
+    {
+        try
+        {
+            var toast = new AppNotificationBuilder()
+                .AddArgument("action", "open-main")
+                .AddText(Loc.Get("Home_TrayFailed_Title"))
+                .AddText(Loc.Get("Home_TrayFailed_Body"))
+                .AddButton(new AppNotificationButton(Loc.Get("Common_Retry")).AddArgument("action", "retry-tray"))
+                .AddButton(new AppNotificationButton(Loc.Get("Tray_Open")).AddArgument("action", "open-main"))
+                .BuildNotification();
+            toast.Tag = "tray-failed";
+            toast.Group = "tray-failed";
+            AppNotificationManager.Default.Show(toast);
+        }
+        catch (Exception ex) { Logger.Log("tray failed notice failed: " + ex.Message); }
     }
 
     private void ScheduleTrayRetry(TimeSpan delay, Action retry)
@@ -441,6 +482,7 @@ public partial class App : Application
             () => _settings.AnimateTray,
             () => !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow(),
             () => _scheduler.Holds.Any(h => h.Source == "dnd"));
+        _hub.SetTrayStatus(created: true, failed: false);
         UpdateTray();
     }
 
@@ -660,6 +702,18 @@ public partial class App : Application
             case "restore":
                 _dq.TryEnqueue(RestoreUnsavedChanges);
                 break;
+            case "retry-tray":
+                _dq.TryEnqueue(RetryTrayIconCreation);
+                break;
+            case "retry-save":
+                _dq.TryEnqueue(() => _hub.Commit(true));
+                break;
+            case "open-data-folder":
+                _dq.TryEnqueue(() => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir));
+                break;
+            case "open-main":
+                _dq.TryEnqueue(() => OpenMain(null));
+                break;
             case "snooze":
                 _dq.TryEnqueue(() => _router.Execute(new SnoozeCommand(id)));
                 break;
@@ -838,8 +892,11 @@ public partial class App : Application
         try
         {
             var toast = new AppNotificationBuilder()
+                .AddArgument("action", "open-main")
                 .AddText(Loc.Get("SaveBlocked_Title"))
                 .AddText(Loc.Get("SaveBlocked_Body"))
+                .AddButton(new AppNotificationButton(Loc.Get("Common_Retry")).AddArgument("action", "retry-save"))
+                .AddButton(new AppNotificationButton(Loc.Get("About_DataFolder")).AddArgument("action", "open-data-folder"))
                 .BuildNotification();
             toast.Tag = "save-blocked";
             toast.Group = "save-blocked";
@@ -847,6 +904,10 @@ public partial class App : Application
         }
         catch (Exception ex) { Logger.Log("save notice failed: " + ex.Message); }
     }
+
+    private static bool HasPendingRestoreFiles() =>
+        !AppData.IsDebugRun && (JsonFileStore.FindNewerTemp<DeskPalSettings>(AppData.SettingsPath) is not null
+                                || JsonFileStore.FindNewerTemp<DeskPalState>(AppData.StatePath) is not null);
 
     // A save that never finished can leave its temp file behind with newer data. Offer to restore it (nothing happens until the user agrees).
     private void OfferRestore()
