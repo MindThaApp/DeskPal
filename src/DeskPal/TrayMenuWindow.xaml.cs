@@ -59,7 +59,9 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
 
         var controller = InitializeFlyout(Root);
         _host = new TrayPanelHost(this, Root, 340, controller);
-        _ctx.Hub.Changed += () => TickGuard.Run("tray-menu-settings", () => { if (_host.IsOpen) Refresh(); });
+        Action onHubChanged = () => TickGuard.Run("tray-menu-settings", () => { if (_host.IsOpen) Refresh(); });
+        _ctx.Hub.Changed += onHubChanged;
+        Closed += (_, _) => _ctx.Hub.Changed -= onHubChanged;
     }
 
     public bool IsOpen => _host.IsOpen;

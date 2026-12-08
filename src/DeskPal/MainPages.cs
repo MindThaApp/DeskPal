@@ -177,11 +177,11 @@ public sealed class BloopPage : Page
         var sounds = new ToggleSwitch { Header = Loc.Get("Bloop_Sounds"), OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), IsOn = ctx.Hub.InteractionSounds };
         AutomationProperties_SetName(sounds, Loc.Get("Bloop_Sounds"));
         sounds.Toggled += (_, _) => ctx.Hub.InteractionSounds = sounds.IsOn;
-        ctx.Hub.Changed += () =>
+        void OnHubChanged() => TickGuard.Run("bloop-page-settings", () =>
         {
             foreach (var (key, b) in buttons) b.IsChecked = Current(settings) == key;
             if (sounds.IsOn != ctx.Hub.InteractionSounds) sounds.IsOn = ctx.Hub.InteractionSounds;
-        };
+        });
 
         // The style pictures show Bloop in the chosen look.
         var shownLook = "";
@@ -193,8 +193,20 @@ public sealed class BloopPage : Page
             foreach (var (image, k) in previews) _ = LoadAsync(image, k);
         }
         void OnLook() => TickGuard.Run("bloop-page-look", Pictures);
-        Loaded += (_, _) => { Looks.Changed -= OnLook; Looks.Changed += OnLook; Pictures(); };
-        Unloaded += (_, _) => Looks.Changed -= OnLook;
+        Loaded += (_, _) =>
+        {
+            ctx.Hub.Changed -= OnHubChanged;
+            ctx.Hub.Changed += OnHubChanged;
+            Looks.Changed -= OnLook;
+            Looks.Changed += OnLook;
+            OnHubChanged();
+            Pictures();
+        };
+        Unloaded += (_, _) =>
+        {
+            ctx.Hub.Changed -= OnHubChanged;
+            Looks.Changed -= OnLook;
+        };
 
         Content = PageKit.Scroll(new StackPanel
         {
@@ -232,7 +244,6 @@ public sealed class GardenPage : Page
             (3, "sprout-growth-3-bushy", Loc.Get("Garden_Bushy")),
             (4, "sprout-growth-4-bloom", Loc.Get("Garden_Bloom")),
         };
-        var style = ctx.Hub.Settings.AvatarStyle;
         var currentStage = Math.Clamp(ctx.Hub.Settings.SproutStage, 1, 4);
         var images = new List<(Image Image, string Asset)>();
         var stageCards = new List<(int Stage, Border Card, TextBlock Badge)>();
@@ -323,14 +334,18 @@ public sealed class GardenPage : Page
                 else card.ClearValue(Border.BorderBrushProperty);
             }
         }
-        void OnLook() => TickGuard.Run("garden-look", () => Pictures(style, images));
-        void OnSettings() => TickGuard.Run("garden-settings", UpdateStages);
+        void OnLook() => TickGuard.Run("garden-look", () => Pictures(ctx.Hub.Settings.AvatarStyle, images));
+        void OnSettings() => TickGuard.Run("garden-settings", () =>
+        {
+            Pictures(ctx.Hub.Settings.AvatarStyle, images);
+            UpdateStages();
+        });
         Loaded += (_, _) =>
         {
             Looks.Changed -= OnLook; Looks.Changed += OnLook;
             ctx.Hub.Changed -= OnSettings; ctx.Hub.Changed += OnSettings;
             Appearance.Applied -= OnSettings; Appearance.Applied += OnSettings;
-            Pictures(style, images);
+            Pictures(ctx.Hub.Settings.AvatarStyle, images);
             UpdateStages();
         };
         Unloaded += (_, _) =>
@@ -343,10 +358,10 @@ public sealed class GardenPage : Page
 
     private string _shownLook = "";
 
-    // Sprout is drawn with the chosen pot; reloaded when the look changes.
+    // Sprout is drawn with the chosen pot; reloaded when the style or look changes.
     private void Pictures(string style, List<(Image Image, string Asset)> images)
     {
-        var key = Looks.Current.Key;
+        var key = style + "/" + Looks.Current.Key;
         if (key == _shownLook) return;
         _shownLook = key;
         foreach (var (image, asset) in images) _ = Load(image, style, asset);
@@ -360,8 +375,7 @@ public sealed class AboutPage : Page
 {
     public AboutPage(MainContext ctx)
     {
-        var mode = ctx.Hub.Settings.CrashReports switch { CrashReportingMode.Never => Loc.Get("About_CrashOff"), _ => Loc.Get("About_CrashOn") };
-        var crash = new HyperlinkButton { Content = Loc.Format("About_CrashLink", mode), Padding = new Thickness(0) };
+        var crash = new HyperlinkButton { Padding = new Thickness(0) };
         ToolTipService.SetToolTip(crash, Loc.Get("About_CrashLink_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(crash, Loc.Get("About_CrashLink_Tip"));
         crash.Click += (_, _) => ctx.Navigate("settings");
@@ -394,6 +408,27 @@ public sealed class AboutPage : Page
         ToolTipService.SetToolTip(folder, Loc.Get("About_DataFolder_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(folder, Loc.Get("About_DataFolder_Tip"));
         folder.Click += (_, _) => TickGuard.Run("about-data-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir));
+        var licenceText = PageKit.Body("", 0.8);
+        void Refresh()
+        {
+            var m = ctx.Hub.Settings.CrashReports switch { CrashReportingMode.Never => Loc.Get("About_CrashOff"), _ => Loc.Get("About_CrashOn") };
+            crash.Content = Loc.Format("About_CrashLink", m);
+            licenceText.Text = Loc.Format("About_Licence", ProPage.StatusText(Pro.State));
+        }
+        void OnChanged() => TickGuard.Run("about-refresh", Refresh);
+        Loaded += (_, _) =>
+        {
+            ctx.Hub.Changed -= OnChanged; ctx.Hub.Changed += OnChanged;
+            Pro.Changed -= OnChanged; Pro.Changed += OnChanged;
+            Refresh();
+        };
+        Unloaded += (_, _) =>
+        {
+            ctx.Hub.Changed -= OnChanged;
+            Pro.Changed -= OnChanged;
+        };
+        Refresh();
+
         Content = PageKit.Scroll(new StackPanel
         {
             Children =
@@ -401,7 +436,7 @@ public sealed class AboutPage : Page
                 PageKit.Title(Loc.Get("About_Title")),
                 PageKit.Body(Loc.Get("About_Tagline")),
                 PageKit.Body(Loc.Format("About_Version", CrashReporting.ReleaseText), 0.8),
-                PageKit.Body(Loc.Format("About_Licence", ProPage.StatusText(Pro.State)), 0.8),
+                licenceText,
                 whatsNew,
                 tour,
                 feedback,
