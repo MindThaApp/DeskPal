@@ -127,6 +127,12 @@ public partial class App : Application
         // The pipeline check always sends: it only runs in the debug data root, with a test exception.
         Loc.Apply(_settings.Language);
         CrashReporting.Apply(AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports);
+        StoreClickMarker.Configure(Path.Combine(AppData.Dir, "logs"));
+        if (StoreClickMarker.ConsumeIncomplete() is { } incompleteStoreMarker)
+        {
+            Logger.Log("incomplete store call from previous run: " + incompleteStoreMarker);
+            CrashReporting.StoreBreadcrumb("incomplete-previous-store-call");
+        }
         var state = JsonFileStore.Load<DeskPalState>(AppData.StatePath, TimeProvider.System);
         if (JsonFileStore.IsWriteProtected(AppData.StatePath)) Logger.Log("state file could not be read; running on defaults and not saving over it");
         _ui = state.Ui ??= new MainWindowUi();
@@ -1130,6 +1136,7 @@ public partial class App : Application
 
     private static readonly uint s_debugShowTrayMenuMsg = AppData.IsDebugRun ? RegisterWindowMessageW("DeskPal.Debug.ShowTrayMenu") : 0;
     private static readonly uint s_debugShowPaletteMsg = AppData.IsDebugRun ? RegisterWindowMessageW("DeskPal.Debug.ShowCommandPalette") : 0;
+    private static readonly uint s_debugCaptureSnapshotMsg = AppData.IsDebugRun ? RegisterWindowMessageW("DeskPal.Debug.CaptureSnapshot") : 0;
     private delegate IntPtr SubclassProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam, UIntPtr id, UIntPtr data);
     private static readonly SubclassProc s_debugMainProc = DebugMainProc;
 
@@ -1145,6 +1152,11 @@ public partial class App : Application
             if (s_debugShowPaletteMsg != 0 && msg == s_debugShowPaletteMsg)
             {
                 app._dq.TryEnqueue(() => app._main?.ShowCommandPalette());
+                return IntPtr.Zero;
+            }
+            if (s_debugCaptureSnapshotMsg != 0 && msg == s_debugCaptureSnapshotMsg)
+            {
+                app._dq.TryEnqueue(() => _ = app._main?.CaptureQaSnapshotAsync());
                 return IntPtr.Zero;
             }
         }

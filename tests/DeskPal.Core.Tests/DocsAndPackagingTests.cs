@@ -67,9 +67,10 @@ public class DocsAndPackagingTests
         Assert.Contains(@"C:\Dev\", xml, StringComparison.Ordinal);
         Assert.Contains("USERPROFILE", xml, StringComparison.Ordinal);
         Assert.Contains("<NoPdb", xml, StringComparison.Ordinal);
-        Assert.Contains("<DebugType>none</DebugType>", xml, StringComparison.Ordinal);
-        Assert.Contains("<DebugSymbols>false</DebugSymbols>", xml, StringComparison.Ordinal);
+        Assert.Contains("<DebugType>embedded</DebugType>", xml, StringComparison.Ordinal);
+        Assert.Contains("<DebugSymbols>true</DebugSymbols>", xml, StringComparison.Ordinal);
         Assert.Contains("<CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>", xml, StringComparison.Ordinal);
+        Assert.Contains("<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>", xml, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -136,7 +137,7 @@ public class DocsAndPackagingTests
         var enPath = Path.Combine(stringsDir, "en-US", "Resources.resw");
         var enDoc = XDocument.Load(enPath);
         var enKeys = enDoc.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToHashSet(StringComparer.Ordinal);
-        Assert.Equal(629, enKeys.Count);
+        Assert.Equal(632, enKeys.Count);
 
         foreach (var file in files)
         {
@@ -149,7 +150,7 @@ public class DocsAndPackagingTests
 
             var doc = XDocument.Parse(text);
             var keys = doc.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToList();
-            Assert.Equal(629, keys.Count);
+            Assert.Equal(632, keys.Count);
             Assert.True(enKeys.SetEquals(keys), $"Key parity mismatch in {file}");
         }
     }

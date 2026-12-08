@@ -538,7 +538,7 @@ public sealed partial class HomePage : Page, IDisposable
 
     private void OnTipSearch(object sender, RoutedEventArgs e) => TickGuard.Run("home-tip-search", () =>
     {
-        if (XamlRoot is { } root) CommandPaletteDialog.Show(root, _ctx);
+        CommandPaletteFlyout.Show(TipSearchButton, _ctx, TipSearchButton);
     });
 
     private void OnTrayRetry(object sender, RoutedEventArgs e) => TickGuard.Run("home-tray-retry", () => _ctx.Hub.RetryTray?.Invoke());

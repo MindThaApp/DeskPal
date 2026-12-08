@@ -115,7 +115,9 @@ internal sealed class CrashReporting
         options.CacheDirectoryPath = OutboxFolder;
         options.InitCacheFlushTimeout = TimeSpan.Zero;
         options.ShutdownTimeout = TimeSpan.FromSeconds(2);
-        options.AttachStacktrace = false;
+        options.AttachStacktrace = true;
+        options.AddInAppInclude("DeskPal");
+        options.AddInAppInclude("DeskPal.Core");
         options.SendClientReports = false;
         options.MaxBreadcrumbs = 50;
         // App.xaml.cs reports its own handlers with a source tag.
@@ -157,16 +159,24 @@ internal sealed class CrashReporting
     public static void Breadcrumb(string message)
     {
         if (!IsRunning) return;
-        try { AddBreadcrumb(message); }
+        try { AddBreadcrumb(message, "deskpal"); }
+        catch (Exception ex) when (ex is not OutOfMemoryException) { }
+    }
+
+    public static void StoreBreadcrumb(string message)
+    {
+        if (!IsRunning) return;
+        try { AddBreadcrumb(message, "store"); }
         catch (Exception ex) when (ex is not OutOfMemoryException) { }
     }
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private static void AddBreadcrumb(string message)
+    private static void AddBreadcrumb(string message, string category)
     {
         if (message.StartsWith("CRASH", StringComparison.Ordinal)) return;
-        var line = message.Split('\n', 2)[0].Trim();
-        SentrySdk.AddBreadcrumb(line.Length > 200 ? line[..200] : line, "deskpal");
+        var firstLine = message.Split('\n', 2)[0].Trim();
+        var line = Redactor.Redact(firstLine) ?? string.Empty;
+        SentrySdk.AddBreadcrumb(line.Length > 200 ? line[..200] : line, category);
     }
 
     private static string ReadLogTail()

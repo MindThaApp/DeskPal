@@ -16,6 +16,7 @@ internal sealed class LanguagePicker : ListView
     private string _current;
 
     public event Action<LanguageInfo>? Chosen;
+    public event Action? CurrentSelected;
 
     public LanguagePicker(string currentTag)
     {
@@ -35,7 +36,11 @@ internal sealed class LanguagePicker : ListView
         SelectionChanged += (_, _) =>
         {
             if (_selecting || SelectedIndex < 0) return;
-            if (_rows[SelectedIndex] is { } chosen && chosen.Tag != _current) Chosen?.Invoke(chosen);
+            if (_rows[SelectedIndex] is { } chosen)
+            {
+                if (chosen.Tag != _current) Chosen?.Invoke(chosen);
+                else CurrentSelected?.Invoke();
+            }
         };
     }
 

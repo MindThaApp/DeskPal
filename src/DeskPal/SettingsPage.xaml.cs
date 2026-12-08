@@ -496,31 +496,59 @@ public sealed partial class SettingsPage : Page
     private void AddLanguage()
     {
         var picker = new LanguagePicker(CurrentLanguage());
-        picker.Chosen += language => _ = ConfirmSwitchAsync(picker, language);
-        _syncs.Add(() => picker.Select(CurrentLanguage()));
-        Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Padding = new Thickness(8), Child = picker });
-    }
+        LanguageInfo? pendingLanguage = null;
 
-    private async Task ConfirmSwitchAsync(LanguagePicker picker, LanguageInfo language)
-    {
-        var switchNow = false;
-        try
+        var bar = new InfoBar
         {
-            var dialog = new ContentDialog
-            {
-                XamlRoot = XamlRoot,
-                FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
-                Title = Loc.Format("Language_SwitchTitle", language.NativeName),
-                Content = new TextBlock { Text = Loc.Get("Language_SwitchBody"), TextWrapping = TextWrapping.Wrap },
-                PrimaryButtonText = Loc.Get("Language_SwitchButton"),
-                CloseButtonText = Loc.Get("Language_CancelButton"),
-                DefaultButton = ContentDialogButton.Primary,
-            };
-            switchNow = await dialog.ShowAsync() == ContentDialogResult.Primary;
+            Severity = InfoBarSeverity.Informational,
+            IsClosable = true,
+            IsOpen = false,
+            Visibility = Visibility.Collapsed,
+            FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
+        };
+        AutomationProperties.SetAutomationId(bar, "SettingsLanguageBar");
+        AutomationProperties.SetLiveSetting(bar, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+
+        var apply = new Button
+        {
+            Content = Loc.Get("Language_ApplyButton"),
+            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
+        };
+        ToolTipService.SetToolTip(apply, Loc.Get("Language_SwitchBody"));
+        AutomationProperties.SetName(apply, Loc.Get("Language_ApplyButton"));
+        AutomationProperties.SetHelpText(apply, Loc.Get("Language_SwitchBody"));
+        AutomationProperties.SetAutomationId(apply, "SettingsLanguageApplyButton");
+        bar.ActionButton = apply;
+
+        void ClearPending()
+        {
+            pendingLanguage = null;
+            bar.IsOpen = false;
+            bar.Visibility = Visibility.Collapsed;
+            picker.Select(CurrentLanguage());
         }
-        catch (Exception ex) { Logger.Log("language dialog failed: " + ex.Message); }
-        if (switchNow && _hub.ChangeLanguage is { } change) change(language.Tag, true);
-        else picker.Select(CurrentLanguage());
+
+        picker.Chosen += language => TickGuard.Run("settings-language-choose", () =>
+        {
+            pendingLanguage = language;
+            bar.Title = Loc.Format("Language_SwitchTitle", language.NativeName);
+            bar.Message = Loc.Get("Language_RestartToApply");
+            bar.Visibility = Visibility.Visible;
+            bar.IsOpen = true;
+        });
+
+        picker.CurrentSelected += () => TickGuard.Run("settings-language-revert", ClearPending);
+        bar.Closed += (_, _) => TickGuard.Run("settings-language-dismiss", ClearPending);
+        apply.Click += (_, _) => TickGuard.Run("settings-language-apply", () =>
+        {
+            if (pendingLanguage is not { } language) return;
+            if (_hub.ChangeLanguage is { } change) change(language.Tag, true);
+        });
+
+        _syncs.Add(() => picker.Select(pendingLanguage?.Tag ?? CurrentLanguage()));
+
+        var content = new StackPanel { Spacing = 8, Children = { picker, bar } };
+        Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Padding = new Thickness(8), Child = content });
     }
 
     private Button IconButton(string glyph, string label, string tip)

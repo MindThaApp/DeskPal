@@ -2,49 +2,74 @@ using DeskPal.Core;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Documents;
+using Windows.Foundation;
 using Windows.System;
 
 namespace DeskPal;
 
-// Ctrl+K overlay in the main window: a search box over a filtered list of commands. Enter runs the selected row,
-// Up and Down move, Esc closes (ContentDialog's own behaviour). It reuses the Home buttons' handlers and the nav pages.
-internal static class CommandPaletteDialog
+// Ctrl+K light-dismiss flyout in the main window: a search box over a filtered list of commands.
+// Enter runs the selected row, Up/Down move, Esc or clicking outside dismisses cleanly without a modal dialog.
+internal static class CommandPaletteFlyout
 {
-    private static bool _open;
+    private static Flyout? _activeFlyout;
 
-    public static async void Show(XamlRoot root, MainContext ctx)
+    public static void Show(FrameworkElement host, MainContext ctx, FrameworkElement? anchor = null)
     {
-        if (_open) return;
-        _open = true;
+        if (_activeFlyout is { } open)
+        {
+            open.Hide();
+            return;
+        }
+        if (host.XamlRoot is not { } root) return;
+
         try
         {
             var all = Commands(ctx);
             PaletteCommand? chosen = null;
+
             var box = new TextBox { PlaceholderText = Loc.Get("Palette_Search"), FontSize = 14 };
             AutomationProperties.SetName(box, Loc.Get("Palette_SearchName"));
             AutomationProperties.SetAutomationId(box, "CommandPaletteSearchBox");
+
             var list = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 280, IsItemClickEnabled = true };
             AutomationProperties.SetName(list, Loc.Get("Palette_ListName"));
+
             var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, TextWrapping = TextWrapping.Wrap, Opacity = 0.7 };
             var clear = new Button { Content = Loc.Get("Common_ClearSearch"), HorizontalAlignment = HorizontalAlignment.Left };
             ToolTipService.SetToolTip(clear, Loc.Get("Common_ClearSearch_Tip"));
             AutomationProperties.SetName(clear, Loc.Get("Common_ClearSearch"));
             AutomationProperties.SetHelpText(clear, Loc.Get("Common_ClearSearch_Tip"));
+            AutomationProperties.SetAutomationId(clear, "CommandPaletteClearButton");
             var emptyPanel = new StackPanel { Spacing = 8, Visibility = Visibility.Collapsed, Margin = new Thickness(4, 8, 4, 0), Children = { empty, clear } };
             clear.Click += (_, _) => TickGuard.Run("palette-clear", () =>
             {
                 box.Text = "";
                 box.Focus(FocusState.Programmatic);
             });
-            var minW = Math.Min(380, Math.Max(220, root.Size.Width - 64));
-            var panel = new StackPanel { Spacing = 8, MinWidth = minW, Children = { box, list, emptyPanel } };
-            var dialog = new ContentDialog
+
+            var width = Math.Min(400, Math.Max(220, root.Size.Width - 64));
+            var panel = new StackPanel
             {
-                XamlRoot = root,
+                Spacing = 8,
+                Width = width,
                 FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
+                Children = { box, list, emptyPanel },
+            };
+            AutomationProperties.SetAutomationId(panel, "CommandPalettePanel");
+
+            var presenterStyle = new Style(typeof(FlyoutPresenter));
+            presenterStyle.Setters.Add(new Setter(FrameworkElement.MinWidthProperty, width + 24));
+            presenterStyle.Setters.Add(new Setter(FrameworkElement.MaxWidthProperty, width + 32));
+            presenterStyle.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(12)));
+
+            var flyout = new Flyout
+            {
+                ShouldConstrainToRootBounds = true,
+                LightDismissOverlayMode = LightDismissOverlayMode.Off,
+                FlyoutPresenterStyle = presenterStyle,
                 Content = panel,
-                DefaultButton = ContentDialogButton.None,
             };
 
             void Fill()
@@ -78,16 +103,23 @@ internal static class CommandPaletteDialog
                 if (list.Items.Count > 0) list.SelectedIndex = 0;
                 emptyPanel.Visibility = CommandPalette.IsEmptySearch(shown.Count, box.Text) ? Visibility.Visible : Visibility.Collapsed;
             }
+
             void Pick(object? row)
             {
-                if (row is ListViewItem { Tag: PaletteCommand c }) { chosen = c; dialog.Hide(); }
+                if (row is ListViewItem { Tag: PaletteCommand c })
+                {
+                    chosen = c;
+                    flyout.Hide();
+                }
             }
+
             void Move(int delta)
             {
                 if (list.Items.Count == 0) return;
                 list.SelectedIndex = Math.Clamp(list.SelectedIndex + delta, 0, list.Items.Count - 1);
                 list.ScrollIntoView(list.SelectedItem);
             }
+
             box.TextChanged += (_, _) => Fill();
             box.KeyDown += (_, e) =>
             {
@@ -96,20 +128,57 @@ internal static class CommandPaletteDialog
                     case VirtualKey.Down: e.Handled = true; Move(1); break;
                     case VirtualKey.Up: e.Handled = true; Move(-1); break;
                     case VirtualKey.Enter: e.Handled = true; TickGuard.Run("palette-run", () => Pick(list.SelectedItem)); break;
+                    case VirtualKey.Escape: e.Handled = true; flyout.Hide(); break;
+                }
+            };
+            list.KeyDown += (_, e) =>
+            {
+                if (e.Key == VirtualKey.Escape)
+                {
+                    e.Handled = true;
+                    flyout.Hide();
                 }
             };
             list.ItemClick += (_, e) => TickGuard.Run("palette-click", () => Pick(e.ClickedItem));
-            dialog.Opened += (_, _) =>
+            flyout.Opened += (_, _) =>
             {
                 box.Focus(FocusState.Keyboard);
                 Motion.Fade(panel, 0, 1, 150, isOpen: true);
             };
+            flyout.Closed += (_, _) =>
+            {
+                if (ReferenceEquals(_activeFlyout, flyout)) _activeFlyout = null;
+                if (chosen is { } selected) TickGuard.Run("palette-command", () => Run(selected.Id, ctx));
+            };
+
             Fill();
-            await dialog.ShowAsync();
-            if (chosen is not null) TickGuard.Run("palette-command", () => Run(chosen.Id, ctx));
+            _activeFlyout = flyout;
+
+            if (anchor is Button { IsLoaded: true, Visibility: Visibility.Visible } && anchor.ActualWidth > 0)
+            {
+                flyout.ShowAt(anchor, new FlyoutShowOptions
+                {
+                    Placement = FlyoutPlacementMode.BottomEdgeAlignedLeft,
+                    ShowMode = FlyoutShowMode.Standard,
+                });
+            }
+            else
+            {
+                var target = root.Content as FrameworkElement ?? host;
+                var targetWidth = target.ActualWidth > 0 ? target.ActualWidth : root.Size.Width;
+                flyout.ShowAt(target, new FlyoutShowOptions
+                {
+                    Placement = FlyoutPlacementMode.Bottom,
+                    Position = new Point(Math.Max(160, targetWidth / 2.0), 8),
+                    ShowMode = FlyoutShowMode.Standard,
+                });
+            }
         }
-        catch (Exception ex) { Logger.Log("palette failed: " + ex.Message); }
-        finally { _open = false; }
+        catch (Exception ex)
+        {
+            _activeFlyout = null;
+            Logger.Log("palette failed: " + ex.Message);
+        }
     }
 
     private static List<PaletteCommand> Commands(MainContext ctx)

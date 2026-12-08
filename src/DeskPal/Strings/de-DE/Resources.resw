@@ -1999,4 +1999,13 @@
   <data name="Settings_GetPortal_Tip" xml:space="preserve">
     <value>Automation Portal im Microsoft Store holen.</value>
   </data>
+  <data name="Language_RestartToApply" xml:space="preserve">
+    <value>Zum Anwenden neu starten</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>Anwenden</value>
+  </data>
+  <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
+    <value>Pro ist noch nicht zum Kauf verfügbar. Wir geben Bescheid</value>
+  </data>
 </root>
