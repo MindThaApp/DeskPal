@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.AppNotifications.Builder;
+using Portal.Shell.Flyouts;
 
 namespace DeskPal;
 
@@ -154,25 +155,17 @@ public partial class App : Application
         manager.NotificationInvoked += OnNotificationInvoked;
         manager.Register();
 
-        var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
-        _baseIcon = new Icon(iconPath);
-        _tray = new TaskbarIcon
-        {
-            ToolTipText = Loc.Get("App_TrayTooltip"),
-            Icon = _baseIcon,
-            NoLeftClickDelay = true,
-            LeftClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-left-click", OnTrayLeftClick))),
-            DoubleClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-double-click", OnTrayDoubleClick))),
-            RightClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-right-click", OnTrayRightClick))),
-        };
-        _tray.ForceCreate();
+        TryCreateTrayIcon();
 
         _icons = new TrayIcons();
-        _anim = new TrayAnimator(_dq, _tray, _icons,
-            () => _settings.AnimateTray,
-            () => !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow(),
-            () => _scheduler.Holds.Any(h => h.Source == "dnd"));
-        _anim.Refresh();
+        if (_tray is not null)
+        {
+            _anim = new TrayAnimator(_dq, _tray, _icons,
+                () => _settings.AnimateTray,
+                () => !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow(),
+                () => _scheduler.Holds.Any(h => h.Source == "dnd"));
+            _anim.Refresh();
+        }
 
         _tickTimer = _dq.CreateTimer();
         _tickTimer.Interval = TimeSpan.FromSeconds(5);
@@ -361,6 +354,52 @@ public partial class App : Application
             _scheduler.StartHold("dnd", Loc.Get("Hold_Dnd"), TimeProvider.System.GetLocalNow().AddSeconds(75));
         else
             _scheduler.EndHold("dnd");
+    }
+
+    private void TryCreateTrayIcon()
+    {
+        var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
+        TaskbarIcon MakeTray(Guid? id)
+        {
+            var icon = new Icon(iconPath);
+            _baseIcon ??= icon;
+            var t = new TaskbarIcon
+            {
+                ToolTipText = Loc.Get("App_TrayTooltip"),
+                Icon = icon,
+                NoLeftClickDelay = true,
+                LeftClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-left-click", OnTrayLeftClick))),
+                DoubleClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-double-click", OnTrayDoubleClick))),
+                RightClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-right-click", OnTrayRightClick))),
+            };
+            if (id is { } g) t.Id = g;
+            return t;
+        }
+
+        _tray = MakeTray(AppData.IsDebugRun ? Guid.NewGuid() : null);
+        try
+        {
+            _tray.ForceCreate();
+            return;
+        }
+        catch (Exception ex)
+        {
+            Logger.Log("tray icon create failed: " + ex.Message);
+            try { _tray.Dispose(); } catch { }
+            _tray = null;
+        }
+
+        try
+        {
+            _tray = MakeTray(Guid.NewGuid());
+            _tray.ForceCreate();
+        }
+        catch (Exception ex)
+        {
+            Logger.Log("tray icon fallback create failed: " + ex.Message);
+            try { _tray?.Dispose(); } catch { }
+            _tray = null;
+        }
     }
 
     private void UpdateTray()
@@ -613,10 +652,16 @@ public partial class App : Application
     private void OnTrayLeftClick()
     {
         if (Environment.TickCount64 - _lastDoubleClickTick < GetDoubleClickTime() + 250) return;
-        if (_quick is { IsOpen: true } or { JustDeactivated: true })
+        if (_quick is not null)
         {
-            _quick.HidePanel();
-            return;
+            switch (_quick.HandleTrayClick())
+            {
+                case TrayClickAction.Hide:
+                    _quick.HidePanel();
+                    return;
+                case TrayClickAction.SuppressReopen:
+                    return;
+            }
         }
         ShowQuick();
     }
@@ -631,10 +676,16 @@ public partial class App : Application
 
     private void OnTrayRightClick()
     {
-        if (_menu is { IsOpen: true } or { JustDeactivated: true })
+        if (_menu is not null)
         {
-            _menu.HidePanel();
-            return;
+            switch (_menu.HandleTrayClick())
+            {
+                case TrayClickAction.Hide:
+                    _menu.HidePanel();
+                    return;
+                case TrayClickAction.SuppressReopen:
+                    return;
+            }
         }
         ShowMenu();
     }
@@ -964,12 +1015,15 @@ public partial class App : Application
         _debugPanelTimer?.Stop();
         AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
         AppNotificationManager.Default.Unregister();
+        FlyoutInstanceRegistry.Shared.DismissAll(FlyoutDismissReason.ProgrammaticHide);
         _tray?.Dispose();
         _icons?.Dispose();
-        _quick?.Close();
-        _menu?.Close();
-        _card?.Close();
-        _pill?.Close();
+        _quick?.QuitPanel();
+        _menu?.QuitPanel();
+        _card?.Quit();
+        _pill?.Quit();
+        _debugApprovalCard?.Quit();
+        BloopStage.CloseAll();
         _main?.Quit();
         _settingsWindow?.Quit();
         _toastTimer?.Stop();

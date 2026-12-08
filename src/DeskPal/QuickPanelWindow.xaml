@@ -1,6 +1,7 @@
-<Window x:Class="DeskPal.QuickPanelWindow"
+<flyouts:LightDismissWindow x:Class="DeskPal.QuickPanelWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:flyouts="using:Portal.Shell.Flyouts">
     <Window.SystemBackdrop>
         <DesktopAcrylicBackdrop />
     </Window.SystemBackdrop>
@@ -88,4 +89,4 @@
             <HyperlinkButton x:Name="OpenLink" Grid.Column="0" x:Uid="Quick_OpenLink" Padding="0,4" Click="OnOpen" />
             <HyperlinkButton x:Name="EditButton" Grid.Column="1" Padding="0,4" Click="OnEditToggle" />
         </Grid>    </Grid>
-</Window>
+</flyouts:LightDismissWindow>

@@ -22,7 +22,7 @@ internal static class CardChrome
         presenter.IsMinimizable = false;
         presenter.IsAlwaysOnTop = true;
         window.AppWindow.SetPresenter(presenter);
-        window.AppWindow.IsShownInSwitchers = false;
+        try { window.AppWindow.IsShownInSwitchers = false; } catch (NotImplementedException) { }
 
         var ex = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64() | WS_EX_TOOLWINDOW;
         if (noActivate) ex |= WS_EX_NOACTIVATE;

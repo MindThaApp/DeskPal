@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
+using Portal.Shell.Flyouts;
 
 namespace DeskPal;
 
@@ -20,11 +21,12 @@ public sealed record TrayContext(
     Action SaveState);
 
 // Left-click panel: Bloop, what is next, today's progress and the three quick actions.
-public sealed partial class QuickPanelWindow : Window
+public sealed partial class QuickPanelWindow : LightDismissWindow
 {
     private readonly TrayContext _ctx;
     private readonly TrayPanelHost _host;
     private readonly (ProgressRing Ring, TextBlock Count, TextBlock Name)[] _stats;
+    private Storyboard? _editBarStoryboard;
 
     public QuickPanelWindow(TrayContext ctx)
     {
@@ -36,9 +38,11 @@ public sealed partial class QuickPanelWindow : Window
         InitEditBar();
         _stats = [BuildStat(StretchStat, Loc.Get("Quick_Stat_Stretches")), BuildStat(EyeStat, Loc.Get("Quick_Stat_EyeBreaks")), BuildStat(WalkStat, Loc.Get("Quick_Stat_Walks"))];
         BuildWater();
-        _host = new TrayPanelHost(this, Root, 320);
+        var controller = InitializeFlyout(Root);
+        _host = new TrayPanelHost(this, Root, 320, controller);
         _host.EscapeIntercept = () => { if (!_edit) return false; SetEdit(false); return true; };
         _host.KeepOnFocusLoss = () => _edit;
+        _host.CancelAnimations = CancelPanelAnimations;
         _settleTimer.Tick += (_, _) => { _settleTimer.Stop(); TickGuard.Run("quick-settle", _host.Relayout); };
         _host.Placed += p => TickGuard.Run("quick-bloop-place", () => BloopStage.Move(this, p));
         _host.Hidden += () => TickGuard.Run("quick-bloop-leave", () => BloopStage.Release(this));
@@ -59,7 +63,9 @@ public sealed partial class QuickPanelWindow : Window
 
     public bool IsOpen => _host.IsOpen;
 
-    public bool JustDeactivated => _host.JustDeactivated;
+    public new bool JustDeactivated => _host.JustDeactivated;
+
+    public TrayClickAction HandleTrayClick() => _host.HandleTrayClick();
 
     public void ShowPanel(TrayAnchor anchor)
     {
@@ -82,6 +88,16 @@ public sealed partial class QuickPanelWindow : Window
     }
 
     public void HidePanel() { _edit = false; _host.Hide(); }
+
+    public void QuitPanel() { _edit = false; _host.Quit(); }
+
+    private void CancelPanelAnimations()
+    {
+        _settleTimer.Stop();
+        _editBarStoryboard?.Stop();
+        _editBarStoryboard = null;
+        EditBar.Opacity = 1;
+    }
 
     // Debug only: pulls Bloop away through the drag code, and with --debug-bloop-exit closes the panel while away.
     public void DebugActivateBloop() { Bloop?.DebugMouseActivate(); _host.DebugDeactivate(); }
@@ -392,8 +408,10 @@ public sealed partial class QuickPanelWindow : Window
     }
 
     // A short fade for the edit bar; instant when animations are off or reduced to nothing.
-    private static void FadeIn(UIElement e)
+    private void FadeIn(UIElement e)
     {
+        _editBarStoryboard?.Stop();
+        _editBarStoryboard = null;
         var d = Motion.Ms(160);
         if (d == TimeSpan.Zero || e.Visibility != Visibility.Visible) { e.Opacity = 1; return; }
         var a = new DoubleAnimation { From = 0, To = 1, Duration = d };
@@ -401,6 +419,7 @@ public sealed partial class QuickPanelWindow : Window
         Storyboard.SetTargetProperty(a, "Opacity");
         var sb = new Storyboard();
         sb.Children.Add(a);
+        _editBarStoryboard = sb;
         sb.Begin();
     }
 

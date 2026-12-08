@@ -3,6 +3,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
+using Portal.Shell.Flyouts;
 using Windows.Graphics;
 using WinRT.Interop;
 
@@ -18,9 +19,11 @@ public sealed partial class EyeCuePillWindow : Window
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private readonly IntPtr _hwnd;
     private readonly Storyboard _fade = new();
+    private readonly WindowLifecycleSubclass _lifecycle;
     private long _endTick;
     private bool _active;
     private bool _fading;
+    private bool _quit;
 
     public EyeCuePillWindow()
     {
@@ -43,6 +46,21 @@ public sealed partial class EyeCuePillWindow : Window
         // Tool window plus no-activate: no taskbar button and it never takes focus. Same soft card as the nudge card,
         // with no light outline.
         CardChrome.Apply(this, _hwnd, CardChrome.RoundSmall, noActivate: true);
+        _lifecycle = new WindowLifecycleSubclass(_hwnd, subclassId: 103);
+        _lifecycle.CloseRequested += () =>
+        {
+            if (_quit) return false;
+            TickGuard.Run("eye-cue-wm-close", DismissFromSystem);
+            return true;
+        };
+        _lifecycle.SystemLifecycleEvent += _ => TickGuard.Run("eye-cue-sys-event", DismissFromSystem);
+        AppWindow.Closing += (_, e) =>
+        {
+            if (_quit) return;
+            e.Cancel = true;
+            TickGuard.Run("eye-cue-closing", DismissFromSystem);
+        };
+        Closed += (_, _) => _lifecycle.Dispose();
     }
 
     // True when the user clicked it, false when it faded out on its own.
@@ -59,10 +77,11 @@ public sealed partial class EyeCuePillWindow : Window
         var h = (int)(HeightDip * scale);
         var margin = (int)(MarginDip * scale);
         var work = DisplayArea.Primary.WorkArea;
-        AppWindow.MoveAndResize(new RectInt32(work.X + work.Width - w - margin, work.Y + work.Height - h - margin, w, h));
         // A finished fade holds Opacity at 0 (HoldEnd) until the storyboard is stopped.
         _fade.Stop();
         Root.Opacity = 1;
+        FlyoutWindowTeardown.PrepareShow(this, _hwnd, applyCardChrome: true, cornerPreference: FlyoutWindowTeardown.DwmCornerRoundSmall, restoreAppearanceBackdrop: true);
+        AppWindow.MoveAndResize(new RectInt32(work.X + work.Width - w - margin, work.Y + work.Height - h - margin, w, h));
         AppWindow.Show(false);
         SetWindowPos(_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
         _timer.Start();
@@ -70,10 +89,32 @@ public sealed partial class EyeCuePillWindow : Window
 
     public void Dismiss()
     {
-        if (!_active) return;
+        if (!_active && !_fading && !FlyoutWindowTeardown.IsWindowVisibleNative(_hwnd)) return;
         _active = false;
+        _fading = false;
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, CancelAnimations, clearBackdrop: true);
+    }
+
+    public void Quit()
+    {
+        _quit = true;
+        Dismiss();
+        _lifecycle.Dispose();
+        try { Close(); } catch { }
+    }
+
+    private void CancelAnimations()
+    {
         _timer.Stop();
-        AppWindow.Hide();
+        _fade.Stop();
+        Root.Opacity = 1;
+    }
+
+    private void DismissFromSystem()
+    {
+        if (!_active && !_fading) return;
+        Dismiss();
+        Finished?.Invoke(false);
     }
 
     private void OnPressed(object sender, PointerRoutedEventArgs e)
