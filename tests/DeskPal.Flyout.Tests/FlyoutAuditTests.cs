@@ -366,7 +366,7 @@ public class FlyoutAuditTests
                 """{"CrashReports":"Never"}""");
             File.WriteAllText(
                 System.IO.Path.Combine(Path, "state.json"),
-                """{"Ui":{"FirstRunShown":true,"DiscoverTipSeen":true,"WhatsNewSeen":"1.3.3"}}""");
+                """{"Ui":{"FirstRunShown":true,"DiscoverTipSeen":true,"WhatsNewSeen":"1.3.4"}}""");
         }
 
         public void Dispose()

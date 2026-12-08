@@ -1,0 +1,20 @@
+Desk Pal 1.3.4.0 is a Windows desktop wellbeing companion that runs in the system tray (notification area) and nudges you to stretch, rest your eyes, drink water, and walk during working hours. No account or sign-in is required; all reminders, progress, and settings are stored locally on the PC.
+
+How to test:
+1. Launch Desk Pal. On first run a brief welcome wizard appears; afterwards it lives in the Windows notification area.
+2. Left-click the tray icon to open the Quick Panel, right-click for the Tray Menu, or double-click to open the main window. Closing the main window minimizes back to the tray; select Exit in the Tray Menu to quit completely.
+3. Press Ctrl+K (or open Search) for the Command Palette, Ctrl+1..6 to switch pages (Home, Today with Weekly Trends, Bloop, Garden, Pro, About), and Ctrl+, for Settings.
+
+Capability justification (runFullTrust):
+Required for the desktop notification-area icon and non-focus-stealing corner reminder overlays, detecting Focus Assist / full-screen apps / active calls to hold nudges automatically, handling deskpal: links, and optional local named-pipe integration with Automation Portal on the same PC (off by default).
+
+Privacy and Pro add-on:
+Desk Pal collects no accounts or personal analytics. Anonymous, path-redacted crash reporting can be turned off in Settings at any time. Desk Pal Evolution (Pro) is an optional Store add-on with a 7-day free trial for custom Bloop and Sprout styles; core reminders, hydration tracking, streaks, and Weekly Trends are free.
+
+What changed in 1.3.4.0:
+- Added bounded startup retry handling for tray icon creation when the Windows taskbar or notification area is still initializing.
+- Added Weekly Trends charts on the Today page (7-day averages, best day, current streak, and daily breakdowns).
+- Added navigation page caching and proper event-handler cleanup to prevent memory leaks across repeated page switches.
+- Polished narrow-window, right-to-left (ar-SA), and long-language layouts across Quick Panel, Home, Today, Weekly Trends, Garden, Bloop, and Settings.
+- Improved Quick Panel and Command Palette (Ctrl+K) discoverability, empty states, keyboard shortcut hints, and visual contrast.
+- Hardened Release builds to be reproducible and free of local build paths and debug symbols.
