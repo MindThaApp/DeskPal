@@ -3,6 +3,21 @@
   <PropertyGroup>
     <Deterministic>true</Deterministic>
     <RepoRootDir>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</RepoRootDir>
-    <PathMap>$(RepoRootDir)=/_/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
+    <ProjectDirMapped>$([MSBuild]::EnsureTrailingSlash('$(MSBuildProjectDirectory)'))</ProjectDirMapped>
+    <UserProfileDir Condition="'$(USERPROFILE)' != ''">$([MSBuild]::EnsureTrailingSlash('$(USERPROFILE)'))</UserProfileDir>
+    <NuGetCacheDir Condition="'$(NUGET_PACKAGES)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))</NuGetCacheDir>
+    <NuGetCacheDir Condition="'$(NuGetCacheDir)' == '' and '$(UserProfileDir)' != ''">$(UserProfileDir).nuget\packages\</NuGetCacheDir>
+    <LocalAppDataDir Condition="'$(LOCALAPPDATA)' != ''">$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))</LocalAppDataDir>
+    <PathMap>$(RepoRootDir)=/_/,$(ProjectDirMapped)=/_p/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
+    <PathMap Condition="'$(UserProfileDir)' != ''">$(PathMap),$(UserProfileDir)=/_u/,$(UserProfileDir.ToLowerInvariant())=/_u/</PathMap>
+    <PathMap Condition="'$(NuGetCacheDir)' != ''">$(PathMap),$(NuGetCacheDir)=/_n/,$(NuGetCacheDir.ToLowerInvariant())=/_n/</PathMap>
+    <PathMap Condition="'$(LocalAppDataDir)' != ''">$(PathMap),$(LocalAppDataDir)=/_a/,$(LocalAppDataDir.ToLowerInvariant())=/_a/</PathMap>
+    <NoPdb Condition="'$(NoPdb)' == '' and ('$(Configuration)' == 'Release' or '$(PublishRelease)' == 'true')">true</NoPdb>
+    <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(NoPdb)' == 'true'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
   </PropertyGroup>
 </Project>
