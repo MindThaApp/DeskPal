@@ -894,6 +894,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Lihat Pro</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>Tren mingguan</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tren mingguan</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>Lihat tren kepatuhan 7 hari dan rincian istirahat Anda</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>Lihat tren mingguan</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>Rata-rata 7 hari</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>Rata-rata skor kepatuhan harian pada hari yang tercatat dalam 7 hari terakhir</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>Hari terbaik</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>Hari dengan skor kepatuhan tertinggi dalam 7 hari terakhir</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1}%</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>Rincian istirahat 7 hari</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} ml</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>Istirahat mata</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>Istirahat mata 20-20-20 yang diselesaikan dalam 7 hari terakhir</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>Hidrasi</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>Air yang dicatat selama 7 hari terakhir</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>Postur &amp; peregangan</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>Peregangan dan istirahat postur yang diselesaikan dalam 7 hari terakhir</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>Jalan singkat</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>Jalan singkat yang diselesaikan dalam 7 hari terakhir</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>{0} dari 7 hari target</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: {1}% kepatuhan, {2} peregangan, {3} istirahat mata, {4} jalan singkat, {5} ml air</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: tidak ada aktivitas tercatat</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>Hari santai (dijeda atau libur)</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>{0}% dibanding minggu lalu</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>Minggu pertama terlacak</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>Sama seperti minggu lalu</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>+{0}% dibanding minggu lalu</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>Belum ada aktivitas mingguan. Selesaikan peregangan, istirahat mata, atau segelas air untuk memulai tren 7 hari Anda.</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>Tren patuh</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>Hari berturut-turut yang memenuhi semua target aktif</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>Hari berturut-turut: {0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>Tren mingguan</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>Buka pengaturan Privasi untuk mengaktifkan atau menonaktifkan laporan kerusakan.</value>
   </data>

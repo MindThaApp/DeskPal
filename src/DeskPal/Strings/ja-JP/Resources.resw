@@ -933,6 +933,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Pro を見る</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>週間トレンド</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>週間トレンド</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>過去7日間の達成トレンドと休憩の内訳を表示します</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>週間トレンドを表示</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>7日間平均</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>過去7日間の記録された日における1日あたりの平均達成スコア</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>ベストデー</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>過去7日間で達成スコアが最も高かった日</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1}%</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>7日間の休憩内訳</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} ml</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>目の休憩</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>過去7日間に完了した20-20-20の目の休憩</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>水分補給</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>過去7日間に記録された水分量</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>姿勢とストレッチ</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>過去7日間に完了したストレッチと姿勢の休憩</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>ウォーキング</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>過去7日間に完了した短い歩行</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>7日中 {0} 日達成</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: 達成率 {1}%、ストレッチ {2} 回、目の休憩 {3} 回、ウォーキング {4} 回、水分 {5} ml</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: 記録されたアクティビティなし</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>リラックス日（一時停止または休日）</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>前週比 {0}%</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>記録初週</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>前週と同じ</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>前週比 +{0}%</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>週間アクティビティがまだありません。ストレッチ、目の休憩、または水を1杯記録して7日間のトレンドを始めましょう。</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>連続達成傾向</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>有効な目標をすべて達成した連続日数</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>連続日数: {0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>週間トレンド</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>プライバシー設定を開いてクラッシュレポートのオン/オフを切り替えます。</value>
   </data>

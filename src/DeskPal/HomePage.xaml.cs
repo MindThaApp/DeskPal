@@ -47,6 +47,8 @@ public sealed partial class HomePage : Page
         ToolTipService.SetToolTip(SettingsButton, Loc.Get("Home_OpenSettingsTip"));
         AutomationProperties.SetHelpText(SettingsButton, Loc.Get("Home_OpenSettingsTip"));
         AutomationProperties.SetAcceleratorKey(SettingsButton, "Ctrl+,");
+        ToolTipService.SetToolTip(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink_Tip"));
+        AutomationProperties.SetHelpText(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink_Tip"));
         WaterUndo.Content = Loc.Get("Quick_WaterUndo");
         ShowCrashNotice();
         ShowDiscoverTip();
@@ -164,6 +166,8 @@ public sealed partial class HomePage : Page
     }
 
     private void OnLastWeek(object sender, RoutedEventArgs e) => ShowRecap();
+
+    private void OnWeeklyTrends(object sender, RoutedEventArgs e) => _ctx.Navigate("today");
 
     private void OnRecapDismiss(object sender, RoutedEventArgs e)
     {

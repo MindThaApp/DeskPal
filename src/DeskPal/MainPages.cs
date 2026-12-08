@@ -40,12 +40,17 @@ public sealed class TodayPage : Page
     private readonly TextBlock _eyes = PageKit.Body("");
     private readonly TextBlock _walks = PageKit.Body("");
     private readonly StackPanel _empty = new() { Spacing = 8, Margin = new Thickness(0, 12, 0, 0) };
+    private readonly WeeklyTrendsView _trends;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(5) };
 
     public TodayPage(MainContext ctx)
     {
         _ctx = ctx;
+        _trends = new WeeklyTrendsView(ctx);
         var startStretch = new Button { Content = Loc.Get("Palette_Stretch"), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
+        ToolTipService.SetToolTip(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         startStretch.Click += (_, _) => TickGuard.Run("today-stretch", () => _ctx.Scheduler.Execute(new TestNudgeCommand()));
         _empty.Children.Add(PageKit.Body(Loc.Get("Today_EmptyText"), 0.8));
         _empty.Children.Add(startStretch);
@@ -57,6 +62,7 @@ public sealed class TodayPage : Page
                 PageKit.Heading(Loc.Get("Today_NextUp")), _next, _holds,
                 PageKit.Heading(Loc.Get("Today_DoneToday")), _stretch, _eyes, _walks,
                 _empty,
+                _trends,
             },
         };
         Content = PageKit.Scroll(body);
@@ -80,6 +86,7 @@ public sealed class TodayPage : Page
         _eyes.Text = Loc.Format("Today_EyeBreaks", s.EyeBreaksToday);
         _walks.Text = Loc.Format("Today_Walks", s.WalksToday);
         _empty.Visibility = s.StretchesToday + s.EyeBreaksToday + s.WalksToday == 0 ? Visibility.Visible : Visibility.Collapsed;
+        _trends.Refresh(s.WeeklyTrends());
     }
 }
 
