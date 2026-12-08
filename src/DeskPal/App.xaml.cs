@@ -38,6 +38,9 @@ public partial class App : Application
     private Icon? _baseIcon;
     private TrayIcons? _icons;
     private TrayAnimator? _anim;
+    private TrayCreateCoordinator<TaskbarIcon>? _trayCreator;
+    private DispatcherQueueTimer? _trayRetryTimer;
+    private Action? _pendingTrayRetry;
     private int _walkNudges;
     private DispatcherQueueTimer? _debugTrayTimer;
     private DispatcherQueueTimer? _debugPanelTimer;
@@ -155,17 +158,8 @@ public partial class App : Application
         manager.NotificationInvoked += OnNotificationInvoked;
         manager.Register();
 
-        TryCreateTrayIcon();
-
         _icons = new TrayIcons();
-        if (_tray is not null)
-        {
-            _anim = new TrayAnimator(_dq, _tray, _icons,
-                () => _settings.AnimateTray,
-                () => !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow(),
-                () => _scheduler.Holds.Any(h => h.Source == "dnd"));
-            _anim.Refresh();
-        }
+        StartTrayIconCreation();
 
         _tickTimer = _dq.CreateTimer();
         _tickTimer.Interval = TimeSpan.FromSeconds(5);
@@ -356,14 +350,13 @@ public partial class App : Application
             _scheduler.EndHold("dnd");
     }
 
-    private void TryCreateTrayIcon()
+    private void StartTrayIconCreation()
     {
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
-        TaskbarIcon MakeTray(Guid? id)
+        TaskbarIcon CreateAttempt(int attempt)
         {
             var icon = new Icon(iconPath);
-            _baseIcon ??= icon;
-            var t = new TaskbarIcon
+            var tray = new TaskbarIcon
             {
                 ToolTipText = Loc.Get("App_TrayTooltip"),
                 Icon = icon,
@@ -372,38 +365,73 @@ public partial class App : Application
                 DoubleClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-double-click", OnTrayDoubleClick))),
                 RightClickCommand = new ActionCommand(() => _dq.TryEnqueue(() => TickGuard.Run("tray-right-click", OnTrayRightClick))),
             };
-            if (id is { } g) t.Id = g;
-            return t;
+            if (AppData.IsDebugRun || attempt >= 2) tray.Id = Guid.NewGuid();
+            try
+            {
+                tray.ForceCreate();
+                return tray;
+            }
+            catch
+            {
+                try { tray.Dispose(); } catch { }
+                try { icon.Dispose(); } catch { }
+                throw;
+            }
         }
 
-        _tray = MakeTray(AppData.IsDebugRun ? Guid.NewGuid() : null);
-        try
+        _trayCreator = new TrayCreateCoordinator<TaskbarIcon>(
+            CreateAttempt,
+            AttachTray,
+            ScheduleTrayRetry,
+            onAttemptFailed: (ex, attempt) => Logger.Log($"tray icon create attempt {attempt + 1} failed: {ex.Message}"),
+            onExhausted: (ex, attempts) =>
+            {
+                Logger.Log($"tray icon create exhausted after {attempts} attempts: {ex.Message}");
+                CrashReporting.CaptureCrash(ex, "TrayIcon.ForceCreate", handled: true);
+            });
+        _trayCreator.Start();
+    }
+
+    private void ScheduleTrayRetry(TimeSpan delay, Action retry)
+    {
+        _pendingTrayRetry = retry;
+        if (_trayRetryTimer is null)
         {
-            _tray.ForceCreate();
+            _trayRetryTimer = _dq.CreateTimer();
+            _trayRetryTimer.IsRepeating = false;
+            _trayRetryTimer.Tick += (_, _) => TickGuard.Run("tray-retry", () =>
+            {
+                var next = _pendingTrayRetry;
+                _pendingTrayRetry = null;
+                next?.Invoke();
+            });
+        }
+        _trayRetryTimer.Stop();
+        _trayRetryTimer.Interval = delay;
+        _trayRetryTimer.Start();
+    }
+
+    private void AttachTray(TaskbarIcon tray)
+    {
+        if (!_dq.HasThreadAccess)
+        {
+            _dq.TryEnqueue(() => AttachTray(tray));
             return;
         }
-        catch (Exception ex)
-        {
-            Logger.Log("tray icon create failed: " + ex.Message);
-            try { _tray.Dispose(); } catch { }
-            _tray = null;
-        }
-
-        try
-        {
-            _tray = MakeTray(Guid.NewGuid());
-            _tray.ForceCreate();
-        }
-        catch (Exception ex)
-        {
-            Logger.Log("tray icon fallback create failed: " + ex.Message);
-            try { _tray?.Dispose(); } catch { }
-            _tray = null;
-        }
+        _tray = tray;
+        _baseIcon ??= tray.Icon;
+        _icons ??= new TrayIcons();
+        _anim ??= new TrayAnimator(_dq, _tray, _icons,
+            () => _settings.AnimateTray,
+            () => !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow(),
+            () => _scheduler.Holds.Any(h => h.Source == "dnd"));
+        UpdateTray();
     }
 
     private void UpdateTray()
     {
+        if (_quick?.IsOpen == true) _quick.Refresh();
+        if (_menu?.IsOpen == true) _menu.Refresh();
         if (_tray is null) return;
         var now = TimeProvider.System.GetLocalNow();
         string text;
@@ -419,9 +447,8 @@ public partial class App : Application
             text = Loc.Format("Tray_Tooltip_Next", HomeInfo.KindName(next.Kind), next.At.ToString("HH:mm"));
         else
             text = Loc.Get("App_TrayTooltip");
-        _tray.ToolTipText = text;
-        if (_quick?.IsOpen == true) _quick.Refresh();
-        if (_menu?.IsOpen == true) _menu.Refresh();
+        try { _tray.ToolTipText = text; }
+        catch (Exception ex) { Logger.Log("tray tooltip update failed: " + ex.Message); }
         _icons?.SyncTint();
         _anim?.Refresh();
     }
@@ -1008,6 +1035,9 @@ public partial class App : Application
         HideAllWindows();
         _tickTimer?.Stop();
         _busyTimer?.Stop();
+        _trayCreator?.Cancel();
+        _pendingTrayRetry = null;
+        _trayRetryTimer?.Stop();
         _debugEyeTimer?.Stop();
         _debugNudgeTimer?.Stop();
         _debugCrashTimer?.Stop();

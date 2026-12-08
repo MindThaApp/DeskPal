@@ -15,15 +15,45 @@ internal static class PageKit
         body.Padding = new Thickness(32, 24, 32, 32);
         body.Spacing = 16;
         body.MaxWidth = 760;
-        body.HorizontalAlignment = HorizontalAlignment.Left;
-        return new ScrollViewer { Content = body };
+        body.HorizontalAlignment = HorizontalAlignment.Stretch;
+        return new ScrollViewer
+        {
+            Content = body,
+            IsTabStop = false,
+            HorizontalScrollMode = ScrollMode.Disabled,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+        };
     }
 
-    public static TextBlock Title(string text) => new() { Text = text, FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
+    public static TextBlock Title(string text)
+    {
+        var t = new TextBlock { Text = text, FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetHeadingLevel(t, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1);
+        return t;
+    }
 
-    public static TextBlock Heading(string text) => new() { Text = text, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
+    public static TextBlock Heading(string text)
+    {
+        var t = new TextBlock { Text = text, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetHeadingLevel(t, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level2);
+        return t;
+    }
 
     public static TextBlock Body(string text, double opacity = 1) => new() { Text = text, TextWrapping = TextWrapping.Wrap, Opacity = opacity };
+
+    public static void WrapButtonContent(Button button)
+    {
+        if (button.Content is string text && !string.IsNullOrEmpty(text))
+            button.Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
+    }
+
+    public static void ApplyResponsivePadding(StackPanel body, double actualWidth)
+    {
+        if (actualWidth <= 0) return;
+        body.Padding = actualWidth < 520
+            ? new Thickness(16, 14, 16, 24)
+            : new Thickness(32, 24, 32, 32);
+    }
 
     public static async Task<Image> ImageAsync(string style, string name, int size)
     {
@@ -56,6 +86,7 @@ public sealed class TodayPage : Page
         Typography.SetNumeralAlignment(_walks, FontNumeralAlignment.Tabular);
         _trends = new WeeklyTrendsView(ctx, accentCta: false);
         var startStretch = new Button { Content = Loc.Get("Palette_Stretch"), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
+        PageKit.WrapButtonContent(startStretch);
         ToolTipService.SetToolTip(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
         AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
@@ -75,12 +106,14 @@ public sealed class TodayPage : Page
             },
         };
         Content = PageKit.Scroll(body);
+        SizeChanged += (_, _) => PageKit.ApplyResponsivePadding(body, ActualWidth);
         Loaded += (_, _) =>
         {
             Appearance.Applied -= Restyle;
             Appearance.Applied += Restyle;
             Restyle();
             Refresh();
+            PageKit.ApplyResponsivePadding(body, ActualWidth);
             _timer.Start();
         };
         Unloaded += (_, _) =>
@@ -133,7 +166,9 @@ public sealed class BloopPage : Page
     public BloopPage(MainContext ctx)
     {
         var settings = ctx.Hub.Settings;
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 16 };
+        var row = new Grid { ColumnSpacing = 12, RowSpacing = 12 };
+        for (var i = 0; i < 3; i++) row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        for (var i = 0; i < 3; i++) row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var styles = new (string Key, string Label, string Note)[]
         {
             ("flat", Loc.Get("Bloop_Style_Flat"), Loc.Get("Bloop_Style_FlatNote")),
@@ -142,22 +177,24 @@ public sealed class BloopPage : Page
         };
         var buttons = new List<(string Key, ToggleButton Button)>();
         var previews = new List<(Image Image, string Key)>();
-        foreach (var (key, label, note) in styles)
+        for (var idx = 0; idx < styles.Length; idx++)
         {
+            var (key, label, note) = styles[idx];
             var preview = new Image { Width = 120, Height = 120 };
             previews.Add((preview, key));
             var button = new ToggleButton
             {
                 Padding = new Thickness(14),
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Center,
                 IsChecked = Current(settings) == key,
                 Content = new StackPanel
                 {
                     Spacing = 6,
-                    Width = 170,
                     Children =
                     {
                         preview,
-                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center },
+                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center },
                         new TextBlock { Text = note, FontSize = 12, Opacity = 0.7, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center },
                     },
                 },
@@ -171,6 +208,7 @@ public sealed class BloopPage : Page
                 settings.AvatarStyle = k;
                 ctx.Hub.Commit(false);
             };
+            Grid.SetColumn(button, idx);
             buttons.Add((key, button));
             row.Children.Add(button);
         }
@@ -208,7 +246,7 @@ public sealed class BloopPage : Page
             Looks.Changed -= OnLook;
         };
 
-        Content = PageKit.Scroll(new StackPanel
+        var body = new StackPanel
         {
             Children =
             {
@@ -220,7 +258,22 @@ public sealed class BloopPage : Page
                 PageKit.Heading(Loc.Get("Bloop_Bond")), PageKit.Body(Loc.Get("Bloop_BondText"), 0.7),
                 PageKit.Heading(Loc.Get("Bloop_Evolution")), PageKit.Body(Loc.Get("Bloop_EvolutionText"), 0.7),
             },
-        });
+        };
+        Content = PageKit.Scroll(body);
+        void LayoutBloop()
+        {
+            PageKit.ApplyResponsivePadding(body, ActualWidth);
+            var narrow = ActualWidth > 0 && ActualWidth < 600;
+            row.ColumnDefinitions[1].Width = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+            row.ColumnDefinitions[2].Width = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+            for (var idx = 0; idx < buttons.Count; idx++)
+            {
+                Grid.SetColumn(buttons[idx].Button, narrow ? 0 : idx);
+                Grid.SetRow(buttons[idx].Button, narrow ? idx : 0);
+            }
+        }
+        SizeChanged += (_, _) => LayoutBloop();
+        Loaded += (_, _) => LayoutBloop();
     }
 
     private static string Current(DeskPalSettings s) => s.AvatarStyle is "soft3d" or "3d" ? s.AvatarStyle : "flat";
@@ -236,7 +289,9 @@ public sealed class GardenPage : Page
 {
     public GardenPage(MainContext ctx)
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14 };
+        var stageGrid = new Grid { ColumnSpacing = 12, RowSpacing = 12 };
+        for (var c = 0; c < 4; c++) stageGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        for (var r = 0; r < 2; r++) stageGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var stages = new (int Stage, string Asset, string Label)[]
         {
             (1, "sprout-growth-1-seedling", Loc.Get("Garden_Seedling")),
@@ -247,8 +302,9 @@ public sealed class GardenPage : Page
         var currentStage = Math.Clamp(ctx.Hub.Settings.SproutStage, 1, 4);
         var images = new List<(Image Image, string Asset)>();
         var stageCards = new List<(int Stage, Border Card, TextBlock Badge)>();
-        foreach (var (stage, asset, label) in stages)
+        for (var idx = 0; idx < stages.Length; idx++)
         {
+            var (stage, asset, label) = stages[idx];
             var image = new Image { Width = 120, Height = 120 };
             images.Add((image, asset));
             var badge = new TextBlock
@@ -256,6 +312,8 @@ public sealed class GardenPage : Page
                 Text = Loc.Get("Garden_CurrentStage"),
                 FontSize = 12,
                 FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                TextWrapping = TextWrapping.Wrap,
+                TextAlignment = TextAlignment.Center,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Visibility = stage == currentStage ? Visibility.Visible : Visibility.Collapsed,
             };
@@ -265,13 +323,14 @@ public sealed class GardenPage : Page
                 CornerRadius = Appearance.CardRadius,
                 Padding = new Thickness(12),
                 BorderThickness = new Thickness(stage == currentStage ? 2 : 1),
+                HorizontalAlignment = HorizontalAlignment.Stretch,
                 Child = new StackPanel
                 {
                     Spacing = 6,
                     Children =
                     {
                         image,
-                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center },
+                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center },
                         badge,
                     },
                 },
@@ -286,8 +345,9 @@ public sealed class GardenPage : Page
             {
                 AutomationProperties.SetName(card, label);
             }
+            Grid.SetColumn(card, idx);
             stageCards.Add((stage, card, badge));
-            row.Children.Add(card);
+            stageGrid.Children.Add(card);
         }
 
         var stretch = new Button
@@ -295,6 +355,7 @@ public sealed class GardenPage : Page
             Content = Loc.Get("Palette_Stretch"),
             Style = (Style)Application.Current.Resources["AccentButtonStyle"],
         };
+        PageKit.WrapButtonContent(stretch);
         ToolTipService.SetToolTip(stretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(stretch, Loc.Get("Palette_Stretch"));
         AutomationProperties.SetHelpText(stretch, Loc.Get("Quick_Tile_Stretch_Tip"));
@@ -304,23 +365,47 @@ public sealed class GardenPage : Page
         {
             Content = Loc.Format("Palette_GoTo", Loc.Get("Main_Nav_Today")),
         };
+        PageKit.WrapButtonContent(goToday);
         ToolTipService.SetToolTip(goToday, Loc.Get("Home_WeeklyTrendsLink_Tip"));
         AutomationProperties.SetName(goToday, Loc.Format("Palette_GoTo", Loc.Get("Main_Nav_Today")));
         AutomationProperties.SetHelpText(goToday, Loc.Get("Home_WeeklyTrendsLink_Tip"));
         goToday.Click += (_, _) => TickGuard.Run("garden-today", () => ctx.Navigate("today"));
 
         var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { stretch, goToday } };
-
-        Content = PageKit.Scroll(new StackPanel
+        var body = new StackPanel
         {
             Children =
             {
                 PageKit.Title(Loc.Get("Garden_Title")),
                 PageKit.Body(Loc.Get("Garden_Intro")),
-                new ScrollViewer { Content = row, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollMode = ScrollMode.Disabled },
+                stageGrid,
                 actions,
             },
-        });
+        };
+        Content = PageKit.Scroll(body);
+
+        void UpdateLayoutForWidth()
+        {
+            var width = ActualWidth;
+            if (width <= 0) return;
+            PageKit.ApplyResponsivePadding(body, width);
+            var twoCol = width < 620;
+            var compactImg = width < 420 ? 84.0 : 120.0;
+            foreach (var (img, _) in images)
+            {
+                img.Width = compactImg;
+                img.Height = compactImg;
+            }
+            stageGrid.ColumnDefinitions[2].Width = twoCol ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+            stageGrid.ColumnDefinitions[3].Width = twoCol ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+            for (var idx = 0; idx < stageCards.Count; idx++)
+            {
+                Grid.SetColumn(stageCards[idx].Card, twoCol ? idx % 2 : idx);
+                Grid.SetRow(stageCards[idx].Card, twoCol ? idx / 2 : 0);
+            }
+            actions.Orientation = width < 480 ? Orientation.Vertical : Orientation.Horizontal;
+        }
+        SizeChanged += (_, _) => UpdateLayoutForWidth();
         void UpdateStages()
         {
             var active = Math.Clamp(ctx.Hub.Settings.SproutStage, 1, 4);
@@ -347,6 +432,7 @@ public sealed class GardenPage : Page
             Appearance.Applied -= OnSettings; Appearance.Applied += OnSettings;
             Pictures(ctx.Hub.Settings.AvatarStyle, images);
             UpdateStages();
+            UpdateLayoutForWidth();
         };
         Unloaded += (_, _) =>
         {

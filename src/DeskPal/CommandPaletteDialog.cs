@@ -25,7 +25,7 @@ internal static class CommandPaletteDialog
             AutomationProperties.SetName(box, Loc.Get("Palette_SearchName"));
             var list = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 280, IsItemClickEnabled = true };
             AutomationProperties.SetName(list, Loc.Get("Palette_ListName"));
-            var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, Opacity = 0.7 };
+            var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, TextWrapping = TextWrapping.Wrap, Opacity = 0.7 };
             var clear = new Button { Content = Loc.Get("Common_ClearSearch"), HorizontalAlignment = HorizontalAlignment.Left };
             ToolTipService.SetToolTip(clear, Loc.Get("Common_ClearSearch_Tip"));
             AutomationProperties.SetName(clear, Loc.Get("Common_ClearSearch"));
@@ -36,8 +36,15 @@ internal static class CommandPaletteDialog
                 box.Text = "";
                 box.Focus(FocusState.Programmatic);
             });
-            var panel = new StackPanel { Spacing = 8, MinWidth = 380, Children = { box, list, emptyPanel } };
-            var dialog = new ContentDialog { XamlRoot = root, Content = panel, DefaultButton = ContentDialogButton.None };
+            var minW = Math.Min(380, Math.Max(220, root.Size.Width - 64));
+            var panel = new StackPanel { Spacing = 8, MinWidth = minW, Children = { box, list, emptyPanel } };
+            var dialog = new ContentDialog
+            {
+                XamlRoot = root,
+                FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
+                Content = panel,
+                DefaultButton = ContentDialogButton.None,
+            };
 
             void Fill()
             {
@@ -48,7 +55,7 @@ internal static class CommandPaletteDialog
                     var row = new Grid { ColumnSpacing = 12 };
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                    row.Children.Add(new TextBlock { Text = c.Title, FontSize = 14, VerticalAlignment = VerticalAlignment.Center });
+                    row.Children.Add(new TextBlock { Text = c.Title, FontSize = 14, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
                     if (!string.IsNullOrEmpty(c.Shortcut))
                     {
                         var key = new TextBlock

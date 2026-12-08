@@ -10,16 +10,22 @@
             <Setter Property="Padding" Value="16,12" />
         </Style>
     </Page.Resources>
-    <Grid>
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition x:Name="SideColumn" Width="Auto" />
+            <ColumnDefinition x:Name="MainColumn" Width="*" />
         </Grid.ColumnDefinitions>
-        <StackPanel x:Name="SidePane" Grid.Column="0" Width="210" Padding="16,20,0,16" Spacing="8">
+        <StackPanel x:Name="SidePane" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="210" Padding="16,20,0,16" Spacing="8">
             <AutoSuggestBox x:Name="Search" QueryIcon="Find" />
+            <ComboBox x:Name="SectionPicker" HorizontalAlignment="Stretch" Visibility="Collapsed" />
             <ListView x:Name="Sections" SelectionMode="Single" IsItemClickEnabled="True" />
         </StackPanel>
-        <ScrollViewer x:Name="Scroller" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer x:Name="Scroller" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" IsTabStop="False"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
             <StackPanel x:Name="Root" Padding="28,20,28,28" Spacing="8" MaxWidth="720" HorizontalAlignment="Stretch" />
         </ScrollViewer>
     </Grid>

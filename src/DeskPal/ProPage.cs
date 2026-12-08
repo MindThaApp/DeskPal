@@ -23,10 +23,16 @@ public sealed class ProPage : Page
     public ProPage(MainContext ctx)
     {
         var badge = new ProBadge { HideWhenUnlocked = false };
-        var title = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { PageKit.Title(Loc.Get("Pro_Title")), badge } };
+        var titleText = PageKit.Title(Loc.Get("Pro_Title"));
+        var title = new Grid { ColumnSpacing = 12 };
+        title.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        title.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        title.Children.Add(titleText);
+        Grid.SetColumn(badge, 1);
+        title.Children.Add(badge);
 
         // Stacked, so long translations never push a button off the card.
-        foreach (var b in new[] { _try, _buy, _restore }) b.MinWidth = 220;
+        foreach (var b in new[] { _try, _buy, _restore }) b.MinWidth = 180;
         var buttons = new StackPanel { Spacing = 8, Children = { _try, _buy, _restore, _busy } };
         _busy.HorizontalAlignment = HorizontalAlignment.Left;
         var statusCard = Card(new StackPanel

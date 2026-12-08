@@ -143,13 +143,16 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(16) });
         var icon = new FontIcon { Glyph = glyph, FontSize = 16 };
+        AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         var label = new TextBlock
         {
             Text = text,
             FontWeight = bold ? Microsoft.UI.Text.FontWeights.Bold : Microsoft.UI.Text.FontWeights.Normal,
+            TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center,
         };
         var trail = new FontIcon { Glyph = Check, FontSize = 12, Visibility = Visibility.Collapsed };
+        AutomationProperties.SetAccessibilityView(trail, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         Grid.SetColumn(label, 1);
         Grid.SetColumn(trail, 2);
         grid.Children.Add(icon);

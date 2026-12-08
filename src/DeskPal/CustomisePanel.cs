@@ -82,15 +82,29 @@ internal sealed partial class CustomisePanel : UserControl
             Padding = new Thickness(16),
             HorizontalAlignment = HorizontalAlignment.Left,
             Style = (Style)Application.Current.Resources["CardFillStyle"],
-            Child = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _bloop, _sprout } },
+            Child = new Viewbox
+            {
+                Stretch = Stretch.Uniform,
+                StretchDirection = StretchDirection.DownOnly,
+                Child = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _bloop, _sprout } },
+            },
         };
+
+        var header = new Grid { ColumnSpacing = 8 };
+        header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var heading = PageKit.Heading(Loc.Get("Custom_Title"));
+        var badge = new ProBadge();
+        Grid.SetColumn(badge, 1);
+        header.Children.Add(heading);
+        header.Children.Add(badge);
 
         Content = new StackPanel
         {
             Spacing = 10,
             Children =
             {
-                new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { PageKit.Heading(Loc.Get("Custom_Title")), new ProBadge() } },
+                header,
                 PageKit.Body(Loc.Get("Custom_Intro"), 0.8),
                 preview,
                 PageKit.Heading(Loc.Get("Custom_Colour")), Scroll(colourRow),
@@ -178,6 +192,7 @@ internal sealed partial class CustomisePanel : UserControl
     private static ScrollViewer Scroll(UIElement row) => new()
     {
         Content = row,
+        IsTabStop = false,
         HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
         VerticalScrollMode = ScrollMode.Disabled,
     };

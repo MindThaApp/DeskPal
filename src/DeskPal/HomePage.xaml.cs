@@ -58,14 +58,80 @@ public sealed partial class HomePage : Page, IDisposable
         AutomationProperties.SetHelpText(WaterUndo, Loc.Get("Quick_WaterUndo_Tip"));
         ShowCrashNotice();
         ShowDiscoverTip();
+        WrapButtonLabel(StretchButton);
+        WrapButtonLabel(EyeButton);
+        WrapButtonLabel(SettingsButton);
+        WrapButtonLabel(RecapDismiss);
         _timer.Tick += (_, _) => TickGuard.Run("home-refresh", Refresh);
         Loaded += (_, _) =>
         {
             _ctx.Hub.Changed -= OnHubChanged;
             _ctx.Hub.Changed += OnHubChanged;
             UpdateSoundButton();
+            UpdateResponsiveLayout();
         };
         Unloaded += (_, _) => _ctx.Hub.Changed -= OnHubChanged;
+        SizeChanged += (_, _) => UpdateResponsiveLayout();
+    }
+
+    private static void WrapButtonLabel(Button button)
+    {
+        if (button.Content is string text && !string.IsNullOrEmpty(text))
+            button.Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
+    }
+
+    private void UpdateResponsiveLayout()
+    {
+        var width = ActualWidth;
+        if (width <= 0) return;
+
+        var stacked = width < 720;
+        var compactStage = width < 400;
+        var stageSize = compactStage ? 220.0 : 320.0;
+        Stage.Width = stageSize;
+        Stage.Height = stageSize;
+        SproutImage.Width = compactStage ? 68 : 96;
+        SproutImage.Height = compactStage ? 68 : 96;
+        SproutImage.Margin = compactStage ? new Thickness(0, 0, -20, 0) : new Thickness(0, 0, -40, 0);
+
+        if (stacked)
+        {
+            Root.Padding = width < 460 ? new Thickness(16, 12, 16, 20) : new Thickness(20, 16, 20, 24);
+            Root.ColumnSpacing = 0;
+            AvatarColumnDef.Width = new GridLength(1, GridUnitType.Star);
+            InfoColumnDef.Width = new GridLength(0);
+            Grid.SetRow(AvatarColumn, 0);
+            Grid.SetColumn(AvatarColumn, 0);
+            Grid.SetColumnSpan(AvatarColumn, 2);
+            AvatarColumn.HorizontalAlignment = HorizontalAlignment.Center;
+            Grid.SetRow(InfoColumn, 1);
+            Grid.SetColumn(InfoColumn, 0);
+            Grid.SetColumnSpan(InfoColumn, 2);
+            InfoColumn.Padding = new Thickness(0, 8, 0, 0);
+            InfoColumn.MaxWidth = double.PositiveInfinity;
+        }
+        else
+        {
+            Root.Padding = new Thickness(28, 20, 28, 28);
+            Root.ColumnSpacing = 28;
+            AvatarColumnDef.Width = GridLength.Auto;
+            InfoColumnDef.Width = new GridLength(1, GridUnitType.Star);
+            Grid.SetRow(AvatarColumn, 0);
+            Grid.SetColumn(AvatarColumn, 0);
+            Grid.SetColumnSpan(AvatarColumn, 1);
+            AvatarColumn.HorizontalAlignment = HorizontalAlignment.Left;
+            Grid.SetRow(InfoColumn, 0);
+            Grid.SetColumn(InfoColumn, 1);
+            Grid.SetColumnSpan(InfoColumn, 1);
+            InfoColumn.Padding = new Thickness(24, 0, 0, 0);
+            InfoColumn.MaxWidth = 560;
+        }
+
+        var narrowActions = width < 480;
+        QuickActionsRow1.Orientation = width < 400 ? Orientation.Vertical : Orientation.Horizontal;
+        QuickActionsRow2.Orientation = narrowActions ? Orientation.Vertical : Orientation.Horizontal;
+        WaterActionsRow.Orientation = width < 400 ? Orientation.Vertical : Orientation.Horizontal;
+        StreakLinksRow.Orientation = width < 420 ? Orientation.Vertical : Orientation.Horizontal;
     }
 
     private void OnHubChanged()
@@ -138,6 +204,7 @@ public sealed partial class HomePage : Page, IDisposable
         CountsText.Text = HomeInfo.CountsLine(s);
         DailyScoreText.Text = Loc.Format("Home_DailyScoreValue", s.DailyComplianceScore);
         PauseButton.Content = s.ManualHold is null ? Loc.Get("Common_Pause30") : Loc.Get("Common_Resume");
+        WrapButtonLabel(PauseButton);
         ToolTipService.SetToolTip(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
         AutomationProperties.SetHelpText(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
         PauseMore.Visibility = s.ManualHold is null ? Visibility.Visible : Visibility.Collapsed;

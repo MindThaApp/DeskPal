@@ -23,34 +23,47 @@ internal sealed class WeeklyTrendsView : UserControl
     private readonly TextBlock _rangeText;
     private readonly StackPanel _emptyPanel;
     private readonly StackPanel _dataPanel;
+    private readonly Grid _headerGrid;
     private readonly Grid _kpiGrid;
     private readonly Grid _chartGrid;
     private readonly StackPanel _breakdownPanel;
     private readonly List<Border> _subCards = [];
+    private readonly List<ContentControl> _kpiHosts = [];
+    private readonly List<Border> _chartBars = [];
     private WeeklyTrends? _last;
 
     public WeeklyTrendsView(MainContext ctx, bool accentCta = true)
     {
         _ctx = ctx;
 
-        var titleText = new TextBlock { Text = Loc.Get("Trends_Title"), FontWeight = FontWeights.SemiBold };
+        var titleText = new TextBlock { Text = Loc.Get("Trends_Title"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetHeadingLevel(titleText, AutomationHeadingLevel.Level2);
         _rangeText = new TextBlock
         {
             Style = (Style)Application.Current.Resources["SecondaryTextStyle"],
             FontSize = 12,
+            TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center,
         };
         Typography.SetNumeralAlignment(_rangeText, FontNumeralAlignment.Tabular);
-        var header = new Grid();
-        header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        header.Children.Add(titleText);
+        _headerGrid = new Grid { ColumnSpacing = 8, RowSpacing = 4 };
+        _headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        _headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        _headerGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _headerGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _headerGrid.Children.Add(titleText);
         Grid.SetColumn(_rangeText, 1);
-        header.Children.Add(_rangeText);
+        _headerGrid.Children.Add(_rangeText);
 
         var emptyIcon = new FontIcon { Glyph = "\uE9D2", FontSize = 20, Opacity = 0.7 };
         AutomationProperties.SetAccessibilityView(emptyIcon, AccessibilityView.Raw);
-        var emptyTitle = new TextBlock { Text = Loc.Get("Trends_Title"), FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        var emptyTitle = new TextBlock { Text = Loc.Get("Trends_Title"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        var emptyHeader = new Grid { ColumnSpacing = 8 };
+        emptyHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        emptyHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        emptyHeader.Children.Add(emptyIcon);
+        Grid.SetColumn(emptyTitle, 1);
+        emptyHeader.Children.Add(emptyTitle);
         var emptyText = new TextBlock { Text = Loc.Get("Trends_EmptyText"), TextWrapping = TextWrapping.Wrap, Opacity = 0.8 };
         var startStretch = new Button
         {
@@ -62,7 +75,7 @@ internal sealed class WeeklyTrendsView : UserControl
                 Children =
                 {
                     DecorativeIcon("\uE768", 13),
-                    new TextBlock { Text = Loc.Get("Palette_Stretch") },
+                    new TextBlock { Text = Loc.Get("Palette_Stretch"), TextWrapping = TextWrapping.Wrap },
                 },
             },
         };
@@ -75,12 +88,15 @@ internal sealed class WeeklyTrendsView : UserControl
         {
             Spacing = 8,
             Visibility = Visibility.Collapsed,
-            Children = { new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { emptyIcon, emptyTitle } }, emptyText, startStretch },
+            Children = { emptyHeader, emptyText, startStretch },
         };
 
         _kpiGrid = new Grid { ColumnSpacing = 8, RowSpacing = 8 };
         for (var i = 0; i < 3; i++)
+        {
             _kpiGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            _kpiGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        }
 
         _chartGrid = new Grid { ColumnSpacing = 6 };
         for (var i = 0; i < 7; i++)
@@ -93,10 +109,10 @@ internal sealed class WeeklyTrendsView : UserControl
             Spacing = 12,
             Children =
             {
-                header,
+                _headerGrid,
                 _kpiGrid,
                 _chartGrid,
-                new TextBlock { Text = Loc.Get("Trends_BreakdownHeader"), FontWeight = FontWeights.SemiBold, Opacity = 0.85 },
+                new TextBlock { Text = Loc.Get("Trends_BreakdownHeader"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Opacity = 0.85 },
                 _breakdownPanel,
             },
         };
@@ -116,8 +132,10 @@ internal sealed class WeeklyTrendsView : UserControl
             Appearance.Applied -= OnAppearanceApplied;
             Appearance.Applied += OnAppearanceApplied;
             ApplyDensity();
+            UpdateResponsiveLayout();
         };
         Unloaded += (_, _) => Appearance.Applied -= OnAppearanceApplied;
+        SizeChanged += (_, _) => UpdateResponsiveLayout();
     }
 
     public void Refresh(WeeklyTrends trends)
@@ -149,6 +167,7 @@ internal sealed class WeeklyTrendsView : UserControl
     {
         _kpiGrid.Children.Clear();
         _subCards.Clear();
+        _kpiHosts.Clear();
 
         var deltaText = trends.WeekOverWeekDelta switch
         {
@@ -219,12 +238,14 @@ internal sealed class WeeklyTrendsView : UserControl
         AutomationProperties.SetHelpText(host, tip);
         ToolTipService.SetToolTip(host, tip);
         Grid.SetColumn(host, column);
+        _kpiHosts.Add(host);
         _kpiGrid.Children.Add(host);
     }
 
     private void BuildChart(WeeklyTrends trends, CultureInfo culture)
     {
         _chartGrid.Children.Clear();
+        _chartBars.Clear();
         var accent = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
         var partial = (Brush)Application.Current.Resources["AccentFillColorSecondaryBrush"];
         var track = (Brush)Application.Current.Resources["ControlStrongFillColorDefaultBrush"];
@@ -258,6 +279,7 @@ internal sealed class WeeklyTrendsView : UserControl
                 Background = barBrush,
                 Opacity = day.HasRecord ? 1.0 : 0.35,
             };
+            _chartBars.Add(bar);
 
             var trackBox = new Grid
             {
@@ -329,11 +351,11 @@ internal sealed class WeeklyTrendsView : UserControl
 
         var pctText = item.Goal > 0 ? $" ({Loc.Format("Trends_Percent", item.CompliancePercent)})" : "";
 
-        var rowHeader = new Grid();
+        var rowHeader = new Grid { ColumnSpacing = 8 };
         rowHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         rowHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        rowHeader.Children.Add(new TextBlock { Text = label, FontSize = 13 });
-        var right = new TextBlock { Text = valueText + pctText, FontSize = 12, Opacity = 0.8 };
+        rowHeader.Children.Add(new TextBlock { Text = label, FontSize = 13, TextWrapping = TextWrapping.Wrap });
+        var right = new TextBlock { Text = valueText + pctText, FontSize = 12, Opacity = 0.8, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
         Typography.SetNumeralAlignment(right, FontNumeralAlignment.Tabular);
         Grid.SetColumn(right, 1);
         rowHeader.Children.Add(right);
@@ -387,6 +409,32 @@ internal sealed class WeeklyTrendsView : UserControl
             sub.CornerRadius = radius;
         }
         if (_last is { HasData: true })
-            _chartGrid.ColumnSpacing = Math.Max(4, spacing - 2);
+            _chartGrid.ColumnSpacing = ActualWidth > 0 && ActualWidth < 360 ? 2 : Math.Max(4, spacing - 2);
+        UpdateResponsiveLayout();
+    }
+
+    private void UpdateResponsiveLayout()
+    {
+        var width = ActualWidth;
+        if (width <= 0) return;
+
+        var stackHeader = width < 340;
+        _headerGrid.ColumnDefinitions[1].Width = stackHeader ? new GridLength(0) : GridLength.Auto;
+        Grid.SetColumn(_rangeText, stackHeader ? 0 : 1);
+        Grid.SetRow(_rangeText, stackHeader ? 1 : 0);
+
+        var stackKpis = width < 460;
+        _kpiGrid.ColumnDefinitions[1].Width = stackKpis ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        _kpiGrid.ColumnDefinitions[2].Width = stackKpis ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        for (var i = 0; i < _kpiHosts.Count; i++)
+        {
+            Grid.SetColumn(_kpiHosts[i], stackKpis ? 0 : i);
+            Grid.SetRow(_kpiHosts[i], stackKpis ? i : 0);
+        }
+
+        var narrowChart = width < 360;
+        _chartGrid.ColumnSpacing = narrowChart ? 2 : Math.Max(4, Appearance.RowSpacing - 2);
+        var margin = narrowChart ? new Thickness(2, 0, 2, 0) : new Thickness(6, 0, 6, 0);
+        foreach (var bar in _chartBars) bar.Margin = margin;
     }
 }
