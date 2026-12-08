@@ -1,11 +1,16 @@
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.WindowsRuntime;
 using DeskPal.Core;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Portal.Shell.Flyouts;
 using Windows.Graphics;
+using Windows.Graphics.Imaging;
+using Windows.Storage.Streams;
 using Windows.System;
 using WinRT.Interop;
 
@@ -165,7 +170,7 @@ public sealed class MainWindow : Window
         _nav.ItemInvoked += (_, e) =>
         {
             if (ReferenceEquals(e.InvokedItemContainer, search))
-                TickGuard.Run("main-search", () => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx));
+                TickGuard.Run("main-search", () => CommandPaletteFlyout.Show(_nav, _ctx, search));
         };
     }
 
@@ -186,10 +191,10 @@ public sealed class MainWindow : Window
         settings.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => Navigate("settings")); };
         _nav.KeyboardAccelerators.Add(settings);
         var palette = new KeyboardAccelerator { Key = VirtualKey.K, Modifiers = VirtualKeyModifiers.Control };
-        palette.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx)); };
+        palette.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteFlyout.Show(_nav, _ctx)); };
         _nav.KeyboardAccelerators.Add(palette);
         var paletteAlt = new KeyboardAccelerator { Key = VirtualKey.P, Modifiers = VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift };
-        paletteAlt.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx)); };
+        paletteAlt.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteFlyout.Show(_nav, _ctx)); };
         _nav.KeyboardAccelerators.Add(paletteAlt);
         _nav.Loaded += (_, _) =>
         {
@@ -236,7 +241,71 @@ public sealed class MainWindow : Window
         UpdateSurface();
     }
 
-    public void ShowCommandPalette() => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx);
+    public void ShowCommandPalette() => CommandPaletteFlyout.Show(_nav, _ctx);
+
+    internal async Task CaptureQaSnapshotAsync()
+    {
+        var snapshotDir = Environment.GetEnvironmentVariable("DESKPAL_QA_SNAPSHOT_DIR");
+        if (!AppData.IsDebugRun || string.IsNullOrWhiteSpace(snapshotDir) || _nav.XamlRoot is null) return;
+
+        var fullDir = Path.GetFullPath(snapshotDir);
+        var requestPath = Path.Combine(fullDir, "request.txt");
+        if (!File.Exists(requestPath)) return;
+
+        string? outPath = null;
+        try
+        {
+            var requested = File.ReadAllText(requestPath).Trim();
+            if (string.IsNullOrWhiteSpace(requested)) return;
+
+            var candidate = Path.GetFullPath(Path.Combine(fullDir, requested));
+            if (!candidate.StartsWith(fullDir + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return;
+
+            outPath = candidate;
+            Directory.CreateDirectory(fullDir);
+
+            var rtb = new RenderTargetBitmap();
+            await rtb.RenderAsync(_nav);
+            var w = rtb.PixelWidth;
+            var h = rtb.PixelHeight;
+            var pixels = (await rtb.GetPixelsAsync()).ToArray();
+            if (w <= 0 || h <= 0 || pixels.Length < w * h * 4) return;
+
+            var dark = _nav.ActualTheme == ElementTheme.Dark;
+            byte bg = dark ? (byte)0x20 : (byte)0xF3;
+            for (var i = 0; i + 3 < pixels.Length; i += 4)
+            {
+                var a = pixels[i + 3];
+                if (a < 255)
+                {
+                    var inv = 255 - a;
+                    pixels[i] = (byte)Math.Min(255, pixels[i] + (bg * inv) / 255);
+                    pixels[i + 1] = (byte)Math.Min(255, pixels[i + 1] + (bg * inv) / 255);
+                    pixels[i + 2] = (byte)Math.Min(255, pixels[i + 2] + (bg * inv) / 255);
+                    pixels[i + 3] = 255;
+                }
+            }
+
+            using (var ms = new InMemoryRandomAccessStream())
+            {
+                var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, ms);
+                encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, (uint)w, (uint)h, 96, 96, pixels);
+                await encoder.FlushAsync();
+                ms.Seek(0);
+                using var outStream = File.Create(outPath);
+                await ms.AsStreamForRead().CopyToAsync(outStream);
+            }
+
+            File.WriteAllText(outPath + ".done", "ok");
+        }
+        catch (Exception ex)
+        {
+            if (outPath is not null)
+            {
+                try { File.WriteAllText(outPath + ".done", "error:" + ex.Message); } catch { }
+            }
+        }
+    }
 
     public void Quit()
     {

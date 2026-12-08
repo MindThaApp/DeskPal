@@ -8,7 +8,7 @@
     <NuGetCacheDir Condition="'$(NUGET_PACKAGES)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))</NuGetCacheDir>
     <NuGetCacheDir Condition="'$(NuGetCacheDir)' == '' and '$(UserProfileDir)' != ''">$(UserProfileDir).nuget\packages\</NuGetCacheDir>
     <LocalAppDataDir Condition="'$(LOCALAPPDATA)' != ''">$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))</LocalAppDataDir>
-    <PathMap>$(RepoRootDir)=/_/,$(ProjectDirMapped)=/_p/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
+    <PathMap>$(RepoRootDir)=/_/,$(RepoRootDir.ToLowerInvariant())=/_/,$(ProjectDirMapped)=/_p/,$(ProjectDirMapped.ToLowerInvariant())=/_p/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,c:\Dev\=/_d/,C:\DEV\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
     <PathMap Condition="'$(UserProfileDir)' != ''">$(PathMap),$(UserProfileDir)=/_u/,$(UserProfileDir.ToLowerInvariant())=/_u/</PathMap>
     <PathMap Condition="'$(NuGetCacheDir)' != ''">$(PathMap),$(NuGetCacheDir)=/_n/,$(NuGetCacheDir.ToLowerInvariant())=/_n/</PathMap>
     <PathMap Condition="'$(LocalAppDataDir)' != ''">$(PathMap),$(LocalAppDataDir)=/_a/,$(LocalAppDataDir.ToLowerInvariant())=/_a/</PathMap>
@@ -16,8 +16,9 @@
     <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
   </PropertyGroup>
   <PropertyGroup Condition="'$(NoPdb)' == 'true'">
-    <DebugType>none</DebugType>
-    <DebugSymbols>false</DebugSymbols>
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>true</DebugSymbols>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
   </PropertyGroup>
 </Project>

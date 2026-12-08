@@ -15,7 +15,7 @@ public enum ProTier { Free, Trial, Owned }
 // What the Store said the last time it gave a clear answer.
 public enum StoreOwnership { Unknown, NotOwned, Owned }
 
-public enum ProPurchaseOutcome { Succeeded, AlreadyPurchased, NotPurchased, NetworkError, ServerError, Unavailable }
+public enum ProPurchaseOutcome { Succeeded, AlreadyPurchased, NotPurchased, NetworkError, ServerError, Unavailable, CatalogUnavailable }
 
 // The local record kept in settings.json. Only ever added to: the trial start is written once and never cleared.
 public sealed class ProLicenceRecord

@@ -1995,4 +1995,13 @@
   <data name="Settings_GetPortal_Tip" xml:space="preserve">
     <value>Microsoft Store से Automation Portal प्राप्त करें।</value>
   </data>
+  <data name="Language_RestartToApply" xml:space="preserve">
+    <value>लागू करने के लिए पुनरारंभ करें</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>लागू करें</value>
+  </data>
+  <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
+    <value>Pro अभी खरीदने के लिए उपलब्ध नहीं है। हम आपको सूचित करेंगे</value>
+  </data>
 </root>

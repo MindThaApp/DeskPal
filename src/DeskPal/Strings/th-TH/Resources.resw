@@ -1995,4 +1995,13 @@
   <data name="Settings_GetPortal_Tip" xml:space="preserve">
     <value>รับ Automation Portal จาก Microsoft Store</value>
   </data>
+  <data name="Language_RestartToApply" xml:space="preserve">
+    <value>รีสตาร์ทเพื่อใช้งาน</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>นำไปใช้</value>
+  </data>
+  <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
+    <value>Pro ยังไม่พร้อมให้ซื้อในตอนนี้ เราจะแจ้งให้คุณทราบ</value>
+  </data>
 </root>

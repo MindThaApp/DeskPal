@@ -212,6 +212,9 @@ public sealed class ProPage : Page
                 case ProPurchaseOutcome.NotPurchased:
                     ShowMessage(InfoBarSeverity.Warning, Loc.Get("Pro_Msg_NotPurchased"), Loc.Get("Pro_Buy"), Loc.Get("Pro_Buy_Tip"), () => _ = BuyAsync());
                     break;
+                case ProPurchaseOutcome.CatalogUnavailable:
+                    ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NotAvailableYet"));
+                    break;
                 default:
                     ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
                     break;

@@ -6,6 +6,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Interop;
+using System.Windows.Media.Imaging;
 
 namespace DeskPal.Flyout.Tests;
 
@@ -255,7 +256,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
                 Assert.True(IsWindowVisible(quickHwnd), "QuickPanelWindow should be open simultaneously.");
                 Assert.True(IsWindowVisible(pillHwnd), "EyeCuePillWindow should be open simultaneously.");
 
-                // Open CommandPaletteDialog (ContentDialog) inside MainWindow so MainWindow holds an active modal dialog.
+                // Open CommandPaletteFlyout inside MainWindow (non-modal light-dismiss Flyout).
                 var mainRoot = AutomationElement.FromHandle(mainHwnd);
                 var showPaletteMsg = RegisterWindowMessageW("DeskPal.Debug.ShowCommandPalette");
                 Assert.NotEqual(0u, showPaletteMsg);
@@ -444,6 +445,189 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         });
     }
 
+    [Fact]
+    public void CommandPaletteFlyout_AndSettingsLanguageInfoBar_AreNonModalLightDismissAndReversible()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindDeskPalExe();
+            using var tempDir = new TempDataDir(discoverTipSeen: false);
+            using var proc = LaunchDeskPal(
+                exe,
+                "--debug-main --debug-gesture=none",
+                tempDir.Path,
+                winPos: (-6000, 100));
+
+            try
+            {
+                var mainHwnd = WaitForWindowWithAutomationId(proc.Id, "MainNavHome", TimeSpan.FromSeconds(15));
+                Assert.NotEqual(IntPtr.Zero, mainHwnd);
+                var mainRoot = AutomationElement.FromHandle(mainHwnd);
+
+                // 1. Open CommandPaletteFlyout from Home TipBar search button (non-modal Flyout).
+                var tipSearch = WaitForChildByAutomationId(mainRoot, "HomeTipBarSearchButton", TimeSpan.FromSeconds(8));
+                Assert.NotNull(tipSearch);
+                InvokeElement(tipSearch!);
+
+                var paletteBox = WaitForChildByAutomationId(mainRoot, "CommandPaletteSearchBox", TimeSpan.FromSeconds(5));
+                Assert.NotNull(paletteBox);
+                Assert.True(paletteBox!.Current.IsEnabled, "CommandPaletteSearchBox should be enabled.");
+                Assert.True(paletteBox.Current.IsKeyboardFocusable, "CommandPaletteSearchBox should be keyboard focusable.");
+
+                // Type unmatched query -> empty state clear button appears and resets search.
+                SetTextBoxValue(paletteBox, "zzznomatch999");
+                var clearBtn = WaitForChildByAutomationId(mainRoot, "CommandPaletteClearButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(clearBtn);
+                AssertActionButtonAccessible(clearBtn!, "CommandPaletteClearButton");
+                InvokeElement(clearBtn!);
+                Assert.True(WaitForChildGoneByAutomationId(mainRoot, "CommandPaletteClearButton", TimeSpan.FromSeconds(5)),
+                    "CommandPaletteClearButton should collapse after clearing query.");
+
+                // Non-modal check: selecting MainNavSettings works while flyout is open and light-dismisses the flyout.
+                SelectNavItem(mainRoot, "MainNavSettings");
+                Assert.True(WaitForChildGoneByAutomationId(mainRoot, "CommandPaletteSearchBox", TimeSpan.FromSeconds(5)),
+                    "CommandPaletteFlyout should light-dismiss when interacting outside it.");
+
+                // 2. Settings Ctrl+F search still works smoothly.
+                var searchBox = WaitForChildByAutomationId(mainRoot, "SettingsSearchBox", TimeSpan.FromSeconds(8));
+                Assert.NotNull(searchBox);
+                Assert.True(searchBox!.Current.IsEnabled);
+
+                // 3. Language picker -> inline reversible InfoBar ("Restart to apply" + Apply button), zero modal ContentDialog.
+                var langList = WaitForChildByNameAndType(mainRoot, "Language", ControlType.List, TimeSpan.FromSeconds(8));
+                Assert.NotNull(langList);
+                var langItems = langList!.FindAll(TreeScope.Descendants,
+                    new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.ListItem));
+                AutomationElement? currentItem = null;
+                AutomationElement? otherItem = null;
+                for (var i = 0; i < langItems.Count; i++)
+                {
+                    var item = langItems[i];
+                    if (!item.Current.IsEnabled) continue;
+                    if (item.TryGetCurrentPattern(SelectionItemPattern.Pattern, out var sp) && sp is SelectionItemPattern sel)
+                    {
+                        if (sel.Current.IsSelected) currentItem ??= item;
+                        else otherItem ??= item;
+                    }
+                }
+                Assert.NotNull(currentItem);
+                Assert.NotNull(otherItem);
+
+                ((SelectionItemPattern)otherItem!.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+                var langBar = WaitForChildByAutomationId(mainRoot, "SettingsLanguageBar", TimeSpan.FromSeconds(5));
+                var applyBtn = WaitForChildByAutomationId(mainRoot, "SettingsLanguageApplyButton", TimeSpan.FromSeconds(5));
+                Assert.NotNull(langBar);
+                Assert.NotNull(applyBtn);
+                AssertActionButtonAccessible(applyBtn!, "SettingsLanguageApplyButton");
+
+                // Non-modal: SettingsSearchBox remains enabled while InfoBar is visible.
+                Assert.True(searchBox.Current.IsEnabled, "SettingsSearchBox must stay enabled (non-modal language InfoBar).");
+
+                // Reversible: selecting the current language again dismisses the inline InfoBar without restarting.
+                ((SelectionItemPattern)currentItem!.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+                Assert.True(WaitForChildGoneByAutomationId(mainRoot, "SettingsLanguageApplyButton", TimeSpan.FromSeconds(5)),
+                    "SettingsLanguageApplyButton should hide when reverting to the current language.");
+                Assert.False(proc.HasExited, "Reverting language selection must not restart or close DeskPal.");
+            }
+            finally
+            {
+                StopProcessCleanly(proc);
+                Assert.Equal(0, CountRunningProcessesById(proc.Id));
+            }
+        });
+    }
+
+    [Fact]
+    public void VisualQa_ScreenshotMatrix_OffscreenLightAndDark_AcrossResolutions()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var outDir = FindVisualQaOutputDirectory();
+            Directory.CreateDirectory(outDir);
+            var exe = FindDeskPalExe();
+
+            foreach (var theme in new[] { "Light", "Dark" })
+            {
+                var settingsJson = "{\"CrashReports\":\"Never\",\"Appearance\":{\"Theme\":\"" + theme + "\"}}";
+                using var tempDir = new TempDataDir(discoverTipSeen: false, settingsJson: settingsJson);
+                using var proc = LaunchDeskPal(
+                    exe,
+                    "--debug-main --debug-gesture=none",
+                    tempDir.Path,
+                    winPos: (-6000, 100),
+                    extraEnv: new Dictionary<string, string> { ["DESKPAL_QA_SNAPSHOT_DIR"] = outDir });
+
+                try
+                {
+                    var mainHwnd = WaitForWindowWithAutomationId(proc.Id, "MainNavHome", TimeSpan.FromSeconds(15));
+                    Assert.NotEqual(IntPtr.Zero, mainHwnd);
+                    var mainRoot = AutomationElement.FromHandle(mainHwnd);
+
+                    foreach (var (w, h, tag) in new[] { (1024, 700, "1024x700"), (1366, 768, "1366x768"), (1920, 1080, "1920x1080"), (2560, 1440, "2560x1440") })
+                    {
+                        ResizeOffscreenWindow(mainHwnd, w, h);
+                        Thread.Sleep(300);
+                        CaptureWindowPng(mainHwnd, Path.Combine(outDir, $"{theme}-Home-{tag}.png"));
+                        AssertControlInsideWindow(mainRoot, "StretchButton", $"{theme}-Home-{tag}");
+                    }
+
+                    ResizeOffscreenWindow(mainHwnd, 1366, 768);
+                    Thread.Sleep(250);
+
+                    // Verify CommandPaletteFlyout opens non-modally and stays within window bounds
+                    var tipSearch = WaitForChildByAutomationId(mainRoot, "HomeTipBarSearchButton", TimeSpan.FromSeconds(6));
+                    if (tipSearch is not null)
+                    {
+                        InvokeElement(tipSearch);
+                        var paletteBox = WaitForChildByAutomationId(mainRoot, "CommandPaletteSearchBox", TimeSpan.FromSeconds(5));
+                        Assert.NotNull(paletteBox);
+                        AssertControlInsideWindow(mainRoot, "CommandPaletteSearchBox", $"{theme}-CommandPalette-1366x768");
+                    }
+
+                    // ProPage screenshot
+                    SelectNavItem(mainRoot, "MainNavPro");
+                    var proBuy = WaitForChildByAutomationId(mainRoot, "ProBuyButton", TimeSpan.FromSeconds(8));
+                    Assert.NotNull(proBuy);
+                    InvokeElement(proBuy!);
+                    _ = WaitForChildByAutomationId(mainRoot, "ProMessageActionButton", TimeSpan.FromSeconds(5));
+                    Thread.Sleep(250);
+                    CaptureWindowPng(mainHwnd, Path.Combine(outDir, $"{theme}-Pro-1366x768.png"));
+                    AssertControlInsideWindow(mainRoot, "ProMessageActionButton", $"{theme}-Pro-1366x768");
+
+                    // SettingsPage with inline Language InfoBar screenshot
+                    SelectNavItem(mainRoot, "MainNavSettings");
+                    var langList = WaitForChildByNameAndType(mainRoot, "Language", ControlType.List, TimeSpan.FromSeconds(8));
+                    Assert.NotNull(langList);
+                    var items = langList!.FindAll(TreeScope.Descendants,
+                        new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.ListItem));
+                    for (var i = 0; i < items.Count; i++)
+                    {
+                        if (items[i].Current.IsEnabled
+                            && items[i].TryGetCurrentPattern(SelectionItemPattern.Pattern, out var sp)
+                            && sp is SelectionItemPattern sel && !sel.Current.IsSelected)
+                        {
+                            if (items[i].TryGetCurrentPattern(ScrollItemPattern.Pattern, out var sc) && sc is ScrollItemPattern scroll)
+                                scroll.ScrollIntoView();
+                            sel.Select();
+                            break;
+                        }
+                    }
+                    var applyBtn = WaitForChildByAutomationId(mainRoot, "SettingsLanguageApplyButton", TimeSpan.FromSeconds(5));
+                    Assert.NotNull(applyBtn);
+                    if (applyBtn!.TryGetCurrentPattern(ScrollItemPattern.Pattern, out var asc) && asc is ScrollItemPattern applyScroll)
+                        applyScroll.ScrollIntoView();
+                    Thread.Sleep(250);
+                    CaptureWindowPng(mainHwnd, Path.Combine(outDir, $"{theme}-SettingsLanguage-1366x768.png"));
+                }
+                finally
+                {
+                    StopProcessCleanly(proc);
+                    Assert.Equal(0, CountRunningProcessesById(proc.Id));
+                }
+            }
+        });
+    }
+
     private static void AssertActionButtonAccessible(AutomationElement element, string label)
     {
         Assert.True(element.Current.IsEnabled, $"{label} should be enabled.");
@@ -514,7 +698,12 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         throw new FileNotFoundException("Built DeskPal.exe not found in Release or Debug x64 output.", release);
     }
 
-    private static Process LaunchDeskPal(string exe, string arg, string dataDir, (int X, int Y)? winPos = null)
+    private static Process LaunchDeskPal(
+        string exe,
+        string arg,
+        string dataDir,
+        (int X, int Y)? winPos = null,
+        Dictionary<string, string>? extraEnv = null)
     {
         var psi = new ProcessStartInfo(exe, arg)
         {
@@ -524,6 +713,11 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         psi.Environment["DESKPAL_DEBUG_DATA_DIR"] = dataDir;
         if (winPos is { } pos)
             psi.Environment["DESKPAL_DEBUG_WINPOS"] = $"{pos.X},{pos.Y}";
+        if (extraEnv is not null)
+        {
+            foreach (var kv in extraEnv)
+                psi.Environment[kv.Key] = kv.Value;
+        }
         return Process.Start(psi) ?? throw new InvalidOperationException("Failed to start DeskPal.");
     }
 
@@ -729,6 +923,116 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
             try { Directory.Delete(Path, recursive: true); } catch { }
         }
     }
+
+    private static AutomationElement? WaitForChildByNameAndType(AutomationElement root, string name, ControlType type, TimeSpan timeout)
+    {
+        var sw = Stopwatch.StartNew();
+        while (sw.Elapsed < timeout)
+        {
+            try
+            {
+                var found = root.FindFirst(
+                    TreeScope.Descendants,
+                    new AndCondition(
+                        new PropertyCondition(AutomationElement.NameProperty, name),
+                        new PropertyCondition(AutomationElement.ControlTypeProperty, type)));
+                if (found is not null) return found;
+            }
+            catch { }
+            Thread.Sleep(75);
+        }
+        return null;
+    }
+
+    private static void AssertControlInsideWindow(AutomationElement root, string automationId, string label)
+    {
+        var winRect = root.Current.BoundingRectangle;
+        var el = WaitForChildByAutomationId(root, automationId, TimeSpan.FromSeconds(4));
+        Assert.NotNull(el);
+        var r = el!.Current.BoundingRectangle;
+        Assert.True(r.Width > 0 && r.Height > 0, $"{label}: {automationId} has empty bounds {r}.");
+        Assert.True(r.Left >= winRect.Left - 2 && r.Right <= winRect.Right + 2, $"{label}: {automationId} clipped horizontally ({r} vs {winRect}).");
+        Assert.True(r.Top >= winRect.Top - 2 && r.Bottom <= winRect.Bottom + 2, $"{label}: {automationId} clipped vertically ({r} vs {winRect}).");
+    }
+
+    private static string FindVisualQaOutputDirectory()
+    {
+        var envDir = Environment.GetEnvironmentVariable("DESKPAL_VISUAL_QA_DIR");
+        if (!string.IsNullOrWhiteSpace(envDir)) return envDir;
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var docs = Path.Combine(dir.FullName, "docs");
+            if (Directory.Exists(docs))
+            {
+                var flag = Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).FirstOrDefault();
+                if (flag is not null && Path.GetDirectoryName(flag) is { } statusDir)
+                    return Path.Combine(statusDir, "screenshots", "fleet-deskpal-no-modal-search-store-guard");
+            }
+            dir = dir.Parent;
+        }
+        return Path.Combine(Path.GetTempPath(), "deskpal-visual-qa");
+    }
+
+    private static void ResizeOffscreenWindow(IntPtr hwnd, int widthPx, int heightPx)
+    {
+        const uint swpNoMove = 0x0002;
+        const uint swpNoZOrder = 0x0004;
+        const uint swpNoActivate = 0x0010;
+        const uint swpNoSendChanging = 0x0400;
+        SetWindowPos(hwnd, IntPtr.Zero, -6000, 100, widthPx, heightPx, swpNoMove | swpNoZOrder | swpNoActivate | swpNoSendChanging);
+    }
+
+    private static void CaptureWindowPng(IntPtr hwnd, string path)
+    {
+        var dir = Path.GetDirectoryName(path)!;
+        var fileName = Path.GetFileName(path);
+        var donePath = path + ".done";
+        var reqPath = Path.Combine(dir, "request.txt");
+        if (File.Exists(donePath)) File.Delete(donePath);
+        File.WriteAllText(reqPath, fileName);
+
+        var captureMsg = RegisterWindowMessageW("DeskPal.Debug.CaptureSnapshot");
+        Assert.NotEqual(0u, captureMsg);
+        Assert.True(PostMessageW(hwnd, captureMsg, IntPtr.Zero, IntPtr.Zero));
+
+        var sw = Stopwatch.StartNew();
+        while (!File.Exists(donePath) && sw.Elapsed < TimeSpan.FromSeconds(8))
+        {
+            Thread.Sleep(50);
+        }
+
+        Assert.True(File.Exists(donePath), $"QA snapshot timed out for {fileName}.");
+        var status = File.ReadAllText(donePath).Trim();
+        try { File.Delete(donePath); } catch { }
+        try { File.Delete(reqPath); } catch { }
+        Assert.True(status == "ok", $"QA snapshot failed for {fileName}: {status}");
+        Assert.True(File.Exists(path), $"Snapshot file missing: {path}");
+
+        using var fs = File.OpenRead(path);
+        var decoder = new PngBitmapDecoder(fs, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+        var source = decoder.Frames[0];
+        var stride = source.PixelWidth * 4;
+        var pixels = new byte[stride * source.PixelHeight];
+        source.CopyPixels(pixels, stride, 0);
+        var distinct = new HashSet<int>();
+        var stepY = Math.Max(1, source.PixelHeight / 20);
+        var stepX = Math.Max(1, source.PixelWidth / 20);
+        for (var y = 0; y < source.PixelHeight && distinct.Count < 16; y += stepY)
+        {
+            for (var x = 0; x < source.PixelWidth && distinct.Count < 16; x += stepX)
+            {
+                var idx = y * stride + x * 4;
+                var rgb = (pixels[idx + 2] << 16) | (pixels[idx + 1] << 8) | pixels[idx];
+                distinct.Add(rgb);
+            }
+        }
+        Assert.True(distinct.Count >= 6, $"Screenshot {fileName} looks blank/uniform (samples={distinct.Count}, w={source.PixelWidth}, h={source.PixelHeight}).");
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
 
     private delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
 
