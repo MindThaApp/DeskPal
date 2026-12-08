@@ -24,6 +24,7 @@ internal static class Appearance
         public readonly Role Role = role;
         public readonly SystemBackdrop? OriginalBackdrop = window.SystemBackdrop;
         public readonly Brush? OriginalBackground = root is Control c ? c.Background : root is Panel p ? p.Background : null;
+        public bool BackdropSuspended;
     }
 
     private static readonly List<Entry> Entries = [];
@@ -50,6 +51,37 @@ internal static class Appearance
         // Pages swap in and templates realise later, so new text and controls are scaled as layout settles.
         root.LayoutUpdated += (_, _) => QueueScale(root);
         Apply(force: true);
+    }
+
+    // Hidden flyouts and overlays clear their SystemBackdrop during teardown; mark them suspended so a background
+    // Appearance.Apply() does not re-attach a backdrop onto a hidden HWND, and restore on Show.
+    public static void SetBackdropSuspended(Window window, bool suspended)
+    {
+        Entry? target = null;
+        lock (Entries)
+        {
+            Entries.RemoveAll(e => !e.Window.TryGetTarget(out _) || !e.Root.TryGetTarget(out _));
+            foreach (var e in Entries)
+            {
+                if (e.Window.TryGetTarget(out var w) && ReferenceEquals(w, window))
+                {
+                    e.BackdropSuspended = suspended;
+                    target = e;
+                    break;
+                }
+            }
+        }
+        if (target is null) return;
+        if (suspended)
+        {
+            if (target.Root.TryGetTarget(out var root)) TrySetBackdrop(window, null, root);
+        }
+        else if (target.Root.TryGetTarget(out var root))
+        {
+            var a = Current;
+            var hc = HighContrast();
+            ApplyWindow(target, window, root, a, hc, refresh: false);
+        }
     }
 
     public static void TrackSecondary(TextBlock t)
@@ -223,7 +255,11 @@ internal static class Appearance
         root.RequestedTheme = wanted;
 
         var solid = hc || a.Material == MaterialChoice.Solid || (e.Role == Role.Chrome && !SupportsModernBackdrop);
-        if (solid)
+        if (e.BackdropSuspended)
+        {
+            TrySetBackdrop(w, null, root);
+        }
+        else if (solid)
         {
             TrySetBackdrop(w, null, root);
             SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);

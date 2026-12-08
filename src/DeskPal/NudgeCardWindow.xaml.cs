@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Portal.Shell.Flyouts;
 using Windows.Graphics;
 using Windows.Storage.Streams;
 using WinRT.Interop;
@@ -42,6 +43,11 @@ public sealed partial class NudgeCardWindow : Window
     private PanelPlacement? _placement;
     private IntPtr _foregroundBefore;
     private readonly List<Microsoft.UI.Dispatching.DispatcherQueueTimer> _debugTimers = [];
+    private readonly WindowLifecycleSubclass _lifecycle;
+    private Storyboard? _activeStoryboard;
+    private Microsoft.UI.Dispatching.DispatcherQueueTimer? _celebrateTimer;
+    private bool _suppressDpiDismiss;
+    private bool _quit;
 
     public NudgeCardWindow(ICommandRouter router)
     {
@@ -57,6 +63,21 @@ public sealed partial class NudgeCardWindow : Window
 
         // Never takes focus from the user's app; same soft card as the quick panel, with no light outline.
         CardChrome.Apply(this, _hwnd, CardChrome.Round, noActivate: true);
+        _lifecycle = new WindowLifecycleSubclass(_hwnd, subclassId: 102);
+        _lifecycle.CloseRequested += () =>
+        {
+            if (_quit) return false;
+            TickGuard.Run("nudge-wm-close", DismissFromSystem);
+            return true;
+        };
+        _lifecycle.SystemLifecycleEvent += reason => TickGuard.Run("nudge-sys-event", () => OnSystemLifecycleEvent(reason));
+        AppWindow.Closing += (_, e) =>
+        {
+            if (_quit) return;
+            e.Cancel = true;
+            TickGuard.Run("nudge-closing", DismissFromSystem);
+        };
+        Closed += (_, _) => _lifecycle.Dispose();
         Root.PointerEntered += (_, _) => TickGuard.Run("nudge-hover-in", () => { _hovered = true; Engage(); UpdatePause(); });
         Root.PointerExited += (_, _) => TickGuard.Run("nudge-hover-out", () => { _hovered = false; UpdatePause(); });
     }
@@ -100,12 +121,18 @@ public sealed partial class NudgeCardWindow : Window
         await Task.Yield();
         if (version != _loadVersion) return;
 
-        Place();
+        CancelCardAnimations();
+        FlyoutWindowTeardown.PrepareShow(this, _hwnd, applyCardChrome: true, cornerPreference: FlyoutWindowTeardown.DwmCornerRound, restoreAppearanceBackdrop: true);
+        _suppressDpiDismiss = true;
+        try { Place(); }
+        finally { _suppressDpiDismiss = false; }
         Root.Opacity = 0;
         Slide.Y = 8;
         AppWindow.Show(false);
         SetWindowPos(_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
-        Place();
+        _suppressDpiDismiss = true;
+        try { Place(); }
+        finally { _suppressDpiDismiss = false; }
         PlayEntrance();
         _timer.Start();
         if (_placement is { } placement)
@@ -174,14 +201,17 @@ public sealed partial class NudgeCardWindow : Window
         DoneButton.IsEnabled = SnoozeButton.IsEnabled = MoreButton.IsEnabled = false;
         viewport.PlaySequence("high_five", "celebrate");
         var version = _loadVersion;
+        _celebrateTimer?.Stop();
         var timer = DispatcherQueue.CreateTimer();
         timer.IsRepeating = false;
         timer.Interval = TimeSpan.FromSeconds(3.9);
         timer.Tick += (_, _) => TickGuard.Run("card-celebrate-hide", () =>
         {
             timer.Stop();
+            if (ReferenceEquals(_celebrateTimer, timer)) _celebrateTimer = null;
             if (version == _loadVersion) HideCard();
         });
+        _celebrateTimer = timer;
         timer.Start();
     }
 
@@ -194,8 +224,41 @@ public sealed partial class NudgeCardWindow : Window
         _nudge = null;
         _loadVersion++;
         BloopStage.Release(this);
-        AppWindow.Hide();
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, CancelCardAnimations, clearBackdrop: true);
         if (AppData.IsDebugRun) LogStats("card hidden");
+    }
+
+    public void Quit()
+    {
+        _quit = true;
+        HideCard();
+        _lifecycle.Dispose();
+        try { Close(); } catch { }
+    }
+
+    private void CancelCardAnimations()
+    {
+        _activeStoryboard?.Stop();
+        _activeStoryboard = null;
+        _celebrateTimer?.Stop();
+        _celebrateTimer = null;
+        Root.Opacity = 1;
+        Slide.Y = 0;
+        try { MoreButton.Flyout?.Hide(); } catch { }
+    }
+
+    private void DismissFromSystem()
+    {
+        var pending = _nudge;
+        HideCard();
+        if (pending is not null) Expired?.Invoke(pending.Id);
+    }
+
+    private void OnSystemLifecycleEvent(FlyoutDismissReason reason)
+    {
+        if (reason == FlyoutDismissReason.DpiChanged && _suppressDpiDismiss) return;
+        if (_nudge is not null || FlyoutWindowTeardown.IsWindowVisibleNative(_hwnd))
+            DismissFromSystem();
     }
 
     // Nobody used the card: it fades out, then hides, and the scheduler hears it went unanswered.
@@ -208,16 +271,18 @@ public sealed partial class NudgeCardWindow : Window
         _autoHide.Stop();
         var version = ++_loadVersion;
         BloopStage.Release(this);
+        _activeStoryboard?.Stop();
         var fade = new DoubleAnimation { To = 0, Duration = new Duration(Motion.Ms(200)) };
         Storyboard.SetTarget(fade, Root);
         Storyboard.SetTargetProperty(fade, "Opacity");
         var sb = new Storyboard();
         sb.Children.Add(fade);
+        _activeStoryboard = sb;
         sb.Completed += (_, _) => TickGuard.Run("card-fade-out", () =>
         {
             if (version != _loadVersion) return;
             _nudge = null;
-            AppWindow.Hide();
+            FlyoutWindowTeardown.SafeHide(this, _hwnd, CancelCardAnimations, clearBackdrop: true);
             Expired?.Invoke(nudge.Id);
         });
         sb.Begin();
@@ -285,6 +350,7 @@ public sealed partial class NudgeCardWindow : Window
     // A short, gentle fade and rise: no bounce, no flash.
     private void PlayEntrance()
     {
+        _activeStoryboard?.Stop();
         var duration = Motion.OpenMs(200);
         var fade = new DoubleAnimation { From = 0, To = 1, Duration = new Duration(duration) };
         var slide = Motion.Settle(8, 0, duration);
@@ -295,6 +361,7 @@ public sealed partial class NudgeCardWindow : Window
         var sb = new Storyboard();
         sb.Children.Add(fade);
         sb.Children.Add(slide);
+        _activeStoryboard = sb;
         sb.Begin();
     }
 

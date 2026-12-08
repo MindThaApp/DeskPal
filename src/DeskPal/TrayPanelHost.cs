@@ -1,11 +1,8 @@
 using System.Runtime.InteropServices;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Input;
-using DeskPal.Core;
+using Portal.Shell.Flyouts;
 using Windows.Graphics;
-using Windows.System;
-using WinRT.Interop;
 
 namespace DeskPal;
 
@@ -53,67 +50,42 @@ public enum TaskbarEdge { Bottom, Top, Left, Right }
 public sealed record PanelPlacement(RectInt32 Card, RectInt32 Work, TaskbarEdge Edge, double Scale, RectInt32 Anchor);
 
 // Shared behaviour of the two tray panels: borderless acrylic popup that opens next to the tray icon, takes focus,
-// and hides on click outside, on Esc and when told to. The window is created once and only ever hidden.
+// and hides via LightDismissFlyoutController on click outside, on Esc, on system lifecycle events, and when told to.
 public sealed class TrayPanelHost
 {
     private const int GapDip = 8;
 
     private readonly Window _window;
-    private readonly IntPtr _hwnd;
     private readonly FrameworkElement _root;
+    private readonly LightDismissFlyoutController _controller;
     private int _widthDip;
+    private TrayAnchor _anchor;
 
     // Panels whose content widens with the text size change this before Show or Relayout.
     public int WidthDip { get => _widthDip; set => _widthDip = value; }
-    private TrayAnchor _anchor;
-    private bool _activatedOnce;
-    private long _deactivatedTick;
-    private Microsoft.UI.Dispatching.DispatcherQueueTimer? _watch;
 
-    public TrayPanelHost(Window window, FrameworkElement root, int widthDip)
+    public TrayPanelHost(Window window, FrameworkElement root, int widthDip, LightDismissFlyoutController? controller = null)
     {
         _window = window;
         _root = root;
         _widthDip = widthDip;
-        _hwnd = WindowNative.GetWindowHandle(window);
-
-        var presenter = OverlappedPresenter.Create();
-        // A border without a title bar keeps DWM's rounded corners and soft shadow; the hard edge line is then
-        // switched off below, so the card has no light outline around it.
-        presenter.SetBorderAndTitleBar(true, false);
-        presenter.IsResizable = false;
-        presenter.IsMaximizable = false;
-        presenter.IsMinimizable = false;
-        presenter.IsAlwaysOnTop = true;
-        window.AppWindow.SetPresenter(presenter);
-        window.AppWindow.IsShownInSwitchers = false;
-
-        var ex = GetWindowLongPtr(_hwnd, GWL_EXSTYLE).ToInt64();
-        SetWindowLongPtr(_hwnd, GWL_EXSTYLE, new IntPtr(ex | WS_EX_TOOLWINDOW));
-        var round = 2; // DWMWCP_ROUND
-        DwmSetWindowAttribute(_hwnd, 33, ref round, sizeof(int));
-        var noBorder = unchecked((int)0xFFFFFFFE); // DWMWA_COLOR_NONE
-        DwmSetWindowAttribute(_hwnd, 34 /* DWMWA_BORDER_COLOR */, ref noBorder, sizeof(int));
-
-        window.Activated += (_, e) => TickGuard.Run("tray-panel-activation", () => OnActivated(e.WindowActivationState));
-        root.KeyDown += OnKeyDown;
+        _controller = controller ?? new LightDismissFlyoutController(window, root, FlyoutWindowTeardown.DwmCornerRound);
+        _controller.Dismissed += _ => Hidden?.Invoke();
     }
 
-    public bool IsOpen { get; private set; }
+    public bool IsOpen => _controller.IsOpen;
 
     // Edit mode: Esc first steps out of it (return true to consume the key), and focus loss does not hide the card.
-    public Func<bool>? EscapeIntercept { get; set; }
-    public Func<bool>? KeepOnFocusLoss { get; set; }
+    public Func<bool>? EscapeIntercept { get => _controller.EscapeIntercept; set => _controller.EscapeIntercept = value; }
+    public Func<bool>? KeepOnFocusLoss { get => _controller.KeepOnFocusLoss; set => _controller.KeepOnFocusLoss = value; }
+    public Action? CancelAnimations { get => _controller.CancelAnimations; set => _controller.CancelAnimations = value; }
 
     // A floating companion window (Bloop) that may take the foreground without dismissing the card.
-    public IntPtr CompanionHwnd { get; set; }
-    public Func<bool>? CompanionInteracting { get; set; }
-    public Func<long>? CompanionReleaseTick { get; set; }
+    public IntPtr CompanionHwnd { get => _controller.CompanionHwnd; set => _controller.CompanionHwnd = value; }
+    public Func<bool>? CompanionInteracting { get => _controller.CompanionInteracting; set => _controller.CompanionInteracting = value; }
+    public Func<long>? CompanionReleaseTick { get => _controller.CompanionReleaseTick; set => _controller.CompanionReleaseTick = value; }
 
-    private bool Interacting => CompanionInteracting?.Invoke() ?? false;
-    private long SinceRelease => CompanionReleaseTick is { } f ? Environment.TickCount64 - f() : long.MaxValue;
-
-    public IntPtr Hwnd => _hwnd;
+    public IntPtr Hwnd => _controller.Hwnd;
 
     // Where the card last went, the work area around it and which edge the taskbar is on.
     public PanelPlacement? Placement { get; private set; }
@@ -123,91 +95,25 @@ public sealed class TrayPanelHost
     public event Action? Hidden;
 
     // A click on the tray icon deactivates an open panel before the icon's own click arrives; that click is the "toggle off".
-    public bool JustDeactivated => Environment.TickCount64 - _deactivatedTick < 400;
+    public bool JustDeactivated => _controller.JustDeactivated;
+
+    public TrayClickAction HandleTrayClick() => _controller.HandleTrayClick();
 
     public void Show(TrayAnchor anchor)
     {
         _anchor = anchor;
-        _activatedOnce = false;
-        Layout();
-        IsOpen = true;
-        _window.AppWindow.Show(true);
-        SetWindowPos(_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
-        Layout();
-        _window.Activate();
-        SetForegroundWindow(_hwnd);
+        _controller.Show(Layout);
     }
 
-    public void Hide()
-    {
-        if (!IsOpen) return;
-        IsOpen = false;
-        _watch?.Stop();
-        _window.AppWindow.Hide();
-        Hidden?.Invoke();
-    }
+    public void Hide() => _controller.Hide(FlyoutDismissReason.ProgrammaticHide);
+
+    public void Quit() => _controller.Quit();
 
     // Re-measures the content (for panels whose height changes) and keeps the same edge against the taskbar.
-    public void Relayout()
-    {
-        if (IsOpen) Layout();
-    }
-
-    private void OnActivated(WindowActivationState state)
-    {
-        if (state != WindowActivationState.Deactivated) { _activatedOnce = true; return; }
-        if (!IsOpen || !_activatedOnce) return;
-        if (KeepOnFocusLoss?.Invoke() == true) return;
-        var fg0 = GetForegroundWindow();
-        if (AppData.IsDebugRun) Logger.Log($"panel deactivated fg={fg0} card={_hwnd} companion={CompanionHwnd} interacting={Interacting}");
-        if (!PanelDismissRule.ShouldDismiss(fg0, _hwnd, CompanionHwnd, Interacting, SinceRelease))
-        {
-            // Bloop is being used: keep the card, and watch for the real outside click that may follow.
-            StartWatch();
-            return;
-        }
-        _deactivatedTick = Environment.TickCount64;
-        Hide();
-    }
+    public void Relayout() => _controller.Relayout(Layout);
 
     // Debug: runs the deactivation handler in-process, as the shell does when another window takes the foreground.
-    public void DebugDeactivate() => OnActivated(WindowActivationState.Deactivated);
-
-    private void StartWatch()
-    {
-        _watch ??= CreateWatch();
-        if (!_watch.IsRunning) _watch.Start();
-    }
-
-    private Microsoft.UI.Dispatching.DispatcherQueueTimer CreateWatch()
-    {
-        var t = _window.DispatcherQueue.CreateTimer();
-        t.Interval = TimeSpan.FromMilliseconds(100);
-        t.Tick += (_, _) => TickGuard.Run("tray-panel-watch", WatchTick);
-        return t;
-    }
-
-    private void WatchTick()
-    {
-        if (!IsOpen) { _watch?.Stop(); return; }
-        var fg = GetForegroundWindow();
-        if (fg == _hwnd) { _watch?.Stop(); return; }
-        if (PanelDismissRule.ShouldDismiss(fg, _hwnd, CompanionHwnd, Interacting, SinceRelease))
-        {
-            _deactivatedTick = Environment.TickCount64;
-            Hide();
-        }
-        else if (PanelDismissRule.ShouldReclaimFocus(fg, CompanionHwnd, Interacting, SinceRelease))
-            SetForegroundWindow(_hwnd);
-    }
-
-    private void OnKeyDown(object sender, KeyRoutedEventArgs e)
-    {
-        if (e.Key != VirtualKey.Escape) return;
-        e.Handled = true;
-        if (EscapeIntercept?.Invoke() == true) return;
-        TickGuard.Run("tray-panel-esc", Hide);
-    }
+    public void DebugDeactivate() => _controller.DebugDeactivate();
 
     private void Layout()
     {
@@ -257,11 +163,6 @@ public sealed class TrayPanelHost
         Placed?.Invoke(placement);
     }
 
-    private const int GWL_EXSTYLE = -20;
-    private const long WS_EX_TOOLWINDOW = 0x80;
-    private static readonly IntPtr HWND_TOPMOST = new(-1);
-    private const uint SWP_NOSIZE = 0x1, SWP_NOMOVE = 0x2, SWP_SHOWWINDOW = 0x40;
-
     [StructLayout(LayoutKind.Sequential)]
     private struct Rect { public int Left, Top, Right, Bottom; }
 
@@ -274,21 +175,6 @@ public sealed class TrayPanelHost
         public uint Flags;
     }
 
-    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
-    private static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int index);
-
-    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
-    private static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int index, IntPtr value);
-
-    [DllImport("user32.dll")]
-    private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
-
-    [DllImport("user32.dll")]
-    private static extern bool SetForegroundWindow(IntPtr hWnd);
-
-    [DllImport("user32.dll")]
-    private static extern IntPtr GetForegroundWindow();
-
     [DllImport("user32.dll")]
     private static extern IntPtr MonitorFromRect(ref Rect rect, uint flags);
 
@@ -297,7 +183,4 @@ public sealed class TrayPanelHost
 
     [DllImport("shcore.dll")]
     private static extern int GetDpiForMonitor(IntPtr monitor, int type, out uint dpiX, out uint dpiY);
-
-    [DllImport("dwmapi.dll")]
-    private static extern int DwmSetWindowAttribute(IntPtr hWnd, int attribute, ref int value, int size);
 }

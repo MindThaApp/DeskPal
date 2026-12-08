@@ -3,6 +3,7 @@ using Microsoft.UI.Text;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Portal.Shell.Flyouts;
 using Windows.Graphics;
 using WinRT.Interop;
 
@@ -18,6 +19,8 @@ public sealed class ApprovalCardWindow : Window
     private readonly TextBlock _title = new() { FontWeight = FontWeights.SemiBold, FontSize = 16, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _body = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _detail = new() { Opacity = 0.7, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly IntPtr _hwnd;
+    private readonly WindowLifecycleSubclass _lifecycle;
     private bool _answered = true;
     private bool _quit;
 
@@ -25,6 +28,7 @@ public sealed class ApprovalCardWindow : Window
     {
         Title = Loc.Get("Approval_Title");
         SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
+        _hwnd = WindowNative.GetWindowHandle(this);
 
         var allow = new Button { Content = Loc.Get("Approval_Allow"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], MinWidth = 96 };
         var notNow = new Button { Content = Loc.Get("Approval_NotNow"), MinWidth = 96 };
@@ -59,6 +63,19 @@ public sealed class ApprovalCardWindow : Window
             e.Cancel = true;
             TickGuard.Run("approval-close", () => Finish(false));
         };
+        _lifecycle = new WindowLifecycleSubclass(_hwnd, subclassId: 104);
+        _lifecycle.CloseRequested += () =>
+        {
+            if (_quit) return false;
+            TickGuard.Run("approval-wm-close", () => Finish(false));
+            return true;
+        };
+        _lifecycle.SystemLifecycleEvent += reason =>
+        {
+            if (reason is FlyoutDismissReason.SessionLock or FlyoutDismissReason.PowerSuspend or FlyoutDismissReason.ExplorerRestarted)
+                TickGuard.Run("approval-sys-close", () => Finish(false));
+        };
+        Closed += (_, _) => _lifecycle.Dispose();
     }
 
     public event Action<bool>? Answered;
@@ -73,19 +90,19 @@ public sealed class ApprovalCardWindow : Window
         _detail.Text = detail ?? "";
         Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(_detail, string.IsNullOrEmpty(detail) ? null : detail);
         _detail.Visibility = string.IsNullOrEmpty(detail) ? Visibility.Collapsed : Visibility.Visible;
-        var hwnd = WindowNative.GetWindowHandle(this);
-        var scale = GetDpiForWindow(hwnd) / 96.0;
+        var scale = GetDpiForWindow(_hwnd) / 96.0;
         var w = (int)(WidthDip * scale);
         var h = (int)(HeightDip * scale);
         var margin = (int)(MarginDip * scale);
         var work = DisplayArea.Primary.WorkArea;
+        FlyoutWindowTeardown.PrepareShow(this, _hwnd, applyCardChrome: false, restoreAppearanceBackdrop: true);
         AppWindow.MoveAndResize(new RectInt32(work.X + work.Width - w - margin, work.Y + work.Height - h - margin, w, h));
         AppWindow.Show(false);
     }
 
     private void Finish(bool allow)
     {
-        AppWindow.Hide();
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, clearBackdrop: true);
         if (_answered) return;
         _answered = true;
         Answered?.Invoke(allow);
@@ -94,7 +111,9 @@ public sealed class ApprovalCardWindow : Window
     public void Quit()
     {
         _quit = true;
-        Close();
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, clearBackdrop: true);
+        _lifecycle.Dispose();
+        try { Close(); } catch { }
     }
 
     [DllImport("user32.dll")]

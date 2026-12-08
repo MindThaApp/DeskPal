@@ -4,11 +4,12 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
+using Portal.Shell.Flyouts;
 
 namespace DeskPal;
 
 // Right-click panel: an info strip on top, then menu-style rows. It is a window rather than a MenuFlyout so it can host the strip.
-public sealed partial class TrayMenuWindow : Window
+public sealed partial class TrayMenuWindow : LightDismissWindow
 {
     private const string Check = "";
     private const string ChevronDown = "";
@@ -56,13 +57,16 @@ public sealed partial class TrayMenuWindow : Window
         AddRow("", Loc.Get("Tray_Settings"), () => _ctx.OpenMain("settings"));
         AddRow("", Loc.Get("Tray_Exit"), () => _ctx.Exit(), into: ExitRows);
 
-        _host = new TrayPanelHost(this, Root, 340);
+        var controller = InitializeFlyout(Root);
+        _host = new TrayPanelHost(this, Root, 340, controller);
         _ctx.Hub.Changed += () => TickGuard.Run("tray-menu-settings", () => { if (_host.IsOpen) Refresh(); });
     }
 
     public bool IsOpen => _host.IsOpen;
 
-    public bool JustDeactivated => _host.JustDeactivated;
+    public new bool JustDeactivated => _host.JustDeactivated;
+
+    public TrayClickAction HandleTrayClick() => _host.HandleTrayClick();
 
     public void ShowPanel(TrayAnchor anchor)
     {
@@ -74,6 +78,8 @@ public sealed partial class TrayMenuWindow : Window
     }
 
     public void HidePanel() => _host.Hide();
+
+    public void QuitPanel() => _host.Quit();
 
     public void Refresh()
     {

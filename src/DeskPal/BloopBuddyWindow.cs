@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Portal.Shell.Flyouts;
 using WinRT.Interop;
 
 namespace DeskPal;
@@ -64,8 +65,7 @@ internal static class BloopStage
     public static void CloseAll()
     {
         s_claims.Clear();
-        s_window?.HideNow();
-        s_window?.Close();
+        s_window?.Quit();
         s_window = null;
     }
 }
@@ -136,6 +136,8 @@ internal sealed class BloopBuddyWindow : Window
     private Func<Vector2>? _debugCursor;
     private int _debugTicks;
     private double _debugTickLog;
+    private readonly WindowLifecycleSubclass _lifecycle;
+    private bool _quit;
 
     public BloopBuddyWindow()
     {
@@ -168,7 +170,7 @@ internal sealed class BloopBuddyWindow : Window
         presenter.IsMinimizable = false;
         presenter.IsAlwaysOnTop = true;
         AppWindow.SetPresenter(presenter);
-        AppWindow.IsShownInSwitchers = false;
+        try { AppWindow.IsShownInSwitchers = false; } catch (NotImplementedException) { }
         StripFrame();
         SetWindowSubclass(_hwnd, s_noActivate, new UIntPtr(1), UIntPtr.Zero);
 
@@ -204,6 +206,30 @@ internal sealed class BloopBuddyWindow : Window
         _timer = queue.CreateTimer();
         _timer.Interval = TimeSpan.FromMilliseconds(15);
         _timer.Tick += (_, _) => TickGuard.Run("bloop-buddy-tick", Tick);
+
+        _lifecycle = new WindowLifecycleSubclass(_hwnd, subclassId: 105);
+        _lifecycle.CloseRequested += () =>
+        {
+            if (_quit) return false;
+            TickGuard.Run("bloop-wm-close", HideNow);
+            return true;
+        };
+        _lifecycle.SystemLifecycleEvent += reason =>
+        {
+            if (reason is FlyoutDismissReason.SessionLock or FlyoutDismissReason.SessionUnlock
+                or FlyoutDismissReason.PowerSuspend or FlyoutDismissReason.PowerResume
+                or FlyoutDismissReason.DisplayChanged or FlyoutDismissReason.ExplorerRestarted)
+            {
+                TickGuard.Run("bloop-sys-hide", HideNow);
+            }
+        };
+        AppWindow.Closing += (_, e) =>
+        {
+            if (_quit) return;
+            e.Cancel = true;
+            TickGuard.Run("bloop-closing", HideNow);
+        };
+        Closed += (_, _) => _lifecycle.Dispose();
     }
 
     private readonly BloopTransparency _transparency;
@@ -387,6 +413,7 @@ internal sealed class BloopBuddyWindow : Window
             _vel = Vector2.Zero;
             _mode = Mode.Home;
             _shownX = _shownY = int.MinValue;
+            FlyoutWindowTeardown.PrepareShow(this, _hwnd, applyCardChrome: false, restoreAppearanceBackdrop: false);
             ApplyRegion();
             MoveWindow(force: true);
             AppWindow.Show(false);
@@ -430,7 +457,7 @@ internal sealed class BloopBuddyWindow : Window
     // Hides at once (app exit, or the exit animation finished).
     public void HideNow()
     {
-        if (_mode == Mode.Hidden) return;
+        if (_mode == Mode.Hidden && !FlyoutWindowTeardown.IsWindowVisibleNative(_hwnd)) return;
         _mode = Mode.Hidden;
         _pressed = false;
         _exiting = false;
@@ -438,8 +465,16 @@ internal sealed class BloopBuddyWindow : Window
         _timer.Stop();
         _probeStage = 0;
         _viewport?.Hide();
-        AppWindow.Hide();
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, clearBackdrop: false);
         Log("hidden");
+    }
+
+    public void Quit()
+    {
+        _quit = true;
+        HideNow();
+        _lifecycle.Dispose();
+        try { Close(); } catch { }
     }
 
     // Drags Bloop by the given physical-pixel offset through the same code a real press, hold and move uses.
