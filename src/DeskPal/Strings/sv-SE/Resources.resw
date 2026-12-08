@@ -1020,8 +1020,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>Töm sökrutan och visa alla objekt.</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>Nuvarande steg</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>Visa förra veckans sammanfattning.</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Öppna inställningar (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>Dölj förra veckans sammanfattning.</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Öppna Desk Pal Evolution för att se Pro-funktioner och licensstatus.</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Öppna huvudfönstret för Desk Pal.</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>Ångra det senast loggade glaset vatten.</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>Ta bort den här appen så att den frågar om tillstånd igen nästa gång.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Återställ alla påminnelser till rekommenderade standardvärden.</value>

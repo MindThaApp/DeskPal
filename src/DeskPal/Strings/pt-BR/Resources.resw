@@ -1037,8 +1037,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>Limpa a caixa de busca e mostra todos os itens.</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>Fase atual</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>Ver o resumo da semana passada.</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Abrir configurações (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>Ocultar o resumo da semana passada.</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Abra o Desk Pal Evolution para ver os recursos Pro e o status da licença.</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Abrir a janela principal do Desk Pal.</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>Desfazer o último copo de água registrado.</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>Remova este aplicativo para que ele peça permissão novamente na próxima vez.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Redefine todos os lembretes para os padrões recomendados.</value>

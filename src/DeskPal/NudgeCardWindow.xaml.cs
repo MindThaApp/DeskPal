@@ -55,8 +55,8 @@ public sealed partial class NudgeCardWindow : Window
         InitializeComponent();
         Appearance.Register(this, Root, Appearance.Role.Surface);
         Keys.Wire(Root, () => Keys.Invoke(SnoozeButton), () => Keys.Invoke(DoneButton));
-        Keys.Hint(DoneButton, "Enter");
-        Keys.Hint(SnoozeButton, "Esc");
+        Keys.Annotate(DoneButton, Loc.Get("Nudge_Done.Content"), "Enter");
+        Keys.Annotate(SnoozeButton, Loc.Get("Nudge_Snooze.ToolTipService.ToolTip"), "Esc");
         _hwnd = WindowNative.GetWindowHandle(this);
         _timer.Tick += (s, e) => TickGuard.Run("nudge-card", () => OnTimer(s, e));
         if (AppData.Debug3D) After(10, "debug-3d-stats", LogStats, repeat: true);
@@ -272,20 +272,13 @@ public sealed partial class NudgeCardWindow : Window
         var version = ++_loadVersion;
         BloopStage.Release(this);
         _activeStoryboard?.Stop();
-        var fade = new DoubleAnimation { To = 0, Duration = new Duration(Motion.Ms(200)) };
-        Storyboard.SetTarget(fade, Root);
-        Storyboard.SetTargetProperty(fade, "Opacity");
-        var sb = new Storyboard();
-        sb.Children.Add(fade);
-        _activeStoryboard = sb;
-        sb.Completed += (_, _) => TickGuard.Run("card-fade-out", () =>
+        _activeStoryboard = Motion.Fade(Root, Root.Opacity, 0, 200, isOpen: false, completed: () => TickGuard.Run("card-fade-out", () =>
         {
             if (version != _loadVersion) return;
             _nudge = null;
             FlyoutWindowTeardown.SafeHide(this, _hwnd, CancelCardAnimations, clearBackdrop: true);
             Expired?.Invoke(nudge.Id);
-        });
-        sb.Begin();
+        }));
     }
 
     private void LogForeground(string when)
@@ -351,18 +344,7 @@ public sealed partial class NudgeCardWindow : Window
     private void PlayEntrance()
     {
         _activeStoryboard?.Stop();
-        var duration = Motion.OpenMs(200);
-        var fade = new DoubleAnimation { From = 0, To = 1, Duration = new Duration(duration) };
-        var slide = Motion.Settle(8, 0, duration);
-        Storyboard.SetTarget(fade, Root);
-        Storyboard.SetTargetProperty(fade, "Opacity");
-        Storyboard.SetTarget(slide, Slide);
-        Storyboard.SetTargetProperty(slide, "Y");
-        var sb = new Storyboard();
-        sb.Children.Add(fade);
-        sb.Children.Add(slide);
-        _activeStoryboard = sb;
-        sb.Begin();
+        _activeStoryboard = Motion.FadeAndSlide(Root, 0, 1, Slide, "Y", 8, 0, 200, isOpen: true);
     }
 
     private void OnTimer(object? sender, object e)

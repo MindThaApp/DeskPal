@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Windows.UI.ViewManagement;
 
@@ -49,6 +50,55 @@ internal static class Motion
         a.KeyFrames.Add(new LinearDoubleKeyFrame { KeyTime = TimeSpan.Zero, Value = from });
         a.KeyFrames.Add(new SplineDoubleKeyFrame { KeyTime = duration, Value = to, KeySpline = SettleSpline() });
         return a;
+    }
+
+    // Runs an opacity settle animation on a UI element, or snaps immediately when motion is off.
+    public static Storyboard? Fade(UIElement target, double from, double to, int ms, bool isOpen = false, Action? completed = null)
+    {
+        var duration = isOpen ? OpenMs(ms) : Ms(ms);
+        if (!Enabled || duration == TimeSpan.Zero)
+        {
+            target.Opacity = to;
+            completed?.Invoke();
+            return null;
+        }
+        target.Opacity = from;
+        var anim = Settle(from, to, duration);
+        Storyboard.SetTarget(anim, target);
+        Storyboard.SetTargetProperty(anim, "Opacity");
+        var sb = new Storyboard();
+        sb.Children.Add(anim);
+        if (completed is not null) sb.Completed += (_, _) => completed();
+        sb.Begin();
+        return sb;
+    }
+
+    // Runs a combined opacity + translate settle animation, or snaps immediately when motion is off.
+    public static Storyboard? FadeAndSlide(UIElement target, double fromOpacity, double toOpacity,
+        TranslateTransform slide, string axis, double fromOffset, double toOffset, int ms, bool isOpen = true)
+    {
+        var duration = isOpen ? OpenMs(ms) : Ms(ms);
+        if (!Enabled || duration == TimeSpan.Zero)
+        {
+            target.Opacity = toOpacity;
+            if (axis == "X") slide.X = toOffset;
+            else slide.Y = toOffset;
+            return null;
+        }
+        target.Opacity = fromOpacity;
+        if (axis == "X") slide.X = fromOffset;
+        else slide.Y = fromOffset;
+        var fade = Settle(fromOpacity, toOpacity, duration);
+        Storyboard.SetTarget(fade, target);
+        Storyboard.SetTargetProperty(fade, "Opacity");
+        var move = Settle(fromOffset, toOffset, duration);
+        Storyboard.SetTarget(move, slide);
+        Storyboard.SetTargetProperty(move, axis);
+        var sb = new Storyboard();
+        sb.Children.Add(fade);
+        sb.Children.Add(move);
+        sb.Begin();
+        return sb;
     }
 
     private static bool Read()

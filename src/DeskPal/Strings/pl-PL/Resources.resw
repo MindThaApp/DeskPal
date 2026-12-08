@@ -1059,8 +1059,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>Wyczyść pole wyszukiwania i pokaż wszystkie elementy.</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>Obecny etap</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>Zobacz podsumowanie z zeszłego tygodnia.</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Otwórz ustawienia (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>Ukryj podsumowanie z zeszłego tygodnia.</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Otwórz Desk Pal Evolution, aby zobaczyć funkcje Pro i stan licencji.</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Otwórz główne okno Desk Pal.</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>Cofnij ostatnio zapisaną szklankę wody.</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>Usuń tę aplikację, aby następnym razem ponownie poprosiła o zgodę.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Przywróć wszystkim przypomnieniom zalecane ustawienia domyślne.</value>

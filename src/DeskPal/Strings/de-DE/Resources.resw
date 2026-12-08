@@ -1037,8 +1037,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>Suchfeld leeren und alle Einträge anzeigen.</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>Aktuelle Stufe</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>Zusammenfassung der letzten Woche anzeigen.</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Einstellungen öffnen (Strg+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>Zusammenfassung der letzten Woche ausblenden.</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Desk Pal Evolution öffnen, um Pro-Funktionen und Lizenzstatus anzuzeigen.</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Hauptfenster von Desk Pal öffnen.</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>Zuletzt eingetragenes Glas Wasser rückgängig machen.</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>Diese App entfernen, damit sie beim nächsten Mal erneut um Erlaubnis fragt.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Alle Erinnerungen auf die empfohlenen Standards zurücksetzen.</value>

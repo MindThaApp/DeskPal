@@ -54,4 +54,18 @@ public class CommandPaletteTests
     [InlineData(3, "", false)]
     public void IsEmptySearch_ReflectsZeroMatchesWithNonBlankQuery(int count, string? query, bool expected) =>
         Assert.Equal(expected, CommandPalette.IsEmptySearch(count, query));
+
+    [Fact]
+    public void ShortcutMetadata_DefaultsToEmptyAndSurvivesFilter()
+    {
+        var cmds = new[]
+        {
+            new PaletteCommand("home", "Go to Home", "overview", "Ctrl+1"),
+            new PaletteCommand("stretch", "Stretch now"),
+        };
+        Assert.Equal("", cmds[1].Shortcut);
+        var filtered = CommandPalette.Filter(cmds, "over");
+        Assert.Single(filtered);
+        Assert.Equal("Ctrl+1", filtered[0].Shortcut);
+    }
 }

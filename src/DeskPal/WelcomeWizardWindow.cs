@@ -130,8 +130,8 @@ internal sealed class WelcomeWizardWindow : Window
 #endif
         // Esc is Skip, Enter is Next (a focused button or list keeps its own Enter).
         Keys.Wire(root, Close, () => Keys.Invoke(_next));
-        Keys.Hint(_next, "Enter");
-        Keys.Hint(_skip, "Esc");
+        Keys.Annotate(_next, Loc.Get("Wizard_Next"), "Enter");
+        Keys.Annotate(_skip, Loc.Get("Wizard_Skip"), "Esc");
 
         PlaceWindow();
         if (AppWindow.Presenter is OverlappedPresenter p2) { p2.IsMaximizable = false; p2.IsResizable = false; }
@@ -221,6 +221,7 @@ internal sealed class WelcomeWizardWindow : Window
         for (var i = 0; i < _pages.Length; i++) _pages[i].Visibility = i == _page ? Visibility.Visible : Visibility.Collapsed;
         _back.Visibility = _page == 0 ? Visibility.Collapsed : Visibility.Visible;
         _next.Content = Loc.Get(_page == Pages - 1 ? "Wizard_Finish" : "Wizard_Next");
+        Keys.Annotate(_next, (string)_next.Content, "Enter");
         for (var i = 0; i < Pages; i++)
         {
             // The current step is a longer pill, so it is not told apart by shade alone.
@@ -242,26 +243,9 @@ internal sealed class WelcomeWizardWindow : Window
     // The new step fades in while it slides the last few pixels into place; instant when animation is off.
     private static void AnimateIn(FrameworkElement page, int direction)
     {
-        if (!Motion.Enabled)
-        {
-            page.Opacity = 1;
-            page.RenderTransform = null;
-            return;
-        }
-        var shift = new TranslateTransform { X = 24 * direction };
+        var shift = new TranslateTransform();
         page.RenderTransform = shift;
-        page.Opacity = 0;
-        var d = Motion.OpenMs(250);
-        var fade = new DoubleAnimation { From = 0, To = 1, Duration = new Duration(d) };
-        Storyboard.SetTarget(fade, page);
-        Storyboard.SetTargetProperty(fade, "Opacity");
-        var slide = Motion.Settle(shift.X, 0, d);
-        Storyboard.SetTarget(slide, shift);
-        Storyboard.SetTargetProperty(slide, "X");
-        var board = new Storyboard();
-        board.Children.Add(fade);
-        board.Children.Add(slide);
-        board.Begin();
+        Motion.FadeAndSlide(page, 0, 1, shift, "X", 24 * direction, 0, 250, isOpen: true);
     }
 
     // --debug-poke on the last step: Bloop is poked once through the button's own path, for UI checks.

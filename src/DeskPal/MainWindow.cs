@@ -115,6 +115,7 @@ public sealed class MainWindow : Window
             label.Text = text;
             ToolTipService.SetToolTip(chip, text + ". " + Loc.Get("Pro_Chip_Tip"));
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(chip, text);
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(chip, Loc.Get("Pro_Chip_Tip"));
             // A narrow pane shows the star alone; the words appear with the open pane.
             label.Visibility = _nav.IsPaneOpen ? Visibility.Visible : Visibility.Collapsed;
             chip.Margin = _nav.IsPaneOpen ? new Thickness(12, 4, 12, 8) : new Thickness(6, 4, 6, 8);
@@ -132,7 +133,8 @@ public sealed class MainWindow : Window
     private void AddSearchItem()
     {
         var search = new NavigationViewItem { Content = Loc.Get("Nav_Search"), Icon = new SymbolIcon(Symbol.Find), SelectsOnInvoked = false };
-        Keys.Hint(search, Loc.Get("Nav_Search_Tip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(search, Loc.Get("Nav_Search"));
+        Keys.Annotate(search, Loc.Get("Nav_Search_Tip"), "Ctrl+K");
         _nav.MenuItems.Insert(0, search);
         _nav.ItemInvoked += (_, e) =>
         {
@@ -152,7 +154,7 @@ public sealed class MainWindow : Window
             var accel = new KeyboardAccelerator { Key = key, Modifiers = VirtualKeyModifiers.Control };
             accel.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => _nav.SelectedItem = item); };
             _nav.KeyboardAccelerators.Add(accel);
-            Keys.Hint(item, $"{item.Content} (Ctrl+{i + 1})");
+            Keys.Annotate(item, item.Content?.ToString() ?? "", $"Ctrl+{i + 1}");
         }
         var settings = new KeyboardAccelerator { Key = (VirtualKey)0xBC /* VK_OEM_COMMA */, Modifiers = VirtualKeyModifiers.Control };
         settings.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => Navigate("settings")); };
@@ -160,6 +162,9 @@ public sealed class MainWindow : Window
         var palette = new KeyboardAccelerator { Key = VirtualKey.K, Modifiers = VirtualKeyModifiers.Control };
         palette.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx)); };
         _nav.KeyboardAccelerators.Add(palette);
+        var paletteAlt = new KeyboardAccelerator { Key = VirtualKey.P, Modifiers = VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift };
+        paletteAlt.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteDialog.Show(_nav.XamlRoot, _ctx)); };
+        _nav.KeyboardAccelerators.Add(paletteAlt);
         _nav.Loaded += (_, _) =>
         {
             if (_pendingPage is { } pending)
@@ -167,7 +172,7 @@ public sealed class MainWindow : Window
                 _pendingPage = null;
                 TickGuard.Run("main-pending-nav", () => Navigate(pending));
             }
-            if (_nav.SettingsItem is NavigationViewItem s) Keys.Hint(s, $"{s.Content} (Ctrl+,)");
+            if (_nav.SettingsItem is NavigationViewItem s) Keys.Annotate(s, s.Content?.ToString() ?? "", "Ctrl+,");
         };
     }
 

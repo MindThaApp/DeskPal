@@ -1020,8 +1020,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>Xóa ô tìm kiếm và hiển thị tất cả mục.</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>Giai đoạn hiện tại</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>Xem tóm tắt tuần trước.</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Mở cài đặt (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>Ẩn tóm tắt tuần trước.</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Mở Desk Pal Evolution để xem các tính năng Pro và trạng thái giấy phép.</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Mở cửa sổ chính của Desk Pal.</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>Hoàn tác ly nước vừa ghi.</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>Xóa ứng dụng này để lần sau hỏi lại quyền.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Đặt lại tất cả lời nhắc về mặc định được đề xuất.</value>

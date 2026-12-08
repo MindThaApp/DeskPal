@@ -2,6 +2,7 @@ using DeskPal.Core;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
 using Portal.Shell.Flyouts;
@@ -49,6 +50,8 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         _host.Hidden += () => { _edit = false; UpdateEditButton(); };
         Closed += (_, _) => BloopStage.CloseAll();
         SoundButton.Visibility = SoundsSetting is null ? Visibility.Collapsed : Visibility.Visible;
+        ToolTipService.SetToolTip(OpenLink, Loc.Get("Quick_OpenLink_Tip"));
+        AutomationProperties.SetHelpText(OpenLink, Loc.Get("Quick_OpenLink_Tip"));
     }
 
     // Bloop sits in its own clear window beside the card (shared with the nudge card), so the card holds only text
@@ -146,8 +149,9 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
     private static (ProgressRing, TextBlock, TextBlock) BuildStat(StackPanel host, string name)
     {
         var ring = new ProgressRing { Width = 46, Height = 46, IsIndeterminate = false, Minimum = 0, Maximum = 1, Value = 0, IsActive = true,
-            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(0x40, 0x80, 0x80, 0x80)) };
+            Style = (Style)Application.Current.Resources["ProgressRingTrackStyle"] };
         var count = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        Typography.SetNumeralAlignment(count, FontNumeralAlignment.Tabular);
         var label = new TextBlock { Text = name, FontSize = 12, Opacity = 0.7, HorizontalAlignment = HorizontalAlignment.Center };
         var face = new Grid { Width = 46, Height = 46 };
         face.Children.Add(ring);
@@ -177,8 +181,12 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         _waterButton = new Button { Content = face, Padding = new Thickness(0), Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent), BorderThickness = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center };
         _waterButton.Click += OnWaterAdd;
         ToolTipService.SetToolTip(_waterButton, Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl));
+        AutomationProperties.SetHelpText(_waterButton, Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl));
         WaterStat.Children.Insert(0, _waterButton);
         _waterUndo = new HyperlinkButton { Content = Loc.Get("Quick_WaterUndo"), Padding = new Thickness(0), FontSize = 12, Visibility = Visibility.Collapsed, HorizontalAlignment = HorizontalAlignment.Center };
+        ToolTipService.SetToolTip(_waterUndo, Loc.Get("Quick_WaterUndo_Tip"));
+        AutomationProperties.SetName(_waterUndo, Loc.Get("Quick_WaterUndo"));
+        AutomationProperties.SetHelpText(_waterUndo, Loc.Get("Quick_WaterUndo_Tip"));
         _waterUndo.Click += OnWaterUndo;
         WaterStat.Children.Add(_waterUndo);
         _undoTimer.Tick += (_, _) => { _undoTimer.Stop(); _waterUndo.Visibility = Visibility.Collapsed; _host.Relayout(); };
@@ -275,7 +283,9 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         ColumnsLabel.Text = Loc.Get("Quick_Edit_Columns");
         RowsLabel.Text = Loc.Get("Quick_Edit_Rows");
         Tip(EarlierButton, Loc.Get("Quick_Edit_Earlier"), Loc.Get("Quick_Edit_Earlier_Tip"));
+        AutomationProperties.SetAcceleratorKey(EarlierButton, "Ctrl+Left");
         Tip(LaterButton, Loc.Get("Quick_Edit_Later"), Loc.Get("Quick_Edit_Later_Tip"));
+        AutomationProperties.SetAcceleratorKey(LaterButton, "Ctrl+Right");
         Tip(ColumnsFewer, Loc.Get("Quick_Edit_Fewer") + " " + Loc.Get("Quick_Edit_Columns"), Loc.Get("Quick_Edit_Fewer"));
         Tip(ColumnsMore, Loc.Get("Quick_Edit_More") + " " + Loc.Get("Quick_Edit_Columns"), Loc.Get("Quick_Edit_More"));
         Tip(RowsFewer, Loc.Get("Quick_Edit_Fewer") + " " + Loc.Get("Quick_Edit_Rows"), Loc.Get("Quick_Edit_Fewer"));
@@ -327,7 +337,6 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         var rows = TrayTileSettings.RowsFor(list.Count, cols);
         var tileHeight = 96 + 6 * Math.Max(0, Appearance.TextStep);
         for (var r = 0; r < rows; r++) TileGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(tileHeight) });
-        var accent = (Windows.UI.Color)Application.Current.Resources["SystemAccentColor"];
         for (var i = 0; i < list.Count; i++)
         {
             var id = list[i];
@@ -339,19 +348,22 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
             var tile = new Button
             {
                 Content = new StackPanel { Spacing = 8, VerticalAlignment = VerticalAlignment.Center, Children = { icon, label } },
+                Style = (Style)Application.Current.Resources[selected ? "QuickTileSelectedStyle" : "QuickTileStyle"],
                 HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Center,
-                CornerRadius = new CornerRadius(20), Padding = new Thickness(16, 14, 16, 14),
+                Padding = new Thickness(16, 14, 16, 14),
                 BorderThickness = new Thickness(selected ? 2 : 1),
-                BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(selected ? accent : Windows.UI.Color.FromArgb(0x30, 0x80, 0x80, 0x80)),
-                Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(selected ? Windows.UI.Color.FromArgb(0x33, accent.R, accent.G, accent.B) : Windows.UI.Color.FromArgb(0x1A, 0x80, 0x80, 0x80)),
                 Opacity = hidden ? 0.45 : 1,
                 Tag = id,
             };
             var name = TileLabel(id, paused);
-            ToolTipService.SetToolTip(tile, TileTip(id));
+            if (i == 0 && !_edit) Keys.Annotate(tile, TileTip(id), "Enter");
+            else
+            {
+                ToolTipService.SetToolTip(tile, TileTip(id));
+                AutomationProperties.SetHelpText(tile, TileTip(id));
+            }
             AutomationProperties.SetName(tile, hidden ? Loc.Format("Quick_Tile_HiddenAccessible", name) : selected ? Loc.Format("Quick_Tile_SelectedAccessible", name) : name);
-            AutomationProperties.SetHelpText(tile, TileTip(id));
             tile.Click += OnTileClick;
             Grid.SetColumn(tile, i % cols);
             Grid.SetRow(tile, i / cols);
@@ -412,15 +424,8 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
     {
         _editBarStoryboard?.Stop();
         _editBarStoryboard = null;
-        var d = Motion.Ms(160);
-        if (d == TimeSpan.Zero || e.Visibility != Visibility.Visible) { e.Opacity = 1; return; }
-        var a = new DoubleAnimation { From = 0, To = 1, Duration = d };
-        Storyboard.SetTarget(a, e);
-        Storyboard.SetTargetProperty(a, "Opacity");
-        var sb = new Storyboard();
-        sb.Children.Add(a);
-        _editBarStoryboard = sb;
-        sb.Begin();
+        if (e.Visibility != Visibility.Visible) { e.Opacity = 1; return; }
+        _editBarStoryboard = Motion.Fade(e, 0, 1, 160, isOpen: true);
     }
 
     private void OnEditToggle(object sender, RoutedEventArgs e) => TickGuard.Run("quick-edit", () => SetEdit(!_edit));

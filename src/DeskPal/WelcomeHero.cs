@@ -70,19 +70,9 @@ internal sealed class WelcomeHero : Grid
         _viewport = new LiveViewport(_panel);
         _viewport.FirstFrame += () =>
         {
-            var sb = new Storyboard();
-            Fade(_panel, 0, 1);
-            Fade(_avatar, 1, 0);
-            sb.Begin();
+            Motion.Fade(_panel, 0, 1, 150);
+            Motion.Fade(_avatar, 1, 0, 150);
             if (_wavePending) { _wavePending = false; _viewport?.PlaySequence("wave"); }
-
-            void Fade(UIElement target, double from, double to)
-            {
-                var a = new DoubleAnimation { From = from, To = to, Duration = new Duration(Motion.Ms(150)) };
-                Storyboard.SetTarget(a, target);
-                Storyboard.SetTargetProperty(a, "Opacity");
-                sb.Children.Add(a);
-            }
         };
         _viewport.Failed += () =>
         {
@@ -135,16 +125,7 @@ internal sealed class WelcomeHero : Grid
 
     private void HideBubble(Microsoft.UI.Dispatching.DispatcherQueueTimer t, object e) { t.Stop(); Fade(0, 167); }
 
-    private void Fade(double to, int ms)
-    {
-        var a = new DoubleAnimation { To = to, Duration = new Duration(Motion.Ms(ms)) };
-        Storyboard.SetTarget(a, _bubble);
-        Storyboard.SetTargetProperty(a, "Opacity");
-        var sb = new Storyboard();
-        sb.Children.Add(a);
-        sb.Begin();
-        if (!Motion.Enabled) _bubble.Opacity = to;
-    }
+    private void Fade(double to, int ms) => Motion.Fade(_bubble, _bubble.Opacity, to, ms);
 
     // The greeting wave, again.
     public void Wave()

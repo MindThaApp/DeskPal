@@ -1,7 +1,9 @@
 using DeskPal.Core;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 
 namespace DeskPal;
@@ -41,34 +43,70 @@ public sealed class TodayPage : Page
     private readonly TextBlock _walks = PageKit.Body("");
     private readonly StackPanel _empty = new() { Spacing = 8, Margin = new Thickness(0, 12, 0, 0) };
     private readonly WeeklyTrendsView _trends;
+    private readonly Border _nextCard;
+    private readonly Border _doneCard;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(5) };
 
     public TodayPage(MainContext ctx)
     {
         _ctx = ctx;
-        _trends = new WeeklyTrendsView(ctx);
+        Typography.SetNumeralAlignment(_next, FontNumeralAlignment.Tabular);
+        Typography.SetNumeralAlignment(_stretch, FontNumeralAlignment.Tabular);
+        Typography.SetNumeralAlignment(_eyes, FontNumeralAlignment.Tabular);
+        Typography.SetNumeralAlignment(_walks, FontNumeralAlignment.Tabular);
+        _trends = new WeeklyTrendsView(ctx, accentCta: false);
         var startStretch = new Button { Content = Loc.Get("Palette_Stretch"), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
         ToolTipService.SetToolTip(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
+        AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         startStretch.Click += (_, _) => TickGuard.Run("today-stretch", () => _ctx.Scheduler.Execute(new TestNudgeCommand()));
         _empty.Children.Add(PageKit.Body(Loc.Get("Today_EmptyText"), 0.8));
         _empty.Children.Add(startStretch);
+        _nextCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_NextUp")), _next, _holds } });
+        _doneCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_DoneToday")), _stretch, _eyes, _walks, _empty } });
         var body = new StackPanel
         {
             Children =
             {
                 PageKit.Title(Loc.Get("Today_Title")),
-                PageKit.Heading(Loc.Get("Today_NextUp")), _next, _holds,
-                PageKit.Heading(Loc.Get("Today_DoneToday")), _stretch, _eyes, _walks,
-                _empty,
+                _nextCard,
+                _doneCard,
                 _trends,
             },
         };
         Content = PageKit.Scroll(body);
-        Loaded += (_, _) => { Refresh(); _timer.Start(); };
-        Unloaded += (_, _) => _timer.Stop();
+        Loaded += (_, _) =>
+        {
+            Appearance.Applied -= Restyle;
+            Appearance.Applied += Restyle;
+            Restyle();
+            Refresh();
+            _timer.Start();
+        };
+        Unloaded += (_, _) =>
+        {
+            Appearance.Applied -= Restyle;
+            _timer.Stop();
+        };
         _timer.Tick += (_, _) => TickGuard.Run("today-refresh", Refresh);
+    }
+
+    private static Border MakeCard(UIElement child) => new()
+    {
+        Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
+        BorderThickness = new Thickness(1),
+        CornerRadius = Appearance.CardRadius,
+        Padding = Appearance.CardPadding,
+        Child = child,
+    };
+
+    private void Restyle()
+    {
+        foreach (var card in new[] { _nextCard, _doneCard })
+        {
+            card.CornerRadius = Appearance.CardRadius;
+            card.Padding = Appearance.CardPadding;
+        }
     }
 
     private void Refresh()
@@ -125,6 +163,7 @@ public sealed class BloopPage : Page
                 },
             };
             AutomationProperties_SetName(button, label);
+            AutomationProperties.SetHelpText(button, note);
             ToolTipService.SetToolTip(button, note);
             var k = key;
             button.Click += (_, _) =>
@@ -185,26 +224,82 @@ public sealed class GardenPage : Page
 {
     public GardenPage(MainContext ctx)
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 20 };
-        var stages = new (string Asset, string Label)[]
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14 };
+        var stages = new (int Stage, string Asset, string Label)[]
         {
-            ("sprout-growth-1-seedling", Loc.Get("Garden_Seedling")),
-            ("sprout-growth-2-young", Loc.Get("Garden_Young")),
-            ("sprout-growth-3-bushy", Loc.Get("Garden_Bushy")),
-            ("sprout-growth-4-bloom", Loc.Get("Garden_Bloom")),
+            (1, "sprout-growth-1-seedling", Loc.Get("Garden_Seedling")),
+            (2, "sprout-growth-2-young", Loc.Get("Garden_Young")),
+            (3, "sprout-growth-3-bushy", Loc.Get("Garden_Bushy")),
+            (4, "sprout-growth-4-bloom", Loc.Get("Garden_Bloom")),
         };
         var style = ctx.Hub.Settings.AvatarStyle;
+        var currentStage = Math.Clamp(ctx.Hub.Settings.SproutStage, 1, 4);
         var images = new List<(Image Image, string Asset)>();
-        foreach (var (asset, label) in stages)
+        var stageCards = new List<(int Stage, Border Card, TextBlock Badge)>();
+        foreach (var (stage, asset, label) in stages)
         {
             var image = new Image { Width = 120, Height = 120 };
             images.Add((image, asset));
-            row.Children.Add(new StackPanel
+            var badge = new TextBlock
             {
-                Spacing = 6,
-                Children = { image, new TextBlock { Text = label, HorizontalAlignment = HorizontalAlignment.Center } },
-            });
+                Text = Loc.Get("Garden_CurrentStage"),
+                FontSize = 12,
+                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Visibility = stage == currentStage ? Visibility.Visible : Visibility.Collapsed,
+            };
+            var card = new Border
+            {
+                Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
+                CornerRadius = Appearance.CardRadius,
+                Padding = new Thickness(12),
+                BorderThickness = new Thickness(stage == currentStage ? 2 : 1),
+                Child = new StackPanel
+                {
+                    Spacing = 6,
+                    Children =
+                    {
+                        image,
+                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center },
+                        badge,
+                    },
+                },
+            };
+            if (stage == currentStage)
+            {
+                card.BorderBrush = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
+                ToolTipService.SetToolTip(card, $"{label} — {Loc.Get("Garden_CurrentStage")}");
+                AutomationProperties.SetName(card, $"{label} ({Loc.Get("Garden_CurrentStage")})");
+            }
+            else
+            {
+                AutomationProperties.SetName(card, label);
+            }
+            stageCards.Add((stage, card, badge));
+            row.Children.Add(card);
         }
+
+        var stretch = new Button
+        {
+            Content = Loc.Get("Palette_Stretch"),
+            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
+        };
+        ToolTipService.SetToolTip(stretch, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetName(stretch, Loc.Get("Palette_Stretch"));
+        AutomationProperties.SetHelpText(stretch, Loc.Get("Quick_Tile_Stretch_Tip"));
+        stretch.Click += (_, _) => TickGuard.Run("garden-stretch", () => ctx.Scheduler.Execute(new TestNudgeCommand()));
+
+        var goToday = new Button
+        {
+            Content = Loc.Format("Palette_GoTo", Loc.Get("Main_Nav_Today")),
+        };
+        ToolTipService.SetToolTip(goToday, Loc.Get("Home_WeeklyTrendsLink_Tip"));
+        AutomationProperties.SetName(goToday, Loc.Format("Palette_GoTo", Loc.Get("Main_Nav_Today")));
+        AutomationProperties.SetHelpText(goToday, Loc.Get("Home_WeeklyTrendsLink_Tip"));
+        goToday.Click += (_, _) => TickGuard.Run("garden-today", () => ctx.Navigate("today"));
+
+        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { stretch, goToday } };
+
         Content = PageKit.Scroll(new StackPanel
         {
             Children =
@@ -212,11 +307,38 @@ public sealed class GardenPage : Page
                 PageKit.Title(Loc.Get("Garden_Title")),
                 PageKit.Body(Loc.Get("Garden_Intro")),
                 new ScrollViewer { Content = row, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollMode = ScrollMode.Disabled },
+                actions,
             },
         });
+        void UpdateStages()
+        {
+            var active = Math.Clamp(ctx.Hub.Settings.SproutStage, 1, 4);
+            foreach (var (s, card, badge) in stageCards)
+            {
+                var isCurrent = s == active;
+                card.CornerRadius = Appearance.CardRadius;
+                card.BorderThickness = new Thickness(isCurrent ? 2 : 1);
+                badge.Visibility = isCurrent ? Visibility.Visible : Visibility.Collapsed;
+                if (isCurrent) card.BorderBrush = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
+                else card.ClearValue(Border.BorderBrushProperty);
+            }
+        }
         void OnLook() => TickGuard.Run("garden-look", () => Pictures(style, images));
-        Loaded += (_, _) => { Looks.Changed -= OnLook; Looks.Changed += OnLook; Pictures(style, images); };
-        Unloaded += (_, _) => Looks.Changed -= OnLook;
+        void OnSettings() => TickGuard.Run("garden-settings", UpdateStages);
+        Loaded += (_, _) =>
+        {
+            Looks.Changed -= OnLook; Looks.Changed += OnLook;
+            ctx.Hub.Changed -= OnSettings; ctx.Hub.Changed += OnSettings;
+            Appearance.Applied -= OnSettings; Appearance.Applied += OnSettings;
+            Pictures(style, images);
+            UpdateStages();
+        };
+        Unloaded += (_, _) =>
+        {
+            Looks.Changed -= OnLook;
+            ctx.Hub.Changed -= OnSettings;
+            Appearance.Applied -= OnSettings;
+        };
     }
 
     private string _shownLook = "";

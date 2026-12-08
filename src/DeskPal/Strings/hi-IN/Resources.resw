@@ -1020,8 +1020,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>खोज बॉक्स साफ़ करें और सभी आइटम दिखाएँ।</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>वर्तमान चरण</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>पिछले सप्ताह का सारांश देखें।</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>सेटिंग्स खोलें (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>पिछले सप्ताह का सारांश छिपाएँ।</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Pro सुविधाएँ और लाइसेंस स्थिति देखने के लिए Desk Pal Evolution खोलें।</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>मुख्य Desk Pal विंडो खोलें।</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>पिछले दर्ज किए गए पानी के गिलास को पूर्ववत करें।</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>इस ऐप को हटाएँ ताकि अगली बार यह फिर से अनुमति माँगे।</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>सभी रिमाइंडर को अनुशंसित डिफ़ॉल्ट पर रीसेट करें।</value>

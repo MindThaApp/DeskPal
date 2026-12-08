@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 
 namespace DeskPal;
@@ -28,7 +29,7 @@ internal sealed class WeeklyTrendsView : UserControl
     private readonly List<Border> _subCards = [];
     private WeeklyTrends? _last;
 
-    public WeeklyTrendsView(MainContext ctx)
+    public WeeklyTrendsView(MainContext ctx, bool accentCta = true)
     {
         _ctx = ctx;
 
@@ -39,6 +40,7 @@ internal sealed class WeeklyTrendsView : UserControl
             FontSize = 12,
             VerticalAlignment = VerticalAlignment.Center,
         };
+        Typography.SetNumeralAlignment(_rangeText, FontNumeralAlignment.Tabular);
         var header = new Grid();
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -53,7 +55,6 @@ internal sealed class WeeklyTrendsView : UserControl
         var startStretch = new Button
         {
             HorizontalAlignment = HorizontalAlignment.Left,
-            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
             Content = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
@@ -65,6 +66,7 @@ internal sealed class WeeklyTrendsView : UserControl
                 },
             },
         };
+        if (accentCta) startStretch.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
         ToolTipService.SetToolTip(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
         AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
@@ -182,21 +184,24 @@ internal sealed class WeeklyTrendsView : UserControl
 
     private void AddKpi(int column, string label, string value, string sub, string tip)
     {
+        var valText = new TextBlock { Text = value, FontSize = 18, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        Typography.SetNumeralAlignment(valText, FontNumeralAlignment.Tabular);
+        var subText = new TextBlock { Text = sub, FontSize = 12, Opacity = 0.75, TextWrapping = TextWrapping.Wrap };
+        Typography.SetNumeralAlignment(subText, FontNumeralAlignment.Tabular);
         var body = new StackPanel
         {
             Spacing = 2,
             Children =
             {
                 new TextBlock { Text = label, FontSize = 12, Opacity = 0.75, TextWrapping = TextWrapping.Wrap },
-                new TextBlock { Text = value, FontSize = 18, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap },
-                new TextBlock { Text = sub, FontSize = 12, Opacity = 0.75, TextWrapping = TextWrapping.Wrap },
+                valText,
+                subText,
             },
         };
         var box = new Border
         {
-            Style = (Style)Application.Current.Resources["CardFillStyle"],
+            Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
             BorderThickness = new Thickness(1),
-            BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
             Padding = Appearance.CardPadding,
             CornerRadius = Appearance.CardRadius,
             Child = body,
@@ -237,10 +242,11 @@ internal sealed class WeeklyTrendsView : UserControl
             var pctLabel = new TextBlock
             {
                 Text = day.HasRecord ? Loc.Format("Trends_Percent", day.ComplianceScore) : "—",
-                FontSize = 11,
+                FontSize = 12,
                 Opacity = day.HasRecord ? 0.9 : 0.5,
                 HorizontalAlignment = HorizontalAlignment.Center,
             };
+            Typography.SetNumeralAlignment(pctLabel, FontNumeralAlignment.Tabular);
 
             var bar = new Border
             {
@@ -328,6 +334,7 @@ internal sealed class WeeklyTrendsView : UserControl
         rowHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         rowHeader.Children.Add(new TextBlock { Text = label, FontSize = 13 });
         var right = new TextBlock { Text = valueText + pctText, FontSize = 12, Opacity = 0.8 };
+        Typography.SetNumeralAlignment(right, FontNumeralAlignment.Tabular);
         Grid.SetColumn(right, 1);
         rowHeader.Children.Add(right);
 
@@ -355,7 +362,11 @@ internal sealed class WeeklyTrendsView : UserControl
         return icon;
     }
 
-    private void OnAppearanceApplied() => TickGuard.Run("trends-appearance", ApplyDensity);
+    private void OnAppearanceApplied() => TickGuard.Run("trends-appearance", () =>
+    {
+        if (_last is not null) Refresh(_last);
+        else ApplyDensity();
+    });
 
     private void ApplyDensity()
     {

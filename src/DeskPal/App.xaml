@@ -23,6 +23,28 @@
             <Style x:Key="SubtleFillStyle" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource TextFillColorSecondaryBrush}" />
             </Style>
+            <Style TargetType="FontIcon">
+                <Setter Property="FontWeight" Value="Normal" />
+            </Style>
+            <Style x:Key="SolidGridBackgroundStyle" TargetType="Grid">
+                <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorBaseBrush}" />
+            </Style>
+            <Style x:Key="SolidStackPanelBackgroundStyle" TargetType="StackPanel">
+                <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorBaseBrush}" />
+            </Style>
+            <Style x:Key="ProgressRingTrackStyle" TargetType="ProgressRing">
+                <Setter Property="Background" Value="{ThemeResource ControlFillColorSecondaryBrush}" />
+            </Style>
+            <Style x:Key="QuickTileStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="CornerRadius" Value="20" />
+            </Style>
+            <Style x:Key="QuickTileSelectedStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorTertiaryBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+                <Setter Property="CornerRadius" Value="20" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

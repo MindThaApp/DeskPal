@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
 using Portal.Shell.Flyouts;
@@ -18,7 +19,7 @@ public sealed partial class EyeCuePillWindow : Window
 
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private readonly IntPtr _hwnd;
-    private readonly Storyboard _fade = new();
+    private Storyboard? _fade;
     private readonly WindowLifecycleSubclass _lifecycle;
     private long _endTick;
     private bool _active;
@@ -31,17 +32,6 @@ public sealed partial class EyeCuePillWindow : Window
         Appearance.Register(this, Root, Appearance.Role.Surface);
         _hwnd = WindowNative.GetWindowHandle(this);
         _timer.Tick += (_, _) => TickGuard.Run("eye-cue-pill", OnTimer);
-
-        var fade = new DoubleAnimation { From = 1, To = 0, Duration = new Duration(Motion.Ms(300)) };
-        Storyboard.SetTarget(fade, Root);
-        Storyboard.SetTargetProperty(fade, "Opacity");
-        _fade.Children.Add(fade);
-        _fade.Completed += (_, _) => TickGuard.Run("eye-cue-fade", () =>
-        {
-            if (!_active || !_fading) return;
-            Dismiss();
-            Finished?.Invoke(false);
-        });
 
         // Tool window plus no-activate: no taskbar button and it never takes focus. Same soft card as the nudge card,
         // with no light outline.
@@ -78,7 +68,8 @@ public sealed partial class EyeCuePillWindow : Window
         var margin = (int)(MarginDip * scale);
         var work = DisplayArea.Primary.WorkArea;
         // A finished fade holds Opacity at 0 (HoldEnd) until the storyboard is stopped.
-        _fade.Stop();
+        _fade?.Stop();
+        _fade = null;
         Root.Opacity = 1;
         FlyoutWindowTeardown.PrepareShow(this, _hwnd, applyCardChrome: true, cornerPreference: FlyoutWindowTeardown.DwmCornerRoundSmall, restoreAppearanceBackdrop: true);
         AppWindow.MoveAndResize(new RectInt32(work.X + work.Width - w - margin, work.Y + work.Height - h - margin, w, h));
@@ -106,7 +97,8 @@ public sealed partial class EyeCuePillWindow : Window
     private void CancelAnimations()
     {
         _timer.Stop();
-        _fade.Stop();
+        _fade?.Stop();
+        _fade = null;
         Root.Opacity = 1;
     }
 
@@ -130,13 +122,20 @@ public sealed partial class EyeCuePillWindow : Window
         Update();
         if (Environment.TickCount64 < _endTick) return;
         _fading = true;
-        _fade.Begin();
+        _fade?.Stop();
+        _fade = Motion.Fade(Root, 1, 0, 300, isOpen: false, completed: () => TickGuard.Run("eye-cue-fade", () =>
+        {
+            if (!_active || !_fading) return;
+            Dismiss();
+            Finished?.Invoke(false);
+        }));
     }
 
     private void Update()
     {
         var leftMs = Math.Max(0, _endTick - Environment.TickCount64);
         LabelText.Text = Loc.Format("Eye_Pill", (int)Math.Ceiling(leftMs / 1000.0));
+        ToolTipService.SetToolTip(LabelText, LabelText.Text);
         Bar.Value = 100.0 * leftMs / (Seconds * 1000.0);
     }
 
