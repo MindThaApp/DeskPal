@@ -933,6 +933,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Открыть Pro</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>Тренды за неделю</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Тренды за неделю</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>Просмотр динамики выполнения за 7 дней и разбивки по перерывам</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>Открыть тренды за неделю</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>Среднее за 7 дней</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>Средний дневной показатель выполнения за учтённые дни последних 7 дней</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>Лучший день</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>День с самым высоким показателем выполнения за последние 7 дней</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1}%</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>Разбивка перерывов за 7 дней</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} мл</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} мл</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>Перерывы для глаз</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>Перерывы для глаз 20-20-20, выполненные за последние 7 дней</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>Водный баланс</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>Вода, учтённая за последние 7 дней</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>Осанка и разминка</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>Разминки и перерывы для осанки, выполненные за последние 7 дней</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>Прогулки</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>Короткие прогулки, выполненные за последние 7 дней</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>{0} из 7 дней с целью</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: выполнение {1}%, разминок {2}, перерывов для глаз {3}, прогулок {4}, воды {5} мл</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: нет записанной активности</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>Спокойный день (пауза или выходной)</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>{0}% к прошлой неделе</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>Первая неделя учёта</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>Как на прошлой неделе</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>+{0}% к прошлой неделе</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>За неделю пока нет активности. Выполните разминку, перерыв для глаз или выпейте стакан воды, чтобы начать 7-дневный тренд.</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>Серия выполнения</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>Дни подряд, когда выполнены все активные цели</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>Дней подряд: {0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>Тренды за неделю</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>Откройте настройки конфиденциальности, чтобы включить или отключить отчёты о сбоях.</value>
   </data>

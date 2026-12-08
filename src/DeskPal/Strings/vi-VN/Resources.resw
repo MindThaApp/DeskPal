@@ -894,6 +894,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Xem Pro</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>Xu hướng tuần</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Xu hướng tuần</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>Xem xu hướng tuân thủ 7 ngày và chi tiết các lần nghỉ</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>Xem xu hướng tuần</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>Trung bình 7 ngày</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>Điểm tuân thủ trung bình hằng ngày trong các ngày đã ghi nhận 7 ngày qua</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>Ngày tốt nhất</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>Ngày có điểm tuân thủ cao nhất trong 7 ngày qua</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1}%</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>Chi tiết nghỉ trong 7 ngày</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} ml</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>Nghỉ mắt</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>Số lần nghỉ mắt 20-20-20 đã hoàn thành trong 7 ngày qua</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>Uống nước</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>Lượng nước đã ghi nhận trong 7 ngày qua</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>Tư thế &amp; giãn cơ</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>Số lần giãn cơ và chỉnh tư thế đã hoàn thành trong 7 ngày qua</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>Đi bộ</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>Số lần đi bộ ngắn đã hoàn thành trong 7 ngày qua</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>{0} / 7 ngày đạt mục tiêu</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: đạt {1}%, {2} lần giãn cơ, {3} lần nghỉ mắt, {4} lần đi bộ, {5} ml nước</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: chưa ghi nhận hoạt động</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>Ngày thư giãn (tạm dừng hoặc ngày nghỉ)</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>{0}% so với tuần trước</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>Tuần theo dõi đầu tiên</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>Bằng với tuần trước</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>+{0}% so với tuần trước</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>Chưa có hoạt động trong tuần. Hãy giãn cơ, nghỉ mắt hoặc uống một cốc nước để bắt đầu xu hướng 7 ngày.</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>Chuỗi tuân thủ</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>Số ngày liên tiếp đạt tất cả mục tiêu đang bật</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>Ngày liên tiếp: {0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>Xu hướng tuần</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>Mở cài đặt Quyền riêng tư để bật hoặc tắt báo cáo sự cố.</value>
   </data>

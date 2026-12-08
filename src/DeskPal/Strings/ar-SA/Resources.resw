@@ -894,6 +894,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>عرض Pro</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>الاتجاهات الأسبوعية</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>الاتجاهات الأسبوعية</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>عرض اتجاهات الالتزام لآخر 7 أيام وتفصيل الاستراحات</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>عرض الاتجاهات الأسبوعية</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>متوسط 7 أيام</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>متوسط درجة الالتزام اليومية عبر الأيام المسجلة في آخر 7 أيام</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>أفضل يوم</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>اليوم صاحب أعلى درجة التزام في آخر 7 أيام</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1}%</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>تفصيل استراحات 7 أيام</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} مل</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} مل</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>استراحات العين</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>استراحات العين 20-20-20 المكتملة خلال آخر 7 أيام</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>الترطيب</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>كمية الماء المسجلة خلال آخر 7 أيام</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>الوضعية والتمدد</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>استراحات التمدد والوضعية المكتملة خلال آخر 7 أيام</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>المشي</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>جولات المشي القصيرة المكتملة خلال آخر 7 أيام</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>{0} من 7 أيام هدف</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: الالتزام {1}%، {2} تمدد، {3} استراحة عين، {4} مشي، {5} مل ماء</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: لا يوجد نشاط مسجل</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>يوم مريح (متوقف مؤقتًا أو عطلة)</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>{0}% مقارنة بالأسبوع السابق</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>أول أسبوع مسجل</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>مماثل للأسبوع السابق</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>+{0}% مقارنة بالأسبوع السابق</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>لا يوجد نشاط أسبوعي بعد. أكمل تمرين تمدد أو استراحة عين أو كوب ماء لبدء اتجاه 7 أيام.</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>سلسلة الالتزام</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>الأيام المتتالية التي تحققت فيها جميع الأهداف النشطة</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>أيام متتالية: {0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>الاتجاهات الأسبوعية</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>افتح إعدادات الخصوصية لتشغيل تقارير الأعطال أو إيقافها.</value>
   </data>

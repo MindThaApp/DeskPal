@@ -911,6 +911,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Pro ansehen</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>Wochentrends</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Wochentrends</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>7-Tage-Compliance-Trends und Pausenübersicht anzeigen</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>Wochentrends anzeigen</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>7-Tage-Schnitt</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>Durchschnittlicher täglicher Compliance-Wert an erfassten Tagen der letzten 7 Tage</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>Bester Tag</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>Tag mit dem höchsten Compliance-Wert in den letzten 7 Tagen</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1} %</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>7-Tage-Pausenübersicht</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} ml</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>Augenpausen</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>In den letzten 7 Tagen abgeschlossene 20-20-20-Augenpausen</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>Flüssigkeitszufuhr</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>In den letzten 7 Tagen protokolliertes Wasser</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>Haltung &amp; Dehnen</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>In den letzten 7 Tagen abgeschlossene Dehn- und Haltungspausen</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>Spaziergänge</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>In den letzten 7 Tagen abgeschlossene kurze Spaziergänge</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>{0} von 7 Zieltagen</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: {1} % Zielerfüllung, {2} Dehnübungen, {3} Augenpausen, {4} Spaziergänge, {5} ml Wasser</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: keine Aktivität erfasst</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>Entspannter Tag (pausiert oder arbeitsfrei)</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>{0} % vs. Vorwoche</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>Erste erfasste Woche</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>Wie in der Vorwoche</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>+{0} % vs. Vorwoche</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>Noch keine wöchentliche Aktivität. Mache eine Dehnübung, eine Augenpause oder trinke ein Glas Wasser, um deinen 7-Tage-Trend zu starten.</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>Zielserie</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>Aufeinanderfolgende Tage, an denen alle aktiven Ziele erreicht wurden</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>Tage in Folge: {0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>Wochentrends</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>Datenschutzeinstellungen öffnen, um Absturzberichte ein- oder auszuschalten.</value>
   </data>

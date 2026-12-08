@@ -401,6 +401,8 @@ public sealed class NudgeScheduler : ICommandRouter
             Date = date,
             Stretches = _stretchesToday, EyeBreaks = _eyeBreaksToday, Walks = _walksToday,
             GoalStretches = goals.Stretches, GoalEyes = goals.EyeBreaks, GoalWalks = goals.Walks,
+            WaterMl = _waterMlToday,
+            GoalWaterMl = _settings.Water != WaterMode.Off ? _settings.WaterGoalMl : 0,
             Relaxed = paused || Array.IndexOf(_settings.WorkingHours.Days, date.DayOfWeek) < 0,
         };
     }
@@ -444,6 +446,19 @@ public sealed class NudgeScheduler : ICommandRouter
         {
             RollDay(Now);
             return StreakMath.BuildRecap(_book.History, _countersDate, firstDay);
+        }
+    }
+
+    /// <summary>
+    /// Rolling 7-day compliance series, week-over-week delta, streak trend, and break breakdowns ending today.
+    /// </summary>
+    public WeeklyTrends WeeklyTrends()
+    {
+        lock (_gate)
+        {
+            RollDay(Now);
+            var today = RecordFor(_countersDate, _book.PausedDate == _countersDate);
+            return StreakMath.BuildWeeklyTrends(_book.History, today, _countersDate);
         }
     }
 

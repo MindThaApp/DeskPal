@@ -100,6 +100,7 @@ internal static class CommandPaletteDialog
         [
             Go("home", "Main_Nav_Home"),
             Go("today", "Main_Nav_Today"),
+            new("weeklyTrends", Loc.Get("Palette_WeeklyTrends")),
             Go("garden", "Main_Nav_Garden"),
             Go("bloop", "Main_Nav_Bloop"),
             Go("pro", "Main_Nav_Pro"),
@@ -133,6 +134,7 @@ internal static class CommandPaletteDialog
             case "tour": TourWindow.Open(); break;
             case "whatsNew": WhatsNewWindow.Open(ctx.Navigate); break;
             case "feedback": FeedbackLink.Open(); break;
+            case "weeklyTrends": ctx.Navigate("today"); break;
             case "settings": ctx.Navigate("settings"); break;
             default: if (id.StartsWith("go:")) ctx.Navigate(id[3..]); break;
         }

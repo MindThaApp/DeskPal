@@ -894,6 +894,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>ดู Pro</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>แนวโน้มรายสัปดาห์</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>แนวโน้มรายสัปดาห์</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>ดูแนวโน้มการทำตามเป้าหมาย 7 วันและรายละเอียดการพัก</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>ดูแนวโน้มรายสัปดาห์</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>ค่าเฉลี่ย 7 วัน</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>คะแนนการทำตามเป้าหมายเฉลี่ยต่อวันในวันที่บันทึกไว้ช่วง 7 วันที่ผ่านมา</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>วันที่ดีที่สุด</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>วันที่มีคะแนนการทำตามเป้าหมายสูงสุดใน 7 วันที่ผ่านมา</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1}%</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>สรุปการพักใน 7 วัน</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} มล.</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} มล.</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>พักสายตา</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>การพักสายตา 20-20-20 ที่ทำเสร็จใน 7 วันที่ผ่านมา</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>การดื่มน้ำ</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>ปริมาณน้ำที่บันทึกไว้ในช่วง 7 วันที่ผ่านมา</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>ท่าทางและยืดเหยียด</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>การยืดเหยียดและปรับท่าทางที่ทำเสร็จใน 7 วันที่ผ่านมา</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>เดินพัก</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>การเดินระยะสั้นที่ทำเสร็จใน 7 วันที่ผ่านมา</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>{0} จาก 7 วันตามเป้า</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: ทำได้ {1}%, ยืดเหยียด {2} ครั้ง, พักสายตา {3} ครั้ง, เดิน {4} ครั้ง, น้ำ {5} มล.</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: ไม่มีกิจกรรมที่บันทึกไว้</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>วันผ่อนคลาย (หยุดชั่วคราวหรือวันหยุด)</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>{0}% เทียบกับสัปดาห์ก่อน</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>สัปดาห์แรกที่บันทึก</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>เท่ากับสัปดาห์ก่อน</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>+{0}% เทียบกับสัปดาห์ก่อน</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>ยังไม่มีกิจกรรมรายสัปดาห์ ยืดเหยียด พักสายตา หรือดื่มน้ำสักแก้วเพื่อเริ่มแนวโน้ม 7 วันของคุณ</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>แนวโน้มต่อเนื่อง</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>จำนวนวันต่อเนื่องที่ทำครบทุกเป้าหมายที่เปิดใช้งาน</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>ต่อเนื่อง: {0} วัน</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>แนวโน้มรายสัปดาห์</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>เปิดการตั้งค่าความเป็นส่วนตัวเพื่อเปิดหรือปิดรายงานข้อขัดข้อง</value>
   </data>

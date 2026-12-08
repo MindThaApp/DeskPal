@@ -14,10 +14,14 @@ public sealed class DayRecord
     public int GoalStretches { get; set; }
     public int GoalEyes { get; set; }
     public int GoalWalks { get; set; }
+    public int WaterMl { get; set; }
+    public int GoalWaterMl { get; set; }
     public bool Relaxed { get; set; }
 
     public int Done(StreakGoal g) => g switch { StreakGoal.Stretch => Stretches, StreakGoal.Eyes => EyeBreaks, _ => Walks };
     public int Goal(StreakGoal g) => g switch { StreakGoal.Stretch => GoalStretches, StreakGoal.Eyes => GoalEyes, _ => GoalWalks };
+
+    internal bool HasActivity => Stretches > 0 || EyeBreaks > 0 || Walks > 0 || WaterMl > 0;
 
     // True when the goal exists and was reached; for All, every goal that exists was reached (and at least one exists).
     public bool Met(StreakGoal g)
@@ -53,6 +57,42 @@ public sealed record WeekRecap(
 {
     public int Done(StreakGoal g) => g switch { StreakGoal.Stretch => Stretches, StreakGoal.Eyes => EyeBreaks, _ => Walks };
     public int GoalDays(StreakGoal g) => g switch { StreakGoal.Stretch => StretchDays, StreakGoal.Eyes => EyeDays, _ => WalkDays };
+}
+
+public sealed record DailyTrendPoint(
+    DateOnly Date,
+    int ComplianceScore,
+    int Stretches,
+    int EyeBreaks,
+    int Walks,
+    int WaterMl,
+    int GoalStretches,
+    int GoalEyes,
+    int GoalWalks,
+    int GoalWaterMl,
+    bool HasRecord,
+    bool GoalMet,
+    bool Relaxed);
+
+public sealed record TrendBreakdown(int Done, int Goal, int CompliancePercent);
+
+public sealed record WeeklyTrends(
+    DateOnly WindowStart,
+    DateOnly WindowEnd,
+    IReadOnlyList<DailyTrendPoint> Days,
+    int RecordedDays,
+    int AverageScore,
+    int? PreviousAverageScore,
+    int? WeekOverWeekDelta,
+    DailyTrendPoint? BestDay,
+    int CompliantDays,
+    int ConsecutiveCompliantDays,
+    TrendBreakdown Posture,
+    TrendBreakdown Eyes,
+    TrendBreakdown Walks,
+    TrendBreakdown Hydration)
+{
+    public bool HasData => RecordedDays > 0;
 }
 
 // Pure streak and recap arithmetic over calendar dates (DateOnly only, so DST and time zones cannot shift a day).
@@ -111,6 +151,129 @@ public static class StreakMath
         }
 
         return activeGoals == 0 ? 0 : (int)Math.Round((totalRatio / activeGoals) * 100.0);
+    }
+
+    /// <summary>
+    /// Builds a rolling 7-day wellness trends summary ending on <paramref name="referenceDate"/>,
+    /// including daily compliance scores, week-over-week average delta, best day, consecutive compliant days,
+    /// and category breakdowns for posture (stretches), eyes, walks, and hydration.
+    /// </summary>
+    public static WeeklyTrends BuildWeeklyTrends(IEnumerable<DayRecord>? past, DayRecord? today, DateOnly referenceDate)
+    {
+        if (referenceDate == default)
+            throw new ArgumentOutOfRangeException(nameof(referenceDate), "Reference date must be specified.");
+
+        var windowStart = referenceDate.AddDays(-6);
+        var prevStart = referenceDate.AddDays(-13);
+        var prevEnd = referenceDate.AddDays(-7);
+
+        var byDate = new Dictionary<DateOnly, DayRecord>();
+        if (past is not null)
+        {
+            foreach (var d in past)
+                if (d is not null && d.Date != default) byDate[d.Date] = d;
+        }
+
+        // An unarchived today with zero logged activity leaves an empty-history state untouched until the user logs a break or water.
+        var includeToday = today is not null && today.Date != default && (today.HasActivity || byDate.ContainsKey(today.Date));
+        if (includeToday)
+            byDate[today!.Date] = today;
+
+        var days = new List<DailyTrendPoint>(7);
+        var windowRecords = new List<DayRecord>(7);
+        for (var i = 0; i < 7; i++)
+        {
+            var date = windowStart.AddDays(i);
+            if (byDate.TryGetValue(date, out var rec))
+            {
+                windowRecords.Add(rec);
+                days.Add(new DailyTrendPoint(
+                    date,
+                    DailyComplianceScore(rec),
+                    rec.Stretches,
+                    rec.EyeBreaks,
+                    rec.Walks,
+                    rec.WaterMl,
+                    rec.GoalStretches,
+                    rec.GoalEyes,
+                    rec.GoalWalks,
+                    rec.GoalWaterMl,
+                    HasRecord: true,
+                    GoalMet: rec.Met(StreakGoal.All),
+                    Relaxed: rec.Relaxed));
+            }
+            else
+            {
+                days.Add(new DailyTrendPoint(date, 0, 0, 0, 0, 0, 0, 0, 0, 0, HasRecord: false, GoalMet: false, Relaxed: false));
+            }
+        }
+
+        var recordedDays = windowRecords.Count;
+        var avgScore = recordedDays == 0
+            ? 0
+            : (int)Math.Round(days.Where(d => d.HasRecord).Average(d => d.ComplianceScore));
+
+        var prevRecords = byDate.Values.Where(d => d.Date >= prevStart && d.Date <= prevEnd).ToList();
+        int? prevAvg = prevRecords.Count == 0
+            ? null
+            : (int)Math.Round(prevRecords.Average(DailyComplianceScore));
+        int? delta = prevAvg.HasValue && recordedDays > 0 ? avgScore - prevAvg.Value : null;
+
+        DailyTrendPoint? bestDay = null;
+        foreach (var point in days)
+        {
+            if (!point.HasRecord) continue;
+            if (bestDay is null
+                || point.ComplianceScore > bestDay.ComplianceScore
+                || (point.ComplianceScore == bestDay.ComplianceScore && point.Date > bestDay.Date))
+            {
+                bestDay = point;
+            }
+        }
+
+        var compliantDays = days.Count(d => d.HasRecord && d.GoalMet);
+        var consecutive = Compute(
+            byDate.Values.Where(d => d.Date <= referenceDate && (today is null || d.Date != today.Date)),
+            today is not null && today.Date <= referenceDate ? today : null,
+            StreakGoal.All).Current;
+
+        return new WeeklyTrends(
+            windowStart,
+            referenceDate,
+            days,
+            recordedDays,
+            avgScore,
+            prevAvg,
+            delta,
+            bestDay,
+            compliantDays,
+            consecutive,
+            SummarizeBreakdown(windowRecords, r => r.Stretches, r => r.GoalStretches),
+            SummarizeBreakdown(windowRecords, r => r.EyeBreaks, r => r.GoalEyes),
+            SummarizeBreakdown(windowRecords, r => r.Walks, r => r.GoalWalks),
+            SummarizeBreakdown(windowRecords, r => r.WaterMl, r => r.GoalWaterMl));
+    }
+
+    private static TrendBreakdown SummarizeBreakdown(
+        IReadOnlyList<DayRecord> records, Func<DayRecord, int> doneSelector, Func<DayRecord, int> goalSelector)
+    {
+        if (records.Count == 0) return new TrendBreakdown(0, 0, 0);
+        int totalDone = 0, totalGoal = 0, goalDays = 0;
+        double ratioSum = 0;
+        foreach (var r in records)
+        {
+            var done = Math.Max(0, doneSelector(r));
+            var goal = Math.Max(0, goalSelector(r));
+            totalDone += done;
+            totalGoal += goal;
+            if (goal > 0)
+            {
+                goalDays++;
+                ratioSum += Math.Clamp(done / (double)goal, 0.0, 1.0);
+            }
+        }
+        var pct = goalDays == 0 ? 0 : (int)Math.Round((ratioSum / goalDays) * 100.0);
+        return new TrendBreakdown(totalDone, totalGoal, pct);
     }
 
     private static List<DayRecord> Ordered(IEnumerable<DayRecord> past, DayRecord? today)

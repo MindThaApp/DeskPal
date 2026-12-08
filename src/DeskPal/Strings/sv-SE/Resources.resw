@@ -894,6 +894,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Se Pro</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>Veckotrender</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Veckotrender</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>Visa dina 7-dagarstrender för måluppfyllelse och pausfördelning</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>Visa veckotrender</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>7-dagarssnitt</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>Genomsnittlig daglig måluppfyllelse under registrerade dagar de senaste 7 dagarna</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>Bästa dagen</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>Dagen med högst måluppfyllelse de senaste 7 dagarna</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1} %</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>Pausfördelning senaste 7 dagarna</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} ml</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>Ögonpauser</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>20-20-20-ögonpauser slutförda de senaste 7 dagarna</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>Vätska</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>Vatten loggat under de senaste 7 dagarna</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>Hållning &amp; stretch</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>Stretch- och hållningspauser slutförda de senaste 7 dagarna</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>Promenader</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>Korta promenader slutförda de senaste 7 dagarna</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>{0} av 7 måldagar</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: {1} % måluppfyllelse, {2} stretch, {3} ögonpauser, {4} promenader, {5} ml vatten</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: ingen aktivitet registrerad</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>Lugn dag (pausad eller ledig)</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>{0} % mot föregående vecka</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>Första spårade veckan</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>Samma som föregående vecka</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>+{0} % mot föregående vecka</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>Ingen veckoaktivitet ännu. Gör en stretch, en ögonpaus eller drick ett glas vatten för att starta din 7-dagarstrend.</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>Målsvit</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>Dagar i rad då alla aktiva mål har uppnåtts</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>Dagar i rad: {0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>Veckotrender</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>Öppna sekretessinställningarna för att slå på eller av kraschrapporter.</value>
   </data>

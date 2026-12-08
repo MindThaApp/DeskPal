@@ -894,6 +894,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>查看 Pro</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>每週趨勢</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>每週趨勢</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>檢視過去 7 天的達標趨勢與休息分類明細</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>檢視每週趨勢</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>7 天平均</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>過去 7 天內已記錄日期的每日平均達標分數</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>最佳日</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>過去 7 天內達標分數最高的一天</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1}%</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>7 天休息分類統計</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} ml</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} ml</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>護眼休息</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>過去 7 天完成的 20-20-20 護眼休息</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>補水</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>過去 7 天記錄的飲水量</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>體態與伸展</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>過去 7 天完成的伸展與體態休息</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>步行</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>過去 7 天完成的短程步行</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>7 天中達標 {0} 天</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: 達標率 {1}%，伸展 {2} 次，護眼休息 {3} 次，步行 {4} 次，飲水 {5} ml</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: 尚無記錄活動</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>輕鬆日（已暫停或非工作日）</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>較上週 {0}%</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>首個統計週</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>與上週相同</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>較上週 +{0}%</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>尚無每週活動記錄。完成一次伸展、護眼休息或喝一杯水即可開始您的 7 天趨勢。</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>達標趨勢</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>連續達成所有啟用目標的天數</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>連續天數：{0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>每週趨勢</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>開啟隱私權設定以開啟或關閉當機報告。</value>
   </data>

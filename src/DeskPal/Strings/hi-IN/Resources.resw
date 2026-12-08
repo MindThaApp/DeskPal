@@ -894,6 +894,114 @@
   <data name="Pro_SeeMore" xml:space="preserve">
     <value>Pro देखें</value>
   </data>
+  <data name="Home_WeeklyTrendsLink.Content" xml:space="preserve">
+    <value>साप्ताहिक रुझान</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>साप्ताहिक रुझान</value>
+  </data>
+  <data name="Home_WeeklyTrendsLink_Tip" xml:space="preserve">
+    <value>अपने 7-दिन के अनुपालन रुझान और ब्रेक विवरण देखें</value>
+  </data>
+  <data name="Palette_WeeklyTrends" xml:space="preserve">
+    <value>साप्ताहिक रुझान देखें</value>
+  </data>
+  <data name="Trends_AverageLabel" xml:space="preserve">
+    <value>7-दिन का औसत</value>
+  </data>
+  <data name="Trends_AverageTip" xml:space="preserve">
+    <value>पिछले 7 दिनों के दर्ज दिनों में औसत दैनिक अनुपालन स्कोर</value>
+  </data>
+  <data name="Trends_BestDayLabel" xml:space="preserve">
+    <value>सर्वश्रेष्ठ दिन</value>
+  </data>
+  <data name="Trends_BestDayTip" xml:space="preserve">
+    <value>पिछले 7 दिनों में सबसे अधिक अनुपालन स्कोर वाला दिन</value>
+  </data>
+  <data name="Trends_BestDayValue" xml:space="preserve">
+    <value>{0} · {1}%</value>
+  </data>
+  <data name="Trends_BreakdownHeader" xml:space="preserve">
+    <value>7-दिन के ब्रेक विवरण</value>
+  </data>
+  <data name="Trends_BreakdownItem" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Trends_BreakdownWater" xml:space="preserve">
+    <value>{0} / {1} मि.ली.</value>
+  </data>
+  <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
+    <value>{0} मि.ली.</value>
+  </data>
+  <data name="Trends_Breakdown_Eyes" xml:space="preserve">
+    <value>आँखों के ब्रेक</value>
+  </data>
+  <data name="Trends_Breakdown_EyesTip" xml:space="preserve">
+    <value>पिछले 7 दिनों में पूरे किए गए 20-20-20 आँखों के ब्रेक</value>
+  </data>
+  <data name="Trends_Breakdown_Hydration" xml:space="preserve">
+    <value>हाइड्रेशन</value>
+  </data>
+  <data name="Trends_Breakdown_HydrationTip" xml:space="preserve">
+    <value>पिछले 7 दिनों में दर्ज पानी की मात्रा</value>
+  </data>
+  <data name="Trends_Breakdown_Posture" xml:space="preserve">
+    <value>मुद्रा और स्ट्रेच</value>
+  </data>
+  <data name="Trends_Breakdown_PostureTip" xml:space="preserve">
+    <value>पिछले 7 दिनों में पूरे किए गए स्ट्रेच और मुद्रा ब्रेक</value>
+  </data>
+  <data name="Trends_Breakdown_Walks" xml:space="preserve">
+    <value>वॉक</value>
+  </data>
+  <data name="Trends_Breakdown_WalksTip" xml:space="preserve">
+    <value>पिछले 7 दिनों में पूरी की गई छोटी वॉक</value>
+  </data>
+  <data name="Trends_CompliantDays" xml:space="preserve">
+    <value>7 में से {0} लक्ष्य दिन</value>
+  </data>
+  <data name="Trends_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Trends_DayBarAccessible" xml:space="preserve">
+    <value>{0}: {1}% अनुपालन, {2} स्ट्रेच, {3} आँखों के ब्रेक, {4} वॉक, {5} मि.ली. पानी</value>
+  </data>
+  <data name="Trends_DayBarEmptyAccessible" xml:space="preserve">
+    <value>{0}: कोई गतिविधि दर्ज नहीं</value>
+  </data>
+  <data name="Trends_DayBarRelaxedNote" xml:space="preserve">
+    <value>आराम का दिन (रुका हुआ या अवकाश)</value>
+  </data>
+  <data name="Trends_DeltaDown" xml:space="preserve">
+    <value>पिछले सप्ताह से {0}%</value>
+  </data>
+  <data name="Trends_DeltaFirstWeek" xml:space="preserve">
+    <value>पहला ट्रैक किया गया सप्ताह</value>
+  </data>
+  <data name="Trends_DeltaFlat" xml:space="preserve">
+    <value>पिछले सप्ताह के समान</value>
+  </data>
+  <data name="Trends_DeltaUp" xml:space="preserve">
+    <value>पिछले सप्ताह से +{0}%</value>
+  </data>
+  <data name="Trends_EmptyText" xml:space="preserve">
+    <value>अभी कोई साप्ताहिक गतिविधि नहीं है। अपना 7-दिन का रुझान शुरू करने के लिए स्ट्रेच, आँखों का ब्रेक या एक गिलास पानी पूरा करें।</value>
+  </data>
+  <data name="Trends_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Trends_StreakLabel" xml:space="preserve">
+    <value>नियमित रुझान</value>
+  </data>
+  <data name="Trends_StreakTip" xml:space="preserve">
+    <value>सभी सक्रिय लक्ष्यों को पूरा करने वाले लगातार दिन</value>
+  </data>
+  <data name="Trends_StreakValue" xml:space="preserve">
+    <value>लगातार दिन: {0}</value>
+  </data>
+  <data name="Trends_Title" xml:space="preserve">
+    <value>साप्ताहिक रुझान</value>
+  </data>
   <data name="About_CrashLink_Tip" xml:space="preserve">
     <value>क्रैश रिपोर्ट चालू या बंद करने के लिए गोपनीयता सेटिंग्स खोलें।</value>
   </data>

@@ -101,7 +101,10 @@
                         <TextBlock x:Name="StreakOverall" FontSize="16" TextWrapping="Wrap" />
                         <TextBlock x:Name="StreakGoals" TextWrapping="Wrap" Opacity="0.8" />
                         <TextBlock x:Name="StreakNote" TextWrapping="Wrap" Opacity="0.8" Visibility="Collapsed" />
-                        <HyperlinkButton x:Name="LastWeekLink" x:Uid="Home_LastWeekLink" Click="OnLastWeek" Padding="0" Visibility="Collapsed" />
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <HyperlinkButton x:Name="WeeklyTrendsLink" x:Uid="Home_WeeklyTrendsLink" Click="OnWeeklyTrends" Padding="0" />
+                            <HyperlinkButton x:Name="LastWeekLink" x:Uid="Home_LastWeekLink" Click="OnLastWeek" Padding="0" Visibility="Collapsed" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
             </StackPanel>
