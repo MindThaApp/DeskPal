@@ -17,9 +17,9 @@
         <StackPanel Spacing="2">
             <StackPanel x:Name="Info" Padding="12,8,12,10" Spacing="3">
                 <TextBlock x:Name="GreetingText" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
-                <TextBlock x:Name="NextText" FontSize="12" />
+                <TextBlock x:Name="NextText" FontSize="12" Typography.NumeralAlignment="Tabular" />
                 <TextBlock x:Name="HoldsText" FontSize="12" TextWrapping="Wrap" />
-                <TextBlock x:Name="StatsText" FontSize="12" Opacity="0.7" />
+                <TextBlock x:Name="StatsText" FontSize="12" Opacity="0.7" Typography.NumeralAlignment="Tabular" />
             </StackPanel>
             <Rectangle Height="1" Margin="8,0,8,4" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
             <StackPanel x:Name="Rows" Spacing="2" />

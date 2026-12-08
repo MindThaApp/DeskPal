@@ -1020,8 +1020,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>Kosongkan kotak pencarian dan tampilkan semua item.</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>Tahap saat ini</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>Lihat ringkasan minggu lalu.</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Buka pengaturan (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>Sembunyikan ringkasan minggu lalu.</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Buka Desk Pal Evolution untuk melihat fitur Pro dan status lisensi.</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Buka jendela utama Desk Pal.</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>Urungkan segelas air yang terakhir dicatat.</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>Hapus aplikasi ini agar meminta izin lagi lain kali.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Atur ulang semua pengingat ke bawaan yang disarankan.</value>

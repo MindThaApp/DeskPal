@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Automation.Provider;
 using Microsoft.UI.Xaml.Controls;
@@ -41,4 +42,18 @@ internal static class Keys
     }
 
     public static void Hint(DependencyObject target, string keys) => ToolTipService.SetToolTip(target, keys);
+
+    // Sets AutomationProperties.AcceleratorKey and a shortcut-annotated hover tooltip (plus HelpText if unset).
+    public static void Annotate(DependencyObject target, string labelOrTip, string acceleratorKey)
+    {
+        AutomationProperties.SetAcceleratorKey(target, acceleratorKey);
+        var tip = string.IsNullOrWhiteSpace(labelOrTip)
+            ? acceleratorKey
+            : labelOrTip.Contains(acceleratorKey, StringComparison.OrdinalIgnoreCase)
+                ? labelOrTip
+                : $"{labelOrTip} ({acceleratorKey})";
+        ToolTipService.SetToolTip(target, tip);
+        if (string.IsNullOrEmpty(AutomationProperties.GetHelpText(target)))
+            AutomationProperties.SetHelpText(target, tip);
+    }
 }

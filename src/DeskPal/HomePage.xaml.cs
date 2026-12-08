@@ -5,7 +5,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media.Animation;
 
 namespace DeskPal;
 
@@ -49,7 +48,14 @@ public sealed partial class HomePage : Page
         AutomationProperties.SetAcceleratorKey(SettingsButton, "Ctrl+,");
         ToolTipService.SetToolTip(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink_Tip"));
         AutomationProperties.SetHelpText(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink_Tip"));
+        ToolTipService.SetToolTip(LastWeekLink, Loc.Get("Home_LastWeekLink_Tip"));
+        AutomationProperties.SetHelpText(LastWeekLink, Loc.Get("Home_LastWeekLink_Tip"));
+        ToolTipService.SetToolTip(RecapDismiss, Loc.Get("Home_RecapDismiss_Tip"));
+        AutomationProperties.SetHelpText(RecapDismiss, Loc.Get("Home_RecapDismiss_Tip"));
         WaterUndo.Content = Loc.Get("Quick_WaterUndo");
+        ToolTipService.SetToolTip(WaterUndo, Loc.Get("Quick_WaterUndo_Tip"));
+        AutomationProperties.SetName(WaterUndo, Loc.Get("Quick_WaterUndo"));
+        AutomationProperties.SetHelpText(WaterUndo, Loc.Get("Quick_WaterUndo_Tip"));
         ShowCrashNotice();
         ShowDiscoverTip();
         _timer.Tick += (_, _) => TickGuard.Run("home-refresh", Refresh);
@@ -68,10 +74,9 @@ public sealed partial class HomePage : Page
         var card = new Border
         {
             Padding = new Thickness(16),
-            CornerRadius = new CornerRadius(8),
+            CornerRadius = Appearance.CardRadius,
             BorderThickness = new Thickness(1),
-            Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
-            BorderBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
+            Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
             Child = panel,
         };
         done.Click += (_, _) =>
@@ -234,23 +239,12 @@ public sealed partial class HomePage : Page
 
     private void OnFirstFrame()
     {
-        var d = new Duration(Motion.Ms(150));
-        var sb = new Storyboard();
-        Fade(LivePanel, 0, 1);
-        Fade(Avatar, 1, 0);
+        Motion.Fade(LivePanel, 0, 1, 150);
+        Motion.Fade(Avatar, 1, 0, 150);
         var sprout3d = _viewport?.HasSprout == true;
-        if (sprout3d) Fade(SproutImage, 1, 0);
+        if (sprout3d) Motion.Fade(SproutImage, 1, 0, 150);
         SproutHit.Visibility = sprout3d ? Visibility.Visible : Visibility.Collapsed;
         Canvas.SetZIndex(SproutImage, sprout3d ? 0 : 1);
-        sb.Begin();
-
-        void Fade(UIElement target, double from, double to)
-        {
-            var a = new DoubleAnimation { From = from, To = to, Duration = d };
-            Storyboard.SetTarget(a, target);
-            Storyboard.SetTargetProperty(a, "Opacity");
-            sb.Children.Add(a);
-        }
 
         StartDebugGestures();
         if (!AppData.DebugPoke || _debugPokes > 0) return;
@@ -287,9 +281,10 @@ public sealed partial class HomePage : Page
         var on = _ctx.Hub.InteractionSounds;
         SoundIcon.Glyph = on ? "\uE767" : "\uE74F";
         SoundText.Text = Loc.Get(on ? "Home_SoundsOn" : "Home_SoundsOff");
-        ToolTipService.SetToolTip(SoundButton, Loc.Get(on ? "Home_SoundsOn" : "Home_SoundsOff"));
-        AutomationProperties.SetName(SoundButton, Loc.Get(on ? "Home_SoundsOnAccessible" : "Home_SoundsOffAccessible"));
-        AutomationProperties.SetHelpText(SoundButton, Loc.Get(on ? "Home_SoundsOnAccessible" : "Home_SoundsOffAccessible"));
+        var tip = Loc.Get(on ? "Home_SoundsOnAccessible" : "Home_SoundsOffAccessible");
+        ToolTipService.SetToolTip(SoundButton, tip);
+        AutomationProperties.SetName(SoundButton, tip);
+        AutomationProperties.SetHelpText(SoundButton, tip);
     }
 
     private void OnToggleSound(object sender, RoutedEventArgs e) => _ctx.Hub.InteractionSounds = !_ctx.Hub.InteractionSounds;

@@ -17,6 +17,7 @@ public sealed partial class SettingsPage : Page
     private readonly DeskPalSettings _s;
     private readonly List<Action> _syncs = [];
     private bool _loading;
+    private string? _pendingSection;
     private readonly Func<nint>? _windowHandle;
 
     public SettingsPage(SettingsHub hub, Func<nint>? windowHandle = null)
@@ -35,6 +36,11 @@ public sealed partial class SettingsPage : Page
             Appearance.Applied += RestyleCards;
             Sync();
             RestyleCards();
+            if (_pendingSection is { } sec)
+            {
+                _pendingSection = null;
+                ScrollToSection(sec);
+            }
         };
         Unloaded += (_, _) =>
         {
@@ -192,7 +198,15 @@ public sealed partial class SettingsPage : Page
         Sections.ItemClick += (_, e) =>
         {
             var index = Sections.Items.IndexOf(e.ClickedItem);
-            if (index >= 0) TickGuard.Run("settings-section", () => ScrollTo(_sections[index].Header));
+            if (index >= 0) TickGuard.Run("settings-section", () =>
+            {
+                if (!string.IsNullOrWhiteSpace(Search.Text) && _sections[index].Header.Visibility == Visibility.Collapsed)
+                {
+                    Search.Text = "";
+                    ApplyFilter("");
+                }
+                ScrollTo(_sections[index].Header);
+            });
         };
         Search.PlaceholderText = Loc.Get("Settings_Search");
         ToolTipService.SetToolTip(Search, Loc.Get("Settings_SearchTip"));
@@ -211,6 +225,7 @@ public sealed partial class SettingsPage : Page
     // Scrolls to the section with this heading text (used by the tour's "Show me").
     public void ScrollToSection(string heading)
     {
+        if (!IsLoaded) { _pendingSection = heading; return; }
         var sec = _sections.FirstOrDefault(x => x.Name == heading);
         if (sec is not null) DispatcherQueue.TryEnqueue(() => TickGuard.Run("settings-section", () => ScrollTo(sec.Header)));
     }
@@ -264,6 +279,20 @@ public sealed partial class SettingsPage : Page
             case TextBlock t: sb.Append(t.Text).Append(' '); return;
             case Border b: Collect(b.Child, sb); return;
             case Panel p: foreach (var c in p.Children) Collect(c, sb); return;
+            case ToggleSwitch ts:
+                sb.Append(AutomationProperties.GetName(ts)).Append(' ');
+                Collect(ts.Header, sb);
+                Collect(ts.OnContent, sb);
+                Collect(ts.OffContent, sb);
+                return;
+            case NumberBox nb:
+                sb.Append(AutomationProperties.GetName(nb)).Append(' ').Append(nb.PlaceholderText).Append(' ');
+                Collect(nb.Header, sb);
+                return;
+            case TimePicker tp:
+                sb.Append(AutomationProperties.GetName(tp)).Append(' ');
+                Collect(tp.Header, sb);
+                return;
             case ComboBox cb:
                 sb.Append(AutomationProperties.GetName(cb)).Append(' ');
                 foreach (var item in cb.Items) Collect(item, sb);
@@ -272,7 +301,14 @@ public sealed partial class SettingsPage : Page
                 sb.Append(AutomationProperties.GetName(rb)).Append(' ');
                 foreach (var item in rb.Items) Collect(item, sb);
                 return;
+            case ItemsControl ic:
+                sb.Append(AutomationProperties.GetName(ic)).Append(' ');
+                foreach (var item in ic.Items) Collect(item, sb);
+                return;
             case ContentControl cc: Collect(cc.Content, sb); sb.Append(AutomationProperties.GetName(cc)).Append(' '); return;
+            case DependencyObject d:
+                sb.Append(AutomationProperties.GetName(d)).Append(' ').Append(AutomationProperties.GetHelpText(d)).Append(' ');
+                return;
         }
     }
 
@@ -346,6 +382,9 @@ public sealed partial class SettingsPage : Page
         });
         title.Children.Add(status);
         var open = new Button { Content = Loc.Get("Pro_SeeMore"), HorizontalAlignment = HorizontalAlignment.Right };
+        ToolTipService.SetToolTip(open, Loc.Get("Pro_SeeMore_Tip"));
+        AutomationProperties.SetName(open, Loc.Get("Pro_SeeMore"));
+        AutomationProperties.SetHelpText(open, Loc.Get("Pro_SeeMore_Tip"));
         open.Click += (_, _) => TickGuard.Run("settings-open-pro", Pro.ShowOffer);
         _syncs.Add(() => status.Text = ProPage.StatusText(Pro.State));
         Root.Children.Add(Card(title, open));
@@ -521,6 +560,8 @@ public sealed partial class SettingsPage : Page
             dq.TryEnqueue(() =>
             {
                 link.Content = Loc.Get(installed ? "Settings_OpenPortal" : "Settings_GetPortal");
+                ToolTipService.SetToolTip(link, (string)link.Content);
+                AutomationProperties.SetHelpText(link, (string)link.Content);
                 link.Visibility = Visibility.Visible;
             });
         });
@@ -541,7 +582,9 @@ public sealed partial class SettingsPage : Page
                 path.TextTrimming = TextTrimming.CharacterEllipsis;
                 name.Children.Add(path);
                 var remove = new Button { Content = Loc.Get("Settings_Remove") };
+                ToolTipService.SetToolTip(remove, Loc.Get("Settings_RemoveApp_Tip"));
                 AutomationProperties.SetName(remove, Loc.Format("Settings_RemoveAccessible", DeskPal.Core.Integration.CallerInfo.DisplayNameFor(app)));
+                AutomationProperties.SetHelpText(remove, Loc.Get("Settings_RemoveApp_Tip"));
                 remove.Click += (_, _) =>
                 {
                     _s.ApprovedControlApps.RemoveAll(a => string.Equals(a, app, StringComparison.OrdinalIgnoreCase));
@@ -794,6 +837,7 @@ public sealed partial class SettingsPage : Page
         var reset = new Button { Content = Loc.Get("Settings_ResetHours"), Margin = new Thickness(0, 4, 0, 0) };
         AutomationProperties.SetName(reset, Loc.Get("Settings_ResetHoursAccessible"));
         ToolTipService.SetToolTip(reset, Loc.Get("Settings_ResetHoursTip"));
+        AutomationProperties.SetHelpText(reset, Loc.Get("Settings_ResetHoursTip"));
         reset.Click += (_, _) =>
         {
             _s.WorkingHours = new WorkingHours();

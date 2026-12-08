@@ -1037,8 +1037,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>Clear the search box and show all items.</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>Current stage</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>View last week&apos;s summary.</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Open settings (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>Hide last week&apos;s summary.</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Open Desk Pal Evolution to view Pro features and licence status.</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Open the main Desk Pal window.</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>Undo the last logged glass of water.</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>Remove this app so it asks for permission again next time.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Reset all reminders to the recommended defaults.</value>

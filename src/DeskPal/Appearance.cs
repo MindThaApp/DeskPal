@@ -24,6 +24,7 @@ internal static class Appearance
         public readonly Role Role = role;
         public readonly SystemBackdrop? OriginalBackdrop = window.SystemBackdrop;
         public readonly Brush? OriginalBackground = root is Control c ? c.Background : root is Panel p ? p.Background : null;
+        public readonly Style? OriginalStyle = root.Style;
         public bool BackdropSuspended;
     }
 
@@ -262,35 +263,35 @@ internal static class Appearance
         else if (solid)
         {
             TrySetBackdrop(w, null, root);
-            SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+            ApplySolidBackground(root);
         }
         else if (e.Role == Role.Chrome)
         {
-            SetBackground(root, e.OriginalBackground);
+            RestoreBackground(root, e);
             var wantAcrylic = a.Material == MaterialChoice.Acrylic;
             if (wantAcrylic && DesktopAcrylicController.IsSupported())
             {
                 if (w.SystemBackdrop is not DesktopAcrylicBackdrop && !TrySetBackdrop(w, new DesktopAcrylicBackdrop(), root))
                 {
-                    SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+                    ApplySolidBackground(root);
                 }
             }
             else if (!wantAcrylic && MicaController.IsSupported())
             {
                 if (w.SystemBackdrop is not MicaBackdrop && !TrySetBackdrop(w, new MicaBackdrop(), root))
                 {
-                    SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+                    ApplySolidBackground(root);
                 }
             }
             else
             {
                 TrySetBackdrop(w, null, root);
-                SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+                ApplySolidBackground(root);
             }
         }
         else
         {
-            SetBackground(root, e.OriginalBackground);
+            RestoreBackground(root, e);
             if (w.SystemBackdrop is null && e.OriginalBackdrop is not null)
             {
                 TrySetBackdrop(w, e.OriginalBackdrop, root);
@@ -351,6 +352,29 @@ internal static class Appearance
     {
         if (root is Control c) c.Background = brush;
         else if (root is Panel p) p.Background = brush;
+    }
+
+    private static void ApplySolidBackground(FrameworkElement root)
+    {
+        var styleKey = root switch
+        {
+            Grid => "SolidGridBackgroundStyle",
+            StackPanel => "SolidStackPanelBackgroundStyle",
+            _ => null,
+        };
+        if (styleKey is not null && Application.Current.Resources.TryGetValue(styleKey, out var s) && s is Style style)
+        {
+            root.ClearValue(Panel.BackgroundProperty);
+            root.Style = style;
+            return;
+        }
+        SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+    }
+
+    private static void RestoreBackground(FrameworkElement root, Entry e)
+    {
+        if (root.Style != e.OriginalStyle) root.Style = e.OriginalStyle;
+        SetBackground(root, e.OriginalBackground);
     }
 
     private static readonly Dictionary<AccentChoice, (string Light, string Dark)> Palette = new()

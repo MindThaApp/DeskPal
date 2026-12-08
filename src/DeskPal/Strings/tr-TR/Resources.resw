@@ -1059,8 +1059,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>Arama kutusunu temizleyin ve tüm öğeleri gösterin.</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>Geçerli aşama</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>Geçen haftanın özetini görüntüle.</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>Ayarları aç (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>Geçen haftanın özetini gizle.</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Pro özelliklerini ve lisans durumunu görmek için Desk Pal Evolution&apos;ı açın.</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Ana Desk Pal penceresini aç.</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>Son kaydedilen su bardağını geri al.</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>Bir dahaki sefere tekrar izin istemesi için bu uygulamayı kaldırın.</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>Tüm hatırlatıcıları önerilen varsayılanlara sıfırlayın.</value>

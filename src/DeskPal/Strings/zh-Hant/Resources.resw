@@ -1020,8 +1020,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>清空搜尋方塊並顯示所有項目。</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>目前階段</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>檢視上週摘要。</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>開啟設定 (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>隱藏上週摘要。</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>開啟 Desk Pal Evolution 以檢視 Pro 功能與授權狀態。</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>開啟 Desk Pal 主視窗。</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>復原上次記錄的一杯水。</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>移除此應用程式，使其下次再次請求權限。</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>將所有提醒重設為建議預設值。</value>

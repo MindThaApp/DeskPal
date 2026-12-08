@@ -1020,8 +1020,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>ล้างช่องค้นหาและแสดงรายการทั้งหมด</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>ระยะปัจจุบัน</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>ดูสรุปของสัปดาห์ที่แล้ว</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>เปิดการตั้งค่า (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>ซ่อนสรุปของสัปดาห์ที่แล้ว</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>เปิด Desk Pal Evolution เพื่อดูฟีเจอร์ Pro และสถานะสิทธิ์การใช้งาน</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>เปิดหน้าต่างหลักของ Desk Pal</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>เลิกทำแก้วน้ำที่บันทึกล่าสุด</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>นำแอปนี้ออกเพื่อให้ขอสิทธิ์อีกครั้งในครั้งถัดไป</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>รีเซ็ตการแจ้งเตือนทั้งหมดเป็นค่าเริ่มต้นที่แนะนำ</value>

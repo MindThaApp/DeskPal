@@ -48,7 +48,7 @@ public sealed class ApprovalCardWindow : Window
         Appearance.Register(this, panel, Appearance.Role.Chrome);
         // Granting access never happens from a stray Enter: Esc declines, Allow needs a deliberate click or Space on it.
         Keys.Wire(panel, () => Keys.Invoke(notNow), null);
-        Keys.Hint(notNow, "Esc");
+        Keys.Annotate(notNow, Loc.Get("Approval_NotNow"), "Esc");
 
         var presenter = OverlappedPresenter.Create();
         presenter.IsResizable = false;

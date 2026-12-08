@@ -2,7 +2,7 @@ using DeskPal.Core;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media.Animation;
+using Microsoft.UI.Xaml.Documents;
 using Windows.System;
 
 namespace DeskPal;
@@ -45,8 +45,26 @@ internal static class CommandPaletteDialog
                 list.Items.Clear();
                 foreach (var c in shown)
                 {
-                    var item = new ListViewItem { Content = new TextBlock { Text = c.Title, FontSize = 14 }, Tag = c };
+                    var row = new Grid { ColumnSpacing = 12 };
+                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                    row.Children.Add(new TextBlock { Text = c.Title, FontSize = 14, VerticalAlignment = VerticalAlignment.Center });
+                    if (!string.IsNullOrEmpty(c.Shortcut))
+                    {
+                        var key = new TextBlock
+                        {
+                            Text = c.Shortcut,
+                            FontSize = 12,
+                            Style = (Style)Application.Current.Resources["SecondaryTextStyle"],
+                            VerticalAlignment = VerticalAlignment.Center,
+                        };
+                        Typography.SetNumeralAlignment(key, FontNumeralAlignment.Tabular);
+                        Grid.SetColumn(key, 1);
+                        row.Children.Add(key);
+                    }
+                    var item = new ListViewItem { Content = row, HorizontalContentAlignment = HorizontalAlignment.Stretch, Tag = c };
                     AutomationProperties.SetName(item, c.Title);
+                    if (!string.IsNullOrEmpty(c.Shortcut)) AutomationProperties.SetAcceleratorKey(item, c.Shortcut);
                     list.Items.Add(item);
                 }
                 if (list.Items.Count > 0) list.SelectedIndex = 0;
@@ -76,14 +94,7 @@ internal static class CommandPaletteDialog
             dialog.Opened += (_, _) =>
             {
                 box.Focus(FocusState.Keyboard);
-                if (!Motion.Enabled) return;
-                panel.Opacity = 0;
-                var fade = new DoubleAnimation { From = 0, To = 1, Duration = Motion.Ms(150), EnableDependentAnimation = true };
-                Storyboard.SetTarget(fade, panel);
-                Storyboard.SetTargetProperty(fade, "Opacity");
-                var sb = new Storyboard();
-                sb.Children.Add(fade);
-                sb.Begin();
+                Motion.Fade(panel, 0, 1, 150, isOpen: true);
             };
             Fill();
             await dialog.ShowAsync();
@@ -95,28 +106,37 @@ internal static class CommandPaletteDialog
 
     private static List<PaletteCommand> Commands(MainContext ctx)
     {
-        PaletteCommand Go(string tag, string nameKey) => new("go:" + tag, Loc.Format("Palette_GoTo", Loc.Get(nameKey)));
+        PaletteCommand Go(string tag, string nameKey, string keywords = "", string shortcut = "") =>
+            new("go:" + tag, Loc.Format("Palette_GoTo", Loc.Get(nameKey)), keywords, shortcut);
+        PaletteCommand GoSection(string sectionKey, string keywords = "") =>
+            Go("settings#" + Loc.Get(sectionKey), sectionKey, keywords);
         return
         [
-            Go("home", "Main_Nav_Home"),
-            Go("today", "Main_Nav_Today"),
-            new("weeklyTrends", Loc.Get("Palette_WeeklyTrends")),
-            Go("garden", "Main_Nav_Garden"),
-            Go("bloop", "Main_Nav_Bloop"),
-            Go("pro", "Main_Nav_Pro"),
-            Go("about", "Main_Nav_About"),
-            Go("settings", "Settings_Title"),
-            new("stretch", Loc.Get("Palette_Stretch")),
-            new("eye", Loc.Get("Palette_Eye")),
-            new("pause", Loc.Get(ctx.Scheduler.ManualHold is null ? "Common_Pause30" : "Common_Resume")),
-            new("water", Loc.Get("Palette_Water")),
-            new("pause1h", Loc.Get("Palette_Pause1h")),
-            new("pauseTomorrow", Loc.Get("Palette_PauseTomorrow")),
-            new("sounds", Loc.Get(ctx.Hub.InteractionSounds ? "Home_SoundsOff" : "Home_SoundsOn")),
-            new("tour", Loc.Get("Tour_Open")),
-            new("whatsNew", Loc.Get("About_WhatsNew")),
-            new("feedback", Loc.Get("SendFeedback")),
-            new("settings", Loc.Get("Palette_OpenSettings")),
+            Go("home", "Main_Nav_Home", "bloop mascot overview", "Ctrl+1"),
+            Go("today", "Main_Nav_Today", "stats history streaks", "Ctrl+2"),
+            new("weeklyTrends", Loc.Get("Palette_WeeklyTrends"), "chart compliance"),
+            Go("bloop", "Main_Nav_Bloop", "customise customize style look avatar hat pot", "Ctrl+3"),
+            Go("garden", "Main_Nav_Garden", "sprout plant growth", "Ctrl+4"),
+            Go("pro", "Main_Nav_Pro", "pro evolution licence license trial", "Ctrl+5"),
+            Go("about", "Main_Nav_About", "version privacy data folder", "Ctrl+6"),
+            Go("settings", "Settings_Title", "open settings preferences options", "Ctrl+,"),
+            GoSection("Settings_Section_Reminders", "stretch eyes water walk sit stand"),
+            GoSection("Settings_Section_WorkingHours", "schedule days start end"),
+            GoSection("Settings_Section_Appearance", "theme dark light accent material corners density text motion"),
+            GoSection("Settings_Section_Language", "locale translation"),
+            GoSection("Settings_Section_Portal", "automation portal control"),
+            GoSection("Settings_Section_Privacy", "crash reports"),
+            GoSection("Settings_Section_Backup", "export import json"),
+            new("stretch", Loc.Get("Palette_Stretch"), "exercise break"),
+            new("eye", Loc.Get("Palette_Eye"), "20-20-20 rest"),
+            new("pause", Loc.Get(ctx.Scheduler.ManualHold is null ? "Common_Pause30" : "Common_Resume"), "hold"),
+            new("water", Loc.Get("Palette_Water"), "hydration glass"),
+            new("pause1h", Loc.Get("Palette_Pause1h"), "hold"),
+            new("pauseTomorrow", Loc.Get("Palette_PauseTomorrow"), "hold"),
+            new("sounds", Loc.Get(ctx.Hub.InteractionSounds ? "Home_SoundsOff" : "Home_SoundsOn"), "audio mute"),
+            new("tour", Loc.Get("Tour_Open"), "guide help"),
+            new("whatsNew", Loc.Get("About_WhatsNew"), "changelog release"),
+            new("feedback", Loc.Get("SendFeedback"), "bug idea"),
         ];
     }
 

@@ -95,7 +95,7 @@ internal sealed class WhatsNewWindow : Window
 
         Appearance.Register(this, _root, Appearance.Role.Chrome);
         Keys.Wire(_root, Close, () => Keys.Invoke(_done));
-        Keys.Hint(_done, "Esc");
+        Keys.Annotate(_done, Loc.Get("WhatsNew_Done"), "Esc");
         if (AppWindow.Presenter is OverlappedPresenter p) { p.IsMaximizable = false; p.IsMinimizable = false; }
 
         Fit();
@@ -129,8 +129,7 @@ internal sealed class WhatsNewWindow : Window
             Padding = new Thickness(16, 12, 16, 12),
             CornerRadius = Appearance.CardRadius,
             BorderThickness = new Thickness(1),
-            Background = (Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
-            BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
+            Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
         };
     }
 

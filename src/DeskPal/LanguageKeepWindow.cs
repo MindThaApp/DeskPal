@@ -3,6 +3,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Windows.Graphics;
 
@@ -38,6 +39,7 @@ internal sealed class LanguageKeepWindow : Window
         panel.Children.Add(new TextBlock { Text = Loc.Get("Language_Keep_Title"), Style = (Style)Application.Current.Resources["TitleTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
         panel.Children.Add(new TextBlock { Text = Loc.Format("Language_Keep_Body", newName), TextWrapping = TextWrapping.Wrap });
         _newCountdown = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        Typography.SetNumeralAlignment(_newCountdown, FontNumeralAlignment.Tabular);
         panel.Children.Add(_newCountdown);
 
         if (_previous is not null)
@@ -47,6 +49,7 @@ internal sealed class LanguageKeepWindow : Window
             panel.Children.Add(new TextBlock { Text = _previous.Body, TextWrapping = TextWrapping.Wrap, Style = secondary });
         }
         _oldCountdown = new TextBlock { TextWrapping = TextWrapping.Wrap, Style = secondary };
+        Typography.SetNumeralAlignment(_oldCountdown, FontNumeralAlignment.Tabular);
         if (_previous is not null) panel.Children.Add(_oldCountdown);
 
         var keepButton = Choice("Language_Keep_Button", _previous?.Keep);
@@ -64,8 +67,8 @@ internal sealed class LanguageKeepWindow : Window
         Content = panel;
         Appearance.Register(this, panel, Appearance.Role.Chrome);
         Keys.Wire(panel, () => Keys.Invoke(backButton), () => Keys.Invoke(keepButton));
-        Keys.Hint(keepButton, "Enter");
-        Keys.Hint(backButton, "Esc");
+        Keys.Annotate(keepButton, Loc.Get("Language_Keep_Button"), "Enter");
+        Keys.Annotate(backButton, Loc.Get("Language_GoBack_Button"), "Esc");
 
         AppWindow.Resize(new SizeInt32(520, 470));
         if (AppWindow.Presenter is OverlappedPresenter p)

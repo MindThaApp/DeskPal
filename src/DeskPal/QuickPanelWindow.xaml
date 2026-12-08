@@ -24,7 +24,7 @@
                 <FontIcon x:Name="SoundIcon" FontSize="14" Glyph="&#xE767;" AutomationProperties.AccessibilityView="Raw" />
             </Button>
             <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
-                <TextBlock x:Name="StatusText" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock x:Name="StatusText" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
                 <TextBlock x:Name="SubText" FontSize="12" Opacity="0.7" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
             </StackPanel>
         </Grid>
@@ -72,11 +72,11 @@
             <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock x:Name="ColumnsLabel" FontSize="12" VerticalAlignment="Center" />
                 <Button x:Name="ColumnsFewer" Click="OnColumnsFewer" Width="32" Height="32" Padding="0"><FontIcon FontSize="12" Glyph="&#xE738;" AutomationProperties.AccessibilityView="Raw" /></Button>
-                <TextBlock x:Name="ColumnsValue" FontSize="12" VerticalAlignment="Center" MinWidth="14" TextAlignment="Center" />
+                <TextBlock x:Name="ColumnsValue" FontSize="12" VerticalAlignment="Center" MinWidth="14" TextAlignment="Center" Typography.NumeralAlignment="Tabular" />
                 <Button x:Name="ColumnsMore" Click="OnColumnsMore" Width="32" Height="32" Padding="0"><FontIcon FontSize="12" Glyph="&#xE710;" AutomationProperties.AccessibilityView="Raw" /></Button>
                 <TextBlock x:Name="RowsLabel" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0" />
                 <Button x:Name="RowsFewer" Click="OnRowsFewer" Width="32" Height="32" Padding="0"><FontIcon FontSize="12" Glyph="&#xE738;" AutomationProperties.AccessibilityView="Raw" /></Button>
-                <TextBlock x:Name="RowsValue" FontSize="12" VerticalAlignment="Center" MinWidth="14" TextAlignment="Center" />
+                <TextBlock x:Name="RowsValue" FontSize="12" VerticalAlignment="Center" MinWidth="14" TextAlignment="Center" Typography.NumeralAlignment="Tabular" />
                 <Button x:Name="RowsMore" Click="OnRowsMore" Width="32" Height="32" Padding="0"><FontIcon FontSize="12" Glyph="&#xE710;" AutomationProperties.AccessibilityView="Raw" /></Button>
             </StackPanel>
         </StackPanel>

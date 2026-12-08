@@ -1059,8 +1059,29 @@
   <data name="Common_ClearSearch_Tip" xml:space="preserve">
     <value>検索ボックスを空にしてすべての項目を表示します。</value>
   </data>
+  <data name="Garden_CurrentStage" xml:space="preserve">
+    <value>現在の段階</value>
+  </data>
+  <data name="Home_LastWeekLink_Tip" xml:space="preserve">
+    <value>先週の概要を表示します。</value>
+  </data>
   <data name="Home_OpenSettingsTip" xml:space="preserve">
     <value>設定を開く (Ctrl+,)</value>
+  </data>
+  <data name="Home_RecapDismiss_Tip" xml:space="preserve">
+    <value>先週の概要を非表示にします。</value>
+  </data>
+  <data name="Pro_SeeMore_Tip" xml:space="preserve">
+    <value>Desk Pal Evolution を開いて Pro 機能とライセンス状況を確認します。</value>
+  </data>
+  <data name="Quick_OpenLink_Tip" xml:space="preserve">
+    <value>Desk Pal のメイン ウィンドウを開きます。</value>
+  </data>
+  <data name="Quick_WaterUndo_Tip" xml:space="preserve">
+    <value>最後に記録した水を元に戻します。</value>
+  </data>
+  <data name="Settings_RemoveApp_Tip" xml:space="preserve">
+    <value>このアプリを削除して、次回再び許可を求めるようにします。</value>
   </data>
   <data name="Settings_ResetAllTip" xml:space="preserve">
     <value>すべてのリマインダーを推奨の既定値に戻します。</value>

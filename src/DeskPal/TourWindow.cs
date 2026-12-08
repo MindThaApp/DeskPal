@@ -56,7 +56,8 @@ internal sealed class TourWindow : Window
 
         _back = IconButton("", Loc.Get("Tour_Back"), Loc.Get("Tour_Back_Tip"));
         _show = IconButton("", Loc.Get("Tour_ShowMe"), Loc.Get("Tour_ShowMe_Tip"));
-        _skip = IconButton("", Loc.Get("Tour_Skip"), Loc.Get("Tour_Skip_Tip") + " (Esc)");
+        _skip = IconButton("", Loc.Get("Tour_Skip"), Loc.Get("Tour_Skip_Tip"));
+        Keys.Annotate(_skip, Loc.Get("Tour_Skip_Tip"), "Esc");
         _next = new Button
         {
             Style = (Style)Application.Current.Resources["AccentButtonStyle"],
@@ -170,7 +171,7 @@ internal sealed class TourWindow : Window
         _show.Visibility = step.Page is null ? Visibility.Collapsed : Visibility.Visible;
         _nextLabel.Text = Loc.Get(_flow.IsLast ? "Tour_Done" : "Tour_Next");
         _nextIcon.Glyph = _flow.IsLast ? "" : "";
-        ToolTipService.SetToolTip(_next, _nextLabel.Text + " (Enter)");
+        Keys.Annotate(_next, _nextLabel.Text, "Enter");
         AutomationProperties.SetName(_next, _nextLabel.Text);
         _dots.Children.Clear();
         for (var i = 0; i < _flow.Count; i++)

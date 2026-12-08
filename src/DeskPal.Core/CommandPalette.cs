@@ -1,6 +1,6 @@
 namespace DeskPal.Core;
 
-public sealed record PaletteCommand(string Id, string Title, string Keywords = "");
+public sealed record PaletteCommand(string Id, string Title, string Keywords = "", string Shortcut = "");
 
 // Filters and ranks command palette entries: title starts with the query, then a word in the title starts with it,
 // then the title contains it, then keywords match. Ties keep the original order. An empty query keeps everything.
