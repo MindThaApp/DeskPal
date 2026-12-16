@@ -5,6 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>DeskPal.Core</RootNamespace>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(PersonalBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);PERSONAL_BUILD</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Update="Strings.resx" ManifestResourceName="DeskPal.Core.Strings" />
   </ItemGroup>

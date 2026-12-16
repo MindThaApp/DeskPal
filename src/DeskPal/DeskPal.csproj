@@ -32,6 +32,12 @@
   <PropertyGroup Condition="'$(DeskPalStore)' != 'true'">
     <WindowsPackageType>None</WindowsPackageType>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(PersonalBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);PERSONAL_BUILD</DefineConstants>
+  </PropertyGroup>
+  <Target Name="DpBlockPersonalStoreCombo" BeforeTargets="CoreCompile" Condition="'$(PersonalBuild)' == 'true' and '$(DeskPalStore)' == 'true'">
+    <Error Text="PersonalBuild=true cannot be combined with DeskPalStore=true." />
+  </Target>
   <PropertyGroup Condition="'$(DeskPalStore)' == 'true'">
     <WindowsPackageType>MSIX</WindowsPackageType>
     <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
