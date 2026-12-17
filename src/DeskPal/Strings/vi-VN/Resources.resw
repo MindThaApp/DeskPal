@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro hiện chưa thể mua. Chúng tôi sẽ thông báo cho bạn</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Kết thúc tập trung</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Kết thúc phiên tập trung hiện tại và tiếp tục nhắc nhở.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Nhắc nhở đang được tạm hoãn tự động.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Chế độ tập trung đang bật. Nhắc nhở sẽ chờ đến khi kết thúc.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Tất cả nhắc nhở đã bị tắt trong Cài đặt.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Nhắc nhở đang tạm dừng.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Nhắc nhở đang hoạt động.</value>
   </data>
 </root>

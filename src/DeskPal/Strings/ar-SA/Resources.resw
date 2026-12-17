@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>إصدار Pro غير متاح للشراء بعد. سنخبرك عند توفره</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>إنهاء التركيز</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>إنهاء جلسة التركيز الحالية واستئناف التذكيرات.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>التذكيرات معلقة تلقائياً.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>وضع التركيز نشط. تنتظر التذكيرات حتى ينتهي.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>جميع التذكيرات متوقفة في الإعدادات.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>التذكيرات متوقفة مؤقتاً.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>التذكيرات نشطة.</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro är inte tillgängligt att köpa än. Vi meddelar dig</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Avsluta fokus</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Avsluta den aktuella fokussessionen och återuppta påminnelser.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Påminnelser är pausade automatiskt.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Fokusläget är aktivt. Påminnelser väntar tills det slutar.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Alla påminnelser är avstängda i Inställningar.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Påminnelser är pausade.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Påminnelser är aktiva.</value>
   </data>
 </root>

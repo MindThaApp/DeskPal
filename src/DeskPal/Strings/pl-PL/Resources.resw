@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro nie jest jeszcze dostępne do kupienia. Damy Ci znać</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Zakończ skupienie</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Zakończ bieżącą sesję skupienia i wznów przypomnienia.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Przypomnienia są automatycznie wstrzymane.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Tryb skupienia jest aktywny. Przypomnienia poczekają na jego zakończenie.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Wszystkie przypomnienia są wyłączone w Ustawieniach.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Przypomnienia są wstrzymane.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Przypomnienia są aktywne.</value>
   </data>
 </root>

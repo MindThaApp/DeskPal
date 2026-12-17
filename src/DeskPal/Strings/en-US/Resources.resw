@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2010,5 +2010,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro isn&apos;t available to buy yet. We&apos;ll let you know</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>End focus</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>End the current focus session and resume reminders.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Reminders are on hold automatically.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Focus mode is active. Reminders wait until it ends.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>All reminders are turned off in Settings.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Reminders are paused.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Reminders are active.</value>
   </data>
 </root>

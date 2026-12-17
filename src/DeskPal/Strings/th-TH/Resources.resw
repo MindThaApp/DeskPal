@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro ยังไม่พร้อมให้ซื้อในตอนนี้ เราจะแจ้งให้คุณทราบ</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>สิ้นสุดโฟกัส</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>สิ้นสุดเซสชันโฟกัสปัจจุบันและกลับมาแจ้งเตือนต่อ</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>ระงับการแจ้งเตือนโดยอัตโนมัติ</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>โหมดโฟกัสกำลังทำงาน การแจ้งเตือนจะรอจนกว่าจะสิ้นสุด</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>ปิดการแจ้งเตือนทั้งหมดไว้ในการตั้งค่า</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>หยุดการแจ้งเตือนชั่วคราวแล้ว</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>การแจ้งเตือนกำลังทำงาน</value>
   </data>
 </root>

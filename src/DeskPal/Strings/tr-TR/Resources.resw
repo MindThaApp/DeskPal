@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro henüz satın alınamıyor. Hazır olduğunda size haber vereceğiz</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Odağı bitir</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Mevcut odak oturumunu bitir ve hatırlatıcıları sürdür.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Hatırlatıcılar otomatik olarak bekletiliyor.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Odak modu etkin. Hatırlatıcılar bitene kadar bekler.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Tüm hatırlatıcılar Ayarlar&apos;da kapalı.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Hatırlatıcılar duraklatıldı.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Hatırlatıcılar etkin.</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro ainda não está disponível para compra. Avisaremos você</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Encerrar foco</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Encerrar a sessão de foco atual e retomar os lembretes.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Os lembretes estão em espera automaticamente.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>O modo de foco está ativo. Os lembretes aguardam o término.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Todos os lembretes estão desativados nas Configurações.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Os lembretes estão pausados.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Os lembretes estão ativos.</value>
   </data>
 </root>

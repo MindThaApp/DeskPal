@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro is nog niet te koop. We laten het je weten</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Focus beëindigen</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Beëindig de huidige focussessie en hervat herinneringen.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Herinneringen staan automatisch in de wacht.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Focusmodus is actief. Herinneringen wachten tot het voorbij is.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Alle herinneringen zijn uitgeschakeld in Instellingen.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Herinneringen zijn gepauzeerd.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Herinneringen zijn actief.</value>
   </data>
 </root>

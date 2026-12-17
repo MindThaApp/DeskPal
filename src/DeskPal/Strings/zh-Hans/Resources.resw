@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro 暂未开放购买，上线后我们会通知你</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>结束专注</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>结束当前专注会话并恢复提醒。</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>提醒已自动暂挂。</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>专注模式已开启。提醒将等待其结束。</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>所有提醒已在设置中关闭。</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>提醒已暂停。</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>提醒已开启。</value>
   </data>
 </root>

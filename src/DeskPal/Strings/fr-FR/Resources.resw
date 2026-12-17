@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,26 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro n&apos;est pas encore disponible à l&apos;achat. Nous vous tiendrons informé</value>
+  </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Arrêter la concentration</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Terminer la session de concentration en cours et reprendre les rappels.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Les rappels sont mis en attente automatiquement.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Le mode concentration est actif. Les rappels attendent la fin.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Tous les rappels sont désactivés dans les Paramètres.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Les rappels sont en pause.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Les rappels sont actifs.</value>
   </data>
 </root>
