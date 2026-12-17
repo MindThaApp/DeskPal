@@ -47,7 +47,9 @@ public sealed class MainWindow : Window
 
         Title = Loc.Get("Main_Title");
         SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
-        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico"));
+        var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
+        AppWindow.SetIcon(iconPath);
+        ApplyTaskbarIcon(WinRT.Interop.WindowNative.GetWindowHandle(this), iconPath);
         RestoreBounds();
 
         _nav.PaneDisplayMode = NavigationViewPaneDisplayMode.Auto;
@@ -393,4 +395,23 @@ public sealed class MainWindow : Window
 
     [DllImport("user32.dll")]
     private static extern uint GetDpiForWindow(IntPtr hWnd);
+
+    private static void ApplyTaskbarIcon(nint hwnd, string iconPath)
+    {
+        if (hwnd == 0 || !File.Exists(iconPath)) return;
+        const uint IMAGE_ICON = 1;
+        const uint LR_LOADFROMFILE = 0x0010;
+        const uint LR_DEFAULTSIZE = 0x0040;
+        const uint WM_SETICON = 0x0080;
+        var small = LoadImage(0, iconPath, IMAGE_ICON, 16, 16, LR_LOADFROMFILE);
+        var big = LoadImage(0, iconPath, IMAGE_ICON, 0, 0, LR_LOADFROMFILE | LR_DEFAULTSIZE);
+        if (small != 0) SendMessage(hwnd, WM_SETICON, 0, small);
+        if (big != 0) SendMessage(hwnd, WM_SETICON, 1, big);
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern nint LoadImage(nint hInst, string name, uint type, int cx, int cy, uint fuLoad);
+
+    [DllImport("user32.dll")]
+    private static extern nint SendMessage(nint hWnd, uint msg, nint wParam, nint lParam);
 }
