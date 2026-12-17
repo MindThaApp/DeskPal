@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,32 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro अभी खरीदने के लिए उपलब्ध नहीं है। हम आपको सूचित करेंगे</value>
+  </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>जाँच हो रही है कि Automation Portal इंस्टॉल है या नहीं…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>इस PC पर Automation Portal इंस्टॉल नहीं है।</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Automation Portal इंस्टॉल है, लेकिन शेयरिंग और बाहरी नियंत्रण बंद हैं।</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>Automation Portal से जुड़ा है। इवेंट अपने आप शेयर होते हैं।</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>बाहरी नियंत्रण चालू है। अभी कोई ऐप स्वीकृत नहीं है।</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>1 स्वीकृत ऐप के लिए बाहरी नियंत्रण चालू है।</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>{0} स्वीकृत ऐप्स के लिए बाहरी नियंत्रण चालू है।</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>जाँच हो रही है कि Automation Portal इंस्टॉल है या नहीं।</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>इवेंट शेयर करने के लिए Automation Portal इंस्टॉल करें।</value>
   </data>
 </root>

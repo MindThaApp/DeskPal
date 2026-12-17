@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,32 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro 尚未開放購買，開放後我們會通知您</value>
+  </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>正在檢查是否已安裝 Automation Portal…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>此電腦尚未安裝 Automation Portal。</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>已安裝 Automation Portal，但共用與外部控制已關閉。</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>已連線至 Automation Portal。事件會自動共用。</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>外部控制已開啟。尚未核准任何應用程式。</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>已為 1 個核准的應用程式開啟外部控制。</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>已為 {0} 個核准的應用程式開啟外部控制。</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>正在檢查是否已安裝 Automation Portal。</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>安裝 Automation Portal 以共用事件。</value>
   </data>
 </root>

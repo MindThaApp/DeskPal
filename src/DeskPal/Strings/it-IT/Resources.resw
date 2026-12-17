@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,32 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro non è ancora disponibile per l&apos;acquisto. Ti faremo sapere</value>
+  </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>Verifica dell’installazione di Automation Portal…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>Automation Portal non è installato su questo PC.</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Automation Portal è installato, ma la condivisione e il controllo esterno sono disattivi.</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>Connesso ad Automation Portal. Gli eventi vengono condivisi automaticamente.</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>Il controllo esterno è attivo. Nessuna app è ancora approvata.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>Il controllo esterno è attivo per 1 app approvata.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>Il controllo esterno è attivo per {0} app approvate.</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>Verifica dell’installazione di Automation Portal.</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>Installa Automation Portal per condividere gli eventi.</value>
   </data>
 </root>

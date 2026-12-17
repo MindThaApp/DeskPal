@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,32 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>إصدار Pro غير متاح للشراء بعد. سنخبرك عند توفره</value>
+  </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>جارٍ التحقق مما إذا كان Automation Portal مثبتًا…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>Automation Portal غير مثبت على هذا الكمبيوتر.</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Automation Portal مثبت، لكن المشاركة والتحكم الخارجي متوقفان.</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>متصل بـ Automation Portal. تتم مشاركة الأحداث تلقائيًا.</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>التحكم الخارجي قيد التشغيل. لم تتم الموافقة على أي تطبيقات بعد.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>التحكم الخارجي قيد التشغيل لتطبيق واحد معتمد.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>التحكم الخارجي قيد التشغيل لـ {0} تطبيقات معتمدة.</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>جارٍ التحقق مما إذا كان Automation Portal مثبتًا.</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>ثبّت Automation Portal لمشاركة الأحداث.</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,32 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro nie jest jeszcze dostępne do kupienia. Damy Ci znać</value>
+  </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>Sprawdzanie, czy aplikacja Automation Portal jest zainstalowana…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>Aplikacja Automation Portal nie jest zainstalowana na tym komputerze.</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Aplikacja Automation Portal jest zainstalowana, ale udostępnianie i sterowanie zewnętrzne są wyłączone.</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>Połączono z Automation Portal. Zdarzenia są udostępniane automatycznie.</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>Sterowanie zewnętrzne jest włączone. Żadne aplikacje nie są jeszcze zatwierdzone.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>Sterowanie zewnętrzne jest włączone dla 1 zatwierdzonej aplikacji.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>Sterowanie zewnętrzne jest włączone dla {0} zatwierdzonych aplikacji.</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>Sprawdzanie, czy aplikacja Automation Portal jest zainstalowana.</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>Zainstaluj Automation Portal, aby udostępniać zdarzenia.</value>
   </data>
 </root>
