@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,11 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro hiện chưa thể mua. Chúng tôi sẽ thông báo cho bạn</value>
+  </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>Chỉ xem trước. Cần Pro để áp dụng diện mạo này ở mọi nơi — lưu cho sau này hoặc xem Pro.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro đang hoạt động. Lựa chọn của bạn áp dụng ở mọi nơi Bloop và Sprout xuất hiện.</value>
   </data>
 </root>

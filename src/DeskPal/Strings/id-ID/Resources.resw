@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,11 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro belum tersedia untuk dibeli. Kami akan memberi tahu Anda</value>
+  </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>Hanya pratinjau. Pro diperlukan untuk menerapkan tampilan ini di mana saja — simpan untuk nanti atau lihat Pro.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro aktif. Pilihan Anda berlaku di mana pun Bloop dan Sprout muncul.</value>
   </data>
 </root>

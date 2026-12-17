@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,11 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro अभी खरीदने के लिए उपलब्ध नहीं है। हम आपको सूचित करेंगे</value>
+  </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>केवल पूर्वावलोकन। इस लुक को हर जगह लागू करने के लिए Pro आवश्यक है — इसे बाद के लिए सहेजें या Pro देखें।</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro सक्रिय है। आपकी पसंद हर उस जगह लागू होती है जहाँ Bloop और Sprout दिखाई देते हैं।</value>
   </data>
 </root>

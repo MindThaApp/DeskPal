@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2007,5 +2007,11 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
+  </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>プレビューのみです。この見た目をすべてに適用するには Pro が必要です。後で使うために保存するか、Pro をご覧ください。</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro が有効です。選択は Bloop と Sprout が表示されるすべての場所に適用されます。</value>
   </data>
 </root>

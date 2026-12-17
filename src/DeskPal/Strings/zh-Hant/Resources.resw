@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,11 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro 尚未開放購買，開放後我們會通知您</value>
+  </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>僅供預覽。需要 Pro 才能在所有位置套用此外觀——先儲存備用，或查看 Pro。</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro 已啟用。你的選擇會套用到 Bloop 和 Sprout 出現的所有位置。</value>
   </data>
 </root>

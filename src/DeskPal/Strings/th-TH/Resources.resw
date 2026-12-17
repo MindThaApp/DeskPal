@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2003,5 +2003,11 @@
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro ยังไม่พร้อมให้ซื้อในตอนนี้ เราจะแจ้งให้คุณทราบ</value>
+  </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>ตัวอย่างเท่านั้น ต้องใช้ Pro เพื่อใช้ลุคนี้ทุกที่ — บันทึกไว้ใช้ภายหลังหรือดู Pro</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>เปิดใช้งาน Pro แล้ว ตัวเลือกของคุณจะมีผลทุกที่ที่ Bloop และ Sprout ปรากฏ</value>
   </data>
 </root>
