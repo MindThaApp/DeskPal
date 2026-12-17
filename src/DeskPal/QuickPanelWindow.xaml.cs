@@ -342,10 +342,14 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         AutomationProperties.SetAcceleratorKey(EarlierButton, "Ctrl+Left");
         Tip(LaterButton, Loc.Get("Quick_Edit_Later"), Loc.Get("Quick_Edit_Later_Tip"));
         AutomationProperties.SetAcceleratorKey(LaterButton, "Ctrl+Right");
-        Tip(ColumnsFewer, Loc.Get("Quick_Edit_Fewer") + " " + Loc.Get("Quick_Edit_Columns"), Loc.Get("Quick_Edit_Fewer"));
-        Tip(ColumnsMore, Loc.Get("Quick_Edit_More") + " " + Loc.Get("Quick_Edit_Columns"), Loc.Get("Quick_Edit_More"));
-        Tip(RowsFewer, Loc.Get("Quick_Edit_Fewer") + " " + Loc.Get("Quick_Edit_Rows"), Loc.Get("Quick_Edit_Fewer"));
-        Tip(RowsMore, Loc.Get("Quick_Edit_More") + " " + Loc.Get("Quick_Edit_Rows"), Loc.Get("Quick_Edit_More"));
+        var fewerCols = Loc.Get("Quick_Edit_Fewer") + " " + Loc.Get("Quick_Edit_Columns");
+        var moreCols = Loc.Get("Quick_Edit_More") + " " + Loc.Get("Quick_Edit_Columns");
+        var fewerRows = Loc.Get("Quick_Edit_Fewer") + " " + Loc.Get("Quick_Edit_Rows");
+        var moreRows = Loc.Get("Quick_Edit_More") + " " + Loc.Get("Quick_Edit_Rows");
+        Tip(ColumnsFewer, fewerCols, fewerCols);
+        Tip(ColumnsMore, moreCols, moreCols);
+        Tip(RowsFewer, fewerRows, fewerRows);
+        Tip(RowsMore, moreRows, moreRows);
         UpdateEditButton();
     }
 

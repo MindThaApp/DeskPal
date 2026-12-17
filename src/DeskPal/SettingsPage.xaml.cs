@@ -614,7 +614,7 @@ public sealed partial class SettingsPage : Page
         AutomationProperties.SetAutomationId(note, "SettingsBackupInfoBar");
         AutomationProperties.SetLiveSetting(note, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
         note.Closed += (_, _) => { note.Visibility = Visibility.Collapsed; note.ActionButton = null; };
-        var busy = false;
+        var backupCommand = new VisualFirstCommand();
         void Say(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null)
         {
             note.Severity = severity;
@@ -633,19 +633,18 @@ public sealed partial class SettingsPage : Page
             note.Visibility = Visibility.Visible;
             note.IsOpen = true;
         }
-        async Task Run(Func<Action<InfoBarSeverity, string, string?, string?, Action?>, Task> work, string what, InfoBarSeverity failSeverity, string failKey, Func<Task> retryAction)
-        {
-            if (busy) return;
-            busy = true;
-            export.IsEnabled = import.IsEnabled = false;
-            try { await work(Say); }
-            catch (Exception ex)
-            {
-                Logger.Log($"settings {what} failed: " + ex.Message);
-                Say(failSeverity, Loc.Get(failKey), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryAction());
-            }
-            finally { busy = false; export.IsEnabled = import.IsEnabled = true; }
-        }
+        Task Run(Func<Action<InfoBarSeverity, string, string?, string?, Action?>, Task> work, string what, InfoBarSeverity failSeverity, string failKey, Func<Task> retryAction)
+            => backupCommand.RunAsync(
+                applyVisual: () => { export.IsEnabled = import.IsEnabled = false; },
+                yieldFrame: static async () => await Task.Yield(),
+                work: async _ => { await work(Say); return true; },
+                onSuccess: () => { export.IsEnabled = import.IsEnabled = true; },
+                rollback: ex =>
+                {
+                    if (ex is not null) Logger.Log($"settings {what} failed: " + ex.Message);
+                    export.IsEnabled = import.IsEnabled = true;
+                    Say(failSeverity, Loc.Get(failKey), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryAction());
+                });
         Task StartExport() => Run(ExportAsync, "export", InfoBarSeverity.Error, "Settings_ExportFailed", StartExport);
         Task StartImport() => Run((say) => ImportAsync(say, StartImport), "import", InfoBarSeverity.Warning, "Settings_ImportFailed", StartImport);
         export.Click += async (_, _) => await StartExport();
