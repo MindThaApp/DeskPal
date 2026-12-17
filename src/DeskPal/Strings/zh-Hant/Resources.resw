@@ -2004,4 +2004,13 @@
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro 尚未開放購買，開放後我們會通知您</value>
   </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>正在與 Microsoft Store 核對...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>授權狀態尚未就緒。請重新開啟 Desk Pal 再試一次。</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>請等待目前的 Microsoft Store 要求完成。</value>
+  </data>
 </root>

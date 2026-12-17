@@ -2006,6 +2006,15 @@
     <value>Applica</value>
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
-    <value>Pro non è ancora disponibile per l&apos;acquisto. Ti faremo sapere</value>
+    <value>Pro non è ancora disponibile per l'acquisto. Ti faremo sapere</value>
+  </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>Verifica con Microsoft Store in corso...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>Lo stato della licenza non è ancora pronto. Riapri Desk Pal per riprovare.</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>Attendi il completamento della richiesta corrente di Microsoft Store.</value>
   </data>
 </root>

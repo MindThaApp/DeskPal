@@ -2004,4 +2004,13 @@
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro ยังไม่พร้อมให้ซื้อในตอนนี้ เราจะแจ้งให้คุณทราบ</value>
   </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>กำลังตรวจสอบกับ Microsoft Store...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>สถานะสิทธิ์การใช้งานยังไม่พร้อม เปิด Desk Pal ใหม่อีกครั้งเพื่อลองใหม่</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>รอให้คำขอ Microsoft Store ปัจจุบันเสร็จสิ้นก่อน</value>
+  </data>
 </root>

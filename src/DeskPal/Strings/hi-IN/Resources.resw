@@ -2004,4 +2004,13 @@
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro अभी खरीदने के लिए उपलब्ध नहीं है। हम आपको सूचित करेंगे</value>
   </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>Microsoft Store से जांच हो रही है...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>लाइसेंस स्थिति अभी तैयार नहीं है। फिर से प्रयास करने के लिए Desk Pal को दोबारा खोलें।</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>मौजूदा Microsoft Store अनुरोध पूरा होने की प्रतीक्षा करें।</value>
+  </data>
 </root>

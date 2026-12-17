@@ -2008,4 +2008,13 @@
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro is nog niet te koop. We laten het je weten</value>
   </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>Controleren bij de Microsoft Store...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>De licentiestatus is nog niet gereed. Open Desk Pal opnieuw om het nog eens te proberen.</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>Wacht tot het huidige Microsoft Store-verzoek is voltooid.</value>
+  </data>
 </root>

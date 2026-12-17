@@ -24,6 +24,7 @@ public sealed class ProPage : Page
     private readonly Button _try = new() { Content = Loc.Get("Pro_TryFree"), Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
     private readonly Button _buy = new();
     private readonly Button _restore = new() { Content = Loc.Get("Pro_Restore") };
+    private readonly Button _openStore = new() { Content = Loc.Get("Pro_OpenStore") };
     private readonly ProgressRing _busy = new() { IsActive = false, Width = 20, Height = 20, Visibility = Visibility.Collapsed };
     private bool _working;
     private bool _summaryDismissed;
@@ -54,6 +55,11 @@ public sealed class ProPage : Page
         AutomationProperties.SetHelpText(_restore, Loc.Get("Pro_Restore_Tip"));
         AutomationProperties.SetAutomationId(_restore, "ProRestoreButton");
 
+        ToolTipService.SetToolTip(_openStore, Loc.Get("Pro_OpenStore_Tip"));
+        AutomationProperties.SetName(_openStore, Loc.Get("Pro_OpenStore"));
+        AutomationProperties.SetHelpText(_openStore, Loc.Get("Pro_OpenStore_Tip"));
+        AutomationProperties.SetAutomationId(_openStore, "ProOpenStoreButton");
+
         AutomationProperties.SetAutomationId(_messageBar, "ProMessageBar");
         AutomationProperties.SetLiveSetting(_messageBar, AutomationLiveSetting.Polite);
         _messageBar.Closed += (_, _) =>
@@ -63,8 +69,8 @@ public sealed class ProPage : Page
         };
 
         // Stacked, so long translations never push a button off the card.
-        foreach (var b in new[] { _try, _buy, _restore }) b.MinWidth = 180;
-        var buttons = new StackPanel { Spacing = 8, Children = { _try, _buy, _restore, _busy } };
+        foreach (var b in new[] { _try, _buy, _restore, _openStore }) b.MinWidth = 180;
+        var buttons = new StackPanel { Spacing = 8, Children = { _try, _buy, _restore, _openStore, _busy } };
         _busy.HorizontalAlignment = HorizontalAlignment.Left;
         var statusCard = Card(new StackPanel
         {
@@ -110,6 +116,7 @@ public sealed class ProPage : Page
         _try.Click += (_, _) => TickGuard.Run("pro-try", StartTrial);
         _buy.Click += (_, _) => _ = BuyAsync();
         _restore.Click += (_, _) => _ = RestoreAsync();
+        _openStore.Click += (_, _) => TickGuard.Run("pro-open-store", OpenStorePage);
         Loaded += (_, _) =>
         {
             Pro.Changed -= Update;
@@ -123,32 +130,52 @@ public sealed class ProPage : Page
 
     private void Update()
     {
-        var state = Pro.State;
-        var summary = Pro.SummaryDue && !_summaryDismissed;
-        _summary.Visibility = summary ? Visibility.Visible : Visibility.Collapsed;
-        _status.Visibility = summary ? Visibility.Collapsed : Visibility.Visible;
-        _status.Text = StatusText(state);
-        var owned = state.Tier == ProTier.Owned;
-        _try.Visibility = state.CanStartTrial ? Visibility.Visible : Visibility.Collapsed;
-        _buy.Visibility = owned ? Visibility.Collapsed : Visibility.Visible;
-        _restore.Visibility = owned ? Visibility.Collapsed : Visibility.Visible;
-        _buy.Style = state.CanStartTrial ? null : (Style)Application.Current.Resources["AccentButtonStyle"];
+        var vm = ProPageState.Evaluate(new ProPageInput(
+            HasLicence: Pro.Licence is not null,
+            LicenceState: Pro.State,
+            IsPackaged: PackagedApp.IsPackaged,
+            IsWorking: _working,
+            SummaryDue: Pro.SummaryDue,
+            SummaryDismissed: _summaryDismissed));
+
+        _summary.Visibility = vm.ShowSummary ? Visibility.Visible : Visibility.Collapsed;
+        _status.Visibility = vm.ShowStatusLine ? Visibility.Visible : Visibility.Collapsed;
+        _status.Text = vm.StatusFormatArg is { } arg ? Loc.Format(vm.StatusKey, arg) : Loc.Get(vm.StatusKey);
+
         var price = Pro.Licence?.Price;
         _buy.Content = string.IsNullOrEmpty(price) ? Loc.Get("Pro_Buy") : Loc.Format("Pro_BuyPrice", price);
         AutomationProperties.SetName(_buy, (string)_buy.Content);
-        _try.IsEnabled = _buy.IsEnabled = _restore.IsEnabled = !_working;
-        _busy.IsActive = _working;
-        _busy.Visibility = _working ? Visibility.Visible : Visibility.Collapsed;
+
+        ApplyControl(_try, vm.TryButton, "Pro_TryFree_Tip");
+        ApplyControl(_buy, vm.BuyButton, "Pro_Buy_Tip");
+        ApplyControl(_restore, vm.RestoreButton, "Pro_Restore_Tip");
+        ApplyControl(_openStore, vm.OpenStoreButton, "Pro_OpenStore_Tip");
+
+        _busy.IsActive = vm.ShowBusy;
+        _busy.Visibility = vm.ShowBusy ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    public static string StatusText(ProState state) => state.Tier switch
+    private static void ApplyControl(Button button, ProPageControlState control, string defaultTipKey)
     {
-        ProTier.Owned => Loc.Get("Pro_Status_Owned"),
-        ProTier.Trial when state.TrialDaysLeft <= 1 => Loc.Get("Pro_Status_TrialLastDay"),
-        ProTier.Trial => Loc.Format("Pro_Status_Trial", state.TrialDaysLeft),
-        _ when state.TrialUsed => Loc.Get("Pro_Status_TrialEnded"),
-        _ => Loc.Get("Pro_Status_Free"),
-    };
+        button.Visibility = control.Visible ? Visibility.Visible : Visibility.Collapsed;
+        button.IsEnabled = control.Enabled;
+        button.Style = control.IsPrimary ? (Style)Application.Current.Resources["AccentButtonStyle"] : null;
+        var tip = Loc.Get(control.DisabledReasonKey ?? defaultTipKey);
+        ToolTipService.SetToolTip(button, tip);
+        AutomationProperties.SetHelpText(button, tip);
+    }
+
+    public static string StatusText(ProState state)
+    {
+        var vm = ProPageState.Evaluate(new ProPageInput(
+            HasLicence: true,
+            LicenceState: state,
+            IsPackaged: true,
+            IsWorking: false,
+            SummaryDue: false,
+            SummaryDismissed: false));
+        return vm.StatusFormatArg is { } arg ? Loc.Format(vm.StatusKey, arg) : Loc.Get(vm.StatusKey);
+    }
 
     private void ShowMessage(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null)
     {

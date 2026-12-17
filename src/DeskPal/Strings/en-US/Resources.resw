@@ -2009,6 +2009,15 @@
     <value>Apply</value>
   </data>
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
-    <value>Pro isn&apos;t available to buy yet. We&apos;ll let you know</value>
+    <value>Pro isn't available to buy yet. We'll let you know</value>
+  </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>Checking with the Microsoft Store...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>Licence status isn't ready yet. Reopen Desk Pal to try again.</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>Wait for the current Microsoft Store request to finish.</value>
   </data>
 </root>
