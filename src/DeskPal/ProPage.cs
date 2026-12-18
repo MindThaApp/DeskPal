@@ -25,6 +25,7 @@ public sealed class ProPage : Page
     private readonly Button _buy = new();
     private readonly Button _restore = new() { Content = Loc.Get("Pro_Restore") };
     private readonly ProgressRing _busy = new() { IsActive = false, Width = 20, Height = 20, Visibility = Visibility.Collapsed };
+    private readonly VisualFirstCommand _storeCommand = new();
     private bool _working;
     private bool _summaryDismissed;
     private readonly Border _summary;
@@ -193,66 +194,81 @@ public sealed class ProPage : Page
 
     private async Task BuyAsync()
     {
-        if (_working || Pro.Licence is not { } licence) return;
+        if (_storeCommand.IsRunning || _working || Pro.Licence is not { } licence) return;
         if (!PackagedApp.IsPackaged)
         {
             ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NoStore"), Loc.Get("Pro_OpenStore"), Loc.Get("Pro_OpenStore_Tip"), () => TickGuard.Run("pro-open-store", OpenStorePage));
             return;
         }
-        SetWorking(true);
-        try
-        {
-            var outcome = await licence.PurchaseAsync();
-            switch (outcome)
+        ProPurchaseOutcome? outcome = null;
+        await _storeCommand.RunAsync(
+            applyVisual: () => SetWorking(true),
+            yieldFrame: static async () => await Task.Yield(),
+            work: async _ =>
             {
-                case ProPurchaseOutcome.Succeeded:
-                case ProPurchaseOutcome.AlreadyPurchased:
-                    ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_Thanks"));
-                    break;
-                case ProPurchaseOutcome.NotPurchased:
-                    ShowMessage(InfoBarSeverity.Warning, Loc.Get("Pro_Msg_NotPurchased"), Loc.Get("Pro_Buy"), Loc.Get("Pro_Buy_Tip"), () => _ = BuyAsync());
-                    break;
-                case ProPurchaseOutcome.CatalogUnavailable:
-                    ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NotAvailableYet"));
-                    break;
-                default:
-                    ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
-                    break;
-            }
-        }
-        catch (Exception ex)
-        {
-            Logger.Log("pro purchase failed: " + ex.Message);
-            ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
-        }
-        finally { SetWorking(false); }
+                outcome = await licence.PurchaseAsync();
+                return true;
+            },
+            onSuccess: () =>
+            {
+                switch (outcome)
+                {
+                    case ProPurchaseOutcome.Succeeded:
+                    case ProPurchaseOutcome.AlreadyPurchased:
+                        ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_Thanks"));
+                        break;
+                    case ProPurchaseOutcome.NotPurchased:
+                        ShowMessage(InfoBarSeverity.Warning, Loc.Get("Pro_Msg_NotPurchased"), Loc.Get("Pro_Buy"), Loc.Get("Pro_Buy_Tip"), () => _ = BuyAsync());
+                        break;
+                    case ProPurchaseOutcome.CatalogUnavailable:
+                        ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NotAvailableYet"));
+                        break;
+                    default:
+                        ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
+                        break;
+                }
+                SetWorking(false);
+            },
+            rollback: ex =>
+            {
+                if (ex is not null) Logger.Log("pro purchase failed: " + ex.Message);
+                SetWorking(false);
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
+            });
     }
 
     private async Task RestoreAsync()
     {
-        if (_working || Pro.Licence is not { } licence) return;
+        if (_storeCommand.IsRunning || _working || Pro.Licence is not { } licence) return;
         if (!PackagedApp.IsPackaged)
         {
             ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NoStore"), Loc.Get("Pro_OpenStore"), Loc.Get("Pro_OpenStore_Tip"), () => TickGuard.Run("pro-open-store", OpenStorePage));
             return;
         }
-        SetWorking(true);
-        try
-        {
-            await licence.RefreshAsync(force: true);
-            if (licence.Current.Tier == ProTier.Owned)
-                ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_Restored"));
-            else if (licence.LastStoreAnswer == StoreOwnership.Unknown)
+        await _storeCommand.RunAsync(
+            applyVisual: () => SetWorking(true),
+            yieldFrame: static async () => await Task.Yield(),
+            work: async _ =>
+            {
+                await licence.RefreshAsync(force: true);
+                return true;
+            },
+            onSuccess: () =>
+            {
+                if (licence.Current.Tier == ProTier.Owned)
+                    ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_Restored"));
+                else if (licence.LastStoreAnswer == StoreOwnership.Unknown)
+                    ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
+                else
+                    ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NothingToRestore"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
+                SetWorking(false);
+            },
+            rollback: ex =>
+            {
+                if (ex is not null) Logger.Log("pro restore failed: " + ex.Message);
+                SetWorking(false);
                 ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
-            else
-                ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NothingToRestore"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
-        }
-        catch (Exception ex)
-        {
-            Logger.Log("pro restore failed: " + ex.Message);
-            ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
-        }
-        finally { SetWorking(false); }
+            });
     }
 
     private static void OpenStorePage()
