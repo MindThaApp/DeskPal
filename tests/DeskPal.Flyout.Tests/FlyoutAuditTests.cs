@@ -361,20 +361,9 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
 
                 // 4. ProPage: buttons + unpackaged Store error InfoBar with "Get from Microsoft Store" action button.
                 SelectNavItem(mainRoot, "MainNavPro");
-                var proTry = WaitForChildByAutomationId(mainRoot, "ProTryButton", TimeSpan.FromSeconds(8));
-                var proBuy = WaitForChildByAutomationId(mainRoot, "ProBuyButton", TimeSpan.FromSeconds(5));
-                var proRestore = WaitForChildByAutomationId(mainRoot, "ProRestoreButton", TimeSpan.FromSeconds(5));
-                Assert.NotNull(proTry);
-                Assert.NotNull(proBuy);
-                Assert.NotNull(proRestore);
-                AssertActionButtonAccessible(proTry!, "ProTryButton");
-                AssertActionButtonAccessible(proBuy!, "ProBuyButton");
-                AssertActionButtonAccessible(proRestore!, "ProRestoreButton");
-
-                InvokeElement(proBuy!);
-                var proMsgAction = WaitForChildByAutomationId(mainRoot, "ProMessageActionButton", TimeSpan.FromSeconds(5));
-                Assert.NotNull(proMsgAction);
-                AssertActionButtonAccessible(proMsgAction!, "ProMessageActionButton");
+                var proOpenStore = WaitForChildByAutomationId(mainRoot, "ProOpenStoreButton", TimeSpan.FromSeconds(8));
+                Assert.NotNull(proOpenStore);
+                AssertActionButtonAccessible(proOpenStore!, "ProOpenStoreButton");
 
                 // 5. SettingsPage: Automation Portal link, Tour, Export/Import, and Search no-match Clear button.
                 SelectNavItem(mainRoot, "MainNavSettings");
@@ -586,13 +575,11 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
 
                     // ProPage screenshot
                     SelectNavItem(mainRoot, "MainNavPro");
-                    var proBuy = WaitForChildByAutomationId(mainRoot, "ProBuyButton", TimeSpan.FromSeconds(8));
-                    Assert.NotNull(proBuy);
-                    InvokeElement(proBuy!);
-                    _ = WaitForChildByAutomationId(mainRoot, "ProMessageActionButton", TimeSpan.FromSeconds(5));
+                    var proOpenStore = WaitForChildByAutomationId(mainRoot, "ProOpenStoreButton", TimeSpan.FromSeconds(8));
+                    Assert.NotNull(proOpenStore);
                     Thread.Sleep(250);
                     CaptureWindowPng(mainHwnd, Path.Combine(outDir, $"{theme}-Pro-1366x768.png"));
-                    AssertControlInsideWindow(mainRoot, "ProMessageActionButton", $"{theme}-Pro-1366x768");
+                    AssertControlInsideWindow(mainRoot, "ProOpenStoreButton", $"{theme}-Pro-1366x768");
 
                     // SettingsPage with inline Language InfoBar screenshot
                     SelectNavItem(mainRoot, "MainNavSettings");
