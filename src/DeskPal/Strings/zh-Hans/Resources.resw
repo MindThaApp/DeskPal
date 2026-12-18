@@ -2008,4 +2008,13 @@
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro 暂未开放购买，上线后我们会通知你</value>
   </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>正在与 Microsoft Store 核对...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>许可证状态尚未就绪。请重新打开 Desk Pal 再试。</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>请等待当前的 Microsoft Store 请求完成。</value>
+  </data>
 </root>

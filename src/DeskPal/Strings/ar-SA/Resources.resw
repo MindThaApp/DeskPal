@@ -2004,4 +2004,13 @@
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>إصدار Pro غير متاح للشراء بعد. سنخبرك عند توفره</value>
   </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>جارٍ التحقق مع Microsoft Store...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>حالة الترخيص غير جاهزة بعد. أعد فتح Desk Pal للمحاولة مرة أخرى.</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>انتظر حتى يكتمل طلب Microsoft Store الحالي.</value>
+  </data>
 </root>

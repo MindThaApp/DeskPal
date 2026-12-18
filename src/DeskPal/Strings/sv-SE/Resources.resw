@@ -2004,4 +2004,13 @@
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro är inte tillgängligt att köpa än. Vi meddelar dig</value>
   </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>Kontrollerar med Microsoft Store...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>Licensstatusen är inte klar än. Öppna Desk Pal igen för att försöka på nytt.</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>Vänta tills den aktuella Microsoft Store-begäran är klar.</value>
+  </data>
 </root>

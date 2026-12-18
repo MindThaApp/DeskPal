@@ -2008,4 +2008,13 @@
   <data name="Pro_Msg_NotAvailableYet" xml:space="preserve">
     <value>Pro はまだ購入できません。準備ができ次第お知らせします</value>
   </data>
+  <data name="Pro_Status_Working" xml:space="preserve">
+    <value>Microsoft Store に確認しています...</value>
+  </data>
+  <data name="Pro_Status_Unavailable" xml:space="preserve">
+    <value>ライセンス状態の準備ができていません。Desk Pal を開き直してもう一度お試しください。</value>
+  </data>
+  <data name="Pro_Tip_Working" xml:space="preserve">
+    <value>現在の Microsoft Store リクエストが完了するまでお待ちください。</value>
+  </data>
 </root>
