@@ -2013,4 +2013,10 @@
   <data name="Pro_Tip_Working" xml:space="preserve">
     <value>انتظر حتى يكتمل طلب Microsoft Store الحالي.</value>
   </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>معاينة فقط. يلزم Pro لتطبيق هذا المظهر في كل مكان — احفظه للاحقاً أو اعرض Pro.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro نشط. تُطبَّق اختياراتك في كل مكان يظهر فيه Bloop وSprout.</value>
+  </data>
 </root>

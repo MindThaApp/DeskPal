@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2016,5 +2016,11 @@
   </data>
   <data name="Pro_Tip_Working" xml:space="preserve">
     <value>Attendi il completamento della richiesta corrente di Microsoft Store.</value>
+  </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>Solo anteprima. Serve Pro per applicare questo look ovunque: salvalo per dopo o scopri Pro.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro è attivo. Le tue scelte si applicano ovunque appaiano Bloop e Sprout.</value>
   </data>
 </root>

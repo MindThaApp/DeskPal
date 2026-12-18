@@ -2013,4 +2013,10 @@
   <data name="Pro_Tip_Working" xml:space="preserve">
     <value>Vänta tills den aktuella Microsoft Store-begäran är klar.</value>
   </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>Endast förhandsvisning. Pro krävs för att använda det här utseendet överallt – spara det till senare eller visa Pro.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro är aktivt. Dina val gäller överallt där Bloop och Sprout visas.</value>
+  </data>
 </root>

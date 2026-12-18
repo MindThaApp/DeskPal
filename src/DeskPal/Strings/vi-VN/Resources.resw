@@ -2013,4 +2013,10 @@
   <data name="Pro_Tip_Working" xml:space="preserve">
     <value>Hãy đợi yêu cầu Microsoft Store hiện tại hoàn tất.</value>
   </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>Chỉ xem trước. Cần Pro để áp dụng diện mạo này ở mọi nơi — lưu cho sau này hoặc xem Pro.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro đang hoạt động. Lựa chọn của bạn áp dụng ở mọi nơi Bloop và Sprout xuất hiện.</value>
+  </data>
 </root>

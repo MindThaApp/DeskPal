@@ -2013,4 +2013,10 @@
   <data name="Pro_Tip_Working" xml:space="preserve">
     <value>รอให้คำขอ Microsoft Store ปัจจุบันเสร็จสิ้นก่อน</value>
   </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>ตัวอย่างเท่านั้น ต้องใช้ Pro เพื่อใช้ลุคนี้ทุกที่ — บันทึกไว้ใช้ภายหลังหรือดู Pro</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>เปิดใช้งาน Pro แล้ว ตัวเลือกของคุณจะมีผลทุกที่ที่ Bloop และ Sprout ปรากฏ</value>
+  </data>
 </root>

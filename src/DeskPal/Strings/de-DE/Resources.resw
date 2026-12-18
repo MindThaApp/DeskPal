@@ -2017,4 +2017,10 @@
   <data name="Pro_Tip_Working" xml:space="preserve">
     <value>Warte, bis die aktuelle Microsoft Store-Anfrage abgeschlossen ist.</value>
   </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>Nur Vorschau. Für diesen Look überall ist Pro nötig – speichere ihn für später oder sieh dir Pro an.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro ist aktiv. Deine Auswahl gilt überall, wo Bloop und Sprout erscheinen.</value>
+  </data>
 </root>

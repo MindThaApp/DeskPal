@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -2019,5 +2019,11 @@
   </data>
   <data name="Pro_Tip_Working" xml:space="preserve">
     <value>Wait for the current Microsoft Store request to finish.</value>
+  </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>Preview only. Pro is needed to apply this look everywhere — keep it for later or view Pro.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro is active. Your choices apply everywhere Bloop and Sprout appear.</value>
   </data>
 </root>

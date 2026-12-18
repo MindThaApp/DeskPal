@@ -35,6 +35,7 @@ internal sealed partial class CustomisePanel : UserControl
     {
         _ctx = ctx;
         AutomationProperties.SetName(_bloop, Loc.Get("Custom_PreviewName"));
+        AutomationProperties.SetAutomationId(_note, "CustomiseStatusText");
 
         var colourRow = Row();
         foreach (var c in Colours)
@@ -153,7 +154,8 @@ internal sealed partial class CustomisePanel : UserControl
     private void Choose(CharacterLook next, Action<LookSettings> save)
     {
         _preview = next;
-        if (Pro.IsUnlocked) Looks.Save(save);
+        var state = CustomisePanelState.Evaluate(new CustomisePanelInput(Pro.IsUnlocked, Looks.Saved, _preview));
+        if (state.SavesImmediately) Looks.Save(save);
         Refresh();
     }
 
@@ -163,13 +165,22 @@ internal sealed partial class CustomisePanel : UserControl
         foreach (var (v, b, _) in _hatButtons) b.IsChecked = v == _preview.Hat;
         foreach (var (v, b) in _potButtons) b.IsChecked = v == _preview.Pot;
 
-        var locked = !Pro.IsUnlocked;
-        var saved = Looks.Saved;
-        _note.Text = locked && !saved.IsDefault && saved == _preview ? Loc.Get("Custom_SavedForPro") : Loc.Get("Custom_Locked");
-        _note.Visibility = locked ? Visibility.Visible : Visibility.Collapsed;
-        _keep.Visibility = locked && _preview != saved ? Visibility.Visible : Visibility.Collapsed;
-        _seePro.Visibility = locked && _keep.Visibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
+        var state = CustomisePanelState.Evaluate(new CustomisePanelInput(Pro.IsUnlocked, Looks.Saved, _preview));
+        _note.Text = Loc.Get(state.StatusKey);
+        _note.Visibility = state.ShowStatusLine ? Visibility.Visible : Visibility.Collapsed;
+        ApplyButton(_keep, state.KeepButton, "Custom_Keep_Tip");
+        ApplyButton(_seePro, state.SeeProButton, "Pro_SeeMore_Tip");
         _ = LoadPicturesAsync();
+    }
+
+    private static void ApplyButton(Button button, CustomisePanelControlState state, string activeTipKey)
+    {
+        button.Visibility = state.Visible ? Visibility.Visible : Visibility.Collapsed;
+        button.IsEnabled = state.Enabled;
+        button.Style = state.IsPrimary ? (Style)Application.Current.Resources["AccentButtonStyle"] : null;
+        var tip = Loc.Get(!state.Enabled && state.DisabledReasonKey is not null ? state.DisabledReasonKey : activeTipKey);
+        ToolTipService.SetToolTip(button, tip);
+        AutomationProperties.SetHelpText(button, tip);
     }
 
     private async Task LoadPicturesAsync()

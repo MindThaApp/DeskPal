@@ -2013,4 +2013,10 @@
   <data name="Pro_Tip_Working" xml:space="preserve">
     <value>Tunggu hingga permintaan Microsoft Store saat ini selesai.</value>
   </data>
+  <data name="Custom_Status_PreviewUnsaved" xml:space="preserve">
+    <value>Hanya pratinjau. Pro diperlukan untuk menerapkan tampilan ini di mana saja — simpan untuk nanti atau lihat Pro.</value>
+  </data>
+  <data name="Custom_Status_Unlocked" xml:space="preserve">
+    <value>Pro aktif. Pilihan Anda berlaku di mana pun Bloop dan Sprout muncul.</value>
+  </data>
 </root>
