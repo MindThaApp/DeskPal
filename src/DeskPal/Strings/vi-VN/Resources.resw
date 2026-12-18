@@ -2019,4 +2019,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro đang hoạt động. Lựa chọn của bạn áp dụng ở mọi nơi Bloop và Sprout xuất hiện.</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Kết thúc tập trung</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Kết thúc phiên tập trung hiện tại và tiếp tục nhắc nhở.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Nhắc nhở đang được tạm hoãn tự động.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Chế độ tập trung đang bật. Nhắc nhở sẽ chờ đến khi kết thúc.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Tất cả nhắc nhở đã bị tắt trong Cài đặt.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Nhắc nhở đang tạm dừng.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Nhắc nhở đang hoạt động.</value>
+  </data>
 </root>

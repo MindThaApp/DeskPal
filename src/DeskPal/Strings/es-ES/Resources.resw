@@ -2023,4 +2023,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro está activo. Tus elecciones se aplican dondequiera que aparezcan Bloop y Sprout.</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Terminar concentración</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Terminar la sesión de concentración actual y reanudar los recordatorios.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Los recordatorios están en espera automáticamente.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>El modo de concentración está activo. Los recordatorios esperan a que termine.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Todos los recordatorios están desactivados en Configuración.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Los recordatorios están en pausa.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Los recordatorios están activos.</value>
+  </data>
 </root>

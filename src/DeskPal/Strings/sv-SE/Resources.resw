@@ -2019,4 +2019,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro är aktivt. Dina val gäller överallt där Bloop och Sprout visas.</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Avsluta fokus</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Avsluta den aktuella fokussessionen och återuppta påminnelser.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Påminnelser är pausade automatiskt.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Fokusläget är aktivt. Påminnelser väntar tills det slutar.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Alla påminnelser är avstängda i Inställningar.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Påminnelser är pausade.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Påminnelser är aktiva.</value>
+  </data>
 </root>

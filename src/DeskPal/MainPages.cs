@@ -66,6 +66,7 @@ internal static class PageKit
 public sealed class TodayPage : Page, IDisposable
 {
     private readonly MainContext _ctx;
+    private readonly TextBlock _status = PageKit.Body("", 0.85);
     private readonly TextBlock _next = PageKit.Body("");
     private readonly TextBlock _holds = PageKit.Body("", 0.8);
     private readonly TextBlock _stretch = PageKit.Body("");
@@ -73,7 +74,9 @@ public sealed class TodayPage : Page, IDisposable
     private readonly TextBlock _walks = PageKit.Body("");
     private readonly StackPanel _empty = new() { Spacing = 8, Margin = new Thickness(0, 12, 0, 0) };
     private readonly StackPanel _nextActions = new() { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 6, 0, 0), Visibility = Visibility.Collapsed };
+    private readonly Button _startStretchButton;
     private readonly Button _resumeButton;
+    private readonly Button _endFocusButton;
     private readonly Button _openSettingsButton;
     private readonly WeeklyTrendsView _trends;
     private readonly Border _nextCard;
@@ -88,15 +91,15 @@ public sealed class TodayPage : Page, IDisposable
         Typography.SetNumeralAlignment(_eyes, FontNumeralAlignment.Tabular);
         Typography.SetNumeralAlignment(_walks, FontNumeralAlignment.Tabular);
         _trends = new WeeklyTrendsView(ctx, accentCta: false);
-        var startStretch = new Button { Content = Loc.Get("Palette_Stretch"), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
-        PageKit.WrapButtonContent(startStretch);
-        ToolTipService.SetToolTip(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
-        AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
-        AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
-        AutomationProperties.SetAutomationId(startStretch, "TodayEmptyStretchButton");
-        startStretch.Click += (_, _) => TickGuard.Run("today-stretch", () => _ctx.Scheduler.Execute(new TestNudgeCommand()));
+        _startStretchButton = new Button { Content = Loc.Get("Palette_Stretch"), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
+        PageKit.WrapButtonContent(_startStretchButton);
+        ToolTipService.SetToolTip(_startStretchButton, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetName(_startStretchButton, Loc.Get("Palette_Stretch"));
+        AutomationProperties.SetHelpText(_startStretchButton, Loc.Get("Quick_Tile_Stretch_Tip"));
+        AutomationProperties.SetAutomationId(_startStretchButton, "TodayEmptyStretchButton");
+        _startStretchButton.Click += (_, _) => TickGuard.Run("today-stretch", () => _ctx.Scheduler.Execute(new TestNudgeCommand()));
         _empty.Children.Add(PageKit.Body(Loc.Get("Today_EmptyText"), 0.8));
-        _empty.Children.Add(startStretch);
+        _empty.Children.Add(_startStretchButton);
 
         _resumeButton = new Button { Content = Loc.Get("Common_Resume"), Visibility = Visibility.Collapsed };
         PageKit.WrapButtonContent(_resumeButton);
@@ -110,6 +113,18 @@ public sealed class TodayPage : Page, IDisposable
             Refresh();
         });
 
+        _endFocusButton = new Button { Content = Loc.Get("Today_EndFocus"), Visibility = Visibility.Collapsed };
+        PageKit.WrapButtonContent(_endFocusButton);
+        ToolTipService.SetToolTip(_endFocusButton, Loc.Get("Today_EndFocus_Tip"));
+        AutomationProperties.SetName(_endFocusButton, Loc.Get("Today_EndFocus"));
+        AutomationProperties.SetHelpText(_endFocusButton, Loc.Get("Today_EndFocus_Tip"));
+        AutomationProperties.SetAutomationId(_endFocusButton, "TodayNextUpEndFocusButton");
+        _endFocusButton.Click += (_, _) => TickGuard.Run("today-end-focus", () =>
+        {
+            _ctx.Scheduler.Execute(new FocusOffCommand());
+            Refresh();
+        });
+
         _openSettingsButton = new Button { Content = Loc.Get("Home_OpenSettings.Content"), Visibility = Visibility.Collapsed };
         PageKit.WrapButtonContent(_openSettingsButton);
         ToolTipService.SetToolTip(_openSettingsButton, Loc.Get("Home_OpenSettingsTip"));
@@ -119,9 +134,10 @@ public sealed class TodayPage : Page, IDisposable
         _openSettingsButton.Click += (_, _) => TickGuard.Run("today-open-settings", () => _ctx.Navigate("settings"));
 
         _nextActions.Children.Add(_resumeButton);
+        _nextActions.Children.Add(_endFocusButton);
         _nextActions.Children.Add(_openSettingsButton);
 
-        _nextCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_NextUp")), _next, _holds, _nextActions } });
+        _nextCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_NextUp")), _status, _next, _holds, _nextActions } });
         _doneCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_DoneToday")), _stretch, _eyes, _walks, _empty } });
         var body = new StackPanel
         {
@@ -179,24 +195,59 @@ public sealed class TodayPage : Page, IDisposable
     private void Refresh()
     {
         var s = _ctx.Scheduler;
+        var holds = s.Holds;
+        var holdReasons = holds.Select(h => h.Reason).ToList();
+        var state = TodayPageState.Evaluate(new TodayPageInput(
+            NextDue: s.NextDue,
+            HasManualHold: s.ManualHold is not null,
+            HasFocusHold: s.FocusHold is not null,
+            HoldReasons: holdReasons,
+            StretchesToday: s.StretchesToday,
+            EyeBreaksToday: s.EyeBreaksToday,
+            WalksToday: s.WalksToday));
+
+        _status.Text = Loc.Get(state.StatusKey);
         if (s.NextDue is { } n)
         {
             var what = n.Kind switch { NudgeKind.Eyes => Loc.Get("Home_Kind_Eyes"), NudgeKind.Walk => Loc.Get("Home_Kind_Walk"), _ => Loc.Get("Home_Kind_Stretch") };
             _next.Text = Loc.Format("Home_NextAt", what, n.At.ToString("HH:mm"));
         }
-        else _next.Text = Loc.Get("Home_NextNothing");
-        var holds = s.Holds;
-        _holds.Text = holds.Count == 0 ? Loc.Get("Home_NoHolds") : Loc.Format("Home_Holding", string.Join(", ", holds.Select(h => h.Reason)));
-        var showResume = s.ManualHold is not null;
-        var showSettings = !showResume && s.NextDue is null && holds.Count == 0;
-        _resumeButton.Visibility = showResume ? Visibility.Visible : Visibility.Collapsed;
-        _openSettingsButton.Visibility = showSettings ? Visibility.Visible : Visibility.Collapsed;
-        _nextActions.Visibility = showResume || showSettings ? Visibility.Visible : Visibility.Collapsed;
+        else
+        {
+            _next.Text = Loc.Get("Home_NextNothing");
+        }
+
+        _holds.Text = state.ShowHoldReasons
+            ? Loc.Format("Home_Holding", string.Join(", ", holdReasons))
+            : Loc.Get("Home_NoHolds");
+        _holds.Visibility = state.ShowHoldReasons ? Visibility.Visible : Visibility.Collapsed;
+
+        ApplyControlState(_resumeButton, state.ResumeButton, "Quick_Tile_Pause_Tip");
+        ApplyControlState(_endFocusButton, state.EndFocusButton, "Today_EndFocus_Tip");
+        ApplyControlState(_openSettingsButton, state.OpenSettingsButton, "Home_OpenSettingsTip");
+        ApplyControlState(_startStretchButton, state.EmptyStretchButton, "Quick_Tile_Stretch_Tip");
+        _nextActions.Visibility = state.ShowActionsBar ? Visibility.Visible : Visibility.Collapsed;
+
         _stretch.Text = Loc.Format("Today_Stretches", s.StretchesToday);
         _eyes.Text = Loc.Format("Today_EyeBreaks", s.EyeBreaksToday);
         _walks.Text = Loc.Format("Today_Walks", s.WalksToday);
-        _empty.Visibility = s.StretchesToday + s.EyeBreaksToday + s.WalksToday == 0 ? Visibility.Visible : Visibility.Collapsed;
+        _empty.Visibility = state.ShowEmptyState ? Visibility.Visible : Visibility.Collapsed;
         _trends.Refresh(s.WeeklyTrends());
+    }
+
+    private static void ApplyControlState(Button button, TodayControlState control, string defaultTipKey)
+    {
+        button.Visibility = control.Visible ? Visibility.Visible : Visibility.Collapsed;
+        button.IsEnabled = control.Enabled;
+        button.Style = control.IsPrimary
+            ? (Style)Application.Current.Resources["AccentButtonStyle"]
+            : (Style)Application.Current.Resources["DefaultButtonStyle"];
+        var tipKey = !control.Enabled && !string.IsNullOrEmpty(control.DisabledReasonKey)
+            ? control.DisabledReasonKey
+            : defaultTipKey;
+        var tip = Loc.Get(tipKey);
+        ToolTipService.SetToolTip(button, tip);
+        AutomationProperties.SetHelpText(button, tip);
     }
 }
 

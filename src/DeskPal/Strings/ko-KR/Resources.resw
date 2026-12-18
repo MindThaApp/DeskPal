@@ -2023,4 +2023,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro가 활성화되어 있습니다. 선택한 내용이 Bloop과 Sprout가 표시되는 모든 곳에 적용됩니다.</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>집중 종료</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>현재 집중 세션을 종료하고 알림을 다시 시작합니다.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>알림이 자동으로 보류 중입니다.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>집중 모드가 활성화되어 있습니다. 끝날 때까지 알림이 대기합니다.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>설정에서 모든 알림이 꺼져 있습니다.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>알림이 일시 중지되었습니다.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>알림이 활성화되어 있습니다.</value>
+  </data>
 </root>

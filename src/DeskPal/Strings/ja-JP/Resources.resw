@@ -2023,4 +2023,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro が有効です。選択は Bloop と Sprout が表示されるすべての場所に適用されます。</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>集中を終了</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>現在の集中セッションを終了し、リマインダーを再開します。</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>リマインダーは自動的に保留中です。</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>集中モードが有効です。終了するまでリマインダーは待機します。</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>設定ですべてのリマインダーがオフになっています。</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>リマインダーは一時停止中です。</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>リマインダーは有効です。</value>
+  </data>
 </root>

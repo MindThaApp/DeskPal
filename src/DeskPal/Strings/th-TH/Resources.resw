@@ -2019,4 +2019,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>เปิดใช้งาน Pro แล้ว ตัวเลือกของคุณจะมีผลทุกที่ที่ Bloop และ Sprout ปรากฏ</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>สิ้นสุดโฟกัส</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>สิ้นสุดเซสชันโฟกัสปัจจุบันและกลับมาแจ้งเตือนต่อ</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>ระงับการแจ้งเตือนโดยอัตโนมัติ</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>โหมดโฟกัสกำลังทำงาน การแจ้งเตือนจะรอจนกว่าจะสิ้นสุด</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>ปิดการแจ้งเตือนทั้งหมดไว้ในการตั้งค่า</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>หยุดการแจ้งเตือนชั่วคราวแล้ว</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>การแจ้งเตือนกำลังทำงาน</value>
+  </data>
 </root>

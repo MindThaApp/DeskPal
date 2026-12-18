@@ -2023,4 +2023,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro активен. Ваш выбор применяется везде, где появляются Bloop и Sprout.</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Завершить фокус</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Завершить текущий сеанс фокуса и возобновить напоминания.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Напоминания автоматически отложены.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Активен режим фокуса. Напоминания подождут его окончания.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Все напоминания отключены в Настройках.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Напоминания приостановлены.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Напоминания активны.</value>
+  </data>
 </root>

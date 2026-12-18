@@ -2019,4 +2019,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro aktif. Pilihan Anda berlaku di mana pun Bloop dan Sprout muncul.</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Akhiri fokus</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Akhiri sesi fokus saat ini dan lanjutkan pengingat.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Pengingat ditahan secara otomatis.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Mode fokus aktif. Pengingat menunggu hingga selesai.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Semua pengingat dimatikan di Pengaturan.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Pengingat dijeda.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Pengingat aktif.</value>
+  </data>
 </root>

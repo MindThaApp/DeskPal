@@ -2023,4 +2023,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro ist aktiv. Deine Auswahl gilt überall, wo Bloop und Sprout erscheinen.</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>Fokus beenden</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>Aktuelle Fokussitzung beenden und Erinnerungen fortsetzen.</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>Erinnerungen werden automatisch zurückgehalten.</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>Der Fokusmodus ist aktiv. Erinnerungen warten bis zum Ende.</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>Alle Erinnerungen sind in den Einstellungen deaktiviert.</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>Erinnerungen sind pausiert.</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>Erinnerungen sind aktiv.</value>
+  </data>
 </root>

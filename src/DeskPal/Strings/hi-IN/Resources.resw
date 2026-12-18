@@ -2019,4 +2019,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro सक्रिय है। आपकी पसंद हर उस जगह लागू होती है जहाँ Bloop और Sprout दिखाई देते हैं।</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>फ़ोकस समाप्त करें</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>वर्तमान फ़ोकस सत्र समाप्त करें और रिमाइंडर फिर से शुरू करें।</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>रिमाइंडर स्वचालित रूप से होल्ड पर हैं।</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>फ़ोकस मोड सक्रिय है। इसके समाप्त होने तक रिमाइंडर प्रतीक्षा करेंगे।</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>सेटिंग्स में सभी रिमाइंडर बंद हैं।</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>रिमाइंडर रुके हुए हैं।</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>रिमाइंडर सक्रिय हैं।</value>
+  </data>
 </root>

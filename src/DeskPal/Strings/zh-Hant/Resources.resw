@@ -2019,4 +2019,25 @@
   <data name="Custom_Status_Unlocked" xml:space="preserve">
     <value>Pro 已啟用。你的選擇會套用到 Bloop 和 Sprout 出現的所有位置。</value>
   </data>
+  <data name="Today_EndFocus" xml:space="preserve">
+    <value>結束專注</value>
+  </data>
+  <data name="Today_EndFocus_Tip" xml:space="preserve">
+    <value>結束目前的專注工作階段並恢復提醒。</value>
+  </data>
+  <data name="Today_Status_ExternalHold" xml:space="preserve">
+    <value>提醒已自動暫緩。</value>
+  </data>
+  <data name="Today_Status_Focus" xml:space="preserve">
+    <value>專注模式已開啟。提醒將等待其結束。</value>
+  </data>
+  <data name="Today_Status_NoNudges" xml:space="preserve">
+    <value>所有提醒已在設定中關閉。</value>
+  </data>
+  <data name="Today_Status_Paused" xml:space="preserve">
+    <value>提醒已暫停。</value>
+  </data>
+  <data name="Today_Status_Scheduled" xml:space="preserve">
+    <value>提醒已開啟。</value>
+  </data>
 </root>
