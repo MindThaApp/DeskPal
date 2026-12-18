@@ -2044,4 +2044,31 @@
   <data name="Today_Status_Scheduled" xml:space="preserve">
     <value>提醒已开启。</value>
   </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>正在检查是否已安装 Automation Portal…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>此电脑上未安装 Automation Portal。</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>已安装 Automation Portal，但共享和外部控制已关闭。</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>已连接到 Automation Portal。事件会自动共享。</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>外部控制已开启。尚未批准任何应用。</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>已为 1 个已批准的应用开启外部控制。</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>已为 {0} 个已批准的应用开启外部控制。</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>正在检查是否已安装 Automation Portal。</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>安装 Automation Portal 以共享事件。</value>
+  </data>
 </root>

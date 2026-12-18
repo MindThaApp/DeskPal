@@ -2044,4 +2044,31 @@
   <data name="Today_Status_Scheduled" xml:space="preserve">
     <value>알림이 활성화되어 있습니다.</value>
   </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>Automation Portal 설치 여부를 확인하는 중…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>이 PC에 Automation Portal이 설치되어 있지 않습니다.</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Automation Portal이 설치되어 있지만 공유 및 외부 제어가 꺼져 있습니다.</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>Automation Portal에 연결되었습니다. 이벤트가 자동으로 공유됩니다.</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>외부 제어가 켜져 있습니다. 승인된 앱이 아직 없습니다.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>승인된 앱 1개에 대해 외부 제어가 켜져 있습니다.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>승인된 앱 {0}개에 대해 외부 제어가 켜져 있습니다.</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>Automation Portal 설치 여부를 확인하는 중입니다.</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>이벤트를 공유하려면 Automation Portal을 설치하세요.</value>
+  </data>
 </root>

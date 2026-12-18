@@ -2040,4 +2040,31 @@
   <data name="Today_Status_Scheduled" xml:space="preserve">
     <value>Pengingat aktif.</value>
   </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>Memeriksa apakah Automation Portal terinstal…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>Automation Portal belum terinstal di PC ini.</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Automation Portal terinstal, tetapi berbagi dan kontrol eksternal nonaktif.</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>Terhubung ke Automation Portal. Acara dibagikan secara otomatis.</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>Kontrol eksternal aktif. Belum ada aplikasi yang disetujui.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>Kontrol eksternal aktif untuk 1 aplikasi yang disetujui.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>Kontrol eksternal aktif untuk {0} aplikasi yang disetujui.</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>Memeriksa apakah Automation Portal terinstal.</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>Instal Automation Portal untuk berbagi acara.</value>
+  </data>
 </root>

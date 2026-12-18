@@ -2044,4 +2044,31 @@
   <data name="Today_Status_Scheduled" xml:space="preserve">
     <value>Los recordatorios están activos.</value>
   </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>Comprobando si Automation Portal está instalado…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>Automation Portal no está instalado en este PC.</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Automation Portal está instalado, pero compartir y el control externo están desactivados.</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>Conectado a Automation Portal. Los eventos se comparten automáticamente.</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>El control externo está activado. Aún no hay aplicaciones aprobadas.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>El control externo está activado para 1 aplicación aprobada.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>El control externo está activado para {0} aplicaciones aprobadas.</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>Comprobando si Automation Portal está instalado.</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>Instala Automation Portal para compartir eventos.</value>
+  </data>
 </root>

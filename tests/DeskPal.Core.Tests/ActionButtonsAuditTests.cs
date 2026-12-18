@@ -88,8 +88,8 @@ public class ActionButtonsAuditTests
         Assert.Contains("Loc.Get(\"Common_Retry\")", cs, StringComparison.Ordinal);
         Assert.Contains("Loc.Get(\"About_DataFolder\")", cs, StringComparison.Ordinal);
         Assert.Contains("SettingsAutomationPortalLink", cs, StringComparison.Ordinal);
-        Assert.Contains("AutomationProperties.SetName(link, label)", cs, StringComparison.Ordinal);
-        Assert.Contains("AutomationProperties.SetHelpText(link, tip)", cs, StringComparison.Ordinal);
+        Assert.Contains("AutomationProperties.SetName(portalAction, label)", cs, StringComparison.Ordinal);
+        Assert.Contains("AutomationProperties.SetHelpText(portalAction, tip)", cs, StringComparison.Ordinal);
         Assert.Contains("AutomationProperties.SetName(button, Loc.Get(\"Tour_Open\"))", cs, StringComparison.Ordinal);
     }
 

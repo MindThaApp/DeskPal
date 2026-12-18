@@ -2044,4 +2044,31 @@
   <data name="Today_Status_Scheduled" xml:space="preserve">
     <value>Herinneringen zijn actief.</value>
   </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>Controleren of Automation Portal is geïnstalleerd…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>Automation Portal is niet op deze pc geïnstalleerd.</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Automation Portal is geïnstalleerd, maar delen en externe bediening staan uit.</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>Verbonden met Automation Portal. Gebeurtenissen worden automatisch gedeeld.</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>Externe bediening staat aan. Er zijn nog geen apps goedgekeurd.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>Externe bediening staat aan voor 1 goedgekeurde app.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>Externe bediening staat aan voor {0} goedgekeurde apps.</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>Controleren of Automation Portal is geïnstalleerd.</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>Installeer Automation Portal om gebeurtenissen te delen.</value>
+  </data>
 </root>

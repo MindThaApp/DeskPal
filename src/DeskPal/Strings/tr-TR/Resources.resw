@@ -2044,4 +2044,31 @@
   <data name="Today_Status_Scheduled" xml:space="preserve">
     <value>Hatırlatıcılar etkin.</value>
   </data>
+  <data name="Automation_Status_Checking" xml:space="preserve">
+    <value>Automation Portal’ın yüklü olup olmadığı kontrol ediliyor…</value>
+  </data>
+  <data name="Automation_Status_NotInstalled" xml:space="preserve">
+    <value>Automation Portal bu bilgisayarda yüklü değil.</value>
+  </data>
+  <data name="Automation_Status_Off" xml:space="preserve">
+    <value>Automation Portal yüklü, ancak paylaşım ve dış denetim kapalı.</value>
+  </data>
+  <data name="Automation_Status_SharingActive" xml:space="preserve">
+    <value>Automation Portal’a bağlı. Olaylar otomatik olarak paylaşılıyor.</value>
+  </data>
+  <data name="Automation_Status_ControlWaiting" xml:space="preserve">
+    <value>Dış denetim açık. Henüz onaylı uygulama yok.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveOne" xml:space="preserve">
+    <value>Dış denetim 1 onaylı uygulama için açık.</value>
+  </data>
+  <data name="Automation_Status_ControlActiveMany" xml:space="preserve">
+    <value>Dış denetim {0} onaylı uygulama için açık.</value>
+  </data>
+  <data name="Automation_Disabled_Checking" xml:space="preserve">
+    <value>Automation Portal’ın yüklü olup olmadığı kontrol ediliyor.</value>
+  </data>
+  <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
+    <value>Olayları paylaşmak için Automation Portal’ı yükleyin.</value>
+  </data>
 </root>

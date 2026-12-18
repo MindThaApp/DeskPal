@@ -142,11 +142,11 @@ public sealed partial class SettingsPage : Page
         AddLanguage();
 
         Root.Children.Add(Header(Loc.Get("Settings_Section_Portal")));
-        AddSwitch(Loc.Get("Settings_ShareEvents"), Loc.Get("Settings_ShareEventsSub"),
+        var shareEventsToggle = AddSwitch(Loc.Get("Settings_ShareEvents"), Loc.Get("Settings_ShareEventsSub"),
             () => _s.ShareEventsWithAutomationPortal, b => { _s.ShareEventsWithAutomationPortal = b; _hub.Commit(false); });
-        AddSwitch(Loc.Get("Settings_AllowControl"), Loc.Get("Settings_AllowControlSub"),
+        var allowControlToggle = AddSwitch(Loc.Get("Settings_AllowControl"), Loc.Get("Settings_AllowControlSub"),
             () => _s.AllowExternalControl, b => { _s.AllowExternalControl = b; _hub.Commit(false); });
-        AddAutomationPortalCard();
+        AddAutomationPortalCard(shareEventsToggle, allowControlToggle);
 
         Root.Children.Add(Header(Loc.Get("Settings_Section_Privacy")));
         AddSwitch(Loc.Get("Settings_CrashReports"), Loc.Get("Settings_CrashReportsSub"),
@@ -759,41 +759,85 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(Card(TitleBlock(Loc.Get("Tour_Open"), Loc.Get("Settings_TourSub")), button, alignToggle: true));
     }
 
-    private void AddAutomationPortalCard()
+    private void AddAutomationPortalCard(ToggleSwitch shareEventsToggle, ToggleSwitch allowControlToggle)
     {
         var content = new StackPanel { Spacing = 8 };
-        content.Children.Add(TitleBlock(Loc.Get("Settings_AppsAllowed"), Loc.Get("Settings_AppsAllowedSub")));
+
+        var statusRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var busy = new ProgressRing { Width = 16, Height = 16, IsActive = true, Visibility = Visibility.Visible };
+        var status = Secondary("");
+        AutomationProperties.SetAutomationId(status, "SettingsAutomationStatusText");
+        statusRow.Children.Add(busy);
+        statusRow.Children.Add(status);
+        content.Children.Add(statusRow);
+
+        var portalAction = new Button
+        {
+            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
+            Visibility = Visibility.Collapsed,
+        };
+        AutomationProperties.SetAutomationId(portalAction, "SettingsAutomationPortalLink");
+        portalAction.Click += (_, _) => TickGuard.Run("open-automation-portal", AutomationPortalLink.OpenOrGet);
+        content.Children.Add(portalAction);
+
+        var approvedSection = new StackPanel { Spacing = 8 };
+        approvedSection.Children.Add(TitleBlock(Loc.Get("Settings_AppsAllowed"), Loc.Get("Settings_AppsAllowedSub")));
         var list = new StackPanel { Spacing = 4 };
-        content.Children.Add(list);
+        approvedSection.Children.Add(list);
+        content.Children.Add(approvedSection);
+
         var skipped = Secondary("");
         content.Children.Add(skipped);
-        // Package and registry detection can be slow: the row stays hidden until the background check has the answer.
-        var link = new HyperlinkButton { Padding = new Thickness(0), Visibility = Visibility.Collapsed };
-        AutomationProperties.SetAutomationId(link, "SettingsAutomationPortalLink");
-        link.Click += (_, _) => TickGuard.Run("open-automation-portal", AutomationPortalLink.OpenOrGet);
-        content.Children.Add(link);
         Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
 
-        var dq = DispatcherQueue;
-        _ = Task.Run(() =>
-        {
-            bool installed;
-            try { installed = AutomationPortalLink.IsInstalled(); }
-            catch { installed = false; }
-            dq.TryEnqueue(() =>
-            {
-                var label = Loc.Get(installed ? "Settings_OpenPortal" : "Settings_GetPortal");
-                var tip = Loc.Get(installed ? "Settings_OpenPortal_Tip" : "Settings_GetPortal_Tip");
-                link.Content = label;
-                ToolTipService.SetToolTip(link, tip);
-                AutomationProperties.SetName(link, label);
-                AutomationProperties.SetHelpText(link, tip);
-                link.Visibility = Visibility.Visible;
-            });
-        });
+        var isChecking = true;
+        var isInstalled = false;
 
-        _syncs.Add(() =>
+        static void ApplyToggle(ToggleSwitch toggle, AutomationPortalControlState cs, string defaultTip)
         {
+            toggle.Visibility = cs.Visible ? Visibility.Visible : Visibility.Collapsed;
+            toggle.IsEnabled = cs.Enabled;
+            var tip = !cs.Enabled && cs.DisabledReasonKey is not null
+                ? Loc.Get(cs.DisabledReasonKey)
+                : defaultTip;
+            ToolTipService.SetToolTip(toggle, tip);
+            AutomationProperties.SetHelpText(toggle, tip);
+        }
+
+        void ApplyState()
+        {
+            var n = _hub.Link?.EventsSkippedToday ?? 0;
+            var state = AutomationPortalPanelState.Evaluate(new AutomationPortalPanelInput(
+                IsChecking: isChecking,
+                IsInstalled: isInstalled,
+                ShareEvents: _s.ShareEventsWithAutomationPortal,
+                AllowControl: _s.AllowExternalControl,
+                ApprovedAppCount: _s.ApprovedControlApps.Count,
+                EventsSkippedToday: n));
+
+            status.Text = state.StatusFormatArg is int arg
+                ? Loc.Format(state.StatusKey, arg)
+                : Loc.Get(state.StatusKey);
+            busy.IsActive = state.ShowBusy;
+            busy.Visibility = state.ShowBusy ? Visibility.Visible : Visibility.Collapsed;
+
+            ApplyToggle(shareEventsToggle, state.ShareEventsToggle, Loc.Get("Settings_ShareEventsSub"));
+            ApplyToggle(allowControlToggle, state.AllowControlToggle, Loc.Get("Settings_AllowControlSub"));
+
+            portalAction.Visibility = state.PortalActionButton.Visible ? Visibility.Visible : Visibility.Collapsed;
+            portalAction.IsEnabled = state.PortalActionButton.Enabled;
+            if (state.PrimaryAction != AutomationPortalPrimaryAction.None)
+            {
+                var open = state.PrimaryAction == AutomationPortalPrimaryAction.OpenPortal;
+                var label = Loc.Get(open ? "Settings_OpenPortal" : "Settings_GetPortal");
+                var tip = Loc.Get(open ? "Settings_OpenPortal_Tip" : "Settings_GetPortal_Tip");
+                portalAction.Content = label;
+                ToolTipService.SetToolTip(portalAction, tip);
+                AutomationProperties.SetName(portalAction, label);
+                AutomationProperties.SetHelpText(portalAction, tip);
+            }
+
+            approvedSection.Visibility = state.ShowApprovedApps ? Visibility.Visible : Visibility.Collapsed;
             list.Children.Clear();
             if (_s.ApprovedControlApps.Count == 0) list.Children.Add(Secondary(Loc.Get("Settings_None")));
             foreach (var app in _s.ApprovedControlApps.ToList())
@@ -821,11 +865,27 @@ public sealed partial class SettingsPage : Page
                 row.Children.Add(remove);
                 list.Children.Add(row);
             }
-            var n = _hub.Link?.EventsSkippedToday ?? 0;
+
             skipped.Text = n == 1 ? Loc.Get("Settings_SkippedOne")
                 : Loc.Format("Settings_SkippedMany", n);
-            skipped.Visibility = _s.ShareEventsWithAutomationPortal || n > 0 ? Visibility.Visible : Visibility.Collapsed;
+            skipped.Visibility = state.ShowSkippedSummary ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        var dq = DispatcherQueue;
+        _ = Task.Run(() =>
+        {
+            bool detected;
+            try { detected = AutomationPortalLink.IsInstalled(); }
+            catch { detected = false; }
+            dq.TryEnqueue(() =>
+            {
+                isChecking = false;
+                isInstalled = detected;
+                ApplyState();
+            });
         });
+
+        _syncs.Add(ApplyState);
     }
 
     private static TextBlock Header(string text)
@@ -1003,7 +1063,7 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
     }
 
-    private void AddSwitch(string name, string sub, Func<bool> get, Action<bool> set)
+    private ToggleSwitch AddSwitch(string name, string sub, Func<bool> get, Action<bool> set)
     {
         var toggle = new ToggleSwitch { OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), MinWidth = 0 };
         AutomationProperties.SetName(toggle, name);
@@ -1014,6 +1074,7 @@ public sealed partial class SettingsPage : Page
         _syncs.Add(() => toggle.IsOn = get());
         toggle.HorizontalAlignment = HorizontalAlignment.Right;
         Root.Children.Add(Card(TitleBlock(name, sub), toggle, alignToggle: true));
+        return toggle;
     }
 
     private void AddWorkingHours()
