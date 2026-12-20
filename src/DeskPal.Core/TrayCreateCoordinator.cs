@@ -9,8 +9,16 @@ public sealed class TrayCreationOptions
     public TimeSpan InitialDelay { get; }
     public TimeSpan MaxDelay { get; }
 
-    public TrayCreationOptions(int maxAttempts = 6, TimeSpan? initialDelay = null, TimeSpan? maxDelay = null)
+    /// <summary>
+    /// When set, the coordinator keeps trying quietly at this interval after the bounded attempts are used up
+    /// (the taskbar may simply not exist yet, e.g. on a desktop with no shell). Null: give up after the bounded attempts.
+    /// </summary>
+    public TimeSpan? SlowRetryInterval { get; }
+
+    public TrayCreationOptions(int maxAttempts = 6, TimeSpan? initialDelay = null, TimeSpan? maxDelay = null, TimeSpan? slowRetryInterval = null)
     {
+        if (slowRetryInterval is { } slow && slow <= TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(slowRetryInterval));
+        SlowRetryInterval = slowRetryInterval;
         if (maxAttempts < 1) throw new ArgumentOutOfRangeException(nameof(maxAttempts));
         var init = initialDelay ?? TimeSpan.FromMilliseconds(250);
         var max = maxDelay ?? TimeSpan.FromSeconds(4);
@@ -106,7 +114,31 @@ public sealed class TrayCreateCoordinator<TTray> where TTray : class
                 IsPending = false;
                 IsExhausted = true;
                 _onExhausted?.Invoke(ex, Attempts);
+                if (_options.SlowRetryInterval is { } interval && !_cancelled)
+                    _scheduleRetry(interval, RunSlowAttempt);
             }
+        }
+    }
+
+    /// <summary>One quiet attempt after the bounded ones are used up. A success clears the exhausted state.</summary>
+    private void RunSlowAttempt()
+    {
+        if (_cancelled || IsCreated) return;
+        Attempts++;
+        try
+        {
+            var tray = _createAttempt(Attempts - 1)
+                ?? throw new InvalidOperationException("Tray icon factory returned null.");
+            if (_cancelled) return;
+            IsPending = false;
+            IsExhausted = false;
+            IsCreated = true;
+            _onSuccess(tray);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException and not AccessViolationException)
+        {
+            if (_cancelled) return;
+            _scheduleRetry(_options.SlowRetryInterval!.Value, RunSlowAttempt);
         }
     }
 }

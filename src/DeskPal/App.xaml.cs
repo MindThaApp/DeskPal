@@ -401,7 +401,9 @@ public partial class App : Application
             onExhausted: (ex, attempts) =>
             {
                 Logger.Log($"tray icon create exhausted after {attempts} attempts: {ex.Message}");
-                CrashReporting.CaptureCrash(ex, "TrayIcon.ForceCreate", handled: true);
+                // No taskbar window at all (hidden desktop, Explorer not running) is the machine's state, not a defect: log only.
+                // The coordinator keeps retrying quietly, so the icon appears once a taskbar exists.
+                if (TaskbarExists()) CrashReporting.CaptureCrash(ex, "TrayIcon.ForceCreate", handled: true);
                 _dq.TryEnqueue(() =>
                 {
                     if (_shuttingDown) return;
@@ -411,8 +413,18 @@ public partial class App : Application
                         && _main is not { AppWindow.IsVisible: true } && _wizard is null)
                         OpenMain("home");
                 });
-            });
+            },
+            options: new TrayCreationOptions(slowRetryInterval: TimeSpan.FromSeconds(30)));
         _trayCreator.Start();
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern IntPtr FindWindowW(string lpClassName, string? lpWindowName);
+
+    private static bool TaskbarExists()
+    {
+        try { return FindWindowW("Shell_TrayWnd", null) != IntPtr.Zero; }
+        catch { return true; }
     }
 
     private void RetryTrayIconCreation()

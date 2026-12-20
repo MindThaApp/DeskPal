@@ -152,4 +152,58 @@ public class TrayCreateCoordinatorTests
 
         Assert.Equal(1, attempts);
     }
+
+    [Fact]
+    public void SlowRetry_KeepsTryingQuietlyAfterExhaustion_AndAttachesWhenTheTaskbarAppears()
+    {
+        FakeTray? attached = null;
+        var scheduled = new List<(TimeSpan Delay, Action Callback)>();
+        var exhaustedCalls = 0;
+        var failedCalls = 0;
+        var taskbarUp = false;
+
+        var coordinator = new TrayCreateCoordinator<FakeTray>(
+            attempt => taskbarUp ? new FakeTray() : throw new InvalidOperationException("TryCreate failed."),
+            tray => attached = tray,
+            (d, cb) => scheduled.Add((d, cb)),
+            (_, _) => failedCalls++,
+            (_, _) => exhaustedCalls++,
+            new TrayCreationOptions(maxAttempts: 2, initialDelay: TimeSpan.FromMilliseconds(100), maxDelay: TimeSpan.FromMilliseconds(100),
+                slowRetryInterval: TimeSpan.FromSeconds(30)));
+
+        coordinator.Start();
+        scheduled[0].Callback();                      // second bounded attempt fails: exhausted
+        Assert.True(coordinator.IsExhausted);
+        Assert.Equal(1, exhaustedCalls);
+        Assert.Equal(TimeSpan.FromSeconds(30), scheduled[^1].Delay);
+
+        scheduled[^1].Callback();                     // quiet slow attempt, still no taskbar
+        scheduled[^1].Callback();
+        Assert.Null(attached);
+        Assert.Equal(1, exhaustedCalls);              // not reported again
+        Assert.Equal(2, failedCalls);                 // slow attempts are not reported as failures
+
+        taskbarUp = true;
+        scheduled[^1].Callback();
+        Assert.NotNull(attached);
+        Assert.True(coordinator.IsCreated);
+        Assert.False(coordinator.IsExhausted);
+    }
+
+    [Fact]
+    public void SlowRetry_StopsWhenCancelled()
+    {
+        var scheduled = new List<(TimeSpan Delay, Action Callback)>();
+        var creates = 0;
+        var coordinator = new TrayCreateCoordinator<FakeTray>(
+            _ => { creates++; throw new InvalidOperationException("no taskbar"); },
+            _ => { },
+            (d, cb) => scheduled.Add((d, cb)),
+            options: new TrayCreationOptions(maxAttempts: 1, slowRetryInterval: TimeSpan.FromSeconds(30)));
+        coordinator.Start();
+        coordinator.Cancel();
+        var before = creates;
+        scheduled[^1].Callback();
+        Assert.Equal(before, creates);
+    }
 }
