@@ -198,6 +198,10 @@
     <value>Version {0}</value>
     <comment>{0} is the version number</comment>
   </data>
+  <data name="About_PersonalBuild" xml:space="preserve">
+    <value>Personal build</value>
+    <comment>Shown in About for a personal (non-Store) build</comment>
+  </data>
   <data name="About_CrashOn" xml:space="preserve">
     <value>on</value>
     <comment>Fills the {0} in "Send crash reports: {0} (change in Settings)"</comment>

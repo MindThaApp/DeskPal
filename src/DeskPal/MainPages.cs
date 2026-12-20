@@ -625,13 +625,22 @@ public sealed class AboutPage : Page
         };
         Refresh();
 
+        var versionText = PageKit.Body(Loc.Format("About_Version", CrashReporting.ReleaseText), 0.8);
+        versionText.IsTextSelectionEnabled = true;
+        if (BuildFlavor.IsPersonalBuild)
+        {
+            var meta = System.Reflection.CustomAttributeExtensions.GetCustomAttributes<System.Reflection.AssemblyMetadataAttribute>(typeof(AboutPage).Assembly).ToList();
+            string? Stamp(string key) => meta.FirstOrDefault(a => a.Key == key)?.Value;
+            versionText.Text += "\n" + BuildStamp.AboutLine(true, Loc.Get("About_PersonalBuild"), Stamp(BuildStamp.CommitKey), Stamp(BuildStamp.DateKey));
+        }
+
         Content = PageKit.Scroll(new StackPanel
         {
             Children =
             {
                 PageKit.Title(Loc.Get("About_Title")),
                 PageKit.Body(Loc.Get("About_Tagline")),
-                PageKit.Body(Loc.Format("About_Version", CrashReporting.ReleaseText), 0.8),
+                versionText,
                 licenceText,
                 whatsNew,
                 tour,

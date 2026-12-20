@@ -35,6 +35,26 @@
   <PropertyGroup Condition="'$(PersonalBuild)' == 'true'">
     <DefineConstants>$(DefineConstants);PERSONAL_BUILD</DefineConstants>
   </PropertyGroup>
+  <!-- A personal build records the short commit and the build date for About. Store builds record nothing. -->
+  <Target Name="PersonalBuildStamp" BeforeTargets="GetAssemblyAttributes;CreateGeneratedAssemblyInfoInputsCache;GenerateAssemblyInfo;CoreCompile" Condition="'$(PersonalBuild)' == 'true'">
+    <Exec Command="git -C &quot;$(MSBuildProjectDirectory)&quot; rev-parse --short=8 HEAD" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_DpCommit" />
+    </Exec>
+    <PropertyGroup>
+      <_DpCommit Condition="'$(_DpCommit)' != '' and !$([System.Text.RegularExpressions.Regex]::IsMatch('$(_DpCommit)', '^[0-9a-f]{4,12}$'))"></_DpCommit>
+      <_DpDate>$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd'))</_DpDate>
+    </PropertyGroup>
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(_DpCommit)' != ''">
+        <_Parameter1>DeskPalBuildCommit</_Parameter1>
+        <_Parameter2>$(_DpCommit)</_Parameter2>
+      </AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>DeskPalBuildDate</_Parameter1>
+        <_Parameter2>$(_DpDate)</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
   <Target Name="DpBlockPersonalStoreCombo" BeforeTargets="CoreCompile" Condition="'$(PersonalBuild)' == 'true' and '$(DeskPalStore)' == 'true'">
     <Error Text="PersonalBuild=true cannot be combined with DeskPalStore=true." />
   </Target>
