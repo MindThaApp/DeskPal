@@ -11,6 +11,10 @@ public sealed class NudgeScheduler : ICommandRouter
     public const string SnoozeSource = "snooze";
     public const string ManualSource = "manual";
     public const string CallSource = "call";
+    public const string DndSource = "dnd";
+    public const string FullScreenSource = "fullscreen";
+    // Holds from the machine itself (a call, Focus Assist, a full-screen app); they are never saved.
+    public static bool IsMachineSource(string source) => source is DndSource or CallSource or FullScreenSource;
     public const string FocusSource = "focus";
     public static string LongCallMessage => Str.Get("Nudge_LongCall_Message");
 
@@ -58,7 +62,7 @@ public sealed class NudgeScheduler : ICommandRouter
         ApplyDue(now);
         if (state is not null)
             foreach (var h in state.Holds)
-                if (h.Until > now && h.Source is not ("dnd" or CallSource)) _holds.Add(h);
+                if (h.Until > now && !IsMachineSource(h.Source)) _holds.Add(h);
     }
 
     public event Action<SchedulerEvent>? Event;
@@ -184,7 +188,7 @@ public sealed class NudgeScheduler : ICommandRouter
             RollDay(Now);
             return new DeskPalState
             {
-                Holds = _holds.Where(h => h.Source is not ("dnd" or CallSource)).ToList(),
+                Holds = _holds.Where(h => !IsMachineSource(h.Source)).ToList(),
                 StretchesCompleted = StretchesCompleted,
                 LastStretchId = _library.LastId,
                 CountersDate = _countersDate,
@@ -570,7 +574,7 @@ public sealed class NudgeScheduler : ICommandRouter
         return origin + TimeSpan.FromTicks(interval.Ticks * steps);
     }
 
-    private DateTimeOffset NextWorkStart(DateTimeOffset now)
+    public DateTimeOffset NextWorkStart(DateTimeOffset now)
     {
         var wh = _settings.WorkingHours;
         for (var i = 0; i <= 7; i++)

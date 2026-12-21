@@ -36,7 +36,7 @@ internal static class CommandPaletteFlyout
             var list = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 280, IsItemClickEnabled = true };
             AutomationProperties.SetName(list, Loc.Get("Palette_ListName"));
 
-            var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, TextWrapping = TextWrapping.Wrap, Opacity = 0.7 };
+            var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary };
             var clear = new Button { Content = Loc.Get("Common_ClearSearch"), HorizontalAlignment = HorizontalAlignment.Left };
             ToolTipService.SetToolTip(clear, Loc.Get("Common_ClearSearch_Tip"));
             AutomationProperties.SetName(clear, Loc.Get("Common_ClearSearch"));

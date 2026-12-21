@@ -1201,7 +1201,7 @@
     <value>Couleur d'accentuation</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>Suit la couleur d'accentuation de Windows, sauf si vous en choisissez une.</value>
+    <value>Couleur du bouton principal, des liens et des commutateurs.</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Accentuation Windows</value>
@@ -2074,5 +2074,35 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>Installez Automation Portal pour partager des événements.</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>Une pause est affichée à l’écran.</value>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>En attente : vous êtes en appel.</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>En attente : Ne pas déranger est activé.</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>En attente : une application plein écran est ouverte.</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>Hors service jusqu’à {0}</value>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>Modifier les horaires</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>Une pause est déjà affichée.</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>+{0} de plus</value>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>Application plein écran</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

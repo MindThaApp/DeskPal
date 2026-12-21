@@ -19,7 +19,7 @@ public class AppearanceSettingsTests
             s.Migrate();
             Assert.True(s.Appearance.IsDefault);
             Assert.Equal(ThemeChoice.System, s.Appearance.Theme);
-            Assert.Equal(AccentChoice.Windows, s.Appearance.Accent);
+            Assert.Equal(AccentChoice.MidnightInk, s.Appearance.Accent);
             Assert.Equal(MaterialChoice.Mica, s.Appearance.Material);
             Assert.Equal(45, s.StretchMinutes);
             Assert.Equal(30, s.EyesMinutes);

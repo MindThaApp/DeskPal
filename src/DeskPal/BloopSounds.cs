@@ -83,7 +83,7 @@ internal static class BloopSounds
         {
             var now = DateTimeOffset.Now;
             foreach (var h in s.Holds)
-                if (h.Until > now && h.Source is "dnd" or NudgeScheduler.CallSource) return true;
+                if (h.Until > now && NudgeScheduler.IsMachineSource(h.Source)) return true;
         }
         // The endpoint mute state is read at most once a second.
         var tick = Environment.TickCount64;

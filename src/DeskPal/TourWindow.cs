@@ -47,7 +47,7 @@ internal sealed class TourWindow : Window
     private readonly TourFlow _flow;
     private readonly Grid _root = new() { Padding = new Thickness(Pad), RowSpacing = 14 };
     private readonly FontIcon _glyph = new() { FontSize = 26 };
-    private readonly TextBlock _step = new() { Opacity = 0.75, FontSize = 12 };
+    private readonly TextBlock _step = new() { Style = DpStyles.Secondary, FontSize = 12 };
     private readonly TextBlock _title = new() { FontSize = 24, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _body = new() { TextWrapping = TextWrapping.Wrap };
     private readonly StackPanel _dots = new() { Orientation = Orientation.Horizontal, Spacing = 5, Margin = new Thickness(0, 6, 0, 0) };
@@ -69,7 +69,7 @@ internal sealed class TourWindow : Window
         Keys.Annotate(_skip, Loc.Get("Tour_Skip_Tip"), "Esc");
         _next = new Button
         {
-            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
+            Style = DpStyles.Primary,
             Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _nextLabel, _nextIcon } },
         };
         _back.Click += (_, _) => TickGuard.Run("tour-back", () => { _flow.Back(); Render(); });

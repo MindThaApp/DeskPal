@@ -39,7 +39,20 @@ internal static class PageKit
         return t;
     }
 
-    public static TextBlock Body(string text, double opacity = 1) => new() { Text = text, TextWrapping = TextWrapping.Wrap, Opacity = opacity };
+    // A value below 1 means secondary text: it takes the theme's secondary text brush, it is never faded.
+    public static TextBlock Body(string text, double secondaryLevel = 1)
+    {
+        var t = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap };
+        if (secondaryLevel < 1) t.Style = DpStyles.Secondary;
+        return t;
+    }
+
+    public static void SetButtonText(Button button, string text)
+    {
+        if (button.Content is TextBlock tb) tb.Text = text; else button.Content = text;
+        WrapButtonContent(button);
+        AutomationProperties.SetName(button, text);
+    }
 
     public static void WrapButtonContent(Button button)
     {
@@ -66,9 +79,9 @@ internal static class PageKit
 public sealed class TodayPage : Page, IDisposable
 {
     private readonly MainContext _ctx;
-    private readonly TextBlock _status = PageKit.Body("", 0.85);
+    private readonly TextBlock _status = PageKit.Body("");
     private readonly TextBlock _next = PageKit.Body("");
-    private readonly TextBlock _holds = PageKit.Body("", 0.8);
+    private string _settingsTarget = "settings";
     private readonly TextBlock _stretch = PageKit.Body("");
     private readonly TextBlock _eyes = PageKit.Body("");
     private readonly TextBlock _walks = PageKit.Body("");
@@ -86,12 +99,14 @@ public sealed class TodayPage : Page, IDisposable
     public TodayPage(MainContext ctx)
     {
         _ctx = ctx;
+        _status.IsTextSelectionEnabled = true;
+        _next.IsTextSelectionEnabled = true;
         Typography.SetNumeralAlignment(_next, FontNumeralAlignment.Tabular);
         Typography.SetNumeralAlignment(_stretch, FontNumeralAlignment.Tabular);
         Typography.SetNumeralAlignment(_eyes, FontNumeralAlignment.Tabular);
         Typography.SetNumeralAlignment(_walks, FontNumeralAlignment.Tabular);
         _trends = new WeeklyTrendsView(ctx, accentCta: false);
-        _startStretchButton = new Button { Content = Loc.Get("Palette_Stretch"), HorizontalAlignment = HorizontalAlignment.Left, Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
+        _startStretchButton = new Button { Content = Loc.Get("Palette_Stretch"), HorizontalAlignment = HorizontalAlignment.Left, Style = DpStyles.Primary };
         PageKit.WrapButtonContent(_startStretchButton);
         ToolTipService.SetToolTip(_startStretchButton, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(_startStretchButton, Loc.Get("Palette_Stretch"));
@@ -131,13 +146,13 @@ public sealed class TodayPage : Page, IDisposable
         AutomationProperties.SetName(_openSettingsButton, Loc.Get("Home_OpenSettings.Content"));
         AutomationProperties.SetHelpText(_openSettingsButton, Loc.Get("Home_OpenSettingsTip"));
         AutomationProperties.SetAutomationId(_openSettingsButton, "TodayNextUpSettingsButton");
-        _openSettingsButton.Click += (_, _) => TickGuard.Run("today-open-settings", () => _ctx.Navigate("settings"));
+        _openSettingsButton.Click += (_, _) => TickGuard.Run("today-open-settings", () => _ctx.Navigate(_settingsTarget));
 
         _nextActions.Children.Add(_resumeButton);
         _nextActions.Children.Add(_endFocusButton);
         _nextActions.Children.Add(_openSettingsButton);
 
-        _nextCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_NextUp")), _status, _next, _holds, _nextActions } });
+        _nextCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_NextUp")), _status, _next, _nextActions } });
         _doneCard = MakeCard(new StackPanel { Spacing = 4, Children = { PageKit.Heading(Loc.Get("Today_DoneToday")), _stretch, _eyes, _walks, _empty } });
         var body = new StackPanel
         {
@@ -195,37 +210,23 @@ public sealed class TodayPage : Page, IDisposable
     private void Refresh()
     {
         var s = _ctx.Scheduler;
-        var holds = s.Holds;
-        var holdReasons = holds.Select(h => h.Reason).ToList();
-        var state = TodayPageState.Evaluate(new TodayPageInput(
-            NextDue: s.NextDue,
-            HasManualHold: s.ManualHold is not null,
-            HasFocusHold: s.FocusHold is not null,
-            HoldReasons: holdReasons,
-            StretchesToday: s.StretchesToday,
-            EyeBreaksToday: s.EyeBreaksToday,
-            WalksToday: s.WalksToday));
+        var now = TimeProvider.System.GetLocalNow();
+        var state = HomeInfo.Day(s, _ctx.Hub.Settings, now);
 
-        _status.Text = Loc.Get(state.StatusKey);
-        if (s.NextDue is { } n)
+        _status.Text = HomeInfo.StatusLine(state, now);
+        ToolTipService.SetToolTip(_status, state.MoreHolds > 0 ? HomeInfo.MoreHoldsTooltip(state) : null);
+        _next.Text = HomeInfo.NextUp(s);
+        _next.Visibility = state.ShowNextUpLine ? Visibility.Visible : Visibility.Collapsed;
+
+        ApplyControlState(_resumeButton, state.Resume, "Quick_Tile_Pause_Tip");
+        ApplyControlState(_endFocusButton, state.EndFocus, "Today_EndFocus_Tip");
+        ApplyControlState(_openSettingsButton, state.SettingsAction, "Home_OpenSettingsTip");
+        if (state.SettingsAction is { Visible: true, LabelKey: { } label })
         {
-            var what = n.Kind switch { NudgeKind.Eyes => Loc.Get("Home_Kind_Eyes"), NudgeKind.Walk => Loc.Get("Home_Kind_Walk"), _ => Loc.Get("Home_Kind_Stretch") };
-            _next.Text = Loc.Format("Home_NextAt", what, n.At.ToString("HH:mm"));
+            _settingsTarget = state.Kind == DayKind.OutsideHours ? "settings#" + Loc.Get("Settings_Section_WorkingHours") : "settings";
+            PageKit.SetButtonText(_openSettingsButton, Loc.Get(label));
         }
-        else
-        {
-            _next.Text = Loc.Get("Home_NextNothing");
-        }
-
-        _holds.Text = state.ShowHoldReasons
-            ? Loc.Format("Home_Holding", string.Join(", ", holdReasons))
-            : Loc.Get("Home_NoHolds");
-        _holds.Visibility = state.ShowHoldReasons ? Visibility.Visible : Visibility.Collapsed;
-
-        ApplyControlState(_resumeButton, state.ResumeButton, "Quick_Tile_Pause_Tip");
-        ApplyControlState(_endFocusButton, state.EndFocusButton, "Today_EndFocus_Tip");
-        ApplyControlState(_openSettingsButton, state.OpenSettingsButton, "Home_OpenSettingsTip");
-        ApplyControlState(_startStretchButton, state.EmptyStretchButton, "Quick_Tile_Stretch_Tip");
+        ApplyControlState(_startStretchButton, state.EmptyStretch, "Quick_Tile_Stretch_Tip");
         _nextActions.Visibility = state.ShowActionsBar ? Visibility.Visible : Visibility.Collapsed;
 
         _stretch.Text = Loc.Format("Today_Stretches", s.StretchesToday);
@@ -235,12 +236,12 @@ public sealed class TodayPage : Page, IDisposable
         _trends.Refresh(s.WeeklyTrends());
     }
 
-    private static void ApplyControlState(Button button, TodayControlState control, string defaultTipKey)
+    private static void ApplyControlState(Button button, DayControl control, string defaultTipKey)
     {
         button.Visibility = control.Visible ? Visibility.Visible : Visibility.Collapsed;
         button.IsEnabled = control.Enabled;
         button.Style = control.IsPrimary
-            ? (Style)Application.Current.Resources["AccentButtonStyle"]
+            ? DpStyles.Primary
             : (Style)Application.Current.Resources["DefaultButtonStyle"];
         var tipKey = !control.Enabled && !string.IsNullOrEmpty(control.DisabledReasonKey)
             ? control.DisabledReasonKey
@@ -285,7 +286,6 @@ public sealed class BloopPage : Page
                     {
                         preview,
                         new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center },
-                        new TextBlock { Text = note, FontSize = 12, Opacity = 0.7, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center },
                     },
                 },
             };
@@ -443,7 +443,7 @@ public sealed class GardenPage : Page
         var stretch = new Button
         {
             Content = Loc.Get("Palette_Stretch"),
-            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
+            Style = DpStyles.Primary,
         };
         PageKit.WrapButtonContent(stretch);
         ToolTipService.SetToolTip(stretch, Loc.Get("Quick_Tile_Stretch_Tip"));
@@ -565,20 +565,20 @@ public sealed class AboutPage : Page
 {
     public AboutPage(MainContext ctx)
     {
-        var crash = new HyperlinkButton { Padding = new Thickness(0) };
+        var crash = new HyperlinkButton { Style = DpStyles.Link, Padding = new Thickness(0) };
         ToolTipService.SetToolTip(crash, Loc.Get("About_CrashLink_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(crash, Loc.Get("About_CrashLink_Tip"));
         crash.Click += (_, _) => ctx.Navigate("settings");
-        var privacy = new HyperlinkButton { Content = Loc.Get("About_Privacy"), Padding = new Thickness(0), NavigateUri = new Uri("https://github.com/MindThaApp/desk-pal-privacy") };
+        var privacy = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("About_Privacy"), Padding = new Thickness(0), NavigateUri = new Uri("https://github.com/MindThaApp/desk-pal-privacy") };
         ToolTipService.SetToolTip(privacy, Loc.Get("About_Privacy_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(privacy, Loc.Get("About_Privacy"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(privacy, Loc.Get("About_Privacy_Tip"));
-        var whatsNew = new HyperlinkButton { Content = Loc.Get("About_WhatsNew"), Padding = new Thickness(0) };
+        var whatsNew = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("About_WhatsNew"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(whatsNew, Loc.Get("About_WhatsNew_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(whatsNew, Loc.Get("About_WhatsNew"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(whatsNew, Loc.Get("About_WhatsNew_Tip"));
         whatsNew.Click += (_, _) => TickGuard.Run("about-whats-new", () => WhatsNewWindow.Open(ctx.Navigate));
-        var tour = new HyperlinkButton { Content = Loc.Get("Tour_Open"), Padding = new Thickness(0) };
+        var tour = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("Tour_Open"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(tour, Loc.Get("Tour_Open_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(tour, Loc.Get("Tour_Open"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(tour, Loc.Get("Tour_Open_Tip"));
@@ -597,7 +597,7 @@ public sealed class AboutPage : Page
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(feedback, Loc.Get("SendFeedback"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(feedback, Loc.Get("SendFeedbackTip"));
         feedback.Click += (_, _) => TickGuard.Run("about-feedback", () => FeedbackLink.Open());
-        var folder = new HyperlinkButton { Content = Loc.Get("About_DataFolder"), Padding = new Thickness(0) };
+        var folder = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("About_DataFolder"), Padding = new Thickness(0) };
         ToolTipService.SetToolTip(folder, Loc.Get("About_DataFolder_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(folder, Loc.Get("About_DataFolder"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(folder, Loc.Get("About_DataFolder_Tip"));

@@ -21,7 +21,7 @@ public sealed class ProPage : Page
         IsClosable = true,
         Visibility = Visibility.Collapsed,
     };
-    private readonly Button _try = new() { Content = Loc.Get("Pro_TryFree"), Style = (Style)Application.Current.Resources["AccentButtonStyle"] };
+    private readonly Button _try = new() { Content = Loc.Get("Pro_TryFree"), Style = DpStyles.Primary };
     private readonly Button _buy = new();
     private readonly Button _restore = new() { Content = Loc.Get("Pro_Restore") };
     private readonly Button _openStore = new() { Content = Loc.Get("Pro_OpenStore") };
@@ -160,7 +160,7 @@ public sealed class ProPage : Page
     {
         button.Visibility = control.Visible ? Visibility.Visible : Visibility.Collapsed;
         button.IsEnabled = control.Enabled;
-        button.Style = control.IsPrimary ? (Style)Application.Current.Resources["AccentButtonStyle"] : null;
+        button.Style = control.IsPrimary ? DpStyles.Primary : null;
         var tip = Loc.Get(control.DisabledReasonKey ?? defaultTipKey);
         ToolTipService.SetToolTip(button, tip);
         AutomationProperties.SetHelpText(button, tip);

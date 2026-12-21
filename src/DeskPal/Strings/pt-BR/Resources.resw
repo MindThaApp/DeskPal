@@ -1201,7 +1201,7 @@
     <value>Cor de destaque</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>Segue a cor de destaque do Windows, a menos que você escolha outra.</value>
+    <value>Cor do botão principal, dos links e dos interruptores.</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Cor de destaque do Windows</value>
@@ -2074,5 +2074,35 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>Instale o Automation Portal para compartilhar eventos.</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>Uma pausa está na tela.</value>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>Aguardando: você está em uma chamada.</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>Aguardando: Não perturbe está ativado.</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>Aguardando: um aplicativo em tela cheia está aberto.</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>Fora do expediente até {0}</value>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>Alterar horário</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>Uma pausa já está sendo exibida.</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>+{0} mais</value>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>Aplicativo em tela cheia</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

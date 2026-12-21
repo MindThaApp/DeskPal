@@ -139,9 +139,12 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         var tiles = _ctx.Hub.Settings.TrayTiles;
         _host.WidthDip = Math.Max(320, 32 + tiles.Columns * TileMinWidth + (tiles.Columns - 1) * 10) + 50 * Math.Max(0, Appearance.TextStep);
         var s = _ctx.Scheduler;
-        StatusText.Text = HomeInfo.Status(s, TimeProvider.System.GetLocalNow());
-        SubText.Text = s.Holds.Count > 0 && s.ManualHold is not null ? HomeInfo.HoldsLine(s) : HomeInfo.Greeting(DateTime.Now.Hour);
-        UpdateStatusAction(s);
+        var now = TimeProvider.System.GetLocalNow();
+        _day = HomeInfo.Day(s, _ctx.Hub.Settings, now);
+        StatusText.Text = HomeInfo.StatusLine(_day, now);
+        ToolTipService.SetToolTip(StatusText, _day.MoreHolds > 0 ? HomeInfo.MoreHoldsTooltip(_day) : null);
+        SubText.Text = HomeInfo.Greeting(DateTime.Now.Hour);
+        UpdateStatusAction();
         var goals = DailyGoals.For(_ctx.Hub.Settings);
         SetStat(_stats[0], s.StretchesToday, goals.Stretches);
         SetStat(_stats[1], s.EyeBreaksToday, goals.EyeBreaks);
@@ -165,7 +168,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         {
             Text = name,
             FontSize = 12,
-            Opacity = 0.7,
+            Style = DpStyles.Secondary,
             HorizontalAlignment = HorizontalAlignment.Center,
             TextWrapping = TextWrapping.Wrap,
             TextAlignment = TextAlignment.Center,
@@ -200,7 +203,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         ToolTipService.SetToolTip(_waterButton, Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl));
         AutomationProperties.SetHelpText(_waterButton, Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl));
         WaterStat.Children.Insert(0, _waterButton);
-        _waterUndo = new HyperlinkButton { Content = Loc.Get("Quick_WaterUndo"), Padding = new Thickness(0), FontSize = 12, Visibility = Visibility.Collapsed, HorizontalAlignment = HorizontalAlignment.Center };
+        _waterUndo = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("Quick_WaterUndo"), Padding = new Thickness(0), FontSize = 12, Visibility = Visibility.Collapsed, HorizontalAlignment = HorizontalAlignment.Center };
         ToolTipService.SetToolTip(_waterUndo, Loc.Get("Quick_WaterUndo_Tip"));
         AutomationProperties.SetName(_waterUndo, Loc.Get("Quick_WaterUndo"));
         AutomationProperties.SetHelpText(_waterUndo, Loc.Get("Quick_WaterUndo_Tip"));
@@ -253,40 +256,56 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         _ctx.OpenMain(null);
     });
 
-    private void UpdateStatusAction(NudgeScheduler s)
+    private DayState _day = DayState.Evaluate(new DayInput(null, [], false, true, true, null, 0, 0, 0));
+
+    // The one action that fixes what the status line says: Resume, End focus, Open settings or Change hours.
+    private void UpdateStatusAction()
     {
-        if (s.ManualHold is not null)
+        string? tag = null;
+        string? label = null;
+        var tip = "";
+        switch (_day.PrimaryAction)
         {
-            StatusActionLink.Content = Loc.Get("Common_Resume");
-            StatusActionLink.Tag = "resume";
-            Tip(StatusActionLink, Loc.Get("Quick_ResumeAccessible"), Loc.Get("Quick_Tile_Pause_Tip"));
-            StatusActionLink.Visibility = Visibility.Visible;
+            case DayAction.Resume:
+                (tag, label, tip) = ("resume", Loc.Get("Common_Resume"), Loc.Get("Quick_Tile_Pause_Tip"));
+                break;
+            case DayAction.EndFocus:
+                (tag, label, tip) = ("endfocus", Loc.Get("Today_EndFocus"), Loc.Get("Today_EndFocus_Tip"));
+                break;
+            case DayAction.OpenSettings:
+                (tag, label, tip) = ("settings", Loc.Get("Home_OpenSettings.Content"), Loc.Get("Home_OpenSettingsTip"));
+                break;
+            case DayAction.ChangeHours:
+                (tag, label, tip) = ("hours", Loc.Get("Day_Action_ChangeHours"), Loc.Get("Home_OpenSettingsTip"));
+                break;
         }
-        else if (s.NextDue is null && s.Holds.Count == 0)
-        {
-            StatusActionLink.Content = Loc.Get("Home_OpenSettings.Content");
-            StatusActionLink.Tag = "settings";
-            Tip(StatusActionLink, Loc.Get("Home_OpenSettings.Content"), Loc.Get("Home_OpenSettingsTip"));
-            StatusActionLink.Visibility = Visibility.Visible;
-        }
-        else
-        {
-            StatusActionLink.Tag = null;
-            StatusActionLink.Visibility = Visibility.Collapsed;
-        }
+        StatusActionLink.Tag = tag;
+        if (tag is null) { StatusActionLink.Visibility = Visibility.Collapsed; return; }
+        StatusActionLink.Content = label;
+        Tip(StatusActionLink, label!, tip);
+        StatusActionLink.Visibility = Visibility.Visible;
     }
 
     private void OnStatusAction(object sender, RoutedEventArgs e) => TickGuard.Run("quick-status-action", () =>
     {
-        if (StatusActionLink.Tag as string == "resume")
+        switch (StatusActionLink.Tag as string)
         {
-            _ctx.Scheduler.Execute(new ResumeCommand());
-            Refresh();
-        }
-        else if (StatusActionLink.Tag as string == "settings")
-        {
-            HidePanel();
-            _ctx.OpenMain("settings");
+            case "resume":
+                _ctx.Scheduler.Execute(new ResumeCommand());
+                Refresh();
+                break;
+            case "endfocus":
+                _ctx.Scheduler.Execute(new FocusOffCommand());
+                Refresh();
+                break;
+            case "settings":
+                HidePanel();
+                _ctx.OpenMain("settings");
+                break;
+            case "hours":
+                HidePanel();
+                _ctx.OpenMain("settings#" + Loc.Get("Settings_Section_WorkingHours"));
+                break;
         }
     });
 
@@ -304,13 +323,19 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
 
     private TrayTileSettings Tiles => _ctx.Hub.Settings.TrayTiles;
 
-    private bool TileAvailable(string id) => id != TrayTileSettings.Water || _ctx.Hub.Settings.Water != WaterMode.Off;
+    private bool TileAvailable(string id) => id switch
+    {
+        TrayTileSettings.Water => _ctx.Hub.Settings.Water != WaterMode.Off,
+        // Pause has nothing to pause when every reminder is off or it is outside working hours.
+        TrayTileSettings.Pause => _day.PauseResume.Visible,
+        _ => true,
+    };
 
-    private static string TileLabel(string id, bool paused) => id switch
+    private string TileLabel(string id, bool paused) => id switch
     {
         TrayTileSettings.Stretch => Loc.Get("Quick_Tile_Stretch"),
         TrayTileSettings.Eye => Loc.Get("Quick_Tile_Eye"),
-        TrayTileSettings.Pause => Loc.Get(paused ? "Common_Resume" : "Common_Pause30"),
+        TrayTileSettings.Pause => Loc.Get(paused ? _day.PauseResume.LabelKey ?? "Common_Resume" : "Common_Pause30"),
         _ => Loc.Get("Quick_Tile_Water"),
     };
 
@@ -369,11 +394,11 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
 
     private void RefreshTiles()
     {
-        var paused = _ctx.Scheduler.ManualHold is not null;
+        var paused = _day.Resume.Visible || _day.EndFocus.Visible;
         var list = Tiles.Visible(TileAvailable, _edit);
         if (_selected is not null && !list.Contains(_selected)) _selected = null;
         if (_edit && _selected is null && list.Count > 0) _selected = list[0];
-        var sig = $"{string.Join(',', list)}|{string.Join(',', Tiles.Hidden)}|{Tiles.Columns}|{Tiles.Rows}|{_edit}|{_selected}|{paused}";
+        var sig = $"{string.Join(',', list)}|{string.Join(',', Tiles.Hidden)}|{Tiles.Columns}|{Tiles.Rows}|{_edit}|{_selected}|{paused}|{_day.PauseResume.LabelKey}|{_day.StretchNow.Enabled}";
         if (sig != _tileSignature)
         {
             _tileSignature = sig;
@@ -416,9 +441,16 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
                 BorderThickness = new Thickness(selected ? 2 : 1),
                 Opacity = hidden ? 0.45 : 1,
                 Tag = id,
+                IsEnabled = id is not (TrayTileSettings.Stretch or TrayTileSettings.Eye) || _day.StretchNow.Enabled,
             };
             var name = TileLabel(id, paused);
-            if (i == 0 && !_edit) Keys.Annotate(tile, TileTip(id), "Enter");
+            if (!tile.IsEnabled)
+            {
+                var why = Loc.Get(_day.StretchNow.DisabledReasonKey ?? DayState.BreakShowingReason);
+                ToolTipService.SetToolTip(tile, why);
+                AutomationProperties.SetHelpText(tile, why);
+            }
+            else if (i == 0 && !_edit) Keys.Annotate(tile, TileTip(id), "Enter");
             else
             {
                 ToolTipService.SetToolTip(tile, TileTip(id));
@@ -516,7 +548,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
                 break;
             case TrayTileSettings.Pause:
                 HidePanel();
-                _ctx.Scheduler.Execute(_ctx.Scheduler.ManualHold is null ? new PauseCommand(Minutes: 30) : new ResumeCommand());
+                _ctx.Scheduler.Execute(_day.Resume.Visible ? new ResumeCommand() : _day.EndFocus.Visible ? new FocusOffCommand() : new PauseCommand(Minutes: 30));
                 break;
             default:
                 OnWaterAdd(sender, e);

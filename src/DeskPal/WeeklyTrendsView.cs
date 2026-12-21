@@ -56,7 +56,7 @@ internal sealed class WeeklyTrendsView : UserControl
         Grid.SetColumn(_rangeText, 1);
         _headerGrid.Children.Add(_rangeText);
 
-        var emptyIcon = new FontIcon { Glyph = "\uE9D2", FontSize = 20, Opacity = 0.7 };
+        var emptyIcon = new FontIcon { Glyph = "\uE9D2", FontSize = 20, Style = DpStyles.SecondaryIcon };
         AutomationProperties.SetAccessibilityView(emptyIcon, AccessibilityView.Raw);
         var emptyTitle = new TextBlock { Text = Loc.Get("Trends_Title"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
         var emptyHeader = new Grid { ColumnSpacing = 8 };
@@ -65,7 +65,7 @@ internal sealed class WeeklyTrendsView : UserControl
         emptyHeader.Children.Add(emptyIcon);
         Grid.SetColumn(emptyTitle, 1);
         emptyHeader.Children.Add(emptyTitle);
-        var emptyText = new TextBlock { Text = Loc.Get("Trends_EmptyText"), TextWrapping = TextWrapping.Wrap, Opacity = 0.8 };
+        var emptyText = new TextBlock { Text = Loc.Get("Trends_EmptyText"), TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary };
         var startStretch = new Button
         {
             HorizontalAlignment = HorizontalAlignment.Left,
@@ -80,7 +80,7 @@ internal sealed class WeeklyTrendsView : UserControl
                 },
             },
         };
-        if (accentCta) startStretch.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
+        if (accentCta) startStretch.Style = DpStyles.Primary;
         ToolTipService.SetToolTip(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(startStretch, Loc.Get("Palette_Stretch"));
         AutomationProperties.SetHelpText(startStretch, Loc.Get("Quick_Tile_Stretch_Tip"));
@@ -167,7 +167,7 @@ internal sealed class WeeklyTrendsView : UserControl
                 _headerGrid,
                 _kpiGrid,
                 _chartGrid,
-                new TextBlock { Text = Loc.Get("Trends_BreakdownHeader"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Opacity = 0.85 },
+                new TextBlock { Text = Loc.Get("Trends_BreakdownHeader"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary },
                 _breakdownPanel,
             },
         };
@@ -260,14 +260,14 @@ internal sealed class WeeklyTrendsView : UserControl
     {
         var valText = new TextBlock { Text = value, FontSize = 18, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
         Typography.SetNumeralAlignment(valText, FontNumeralAlignment.Tabular);
-        var subText = new TextBlock { Text = sub, FontSize = 12, Opacity = 0.75, TextWrapping = TextWrapping.Wrap };
+        var subText = new TextBlock { Text = sub, FontSize = 12, Style = DpStyles.Secondary, TextWrapping = TextWrapping.Wrap };
         Typography.SetNumeralAlignment(subText, FontNumeralAlignment.Tabular);
         var body = new StackPanel
         {
             Spacing = 2,
             Children =
             {
-                new TextBlock { Text = label, FontSize = 12, Opacity = 0.75, TextWrapping = TextWrapping.Wrap },
+                new TextBlock { Text = label, FontSize = 12, Style = DpStyles.Secondary, TextWrapping = TextWrapping.Wrap },
                 valText,
                 subText,
             },
@@ -410,7 +410,7 @@ internal sealed class WeeklyTrendsView : UserControl
         rowHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         rowHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         rowHeader.Children.Add(new TextBlock { Text = label, FontSize = 13, TextWrapping = TextWrapping.Wrap });
-        var right = new TextBlock { Text = valueText + pctText, FontSize = 12, Opacity = 0.8, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        var right = new TextBlock { Text = valueText + pctText, FontSize = 12, Style = DpStyles.Secondary, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
         Typography.SetNumeralAlignment(right, FontNumeralAlignment.Tabular);
         Grid.SetColumn(right, 1);
         rowHeader.Children.Add(right);

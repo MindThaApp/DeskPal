@@ -177,7 +177,7 @@ internal sealed partial class CustomisePanel : UserControl
     {
         button.Visibility = state.Visible ? Visibility.Visible : Visibility.Collapsed;
         button.IsEnabled = state.Enabled;
-        button.Style = state.IsPrimary ? (Style)Application.Current.Resources["AccentButtonStyle"] : null;
+        button.Style = state.IsPrimary ? DpStyles.Primary : null;
         var tip = Loc.Get(!state.Enabled && state.DisabledReasonKey is not null ? state.DisabledReasonKey : activeTipKey);
         ToolTipService.SetToolTip(button, tip);
         AutomationProperties.SetHelpText(button, tip);

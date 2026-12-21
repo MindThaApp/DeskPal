@@ -1201,7 +1201,7 @@
     <value>Kolor akcentu</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>Używa koloru akcentu Windows, chyba że wybierzesz inny.</value>
+    <value>Kolor głównego przycisku, łączy i przełączników.</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Kolor akcentu Windows</value>
@@ -2074,5 +2074,35 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>Zainstaluj Automation Portal, aby udostępniać zdarzenia.</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>Przerwa jest wyświetlona na ekranie.</value>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>Oczekiwanie: trwa rozmowa.</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>Oczekiwanie: włączono tryb Nie przeszkadzać.</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>Oczekiwanie: otwarta jest aplikacja pełnoekranowa.</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>Poza godzinami pracy do {0}</value>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>Zmień godziny</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>Przerwa jest już wyświetlona.</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>+{0} więcej</value>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>Aplikacja pełnoekranowa</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

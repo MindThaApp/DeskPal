@@ -35,7 +35,7 @@
                 </Button>
             </StackPanel>
             <StackPanel x:Name="InfoColumn" Grid.Row="0" Grid.Column="1" Spacing="12" MaxWidth="560" Padding="24,0,0,0">
-                <TextBlock x:Name="GreetingText" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"
+                <TextBlock x:Name="GreetingText" IsTextSelectionEnabled="True" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"
                            AutomationProperties.HeadingLevel="Level1" />
                 <InfoBar x:Name="TipBar" x:Uid="Home_TipBar" IsOpen="False" IsClosable="True" Severity="Informational" Closed="OnTipClosed">
                     <InfoBar.ActionButton>
@@ -53,7 +53,7 @@
                     <InfoBar.ActionButton>
                         <Button x:Name="SaveRetryButton" AutomationProperties.AutomationId="HomeSaveRetryButton" Click="OnSaveRetry" />
                     </InfoBar.ActionButton>
-                    <HyperlinkButton x:Name="SaveFolderLink" Padding="0,0,0,8" AutomationProperties.AutomationId="HomeSaveFolderLink" Click="OnOpenDataFolder" />
+                    <HyperlinkButton Style="{StaticResource DpLinkButtonStyle}" x:Name="SaveFolderLink" Padding="0,0,0,8" AutomationProperties.AutomationId="HomeSaveFolderLink" Click="OnOpenDataFolder" />
                 </InfoBar>
                 <InfoBar x:Name="RestoreBar" AutomationProperties.AutomationId="HomeRestoreBar" AutomationProperties.LiveSetting="Polite"
                          IsOpen="False" Visibility="Collapsed" IsClosable="True" Severity="Informational" Closed="OnStatusBarClosed">
@@ -62,10 +62,10 @@
                     </InfoBar.ActionButton>
                 </InfoBar>
                 <StackPanel Spacing="8">
-                    <TextBlock x:Uid="Home_QuickActionsHeader" FontWeight="SemiBold" Opacity="0.8" TextWrapping="Wrap"
+                    <TextBlock x:Uid="Home_QuickActionsHeader" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap"
                                AutomationProperties.HeadingLevel="Level2" />
                     <StackPanel x:Name="QuickActionsRow1" Orientation="Horizontal" Spacing="8">
-                        <Button x:Name="StretchButton" x:Uid="Home_StretchNow" Style="{StaticResource AccentButtonStyle}" Click="OnStretchNow" />
+                        <Button x:Name="StretchButton" x:Uid="Home_StretchNow" Style="{StaticResource DpPrimaryButtonStyle}" Click="OnStretchNow" />
                         <Button x:Name="EyeButton" x:Uid="Home_EyeNow" Click="OnEyeNow" />
                     </StackPanel>
                     <StackPanel x:Name="QuickActionsRow2" Orientation="Horizontal" Spacing="8">
@@ -92,32 +92,32 @@
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="6">
                         <TextBlock x:Uid="Home_RecapTitle" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                        <TextBlock x:Uid="Home_RecapIntro" TextWrapping="Wrap" Opacity="0.8" />
+                        <TextBlock x:Uid="Home_RecapIntro" TextWrapping="Wrap" Style="{StaticResource SecondaryTextStyle}" />
                         <TextBlock x:Name="RecapLines" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
                         <Button x:Name="RecapDismiss" x:Uid="Home_RecapDismiss" Click="OnRecapDismiss" HorizontalAlignment="Left" Margin="0,4,0,0" />
                     </StackPanel>
                 </Border>
                 <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="4">
-                        <TextBlock x:Uid="Home_NextUpHeader" FontWeight="SemiBold" Opacity="0.8" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                        <TextBlock x:Name="NextText" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
-                        <TextBlock x:Name="HoldsText" TextWrapping="Wrap" Opacity="0.8" />
+                        <TextBlock x:Uid="Home_NextUpHeader" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
+                        <TextBlock x:Name="NextText" IsTextSelectionEnabled="True" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
+                        <TextBlock x:Name="HoldsText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource SecondaryTextStyle}" />
                         <StackPanel x:Name="NextUpActionsRow" Orientation="Horizontal" Spacing="8" Margin="0,4,0,0" Visibility="Collapsed">
                             <Button x:Name="NextUpResumeButton" AutomationProperties.AutomationId="HomeNextUpResumeButton" Click="OnNextUpResume" Visibility="Collapsed" />
-                            <Button x:Name="NextUpSettingsButton" AutomationProperties.AutomationId="HomeNextUpSettingsButton" Click="OnSettings" Visibility="Collapsed" />
+                            <Button x:Name="NextUpSettingsButton" AutomationProperties.AutomationId="HomeNextUpSettingsButton" Click="OnNextUpSettings" Visibility="Collapsed" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
                 <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="4">
-                        <TextBlock x:Uid="Home_TodayHeader" FontWeight="SemiBold" Opacity="0.8" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-                        <TextBlock x:Name="CountsText" FontSize="16" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
-                        <TextBlock x:Name="DailyScoreText" x:Uid="Home_DailyScore" Opacity="0.8" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
+                        <TextBlock x:Uid="Home_TodayHeader" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
+                        <TextBlock x:Name="CountsText" IsTextSelectionEnabled="True" FontSize="16" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
+                        <TextBlock x:Name="DailyScoreText" x:Uid="Home_DailyScore" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
                     </StackPanel>
                 </Border>
                 <Border x:Name="WaterCard" Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="6">
-                        <TextBlock x:Uid="Home_WaterHeader" FontWeight="SemiBold" Opacity="0.8" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
+                        <TextBlock x:Uid="Home_WaterHeader" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock x:Name="WaterText" FontSize="16" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
                         <StackPanel x:Name="WaterActionsRow" Orientation="Horizontal" Spacing="8">
                             <Button x:Name="WaterAdd" Click="OnWaterAdd">
@@ -126,19 +126,19 @@
                                     <TextBlock x:Uid="Home_WaterAdd" TextWrapping="Wrap" />
                                 </StackPanel>
                             </Button>
-                            <HyperlinkButton x:Name="WaterUndo" Click="OnWaterUndo" Visibility="Collapsed" />
+                            <HyperlinkButton Style="{StaticResource DpLinkButtonStyle}" x:Name="WaterUndo" Click="OnWaterUndo" Visibility="Collapsed" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
                 <Border Padding="16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                     <StackPanel Spacing="4">
-                        <TextBlock x:Uid="Home_StreakHeader" FontWeight="SemiBold" Opacity="0.8" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
+                        <TextBlock x:Uid="Home_StreakHeader" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock x:Name="StreakOverall" FontSize="16" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
-                        <TextBlock x:Name="StreakGoals" TextWrapping="Wrap" Opacity="0.8" Typography.NumeralAlignment="Tabular" />
-                        <TextBlock x:Name="StreakNote" TextWrapping="Wrap" Opacity="0.8" Visibility="Collapsed" />
+                        <TextBlock x:Name="StreakGoals" TextWrapping="Wrap" Style="{StaticResource SecondaryTextStyle}" Typography.NumeralAlignment="Tabular" />
+                        <TextBlock x:Name="StreakNote" TextWrapping="Wrap" Style="{StaticResource SecondaryTextStyle}" Visibility="Collapsed" />
                         <StackPanel x:Name="StreakLinksRow" Orientation="Horizontal" Spacing="12">
-                            <HyperlinkButton x:Name="WeeklyTrendsLink" x:Uid="Home_WeeklyTrendsLink" Click="OnWeeklyTrends" Padding="0" />
-                            <HyperlinkButton x:Name="LastWeekLink" x:Uid="Home_LastWeekLink" Click="OnLastWeek" Padding="0" Visibility="Collapsed" />
+                            <HyperlinkButton Style="{StaticResource DpLinkButtonStyle}" x:Name="WeeklyTrendsLink" x:Uid="Home_WeeklyTrendsLink" Click="OnWeeklyTrends" Padding="0" />
+                            <HyperlinkButton Style="{StaticResource DpLinkButtonStyle}" x:Name="LastWeekLink" x:Uid="Home_LastWeekLink" Click="OnLastWeek" Padding="0" Visibility="Collapsed" />
                         </StackPanel>
                     </StackPanel>
                 </Border>

@@ -1201,7 +1201,7 @@
     <value>Цвет выделения</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>Используется цвет выделения Windows, если не выбрать другой.</value>
+    <value>Цвет главной кнопки, ссылок и переключателей.</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Цвет выделения Windows</value>
@@ -2074,5 +2074,35 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>Установите Automation Portal, чтобы делиться событиями.</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>Перерыв уже на экране.</value>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>Ожидание: идёт звонок.</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>Ожидание: включён режим «Не беспокоить».</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>Ожидание: открыто полноэкранное приложение.</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>Нерабочее время до {0}</value>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>Изменить часы</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>Перерыв уже показан.</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>+ ещё {0}</value>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>Полноэкранное приложение</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

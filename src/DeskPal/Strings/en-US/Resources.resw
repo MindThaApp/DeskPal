@@ -1201,7 +1201,7 @@
     <value>Accent colour</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>Follows your Windows accent unless you pick one.</value>
+    <value>Colour of the main button, links and switches.</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Windows accent</value>
@@ -2077,5 +2077,38 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>Install Automation Portal to share events.</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>A break is on screen.</value>
+    <comment>Status line while a break card is on screen</comment>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>Waiting: you're in a call.</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>Waiting: Do not disturb is on.</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>Waiting: a full-screen app is open.</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>Off duty until {0}</value>
+    <comment>{0} is the day and time work starts again, such as Mon 08:00</comment>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>Change hours</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>A break is already showing.</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>+{0} more</value>
+    <comment>{0} is how many other reasons reminders are on hold; a tooltip lists them</comment>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>Full-screen app</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

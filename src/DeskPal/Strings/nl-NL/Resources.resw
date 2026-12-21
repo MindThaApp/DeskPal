@@ -1201,7 +1201,7 @@
     <value>Accentkleur</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>Volgt je Windows-accentkleur tenzij je er zelf een kiest.</value>
+    <value>Kleur van de hoofdknop, koppelingen en schakelaars.</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Windows-accentkleur</value>
@@ -2074,5 +2074,35 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>Installeer Automation Portal om gebeurtenissen te delen.</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>Er staat een pauze op het scherm.</value>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>Wacht: je zit in een gesprek.</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>Wacht: Niet storen staat aan.</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>Wacht: er is een app op volledig scherm geopend.</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>Buiten werktijd tot {0}</value>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>Uren wijzigen</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>Er wordt al een pauze getoond.</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>+{0} meer</value>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>App op volledig scherm</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

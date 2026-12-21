@@ -141,7 +141,7 @@ public sealed class ControlService
         var pause = holds.FirstOrDefault(h => h.Source == NudgeScheduler.ManualSource);
         string state;
         if (!_scheduler.IsWorkingTime(now)) state = "offHours";
-        else if (holds.Any(h => h.Source is "dnd" or NudgeScheduler.CallSource)) state = "dnd";
+        else if (holds.Any(h => NudgeScheduler.IsMachineSource(h.Source))) state = "dnd";
         else if (focus is not null) state = "focus";
         else if (pause is not null || holds.Any(h => h.Source == NudgeScheduler.SnoozeSource)) state = "paused";
         else if (_scheduler.Current is not null) state = "break";

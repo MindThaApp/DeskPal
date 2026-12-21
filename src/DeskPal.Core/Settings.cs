@@ -12,7 +12,7 @@ public enum WaterMode { WithBreaks, Hourly, Off }
 
 public sealed class DeskPalSettings
 {
-    public const int CurrentVersion = 3;
+    public const int CurrentVersion = 4;
 
     public const int RecommendedMovementMinutes = 30;
     public const int MovementMin = 15;
@@ -116,6 +116,9 @@ public sealed class DeskPalSettings
             // Crash reports are on by default. A file still on the old "ask first" default never chose; it moves to On and
             // is told once. An explicit Always or Never stays as it was.
             if (CrashReports == CrashReportingMode.Ask) { CrashReports = CrashReportingMode.Always; CrashNoticePending = true; }
+            // Desk Pal's own colour (Midnight Ink) is the new default accent. A file still on "Windows accent" moves to it once;
+            // the choice stays one click away in Settings > Appearance.
+            if (SettingsVersion < 4 && Appearance is { Accent: AccentChoice.Windows }) Appearance.Accent = AccentChoice.MidnightInk;
             SettingsVersion = CurrentVersion;
             changed = true;
         }

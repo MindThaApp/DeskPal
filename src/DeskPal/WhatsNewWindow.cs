@@ -70,9 +70,9 @@ internal sealed class WhatsNewWindow : Window
             }
             _cards.Children.Add(BuildCard(card.Key, card.Page));
         }
-        _cards.Children.Add(new TextBlock { Text = Loc.Get("WhatsNew_Thanks"), TextWrapping = TextWrapping.Wrap, Opacity = 0.85, Margin = new Thickness(0, 4, 0, 0) });
+        _cards.Children.Add(new TextBlock { Text = Loc.Get("WhatsNew_Thanks"), TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary, Margin = new Thickness(0, 4, 0, 0) });
 
-        _done = new Button { Content = Loc.Get("WhatsNew_Done"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], HorizontalAlignment = HorizontalAlignment.Right };
+        _done = new Button { Content = Loc.Get("WhatsNew_Done"), Style = DpStyles.Primary, HorizontalAlignment = HorizontalAlignment.Right };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(_done, Loc.Get("WhatsNew_Done"));
         _done.Click += (_, _) => Close();
         var tour = new Button
@@ -137,10 +137,10 @@ internal sealed class WhatsNewWindow : Window
     {
         var stack = new StackPanel { Spacing = 4 };
         stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Title"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Body"), TextWrapping = TextWrapping.Wrap, Opacity = 0.85 });
+        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Body"), TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary });
         if (page is not null)
         {
-            var show = new HyperlinkButton { Content = Loc.Get("WhatsNew_ShowMe"), Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0) };
+            var show = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("WhatsNew_ShowMe"), Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0) };
             show.Click += (_, _) => TickGuard.Run("whatsnew-show", () => { _navigate(page); Close(); });
             stack.Children.Add(show);
         }

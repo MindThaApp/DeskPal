@@ -1,7 +1,8 @@
 namespace DeskPal.Core;
 
 public enum ThemeChoice { System, Light, Dark }
-public enum AccentChoice { Windows, Blue, Teal, Violet, Rose, Orange }
+// MidnightInk is Desk Pal's own identity colour and the default; Windows follows the Windows accent. New members go last (saved files keep their meaning).
+public enum AccentChoice { Windows, Blue, Teal, Violet, Rose, Orange, MidnightInk }
 public enum MaterialChoice { Mica, Acrylic, Solid }
 public enum CornerChoice { Rounded, Square, ExtraRound }
 public enum DensityChoice { Standard, Comfortable, Compact }
@@ -15,7 +16,7 @@ public sealed class AppearanceSettings
     public const int TextStepMax = 3;
 
     public ThemeChoice Theme { get; set; } = ThemeChoice.System;
-    public AccentChoice Accent { get; set; } = AccentChoice.Windows;
+    public AccentChoice Accent { get; set; } = AccentChoice.MidnightInk;
     public MaterialChoice Material { get; set; } = MaterialChoice.Mica;
     public CornerChoice Corners { get; set; } = CornerChoice.Rounded;
     public DensityChoice Density { get; set; } = DensityChoice.Standard;
@@ -24,7 +25,7 @@ public sealed class AppearanceSettings
     public MotionChoice Motion { get; set; } = MotionChoice.FollowWindows;
 
     public bool IsDefault =>
-        Theme == ThemeChoice.System && Accent == AccentChoice.Windows && Material == MaterialChoice.Mica
+        Theme == ThemeChoice.System && Accent == AccentChoice.MidnightInk && Material == MaterialChoice.Mica
         && Corners == CornerChoice.Rounded && Density == DensityChoice.Standard && TextStep == 0
         && Motion == MotionChoice.FollowWindows;
 
@@ -33,7 +34,7 @@ public sealed class AppearanceSettings
     {
         var changed = false;
         if (!Enum.IsDefined(Theme)) { Theme = ThemeChoice.System; changed = true; }
-        if (!Enum.IsDefined(Accent)) { Accent = AccentChoice.Windows; changed = true; }
+        if (!Enum.IsDefined(Accent)) { Accent = AccentChoice.MidnightInk; changed = true; }
         if (!Enum.IsDefined(Material)) { Material = MaterialChoice.Mica; changed = true; }
         if (!Enum.IsDefined(Corners)) { Corners = CornerChoice.Rounded; changed = true; }
         if (!Enum.IsDefined(Density)) { Density = DensityChoice.Standard; changed = true; }
@@ -47,7 +48,7 @@ public sealed class AppearanceSettings
     public void Reset()
     {
         Theme = ThemeChoice.System;
-        Accent = AccentChoice.Windows;
+        Accent = AccentChoice.MidnightInk;
         Material = MaterialChoice.Mica;
         Corners = CornerChoice.Rounded;
         Density = DensityChoice.Standard;

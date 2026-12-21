@@ -18,7 +18,7 @@ public sealed class ApprovalCardWindow : Window
     private const int MarginDip = 16;
     private readonly TextBlock _title = new() { FontWeight = FontWeights.SemiBold, FontSize = 16, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _body = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _detail = new() { Opacity = 0.7, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly TextBlock _detail = new() { Style = DpStyles.Secondary, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly IntPtr _hwnd;
     private readonly WindowLifecycleSubclass _lifecycle;
     private bool _answered = true;
@@ -30,7 +30,7 @@ public sealed class ApprovalCardWindow : Window
         SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
         _hwnd = WindowNative.GetWindowHandle(this);
 
-        var allow = new Button { Content = Loc.Get("Approval_Allow"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], MinWidth = 96 };
+        var allow = new Button { Content = Loc.Get("Approval_Allow"), Style = DpStyles.Primary, MinWidth = 96 };
         var notNow = new Button { Content = Loc.Get("Approval_NotNow"), MinWidth = 96 };
         allow.Click += (_, _) => TickGuard.Run("approval-allow", () => Finish(true));
         notNow.Click += (_, _) => TickGuard.Run("approval-not-now", () => Finish(false));

@@ -1201,7 +1201,7 @@
     <value>アクセント カラー</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>選ばない限り、Windows のアクセント カラーに従います。</value>
+    <value>メイン ボタン、リンク、スイッチの色です。</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Windows のアクセント カラー</value>
@@ -2074,5 +2074,35 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>イベントを共有するには Automation Portal をインストールしてください。</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>休憩が画面に表示されています。</value>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>待機中: 通話中です。</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>待機中: 応答不可がオンです。</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>待機中: 全画面のアプリが開いています。</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>{0} まで勤務時間外</value>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>時間を変更</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>休憩はすでに表示されています。</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>ほか {0} 件</value>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>全画面アプリ</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

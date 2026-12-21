@@ -53,7 +53,7 @@ internal sealed class LanguageKeepWindow : Window
         if (_previous is not null) panel.Children.Add(_oldCountdown);
 
         var keepButton = Choice("Language_Keep_Button", _previous?.Keep);
-        keepButton.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
+        keepButton.Style = DpStyles.Primary;
         keepButton.Click += (_, _) => Finish(_keep);
         var backButton = Choice("Language_GoBack_Button", _previous?.GoBack);
         backButton.Click += (_, _) => Finish(_goBack);
@@ -90,7 +90,7 @@ internal sealed class LanguageKeepWindow : Window
     {
         var text = new StackPanel { Spacing = 2, HorizontalAlignment = HorizontalAlignment.Center };
         text.Children.Add(new TextBlock { Text = Loc.Get(key), FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center });
-        if (!string.IsNullOrEmpty(old) && old != Loc.Get(key)) text.Children.Add(new TextBlock { Text = old, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Opacity = 0.8 });
+        if (!string.IsNullOrEmpty(old) && old != Loc.Get(key)) text.Children.Add(new TextBlock { Text = old, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Style = DpStyles.Secondary });
         return new Button { Content = text, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 64 };
     }
 

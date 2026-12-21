@@ -33,6 +33,9 @@ internal static class Appearance
     private static DeskPalSettings? _settings;
     private static AppearanceSettings? _applied;
     private static bool? _appliedDark;
+    private static bool? _appliedHc;
+    private static AccessibilitySettings? _accessibility;
+    private static UISettings? _colourWatcher;
 
     private static AppearanceSettings Current => _settings?.Appearance ?? new AppearanceSettings();
 
@@ -43,6 +46,26 @@ internal static class Appearance
     {
         _settings = settings;
         Motion.UserMode = settings.Appearance.Motion;
+        DefineBrushes(settings.Appearance);
+        WatchSystemColours();
+    }
+
+    // Windows High Contrast, the system theme and the accent can change while the app runs. The brushes and every open
+    // window are re-applied at once, not only when a setting in the app changes.
+    private static void WatchSystemColours()
+    {
+        if (_accessibility is not null) return;
+        var queue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        if (queue is null) return;
+        void Reapply() => queue.TryEnqueue(() => TickGuard.Run("appearance-system-change", () => Apply(force: true)));
+        try
+        {
+            _accessibility = new AccessibilitySettings();
+            _accessibility.HighContrastChanged += (_, _) => Reapply();
+            _colourWatcher = new UISettings();
+            _colourWatcher.ColorValuesChanged += (_, _) => Reapply();
+        }
+        catch (Exception ex) { Logger.Log("system colour watch failed: " + ex.Message); }
     }
 
     public static void Register(Window window, FrameworkElement root, Role role)
@@ -111,19 +134,33 @@ internal static class Appearance
         d is Button or ToggleSwitch or ComboBox or NumberBox or CheckBox or RadioButton or TextBox or NavigationViewItem or ProgressRing
             or Microsoft.UI.Xaml.Controls.Primitives.ToggleButton;
 
-    private static void ScaleTree(DependencyObject d, int step)
+    // Text the user can select and copy (status lines, errors, tiles, version and commit, dialogs). The exceptions are
+    // text that belongs to something you click: buttons, links, navigation labels, list and menu items.
+    // SelectionExceptions below is the whole list; a test keeps it in step with the code.
+    internal static readonly string[] SelectionExceptions = ["ButtonBase (Button, HyperlinkButton, ToggleButton)", "SelectorItem (list, combo and tab items)", "NavigationViewItem", "MenuFlyoutItemBase"];
+
+    private static bool IsPointerTarget(DependencyObject d) =>
+        d is Microsoft.UI.Xaml.Controls.Primitives.ButtonBase or Microsoft.UI.Xaml.Controls.Primitives.SelectorItem
+            or NavigationViewItem or MenuFlyoutItemBase;
+
+    private static void ScaleTree(DependencyObject d, int step, bool selectable = true)
     {
         if (d is TextBlock || IsLeaf(d))
         {
             var box = BaseSizes.GetValue(d, _ => new StrongBox(d is TextBlock tb ? tb.FontSize : ((Control)d).FontSize));
             var target = Math.Max(8, box.Value + step);
-            if (d is TextBlock t) { if (Math.Abs(t.FontSize - target) > 0.01) t.FontSize = target; }
+            if (d is TextBlock t)
+            {
+                if (Math.Abs(t.FontSize - target) > 0.01) t.FontSize = target;
+                if (selectable && !t.IsTextSelectionEnabled) t.IsTextSelectionEnabled = true;
+            }
             else if (d is Control c && Math.Abs(c.FontSize - target) > 0.01) c.FontSize = target;
         }
         if (d is not TextBlock && !IsLeaf(d) || d is NavigationViewItem)
         {
+            var below = selectable && !IsPointerTarget(d);
             var n = VisualTreeHelper.GetChildrenCount(d);
-            for (var i = 0; i < n; i++) ScaleTree(VisualTreeHelper.GetChild(d, i), step);
+            for (var i = 0; i < n; i++) ScaleTree(VisualTreeHelper.GetChild(d, i), step, below);
         }
     }
 
@@ -206,7 +243,7 @@ internal static class Appearance
             var hc = HighContrast();
             var dark = EffectiveDark(a);
             var themeNeedsRefresh = force || _applied is null || _applied.Accent != a.Accent || _applied.Corners != a.Corners
-                || _appliedDark != dark;
+                || _appliedDark != dark || _appliedHc != hc;
 
             Motion.UserMode = a.Motion;
             if (themeNeedsRefresh) ApplyResources(a, hc, dark);
@@ -234,6 +271,7 @@ internal static class Appearance
                 Density = a.Density, TextStep = a.TextStep, Motion = a.Motion,
             };
             _appliedDark = dark;
+            _appliedHc = hc;
             foreach (var e in live) if (e.Root.TryGetTarget(out var r) && r.IsLoaded) QueueScale(r);
             Applied?.Invoke();
         }
@@ -387,6 +425,7 @@ internal static class Appearance
 
     private static readonly Dictionary<AccentChoice, (string Light, string Dark)> Palette = new()
     {
+        [AccentChoice.MidnightInk] = ("012837", "A3EAF5"),
         [AccentChoice.Blue] = ("0F6CBD", "479EF5"),
         [AccentChoice.Teal] = ("0B7A75", "3CC4BC"),
         [AccentChoice.Violet] = ("6B4FBB", "A58BF0"),
@@ -426,5 +465,73 @@ internal static class Appearance
         }
         res["ControlCornerRadius"] = ControlRadius;
         res["OverlayCornerRadius"] = CardRadius;
+        DefineBrushes(a);
+    }
+
+    // ---- Identity and family brushes ----
+    // Light, Dark and HighContrast branches of the application's theme dictionaries; elements read them with ThemeResource,
+    // so each window gets the branch of its own theme. In high contrast the primary is Highlight / HighlightText, links are
+    // Hotlight and the family glyphs are WindowText (SystemColorHighlightColor, SystemColorHotlightColor and the rest are
+    // read from the system, then read again when Windows changes the contrast theme).
+    private static void DefineBrushes(AppearanceSettings a)
+    {
+        var dictionaries = Application.Current.Resources.ThemeDictionaries;
+        foreach (var (key, theme) in new[] { ("Light", DpTheme.Light), ("Dark", DpTheme.Dark), ("HighContrast", DpTheme.HighContrast) })
+        {
+            if (!dictionaries.TryGetValue(key, out var existing) || existing is not ResourceDictionary dictionary)
+            {
+                dictionary = new ResourceDictionary();
+                dictionaries[key] = dictionary;
+            }
+            var map = Colours(a, theme);
+            foreach (var (name, value) in map) dictionary[name] = new SolidColorBrush(Resolve(value));
+            // The framework's link template reads these three; they follow the identity link colour.
+            var link = new SolidColorBrush(Resolve(map[DpPalette.IdentityLink]));
+            var linkHover = new SolidColorBrush(Resolve(map[DpPalette.IdentityLinkHover]));
+            dictionary["HyperlinkButtonForeground"] = link;
+            dictionary["HyperlinkButtonForegroundPointerOver"] = linkHover;
+            dictionary["HyperlinkButtonForegroundPressed"] = linkHover;
+        }
+    }
+
+    private static IReadOnlyDictionary<string, string> Colours(AppearanceSettings a, DpTheme theme)
+    {
+        if (theme == DpTheme.HighContrast || a.Accent == AccentChoice.MidnightInk) return DpPalette.For(theme);
+        if (Palette.TryGetValue(a.Accent, out var p)) return DpPalette.ForPreset(theme, "#" + p.Light, "#" + p.Dark);
+        // The Windows accent: the shades the framework itself uses for accent fills (Dark1 in light, Light2 in dark).
+        try
+        {
+            var ui = new UISettings();
+            var light = ui.GetColorValue(UIColorType.AccentDark1);
+            var darker = ui.GetColorValue(UIColorType.AccentLight2);
+            return DpPalette.ForPreset(theme, $"#{light.R:X2}{light.G:X2}{light.B:X2}", $"#{darker.R:X2}{darker.G:X2}{darker.B:X2}");
+        }
+        catch { return DpPalette.For(theme); }
+    }
+
+    private static Windows.UI.Color Resolve(string value)
+    {
+        if (value.StartsWith(DpPalette.SysPrefix, StringComparison.Ordinal)) return SystemColour(value[DpPalette.SysPrefix.Length..]);
+        var hex = value.TrimStart('#');
+        return hex.Length == 8
+            ? Windows.UI.Color.FromArgb(Convert.ToByte(hex[..2], 16), Convert.ToByte(hex[2..4], 16), Convert.ToByte(hex[4..6], 16), Convert.ToByte(hex[6..8], 16))
+            : Hex(hex);
+    }
+
+    [DllImport("user32.dll")] private static extern uint GetSysColor(int index);
+
+    // The Windows contrast theme's own colours (COLOR_HIGHLIGHT, COLOR_HIGHLIGHTTEXT, COLOR_HOTLIGHT, ...).
+    private static Windows.UI.Color SystemColour(string name)
+    {
+        var index = name switch
+        {
+            "SystemColorHighlightColor" => 13,
+            "SystemColorHighlightTextColor" => 14,
+            "SystemColorHotlightColor" => 26,
+            "SystemColorButtonTextColor" => 18,
+            _ => 8, // SystemColorWindowTextColor
+        };
+        var c = GetSysColor(index);
+        return Windows.UI.Color.FromArgb(255, (byte)(c & 0xFF), (byte)((c >> 8) & 0xFF), (byte)((c >> 16) & 0xFF));
     }
 }

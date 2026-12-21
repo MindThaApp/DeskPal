@@ -1,4 +1,4 @@
-using DeskPal.Core;
+﻿using DeskPal.Core;
 
 namespace DeskPal;
 
@@ -27,28 +27,57 @@ public static class HomeInfo
     public static string NextUp(NudgeScheduler s)
     {
         if (s.NextDue is not { } next) return Loc.Get("Home_NextNothing");
-        var what = next.Kind switch { NudgeKind.Eyes => Loc.Get("Home_Kind_Eyes"), NudgeKind.Walk => Loc.Get("Home_Kind_Walk"), _ => Loc.Get("Home_Kind_Stretch") };
-        return Loc.Format("Home_NextAt", what, next.At.ToString("HH:mm"));
+        return NextAt(next.Kind, next.At);
     }
 
-    public static string HoldsLine(NudgeScheduler s)
+    private static string NextAt(NudgeKind kind, DateTimeOffset at)
     {
-        var holds = s.Holds;
-        return holds.Count == 0 ? Loc.Get("Home_NoHolds") : Loc.Format("Home_Holding", string.Join(", ", holds.Select(x => x.Reason)));
+        var what = kind switch { NudgeKind.Eyes => Loc.Get("Home_Kind_Eyes"), NudgeKind.Walk => Loc.Get("Home_Kind_Walk"), _ => Loc.Get("Home_Kind_Stretch") };
+        return Loc.Format("Home_NextAt", what, RegionTime.Short(at));
     }
+
+    // The one model of the day for every surface that shows it (Today, Home, quick panel, tray menu, tray tooltip).
+    public static DayState Day(NudgeScheduler s, DeskPalSettings settings) =>
+        Day(s, settings, TimeProvider.System.GetLocalNow());
+
+    public static DayState Day(NudgeScheduler s, DeskPalSettings settings, DateTimeOffset now)
+    {
+        var holds = s.Holds.Select(h => new DayHold(h.Source, h.Reason, h.Until)).ToList();
+        var working = s.IsWorkingTime(now);
+        return DayState.Evaluate(new DayInput(
+            NextDue: s.NextDue,
+            Holds: holds,
+            NudgeShowing: s.Current is not null,
+            WorkingNow: working,
+            AnyReminderOn: Enum.GetValues<NudgeKind>().Any(settings.IsScheduled),
+            NextWorkStart: working ? null : s.NextWorkStart(now),
+            StretchesToday: s.StretchesToday,
+            EyeBreaksToday: s.EyeBreaksToday,
+            WalksToday: s.WalksToday));
+    }
+
+    // The single status line: what is going on and when it ends or comes next, in the region's time format.
+    public static string StatusLine(DayState d, DateTimeOffset now)
+    {
+        var text = d.Kind switch
+        {
+            DayKind.Paused => Loc.Format(d.StatusKey, d.StatusTime!.Value.Date == now.Date
+                ? RegionTime.Short(d.StatusTime.Value)
+                : Loc.Format("Home_Tomorrow", RegionTime.Short(d.StatusTime.Value))),
+            DayKind.OutsideHours => Loc.Format(d.StatusKey, d.StatusTime is { } at ? RegionTime.DayAndTime(at, now) : ""),
+            DayKind.OtherHold => Loc.Format(d.StatusKey, d.StatusReason ?? ""),
+            DayKind.Running when d.StatusTime is { } next && d.NextKind is { } kind => Loc.Format(d.StatusKey, NextAt(kind, next)),
+            _ => Loc.Get(d.StatusKey),
+        };
+        return d.MoreHolds > 0 ? text + " " + Loc.Format("Day_Hold_More", d.MoreHolds) : text;
+    }
+
+    // What the tooltip of a "+N more" status line lists.
+    public static string MoreHoldsTooltip(DayState d) => string.Join(", ", d.MoreReasons);
+
+    public static string StatusLine(NudgeScheduler s, DeskPalSettings settings, DateTimeOffset now) =>
+        StatusLine(Day(s, settings, now), now);
 
     public static string CountsLine(NudgeScheduler s) =>
         Loc.Format("Home_Counts", s.StretchesToday, s.EyeBreaksToday, s.WalksToday);
-
-    // The single line the quick panel leads with: the pause, else a hold, else what is next.
-    public static string Status(NudgeScheduler s, DateTimeOffset now)
-    {
-        if (s.ManualHold is { } manual)
-        {
-            var when = manual.Until.Date == now.Date ? manual.Until.ToString("HH:mm") : Loc.Format("Home_Tomorrow", manual.Until.ToString("HH:mm"));
-            return Loc.Format("Home_PausedUntil", when);
-        }
-        if (s.Holds.FirstOrDefault() is { } hold) return Loc.Format("Home_Held", hold.Reason);
-        return s.NextDue is null ? Loc.Get("Home_NextNothing") : Loc.Format("Home_NextLine", NextUp(s));
-    }
 }

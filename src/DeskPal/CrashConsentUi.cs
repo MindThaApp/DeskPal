@@ -41,7 +41,7 @@ internal static class CrashConsentUi
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         // The reason, then a quiet second line saying where to turn it off.
-        var hint = (TextBlock)Microsoft.UI.Xaml.Markup.XamlReader.Load("<TextBlock xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TextWrapping='Wrap' Opacity='0.85' Margin='0,2,0,0' Foreground='{ThemeResource TextFillColorPrimaryBrush}' />");
+        var hint = (TextBlock)Microsoft.UI.Xaml.Markup.XamlReader.Load("<TextBlock xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TextWrapping='Wrap' Margin='0,2,0,0' Foreground='{ThemeResource TextFillColorSecondaryBrush}' />");
         hint.Text = Loc.Get("Crash_OffHint");
         var words = new StackPanel();
         words.Children.Add(text);
@@ -51,6 +51,7 @@ internal static class CrashConsentUi
         row.Children.Add(words);
         var link = new HyperlinkButton
         {
+            Style = DpStyles.Link,
             Content = Loc.Get("Crash_WhatsSent"),
             NavigateUri = new Uri(PrivacyUrl),
             Padding = new Thickness(0),
@@ -69,6 +70,7 @@ internal static class CrashConsentUi
             var settingsTip = Loc.Get("About_CrashLink_Tip");
             var settingsLink = new HyperlinkButton
             {
+                Style = DpStyles.Link,
                 Content = settingsLabel,
                 Padding = new Thickness(0),
             };

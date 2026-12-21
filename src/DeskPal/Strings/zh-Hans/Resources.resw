@@ -1201,7 +1201,7 @@
     <value>强调色</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>除非你另选，否则跟随 Windows 强调色。</value>
+    <value>主按钮、链接和开关的颜色。</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Windows 强调色</value>
@@ -2074,5 +2074,35 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>安装 Automation Portal 以共享事件。</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>休息提醒正显示在屏幕上。</value>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>等待中：你正在通话。</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>等待中：勿扰模式已开启。</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>等待中：全屏应用已打开。</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>下班时间，至 {0}</value>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>更改时间</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>休息提醒已在显示。</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>另外 {0} 项</value>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>全屏应用</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

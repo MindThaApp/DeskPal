@@ -210,25 +210,59 @@ public sealed partial class HomePage : Page, IDisposable
     {
         GreetingText.Text = HomeInfo.Greeting(DateTime.Now.Hour);
         var s = _ctx.Scheduler;
-        NextText.Text = HomeInfo.NextUp(s);
-        HoldsText.Text = HomeInfo.HoldsLine(s);
+        var now = TimeProvider.System.GetLocalNow();
+        var day = HomeInfo.Day(s, _ctx.Hub.Settings, now);
+        NextText.Text = HomeInfo.StatusLine(day, now);
+        ToolTipService.SetToolTip(NextText, day.MoreHolds > 0 ? HomeInfo.MoreHoldsTooltip(day) : null);
+        HoldsText.Text = HomeInfo.NextUp(s);
+        HoldsText.Visibility = day.ShowNextUpLine ? Visibility.Visible : Visibility.Collapsed;
         CountsText.Text = HomeInfo.CountsLine(s);
         DailyScoreText.Text = Loc.Format("Home_DailyScoreValue", s.DailyComplianceScore);
-        var pauseLabel = s.ManualHold is null ? Loc.Get("Common_Pause30") : Loc.Get("Common_Resume");
+        ApplyBreakButton(StretchButton, day.StretchNow, "Quick_Tile_Stretch_Tip");
+        ApplyBreakButton(EyeButton, day.EyeBreakNow, "Quick_Tile_Eye_Tip");
+        PauseButton.Visibility = day.PauseResume.Visible ? Visibility.Visible : Visibility.Collapsed;
+        var pauseLabel = Loc.Get(day.PauseResume.LabelKey ?? "Common_Pause30");
         PauseButton.Content = pauseLabel;
         WrapButtonLabel(PauseButton);
         ToolTipService.SetToolTip(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
         AutomationProperties.SetName(PauseButton, pauseLabel);
         AutomationProperties.SetHelpText(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
-        PauseMore.Visibility = s.ManualHold is null ? Visibility.Visible : Visibility.Collapsed;
-        var showResume = s.ManualHold is not null;
-        var showOpenSettings = !showResume && s.NextDue is null && s.Holds.Count == 0;
-        NextUpResumeButton.Visibility = showResume ? Visibility.Visible : Visibility.Collapsed;
-        NextUpSettingsButton.Visibility = showOpenSettings ? Visibility.Visible : Visibility.Collapsed;
-        NextUpActionsRow.Visibility = showResume || showOpenSettings ? Visibility.Visible : Visibility.Collapsed;
+        PauseMore.Visibility = day.PauseResume.Visible && !day.Resume.Visible && !day.EndFocus.Visible ? Visibility.Visible : Visibility.Collapsed;
+        // One action under the status line: Resume, End focus, Open settings or Change hours.
+        var action = day.Resume.Visible ? day.Resume : day.EndFocus.Visible ? day.EndFocus : day.SettingsAction;
+        _nextUpEndsFocus = day.EndFocus.Visible && !day.Resume.Visible;
+        NextUpResumeButton.Visibility = day.Resume.Visible || day.EndFocus.Visible ? Visibility.Visible : Visibility.Collapsed;
+        NextUpResumeButton.Style = day.Resume.IsPrimary || day.EndFocus.IsPrimary ? DpStyles.Primary : (Style)Application.Current.Resources["DefaultButtonStyle"];
+        if (NextUpResumeButton.Visibility == Visibility.Visible)
+        {
+            var label = Loc.Get(action.LabelKey ?? "Common_Resume");
+            NextUpResumeButton.Content = label;
+            AutomationProperties.SetName(NextUpResumeButton, label);
+        }
+        NextUpSettingsButton.Visibility = day.SettingsAction.Visible ? Visibility.Visible : Visibility.Collapsed;
+        if (day.SettingsAction.Visible)
+        {
+            _settingsTarget = day.Kind == DayKind.OutsideHours ? "settings#" + Loc.Get("Settings_Section_WorkingHours") : "settings";
+            var label = Loc.Get(day.SettingsAction.LabelKey ?? "Home_OpenSettings.Content");
+            NextUpSettingsButton.Content = label;
+            AutomationProperties.SetName(NextUpSettingsButton, label);
+        }
+        NextUpActionsRow.Visibility = NextUpResumeButton.Visibility == Visibility.Visible || NextUpSettingsButton.Visibility == Visibility.Visible
+            ? Visibility.Visible : Visibility.Collapsed;
         RefreshStatusBars();
         RefreshWater();
         RefreshStreaks(s);
+    }
+
+    private bool _nextUpEndsFocus;
+    private string _settingsTarget = "settings";
+
+    private static void ApplyBreakButton(Button button, DayControl control, string tipKey)
+    {
+        button.IsEnabled = control.Enabled;
+        var tip = Loc.Get(!control.Enabled && control.DisabledReasonKey is { } reason ? reason : tipKey);
+        ToolTipService.SetToolTip(button, tip);
+        AutomationProperties.SetHelpText(button, tip);
     }
 
     private static DayOfWeek FirstDay => System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek;
@@ -557,7 +591,7 @@ public sealed partial class HomePage : Page, IDisposable
 
     private void OnNextUpResume(object sender, RoutedEventArgs e) => TickGuard.Run("home-nextup-resume", () =>
     {
-        _ctx.Scheduler.Execute(new ResumeCommand());
+        _ctx.Scheduler.Execute(_nextUpEndsFocus ? new FocusOffCommand() : new ResumeCommand());
         Refresh();
     });
 
@@ -575,4 +609,6 @@ public sealed partial class HomePage : Page, IDisposable
     });
 
     private void OnSettings(object sender, RoutedEventArgs e) => _ctx.Navigate("settings");
+
+    private void OnNextUpSettings(object sender, RoutedEventArgs e) => _ctx.Navigate(_settingsTarget);
 }

@@ -367,14 +367,15 @@ public partial class App : Application
     {
         // Calls and Do Not Disturb on the machine running a capture must not change what the app shows.
         if (AppData.OffScreen) return;
-        bool busy;
-        try { busy = _busy.IsBusy(); }
-        catch { busy = false; }
+        BusyKind busy;
+        try { busy = _busy.Kind(); }
+        catch { busy = BusyKind.None; }
         _calls.Poll();
-        if (busy)
-            _scheduler.StartHold("dnd", Loc.Get("Hold_Dnd"), TimeProvider.System.GetLocalNow().AddSeconds(75));
-        else
-            _scheduler.EndHold("dnd");
+        var until = TimeProvider.System.GetLocalNow().AddSeconds(75);
+        if (busy == BusyKind.DoNotDisturb) _scheduler.StartHold(NudgeScheduler.DndSource, Loc.Get("Hold_Dnd"), until);
+        else _scheduler.EndHold(NudgeScheduler.DndSource);
+        if (busy == BusyKind.FullScreen) _scheduler.StartHold(NudgeScheduler.FullScreenSource, Loc.Get("Hold_FullScreen"), until);
+        else _scheduler.EndHold(NudgeScheduler.FullScreenSource);
     }
 
     private void StartTrayIconCreation()
@@ -514,7 +515,7 @@ public partial class App : Application
         _anim ??= new TrayAnimator(_dq, _tray, _icons,
             () => _settings.AnimateTray,
             () => !_scheduler.IsWorkingTime(TimeProvider.System.GetLocalNow()) || IsPausedUntilTomorrow(),
-            () => _scheduler.Holds.Any(h => h.Source == "dnd"));
+            () => _scheduler.Holds.Any(h => h.Source is NudgeScheduler.DndSource or NudgeScheduler.FullScreenSource));
         _hub.SetTrayStatus(created: true, failed: false);
         UpdateTray();
     }
@@ -526,19 +527,13 @@ public partial class App : Application
         if (_menu?.IsOpen == true) _menu.Refresh();
         if (_tray is null) return;
         var now = TimeProvider.System.GetLocalNow();
-        string text;
-        var manual = _scheduler.ManualHold;
-        if (manual is not null)
-        {
-            var when = manual.Until.Date == now.Date ? manual.Until.ToString("HH:mm") : Loc.Format("Home_Tomorrow", manual.Until.ToString("HH:mm"));
-            text = Loc.Format("Home_PausedUntil", when);
-        }
-        else if (_scheduler.Holds.FirstOrDefault() is { } hold)
-            text = Loc.Format("Tray_Tooltip_Held", hold.Reason);
-        else if (_scheduler.NextDue is { } next)
-            text = Loc.Format("Tray_Tooltip_Next", HomeInfo.KindName(next.Kind), next.At.ToString("HH:mm"));
-        else
-            text = Loc.Get("App_TrayTooltip");
+        // The tooltip says what the day state says, in the region's time format.
+        var day = HomeInfo.Day(_scheduler, _settings, now);
+        var text = day.Kind == DayKind.Running && _scheduler.NextDue is { } next
+            ? Loc.Format("Tray_Tooltip_Next", HomeInfo.KindName(next.Kind), RegionTime.Short(next.At))
+            : day.Kind == DayKind.Running ? Loc.Get("App_TrayTooltip") : HomeInfo.StatusLine(day, now);
+        // The notification area shows at most 127 characters.
+        if (text.Length > 120) text = text[..119] + "…";
         try { _tray.ToolTipText = text; }
         catch (Exception ex) { Logger.Log("tray tooltip update failed: " + ex.Message); }
         _icons?.SyncTint();

@@ -18,6 +18,7 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
     private readonly TrayContext _ctx;
     private readonly TrayPanelHost _host;
     private readonly Button _resume;
+    private readonly Button _stretchNow;
     private readonly Button _pauseToggle;
     private readonly FontIcon _pauseChevron;
     private readonly StackPanel _pauseSub = new() { Spacing = 2, Visibility = Visibility.Collapsed };
@@ -35,7 +36,7 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
         Appearance.Register(this, Root, Appearance.Role.Surface);
 
         AddRow("", Loc.Get("Tray_Open"), () => _ctx.OpenMain(null), bold: true);
-        AddRow("", Loc.Get("Tray_StretchNow"), () => _ctx.Scheduler.Execute(new TestNudgeCommand()));
+        _stretchNow = AddRow("", Loc.Get("Tray_StretchNow"), () => _ctx.Scheduler.Execute(new TestNudgeCommand())).Button;
 
         (_pauseToggle, _pauseChevron) = AddExpander("", Loc.Get("Tray_Pause"), _pauseSub);
         AddRow("", Loc.Get("Tray_Pause30"), () => _ctx.Scheduler.Execute(new PauseCommand(Minutes: 30)), into: _pauseSub, indent: 36);
@@ -93,16 +94,19 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
         var s = _ctx.Scheduler;
         var settings = _ctx.Hub.Settings;
         GreetingText.Text = HomeInfo.Greeting(DateTime.Now.Hour);
-        NextText.Text = Loc.Format("Tray_NextUp", HomeInfo.NextUp(s));
-        var manual = s.ManualHold is not null;
-        var status = HomeInfo.Status(s, TimeProvider.System.GetLocalNow());
-        var holds = s.Holds;
-        HoldsText.Text = manual || holds.Count > 0
-            ? (manual ? status : "") + (manual && holds.Count > 0 ? " · " : "") + (holds.Count > 0 ? Loc.Format("Home_Holding", string.Join(", ", holds.Select(h => h.Reason))) : "")
-            : "";
+        var now = TimeProvider.System.GetLocalNow();
+        var day = HomeInfo.Day(s, settings, now);
+        // The status line (one cause) with the next break under it when it is not the status itself.
+        NextText.Text = day.ShowNextUpLine ? Loc.Format("Tray_NextUp", HomeInfo.NextUp(s)) : HomeInfo.StatusLine(day, now);
+        HoldsText.Text = day.ShowNextUpLine ? HomeInfo.StatusLine(day, now) : "";
+        ToolTipService.SetToolTip(HoldsText, day.MoreHolds > 0 ? HomeInfo.MoreHoldsTooltip(day) : null);
         HoldsText.Visibility = HoldsText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         StatsText.Text = Loc.Format("Tray_Today", s.StretchesToday, s.EyeBreaksToday, s.WalksToday);
-        _resume.Visibility = manual ? Visibility.Visible : Visibility.Collapsed;
+        _resume.Visibility = day.Resume.Visible ? Visibility.Visible : Visibility.Collapsed;
+        _pauseToggle.Visibility = day.PauseResume.Visible ? Visibility.Visible : Visibility.Collapsed;
+        if (!day.PauseResume.Visible) _pauseSub.Visibility = Visibility.Collapsed;
+        _stretchNow.IsEnabled = day.StretchNow.Enabled;
+        ToolTipService.SetToolTip(_stretchNow, day.StretchNow.Enabled ? null : Loc.Get(day.StretchNow.DisabledReasonKey ?? DayState.BreakShowingReason));
 
         var current = settings.AvatarStyle is "soft3d" or "3d" ? settings.AvatarStyle : "flat";
         foreach (var (key, button, trail) in _styles) SetChecked(button, trail, key == current);

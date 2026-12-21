@@ -69,7 +69,7 @@ internal sealed class WelcomeWizardWindow : Window
         _recommended.Click += (_, _) => TickGuard.Run("wizard-recommended", ApplyRecommended);
         _back.Content = Loc.Get("Wizard_Back");
         _back.Click += (_, _) => Go(_page - 1);
-        _next.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
+        _next.Style = DpStyles.Primary;
         _next.MinWidth = 110;
         _next.Click += (_, _) =>
         {

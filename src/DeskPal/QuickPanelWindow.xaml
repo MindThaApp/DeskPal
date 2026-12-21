@@ -24,9 +24,9 @@
                 <FontIcon x:Name="SoundIcon" FontSize="14" Glyph="&#xE767;" AutomationProperties.AccessibilityView="Raw" />
             </Button>
             <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
-                <TextBlock x:Name="StatusText" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
-                <TextBlock x:Name="SubText" FontSize="12" Opacity="0.7" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                <HyperlinkButton x:Name="StatusActionLink" Padding="0,2" Visibility="Collapsed"
+                <TextBlock x:Name="StatusText" IsTextSelectionEnabled="True" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
+                <TextBlock x:Name="SubText" IsTextSelectionEnabled="True" FontSize="12" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                <HyperlinkButton Style="{StaticResource DpLinkButtonStyle}" x:Name="StatusActionLink" Padding="0,2" Visibility="Collapsed"
                                  AutomationProperties.AutomationId="QuickStatusActionButton" Click="OnStatusAction" />
             </StackPanel>
         </Grid>
@@ -120,7 +120,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <HyperlinkButton x:Name="OpenLink" Grid.Column="0" x:Uid="Quick_OpenLink" Padding="0,4" Click="OnOpen" />
-            <HyperlinkButton x:Name="EditButton" Grid.Column="1" Padding="0,4" Click="OnEditToggle" />
+            <HyperlinkButton Style="{StaticResource DpLinkButtonStyle}" x:Name="OpenLink" Grid.Column="0" x:Uid="Quick_OpenLink" Padding="0,4" Click="OnOpen" />
+            <HyperlinkButton Style="{StaticResource DpLinkButtonStyle}" x:Name="EditButton" Grid.Column="1" Padding="0,4" Click="OnEditToggle" />
         </Grid>    </Grid>
 </flyouts:LightDismissWindow>

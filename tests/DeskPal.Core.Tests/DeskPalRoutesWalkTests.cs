@@ -139,8 +139,7 @@ public class DeskPalRoutesWalkTests
     [Fact]
     public void EveryTrayMenuControl_AndQuickTile_HasARoute()
     {
-        var controls = typeof(TrayMenuState).GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Where(p => p.PropertyType == typeof(TrayMenuControlState)).Select(p => p.Name).ToList();
+        var controls = TrayMenuItems.All.ToList();
         Assert.True(controls.Count >= 9);
         foreach (var name in controls)
             Assert.True(DeskPalRoutes.Find(DeskPalRouteKind.TrayItem, "menu." + name) is not null, "No TrayItem route for menu " + name);

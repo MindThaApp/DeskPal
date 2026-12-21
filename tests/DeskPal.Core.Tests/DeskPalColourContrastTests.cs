@@ -12,10 +12,10 @@ namespace DeskPal.Core.Tests;
 // Two groups:
 //  1. Arithmetic on the planned colours (always runs). It proves the planned pairs really reach 4.5:1 text / 3:1 fill,
 //     and that the numbers quoted in the concept are right.
-//  2. Checks on the app itself (identity brushes, no AccentButtonStyle on primaries, no default link colours, no
-//     Opacity on secondary text). They need the batch 2 brushes, so they are skipped with that reason until
-//     Appearance.cs defines them. Set DESKPAL_CONTRAST_FORCE=1 to run them against the current build: on the old
-//     build every one of them fails, which is the point of the row.
+//  2. Checks on the app itself (identity brushes defined for every theme, no Windows accent style on primaries, no
+//     default link colours, no Opacity on secondary text), and the real brush table (DpPalette) resolved for Light,
+//     Dark and the four contrast themes. On the build before the identity brushes every one of them failed, which is
+//     the point of the row. No switch turns them off.
 public class DeskPalColourContrastTests
 {
     // ---- colour arithmetic (WCAG 2) ----
@@ -125,22 +125,7 @@ public class DeskPalColourContrastTests
         Assert.True(Ratio(grayText, window) >= 3.0, $"{theme}: disabled text on window");
     }
 
-    // ---- the app itself (needs the batch 2 brushes) ----
-
-    internal static bool IdentityBrushesExist() =>
-        File.ReadAllText(TestRepo.App("Appearance.cs")).Contains("DpIdentity", StringComparison.Ordinal);
-
-    internal static bool Forced() => Environment.GetEnvironmentVariable("DESKPAL_CONTRAST_FORCE") == "1";
-
-    // Skipped (never passing) until the identity brushes exist or DESKPAL_CONTRAST_FORCE=1 asks for the run.
-    public sealed class NeedsIdentityBrushesFactAttribute : FactAttribute
-    {
-        public NeedsIdentityBrushesFactAttribute()
-        {
-            if (!IdentityBrushesExist() && !Forced())
-                Skip = "Needs the batch 2 identity brushes (DpIdentity* in Appearance.cs); set DESKPAL_CONTRAST_FORCE=1 to run it against the current build.";
-        }
-    }
+    // ---- the app itself ----
 
     private static List<string> Hits(string pattern, bool xamlToo = true)
     {
@@ -156,29 +141,132 @@ public class DeskPalColourContrastTests
         return hits;
     }
 
-    [NeedsIdentityBrushesFact]
+    [Fact]
     public void AppearanceDefinesTheIdentityAndFamilyBrushes_ForEveryTheme()
     {
-        var text = File.ReadAllText(TestRepo.App("Appearance.cs"));
+        var palette = File.ReadAllText(Path.Combine(TestRepo.Root(), "src", "DeskPal.Core", "DpPalette.cs"));
         foreach (var name in new[] { "DpIdentityBrush", "DpIdentityOnBrush", "DpIdentityLinkBrush", "DpFamilyMoveBrush", "DpFamilyEyesBrush", "DpFamilyWaterBrush" })
-            Assert.True(text.Contains(name, StringComparison.Ordinal), $"Appearance.cs does not define {name} (identity brushes are missing).");
+            Assert.True(palette.Contains(name, StringComparison.Ordinal), $"DpPalette.cs does not define {name}.");
+        var text = File.ReadAllText(TestRepo.App("Appearance.cs"));
+        Assert.Contains("DefineBrushes", text, StringComparison.Ordinal);
+        Assert.Contains("\"HighContrast\"", text, StringComparison.Ordinal);
         Assert.Contains("SystemColorHighlightColor", text, StringComparison.Ordinal);
         Assert.Contains("SystemColorHotlightColor", text, StringComparison.Ordinal);
+        // Live refresh: a Windows contrast or colour change re-applies the brushes while the app runs.
+        Assert.Contains("HighContrastChanged", text, StringComparison.Ordinal);
+        Assert.Contains("ColorValuesChanged", text, StringComparison.Ordinal);
+        // The styles the pages use exist.
+        var xaml = File.ReadAllText(TestRepo.App("App.xaml"));
+        Assert.Contains("x:Key=\"DpPrimaryButtonStyle\"", xaml, StringComparison.Ordinal);
+        Assert.Contains("x:Key=\"DpLinkButtonStyle\"", xaml, StringComparison.Ordinal);
     }
 
-    [NeedsIdentityBrushesFact]
+    [Fact]
     public void NoPrimaryButton_UsesTheWindowsAccentStyle() =>
         Assert.Empty(Hits("AccentButtonStyle"));
 
-    [NeedsIdentityBrushesFact]
+    [Fact]
     public void NoLink_UsesTheDefaultHyperlinkColour() =>
         Assert.Empty(Hits(@"<HyperlinkButton(?![^>]*(Foreground|Style)=)|new HyperlinkButton\s*\{(?![^}]*(Foreground|Style)\s*=)"));
 
-    [NeedsIdentityBrushesFact]
+    // A HyperlinkButton built over several lines must also name a style; the one-line scan above cannot see that.
+    [Fact]
+    public void NoMultiLineLink_UsesTheDefaultHyperlinkColour()
+    {
+        var rx = new Regex(@"new HyperlinkButton\s*\{[^;]*?\};", RegexOptions.Singleline);
+        var hits = new List<string>();
+        foreach (var file in TestRepo.AppSourceFiles().Where(f => f.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)))
+            foreach (Match m in rx.Matches(File.ReadAllText(file)))
+                if (!Regex.IsMatch(m.Value, @"\b(Style|Foreground)\s*=")) hits.Add(Path.GetFileName(file));
+        Assert.Empty(hits);
+    }
+
+    [Fact]
     public void NoSecondaryText_IsMadeByOpacity() =>
         Assert.Empty(Hits(@"Opacity\s*=\s*""?0?\.[5-8]"));
 
-    // The resolver for the dictionary values (Light, Dark, four contrast themes) comes with the brushes.
-    [Fact(Skip = "Needs the batch 2 brushes: resolve every DpIdentity*/DpFamily* brush from Appearance.cs for Light, Dark and the four contrast themes, then assert 4.5:1 text and 3:1 glyph with Ratio().")]
-    public void EveryBrush_ResolvedFromTheDictionary_ReachesItsMinimum_InSixThemes() { }
+    // Pages that read the framework's accent brushes (card borders, tour dots, trend bars) get Midnight Ink, because the
+    // default accent overrides those brushes. A violet or Windows-blue default would show up in every one of them.
+    [Fact]
+    public void TheDefaultAccent_IsMidnightInk_AndOverridesTheFrameworkAccentBrushes()
+    {
+        Assert.Equal(AccentChoice.MidnightInk, new AppearanceSettings().Accent);
+        var text = File.ReadAllText(TestRepo.App("Appearance.cs"));
+        Assert.Contains("[AccentChoice.MidnightInk] = (\"012837\", \"A3EAF5\")", text, StringComparison.Ordinal);
+        Assert.Contains("\"AccentFillColorDefaultBrush\"", text, StringComparison.Ordinal);
+    }
+
+    // ---- the real brush table, resolved for six themes ----
+
+    private static readonly Dictionary<string, string[]> HighContrast = ContrastThemes().ToDictionary(
+        r => (string)r[0],
+        r => new[] { (string)r[1], (string)r[2], (string)r[3], (string)r[4], (string)r[5], (string)r[6], (string)r[7], (string)r[8] });
+
+    private static string ResolveIn(string value, string[]? hc)
+    {
+        if (!value.StartsWith(DpPalette.SysPrefix, StringComparison.Ordinal)) return value.Length == 9 ? "#" + value[3..] : value;
+        // hc: Window, WindowText, Highlight, HighlightText, Hotlight, ButtonFace, ButtonText, GrayText
+        return value[DpPalette.SysPrefix.Length..] switch
+        {
+            "SystemColorHighlightColor" => hc![2],
+            "SystemColorHighlightTextColor" => hc![3],
+            "SystemColorHotlightColor" => hc![4],
+            "SystemColorButtonTextColor" => hc![6],
+            _ => hc![1],
+        };
+    }
+
+    [Fact]
+    public void EveryBrush_ResolvedFromTheDictionary_ReachesItsMinimum_InSixThemes()
+    {
+        foreach (var (theme, page, raised, card) in new[] { (DpTheme.Light, Mica, Mica, Card), (DpTheme.Dark, DarkPage, DarkRaised, DarkPage) })
+        {
+            var b = DpPalette.For(theme);
+            Assert.True(DpPalette.Keys.All(b.ContainsKey), theme + ": a brush is missing");
+            string C(string key) => ResolveIn(b[key], null);
+            Assert.True(Ratio(C(DpPalette.IdentityOn), C(DpPalette.Identity)) >= 4.5, theme + ": primary label on fill");
+            Assert.True(Ratio(C(DpPalette.IdentityOn), C(DpPalette.IdentityHover)) >= 4.5, theme + ": label on hover");
+            Assert.True(Ratio(C(DpPalette.IdentityOn), C(DpPalette.IdentityPressed)) >= 4.5, theme + ": label on pressed");
+            Assert.True(Ratio(C(DpPalette.Identity), page) >= 3.0, theme + ": primary fill against the page");
+            Assert.True(Ratio(C(DpPalette.Identity), raised) >= 3.0, theme + ": primary fill against a raised surface");
+            Assert.True(Ratio(C(DpPalette.IdentityLink), page) >= 4.5, theme + ": link on the page");
+            Assert.True(Ratio(C(DpPalette.IdentityLink), card) >= 4.5, theme + ": link on the card");
+            Assert.True(Ratio(C(DpPalette.IdentityLinkHover), card) >= 4.5, theme + ": hovered link on the card");
+            foreach (var family in new[] { DpPalette.FamilyMove, DpPalette.FamilyEyes, DpPalette.FamilyWater })
+            {
+                Assert.True(Ratio(C(family), page) >= 3.0, theme + ": " + family + " glyph on the page");
+                Assert.True(Ratio(C(family), card) >= 4.5, theme + ": " + family + " word on the card");
+            }
+        }
+        foreach (var (name, hc) in HighContrast)
+        {
+            var b = DpPalette.For(DpTheme.HighContrast);
+            string C(string key) => ResolveIn(b[key], hc);
+            Assert.True(Ratio(C(DpPalette.IdentityOn), C(DpPalette.Identity)) >= 4.5, name + ": primary label on Highlight");
+            Assert.True(Ratio(C(DpPalette.Identity), hc[0]) >= 3.0, name + ": Highlight against the window");
+            Assert.True(Ratio(C(DpPalette.IdentityLink), hc[0]) >= 4.5, name + ": Hotlight link on the window");
+            Assert.True(Ratio(C(DpPalette.IdentityBorder), hc[0]) >= 3.0, name + ": ButtonText border against the window");
+            foreach (var family in new[] { DpPalette.FamilyMove, DpPalette.FamilyEyes, DpPalette.FamilyWater })
+                Assert.True(Ratio(C(family), hc[0]) >= 4.5, name + ": " + family + " on the window");
+        }
+    }
+
+    // The other accents the user can pick keep the same pairs.
+    [Theory]
+    [InlineData("0F6CBD", "479EF5")]
+    [InlineData("0B7A75", "3CC4BC")]
+    [InlineData("6B4FBB", "A58BF0")]
+    [InlineData("B4325A", "F07A9C")]
+    [InlineData("B5530F", "F2A15B")]
+    public void ChosenAccent_KeepsTheLabelAndFillPairs(string light, string dark)
+    {
+        foreach (var (theme, page) in new[] { (DpTheme.Light, Mica), (DpTheme.Dark, DarkPage) })
+        {
+            var b = DpPalette.ForPreset(theme, "#" + light, "#" + dark);
+            var fill = b[DpPalette.Identity];
+            Assert.True(Ratio(b[DpPalette.IdentityOn], fill) >= 4.5, theme + " label on " + fill);
+            Assert.True(Ratio(fill, page) >= 3.0, theme + " fill against the page " + fill);
+            Assert.True(Ratio(b[DpPalette.IdentityLink], page) >= 4.5, theme + " link " + fill);
+        }
+    }
 }

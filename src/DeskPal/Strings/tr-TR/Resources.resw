@@ -1201,7 +1201,7 @@
     <value>Vurgu rengi</value>
   </data>
   <data name="Appearance_AccentSub" xml:space="preserve">
-    <value>Siz seçmedikçe Windows vurgu rengini izler.</value>
+    <value>Ana düğmenin, bağlantıların ve anahtarların rengi.</value>
   </data>
   <data name="Appearance_Accent_Windows" xml:space="preserve">
     <value>Windows vurgu rengi</value>
@@ -2074,5 +2074,35 @@
   </data>
   <data name="Automation_Disabled_NotInstalled" xml:space="preserve">
     <value>Olayları paylaşmak için Automation Portal’ı yükleyin.</value>
+  </data>
+  <data name="Day_Status_NudgeShowing" xml:space="preserve">
+    <value>Ekranda bir mola var.</value>
+  </data>
+  <data name="Day_Status_InCall" xml:space="preserve">
+    <value>Bekleniyor: bir görüşmedesiniz.</value>
+  </data>
+  <data name="Day_Status_Dnd" xml:space="preserve">
+    <value>Bekleniyor: Rahatsız etmeyin açık.</value>
+  </data>
+  <data name="Day_Status_FullScreen" xml:space="preserve">
+    <value>Bekleniyor: tam ekran bir uygulama açık.</value>
+  </data>
+  <data name="Day_Status_OffDuty" xml:space="preserve">
+    <value>{0} saatine kadar mesai dışı</value>
+  </data>
+  <data name="Day_Action_ChangeHours" xml:space="preserve">
+    <value>Saatleri değiştir</value>
+  </data>
+  <data name="Day_Disabled_BreakShowing" xml:space="preserve">
+    <value>Bir mola zaten gösteriliyor.</value>
+  </data>
+  <data name="Day_Hold_More" xml:space="preserve">
+    <value>+{0} tane daha</value>
+  </data>
+  <data name="Hold_FullScreen" xml:space="preserve">
+    <value>Tam ekran uygulama</value>
+  </data>
+  <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
+    <value>Midnight Ink</value>
   </data>
 </root>

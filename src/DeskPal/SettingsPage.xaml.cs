@@ -427,8 +427,8 @@ public sealed partial class SettingsPage : Page
 
         Pick("Appearance_Theme", [ThemeChoice.System, ThemeChoice.Light, ThemeChoice.Dark], () => a.Theme, v => a.Theme = v,
             Names("Appearance_Theme_", "System", "Light", "Dark"));
-        Pick("Appearance_Accent", [AccentChoice.Windows, AccentChoice.Blue, AccentChoice.Teal, AccentChoice.Violet, AccentChoice.Rose, AccentChoice.Orange],
-            () => a.Accent, v => a.Accent = v, Names("Appearance_Accent_", "Windows", "Blue", "Teal", "Violet", "Rose", "Orange"));
+        Pick("Appearance_Accent", [AccentChoice.MidnightInk, AccentChoice.Windows, AccentChoice.Blue, AccentChoice.Teal, AccentChoice.Violet, AccentChoice.Rose, AccentChoice.Orange],
+            () => a.Accent, v => a.Accent = v, Names("Appearance_Accent_", "MidnightInk", "Windows", "Blue", "Teal", "Violet", "Rose", "Orange"));
         Pick("Appearance_Material", [MaterialChoice.Mica, MaterialChoice.Acrylic, MaterialChoice.Solid], () => a.Material, v => a.Material = v,
             Names("Appearance_Material_", "Mica", "Acrylic", "Solid"));
         Pick("Appearance_Corners", [CornerChoice.Rounded, CornerChoice.Square, CornerChoice.ExtraRound], () => a.Corners, v => a.Corners = v,
@@ -512,7 +512,7 @@ public sealed partial class SettingsPage : Page
         var apply = new Button
         {
             Content = Loc.Get("Language_ApplyButton"),
-            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
+            Style = DpStyles.Primary,
         };
         ToolTipService.SetToolTip(apply, Loc.Get("Language_SwitchBody"));
         AutomationProperties.SetName(apply, Loc.Get("Language_ApplyButton"));
@@ -773,7 +773,7 @@ public sealed partial class SettingsPage : Page
 
         var portalAction = new Button
         {
-            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
+            Style = DpStyles.Primary,
             Visibility = Visibility.Collapsed,
         };
         AutomationProperties.SetAutomationId(portalAction, "SettingsAutomationPortalLink");
@@ -964,7 +964,7 @@ public sealed partial class SettingsPage : Page
         };
         AutomationProperties.SetName(box, Loc.Format("Settings_CustomMinutesAccessible", name));
 
-        var reset = new HyperlinkButton { Content = Loc.Get("Settings_Reset"), Padding = new Thickness(0), FontSize = 12, Visibility = Visibility.Collapsed };
+        var reset = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("Settings_Reset"), Padding = new Thickness(0), FontSize = 12, Visibility = Visibility.Collapsed };
         AutomationProperties.SetName(reset, Loc.Format("Settings_ResetAccessible", name));
         AutomationProperties.SetHelpText(reset, Loc.Format("Settings_ResetAccessible", name));
         ToolTipService.SetToolTip(reset, Loc.Format("Settings_ResetAccessible", name));
