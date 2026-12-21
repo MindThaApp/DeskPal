@@ -3,9 +3,12 @@ using DeskPal.Core;
 namespace DeskPal;
 
 // Single owner of the live settings object: saves it, restarts the timers and tells every view to refresh.
-public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler scheduler)
+public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler scheduler, SettingsFile file)
 {
     public DeskPalSettings Settings { get; } = settings;
+
+    // The settings file and its newer-version guard: when the file comes from a newer Desk Pal nothing is saved over it.
+    public SettingsFile File { get; } = file;
 
     public event Action? Changed;
 
@@ -29,7 +32,8 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
     public Action? RestorePending { get; set; }
 
     // True when settings could not be read/written cleanly and changes may not persist.
-    public bool SaveBlocked { get; private set; } = JsonFileStore.IsWriteProtected(AppData.SettingsPath);
+    // A newer file is its own state with its own status line (SettingsFile.StatusLine), not "could not save".
+    public bool SaveBlocked { get; private set; } = JsonFileStore.IsWriteProtected(AppData.SettingsPath) && !file.IsNewerVersion;
 
     // System tray icon status, updated by App so pages can show a Retry action when creation exhausts.
     public bool TrayIconCreated { get; private set; }
@@ -66,10 +70,10 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
     {
         var saved = true;
         LastSaveSucceeded = false;
-        try { JsonFileStore.Save(AppData.SettingsPath, Settings); }
+        try { saved = File.Save(Settings) == SettingsSaveResult.Saved; }
         catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); SaveFailed?.Invoke(); }
         LastSaveSucceeded = saved;
-        SaveBlocked = !saved || JsonFileStore.IsWriteProtected(AppData.SettingsPath);
+        SaveBlocked = !File.IsNewerVersion && (!saved || JsonFileStore.IsWriteProtected(AppData.SettingsPath));
         if (reminders) scheduler.ApplySettings();
         Changed?.Invoke();
         return saved;
