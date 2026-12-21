@@ -41,17 +41,20 @@ public class ModalAndSentryAuditTests
     }
 
     [Fact]
-    public void SettingsPage_UsesInlineReversibleLanguageInfoBarWithoutAsyncVoidOrDialog()
+    public void SettingsPage_UsesReversibleLanguageSheetWithoutAsyncVoidOrDialog()
     {
         var settingsCs = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "SettingsPage.xaml.cs"));
         var pickerCs = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "LanguagePicker.cs"));
 
-        Assert.Contains("SettingsLanguageBar", settingsCs, StringComparison.Ordinal);
+        // Batch 5: the inline bar became the language sheet (a flyout beside the card); it is still reversible (the sheet closing or
+        // the current language being picked again drops the choice, and the switch keeps its 30 second way back) and never a dialog.
+        Assert.Contains("SettingsLanguageSheet", settingsCs, StringComparison.Ordinal);
         Assert.Contains("SettingsLanguageApplyButton", settingsCs, StringComparison.Ordinal);
-        Assert.Contains("Language_RestartToApply", settingsCs, StringComparison.Ordinal);
+        Assert.Contains("Language_Sheet_Choice", File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal.Core", "LanguageSheetModel.cs")), StringComparison.Ordinal);
         Assert.Contains("Language_ApplyButton", settingsCs, StringComparison.Ordinal);
         Assert.Contains("picker.CurrentSelected", settingsCs, StringComparison.Ordinal);
-        Assert.Contains("bar.Closed", settingsCs, StringComparison.Ordinal);
+        Assert.Contains("flyout.Closed", settingsCs, StringComparison.Ordinal);
+        Assert.Contains("switchTo(language.Tag, true)", settingsCs, StringComparison.Ordinal);
         Assert.DoesNotContain("ContentDialog", settingsCs, StringComparison.Ordinal);
         Assert.DoesNotContain("async void", settingsCs, StringComparison.Ordinal);
         Assert.Contains("CurrentSelected", pickerCs, StringComparison.Ordinal);

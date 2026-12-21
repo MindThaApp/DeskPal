@@ -254,6 +254,7 @@ public sealed class MainWindow : Window
         {
             UpdateDragRegions();
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => TickGuard.Run("shell-fit", LogFit));
+            if (AppData.DebugScene is { } scene) DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => TickGuard.Run("debug-scene", () => RunDebugScene(scene)));
             if (AppData.OffScreen)
             {
                 // A second reading once the day's data has been drawn (the capture harness reads the last lines).
@@ -575,6 +576,38 @@ public sealed class MainWindow : Window
         if (!rects.AsSpan().SequenceEqual(source.GetRegionRects(NonClientRegionKind.Passthrough))) source.SetRegionRects(NonClientRegionKind.Passthrough, rects);
     }
 
+    // --debug-scene: the states a capture needs that a person reaches by a click. Each calls what the click calls.
+    private void RunDebugScene(string scene)
+    {
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            TickGuard.Run("debug-scene-" + scene, () =>
+            {
+                if (scene.StartsWith("tour:", StringComparison.Ordinal) && int.TryParse(scene.AsSpan(5), out var tourStep))
+                {
+                    TourWindow.OpenForCapture(tourStep);
+                    Logger.Log("scene tour: step " + tourStep + " open");
+                    return;
+                }
+                switch (scene)
+                {
+                    case "language-sheet":
+                        Logger.Log("scene language-sheet: " + (_settingsPage?.OpenLanguageSheet() == true ? "open" : "not opened"));
+                        break;
+                    case "remove-undo":
+                        Logger.Log("scene remove-undo: " + (_settingsPage?.DebugRemoveFirstApp() == true ? "removed one app, toast up" : "no app to remove"));
+                        break;
+                    case "day-bottom":
+                        Logger.Log("scene day-bottom: " + _home.ScrollDayColumnToEnd());
+                        break;
+                }
+            });
+        };
+        timer.Start();
+    }
+
     // Capture and test runs write the measured fit of the switcher labels to the log: a label that needs more room than it
     // got is clipped. The capture harness reads these lines.
     private void LogFit()
@@ -677,6 +710,8 @@ public sealed class MainWindow : Window
         SaveBounds();
         _quit = true;
         _refresh.Stop();
+        // Removals still waiting for their Undo toast are dropped, never committed: the items are still in the settings file.
+        _settingsPage?.Exiting();
         FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);
         _home.SetActive(false);
         _home.Dispose();

@@ -32,8 +32,15 @@ public sealed partial class SettingsPage : Page
         InitializeComponent();
         Build();
         BuildSections();
+        _syncs.Add(RefreshRevertBar);
+        RevertButton.Click += (_, _) => TickGuard.Run("settings-revert", OnRevertClicked);
+        UndoToastButton.Click += (_, _) => TickGuard.Run("settings-undo-removal", UndoLatestRemoval);
+        var undo = new Microsoft.UI.Xaml.Input.KeyboardAccelerator { Key = Windows.System.VirtualKey.Z, Modifiers = Windows.System.VirtualKeyModifiers.Control };
+        undo.Invoked += (_, e) => { if (_hub.Removals.Latest is null) return; e.Handled = true; TickGuard.Run("settings-undo-removal", UndoLatestRemoval); };
+        KeyboardAccelerators.Add(undo);
         Loaded += (_, _) =>
         {
+            BeginVisit();
             _hub.Changed -= Sync;
             _hub.Changed += Sync;
             Appearance.Applied -= RestyleCards;
@@ -51,7 +58,150 @@ public sealed partial class SettingsPage : Page
         {
             _hub.Changed -= Sync;
             Appearance.Applied -= RestyleCards;
+            EndVisit();
         };
+    }
+
+    // ---- one visit to Settings: the Revert bar and the Undo toast ----
+
+    private SettingsSession? _session;
+    private bool _exiting;
+    private readonly Microsoft.UI.Xaml.DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
+    private string? _toastNote;
+    private DateTimeOffset _toastNoteUntil;
+    private bool _revertFailed;
+
+    // Opens the visit: the Revert baseline (kept on disk too, so Revert still works after a restart), the Revert bar and the toast.
+    private void BeginVisit()
+    {
+        _exiting = false;
+        // A settings file from a newer Desk Pal is never written: no baseline file is written either.
+        if (!_hub.File.IsNewerVersion)
+        {
+            _session ??= new SettingsSession(_s, Path.Combine(AppData.Dir, SettingsSession.FileName));
+            _session.Begin();
+        }
+        _revertFailed = false;
+        _hub.Removals.Changed -= OnRemovalsChanged;
+        _hub.Removals.Changed += OnRemovalsChanged;
+        _toastTimer.Tick -= OnToastTick;
+        _toastTimer.Tick += OnToastTick;
+        RefreshRevertBar();
+        RefreshToast();
+    }
+
+    // Leaving Settings (Back, another room, a panel): removals still waiting are committed now, and the changes stay.
+    private void EndVisit()
+    {
+        _hub.Removals.Changed -= OnRemovalsChanged;
+        _toastTimer.Tick -= OnToastTick;
+        _toastTimer.Stop();
+        if (_exiting) return;
+        _hub.Removals.Flush();
+        _session?.End();
+        _toastNote = null;
+        UndoToast.Visibility = Visibility.Collapsed;
+    }
+
+    // Desk Pal is closing: removals still waiting are dropped, not committed (the items are still in the settings file), and the
+    // Revert baseline stays on disk for the next visit.
+    public void Exiting()
+    {
+        _exiting = true;
+        _toastTimer.Stop();
+        _hub.Removals.Abandon();
+    }
+
+    // The capture run's "Remove" click: the same call the row's Remove button makes, on the first allowed app.
+    internal bool DebugRemoveFirstApp()
+    {
+        var first = _hub.AllowedApps().FirstOrDefault();
+        return first is not null && _hub.Removals.Remove(first, DateTimeOffset.Now) is not null;
+    }
+
+    private void RefreshRevertBar()
+    {
+        var state = SettingsRevertState.Evaluate(new SettingsRevertInput(
+            SessionActive: _session?.IsActive == true,
+            Changed: _session?.IsChanged == true,
+            Resumed: _session?.Resumed == true,
+            NewerFile: _hub.File.IsNewerVersion,
+            SaveBlocked: _hub.SaveBlocked));
+        RevertLine.Text = _revertFailed && state.RevertEnabled ? Loc.Get("Settings_Revert_Failed") : Loc.Get(state.StatusKey);
+        RevertLabel.Text = Loc.Get(SettingsRevertState.ButtonKey);
+        RevertButton.Visibility = state.RevertVisible ? Visibility.Visible : Visibility.Collapsed;
+        RevertButton.IsEnabled = state.RevertEnabled;
+        RevertButton.Style = state.RevertIsPrimary ? DpStyles.Primary : null;
+        var tip = Loc.Get(state.RevertTipKey);
+        ToolTipService.SetToolTip(RevertButton, tip);
+        AutomationProperties.SetName(RevertButton, Loc.Get(SettingsRevertState.ButtonKey));
+        AutomationProperties.SetHelpText(RevertButton, tip);
+        Appearance.TrackSecondary(RevertLine);
+    }
+
+    private void OnRevertClicked()
+    {
+        if (_session is null) return;
+        var outcome = _session.Revert(() => _hub.Commit(true), out _, () => _hub.LastSaveSucceeded);
+        _revertFailed = outcome != ImportOutcome.Applied;
+        RefreshRevertBar();
+    }
+
+    private void OnRemovalsChanged() => DispatcherQueue.TryEnqueue(() => TickGuard.Run("settings-removals", () =>
+    {
+        Sync();
+        RefreshToast();
+    }));
+
+    private void OnToastTick(object? sender, object e) => TickGuard.Run("settings-toast", () =>
+    {
+        foreach (var (removal, outcome) in _hub.Removals.Tick(DateTimeOffset.Now))
+        {
+            if (outcome is RemoveUndoOutcome.KeptNotSaved or RemoveUndoOutcome.KeptChanged)
+            {
+                _toastNote = Loc.Format("Remove_Toast_NotSaved", DeskPal.Core.Integration.CallerInfo.DisplayNameFor(removal.Key));
+                _toastNoteUntil = DateTimeOffset.Now.AddSeconds(6);
+            }
+        }
+        RefreshToast();
+    });
+
+    // One line for the newest pending removal and Undo; "and N more" when several wait. Runs out by itself (the model commits).
+    private void RefreshToast()
+    {
+        var pending = _hub.Removals.Pending;
+        if (_toastNote is not null && DateTimeOffset.Now >= _toastNoteUntil) _toastNote = null;
+        var state = RemoveToastState.Evaluate(pending.Count);
+        if (state.Kind == RemoveToastKind.None && _toastNote is null)
+        {
+            UndoToast.Visibility = Visibility.Collapsed;
+            _toastTimer.Stop();
+            return;
+        }
+        if (state.Kind != RemoveToastKind.None && pending[^1] is { } latest)
+        {
+            var name = DeskPal.Core.Integration.CallerInfo.DisplayNameFor(latest.Key);
+            UndoToastText.Text = state.Kind == RemoveToastKind.Pending ? Loc.Format(state.StatusKey, name) : Loc.Format(state.StatusKey, name, state.Count - 1);
+            UndoToastButton.Content = Loc.Get("Remove_Undo");
+            UndoToastButton.Visibility = Visibility.Visible;
+            ToolTipService.SetToolTip(UndoToastButton, Loc.Get("Remove_Undo_Tip"));
+            AutomationProperties.SetName(UndoToastButton, Loc.Get("Remove_Undo"));
+            AutomationProperties.SetHelpText(UndoToastButton, Loc.Get("Remove_Undo_Tip"));
+            Keys.Annotate(UndoToastButton, Loc.Get("Remove_Undo_Tip"), "Ctrl+Z");
+        }
+        else
+        {
+            UndoToastText.Text = _toastNote ?? "";
+            UndoToastButton.Visibility = Visibility.Collapsed;
+        }
+        AutomationProperties.SetName(UndoToast, UndoToastText.Text);
+        UndoToast.Visibility = Visibility.Visible;
+        if (!_toastTimer.IsEnabled) _toastTimer.Start();
+    }
+
+    private void UndoLatestRemoval()
+    {
+        if (_hub.Removals.Undo() == RemoveUndoOutcome.Restored) { Sync(); RefreshToast(); }
     }
 
     private void Sync()
@@ -256,7 +406,7 @@ public sealed partial class SettingsPage : Page
         {
             SideColumn.Width = new GridLength(1, GridUnitType.Star);
             MainColumn.Width = new GridLength(0);
-            Grid.SetRow(SidePane, 0);
+            Grid.SetRow(SidePane, 1);
             Grid.SetRowSpan(SidePane, 1);
             Grid.SetColumn(SidePane, 0);
             Grid.SetColumnSpan(SidePane, 2);
@@ -265,7 +415,7 @@ public sealed partial class SettingsPage : Page
             SidePane.Padding = new Thickness(16, 12, 16, 6);
             Sections.Visibility = Visibility.Collapsed;
             SectionPicker.Visibility = Visibility.Visible;
-            Grid.SetRow(Scroller, 1);
+            Grid.SetRow(Scroller, 2);
             Grid.SetRowSpan(Scroller, 1);
             Grid.SetColumn(Scroller, 0);
             Grid.SetColumnSpan(Scroller, 2);
@@ -275,7 +425,7 @@ public sealed partial class SettingsPage : Page
         {
             SideColumn.Width = GridLength.Auto;
             MainColumn.Width = new GridLength(1, GridUnitType.Star);
-            Grid.SetRow(SidePane, 0);
+            Grid.SetRow(SidePane, 1);
             Grid.SetRowSpan(SidePane, 2);
             Grid.SetColumn(SidePane, 0);
             Grid.SetColumnSpan(SidePane, 1);
@@ -284,7 +434,7 @@ public sealed partial class SettingsPage : Page
             SidePane.Padding = new Thickness(16, 20, 0, 16);
             Sections.Visibility = Visibility.Visible;
             SectionPicker.Visibility = Visibility.Collapsed;
-            Grid.SetRow(Scroller, 0);
+            Grid.SetRow(Scroller, 1);
             Grid.SetRowSpan(Scroller, 2);
             Grid.SetColumn(Scroller, 1);
             Grid.SetColumnSpan(Scroller, 1);
@@ -420,7 +570,7 @@ public sealed partial class SettingsPage : Page
     // Theme, accent, material, corners, density, text size and motion. Each change saves and applies live through the hub.
     private void AddAppearance()
     {
-        var a = _s.Appearance;
+        // Always read through the settings: a Revert or an import replaces the Appearance object, so nothing keeps a reference to it.
         void Pick<T>(string key, T[] values, Func<T> get, Action<T> set, string[] names) where T : struct, Enum
         {
             AddChoice(Loc.Get(key), Loc.Get(key + "Sub"), names, () => Math.Max(0, Array.IndexOf(values, get())),
@@ -428,21 +578,21 @@ public sealed partial class SettingsPage : Page
         }
         string[] Names(string prefix, params string[] ids) => ids.Select(id => Loc.Get(prefix + id)).ToArray();
 
-        Pick("Appearance_Theme", [ThemeChoice.System, ThemeChoice.Light, ThemeChoice.Dark], () => a.Theme, v => a.Theme = v,
+        Pick("Appearance_Theme", [ThemeChoice.System, ThemeChoice.Light, ThemeChoice.Dark], () => _s.Appearance.Theme, v => _s.Appearance.Theme = v,
             Names("Appearance_Theme_", "System", "Light", "Dark"));
         Pick("Appearance_Accent", [AccentChoice.MidnightInk, AccentChoice.Windows, AccentChoice.Blue, AccentChoice.Teal, AccentChoice.Violet, AccentChoice.Rose, AccentChoice.Orange],
-            () => a.Accent, v => a.Accent = v, Names("Appearance_Accent_", "MidnightInk", "Windows", "Blue", "Teal", "Violet", "Rose", "Orange"));
-        Pick("Appearance_Material", [MaterialChoice.Mica, MaterialChoice.Acrylic, MaterialChoice.Solid], () => a.Material, v => a.Material = v,
+            () => _s.Appearance.Accent, v => _s.Appearance.Accent = v, Names("Appearance_Accent_", "MidnightInk", "Windows", "Blue", "Teal", "Violet", "Rose", "Orange"));
+        Pick("Appearance_Material", [MaterialChoice.Mica, MaterialChoice.Acrylic, MaterialChoice.Solid], () => _s.Appearance.Material, v => _s.Appearance.Material = v,
             Names("Appearance_Material_", "Mica", "Acrylic", "Solid"));
-        Pick("Appearance_Corners", [CornerChoice.Rounded, CornerChoice.Square, CornerChoice.ExtraRound], () => a.Corners, v => a.Corners = v,
+        Pick("Appearance_Corners", [CornerChoice.Rounded, CornerChoice.Square, CornerChoice.ExtraRound], () => _s.Appearance.Corners, v => _s.Appearance.Corners = v,
             Names("Appearance_Corners_", "Rounded", "Square", "ExtraRound"));
-        Pick("Appearance_Density", [DensityChoice.Standard, DensityChoice.Comfortable, DensityChoice.Compact], () => a.Density, v => a.Density = v,
+        Pick("Appearance_Density", [DensityChoice.Standard, DensityChoice.Comfortable, DensityChoice.Compact], () => _s.Appearance.Density, v => _s.Appearance.Density = v,
             Names("Appearance_Density_", "Standard", "Comfortable", "Compact"));
         AddChoice(Loc.Get("Appearance_TextSize"), Loc.Get("Appearance_TextSizeSub"),
             Names("Appearance_TextSize_", "Smaller", "Default", "Large", "Larger", "Largest"),
-            () => Math.Clamp(a.TextStep - AppearanceSettings.TextStepMin, 0, AppearanceSettings.TextStepMax - AppearanceSettings.TextStepMin),
-            i => { a.TextStep = i + AppearanceSettings.TextStepMin; _hub.Commit(false); });
-        Pick("Appearance_Motion", [MotionChoice.FollowWindows, MotionChoice.Reduced, MotionChoice.Off], () => a.Motion, v => a.Motion = v,
+            () => Math.Clamp(_s.Appearance.TextStep - AppearanceSettings.TextStepMin, 0, AppearanceSettings.TextStepMax - AppearanceSettings.TextStepMin),
+            i => { _s.Appearance.TextStep = i + AppearanceSettings.TextStepMin; _hub.Commit(false); });
+        Pick("Appearance_Motion", [MotionChoice.FollowWindows, MotionChoice.Reduced, MotionChoice.Off], () => _s.Appearance.Motion, v => _s.Appearance.Motion = v,
             Names("Appearance_Motion_", "FollowWindows", "Reduced", "Off"));
 
         // Only the Appearance values go back to their defaults; nothing else in the settings file is touched.
@@ -452,10 +602,10 @@ public sealed partial class SettingsPage : Page
         AutomationProperties.SetHelpText(reset, Loc.Get("Appearance_ResetTip"));
         reset.Click += (_, _) =>
         {
-            a.Reset();
+            _s.Appearance.Reset();
             _hub.Commit(false);
         };
-        _syncs.Add(() => reset.IsEnabled = !a.IsDefault);
+        _syncs.Add(() => reset.IsEnabled = !_s.Appearance.IsDefault);
         Root.Children.Add(reset);
     }
 
@@ -496,63 +646,111 @@ public sealed partial class SettingsPage : Page
 
     private string CurrentLanguage() => string.IsNullOrEmpty(_s.Language) ? Loc.ResolveWindowsLanguage() : _s.Language;
 
+    private Flyout? _languageSheet;
+
+    // The language card shows the language in use by its own name; "Change language" opens the sheet: every shipped language by its
+    // own name, the user's first. Picking one shows the one line that says what happens (Desk Pal restarts, with 30 seconds to go
+    // back) and Apply; nothing happens until Apply. LanguageSheetState decides every line and button.
     private void AddLanguage()
     {
         var picker = new LanguagePicker(CurrentLanguage());
-        LanguageInfo? pendingLanguage = null;
+        string? chosenTag = null;
+        var userTag = Loc.WindowsLanguages().FirstOrDefault();
 
-        var bar = new InfoBar
-        {
-            Severity = InfoBarSeverity.Informational,
-            IsClosable = true,
-            IsOpen = false,
-            Visibility = Visibility.Collapsed,
-            FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
-        };
-        AutomationProperties.SetAutomationId(bar, "SettingsLanguageBar");
-        AutomationProperties.SetLiveSetting(bar, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        LanguageSheetState Evaluate() => LanguageSheetState.Evaluate(new LanguageSheetInput(CurrentLanguage(), chosenTag, userTag, _hub.File.IsNewerVersion));
 
-        var apply = new Button
-        {
-            Content = Loc.Get("Language_ApplyButton"),
-            Style = DpStyles.Primary,
-        };
-        ToolTipService.SetToolTip(apply, Loc.Get("Language_SwitchBody"));
+        // ---- the card ----
+        var flag = new Image { Width = 32, Height = 24, Stretch = Microsoft.UI.Xaml.Media.Stretch.UniformToFill, VerticalAlignment = VerticalAlignment.Center };
+        AutomationProperties.SetAccessibilityView(flag, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+        var nativeName = new TextBlock { FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        AutomationProperties.SetAutomationId(nativeName, "SettingsLanguageCurrent");
+        var englishName = Secondary("");
+        englishName.IsTextSelectionEnabled = true;
+        var how = Secondary(Loc.Get("Language_Sheet_Current"));
+        AutomationProperties.SetAutomationId(how, "SettingsLanguageStatus");
+        how.IsTextSelectionEnabled = true;
+        var names = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, Children = { nativeName, englishName, how } };
+        var head = new Grid { ColumnSpacing = 12 };
+        head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        head.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        head.Children.Add(flag);
+        Grid.SetColumn(names, 1);
+        head.Children.Add(names);
+
+        var change = IconButton("\uE774", Loc.Get("Language_Sheet_Open"), Loc.Get("Language_Sheet_Open_Tip"));
+        AutomationProperties.SetAutomationId(change, "SettingsLanguageChangeButton");
+        change.HorizontalAlignment = HorizontalAlignment.Right;
+
+        // ---- the sheet ----
+        var sheetTitle = new TextBlock { Text = Loc.Get("Language_Sheet_Title"), FontSize = 16, FontWeight = FontWeights.SemiBold, IsTextSelectionEnabled = true };
+        AutomationProperties.SetHeadingLevel(sheetTitle, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level2);
+        var line = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        AutomationProperties.SetAutomationId(line, "SettingsLanguageSheetLine");
+        AutomationProperties.SetLiveSetting(line, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        var apply = new Button { Content = new TextBlock { Text = Loc.Get("Language_ApplyButton"), TextWrapping = TextWrapping.Wrap }, Style = DpStyles.Primary };
         AutomationProperties.SetName(apply, Loc.Get("Language_ApplyButton"));
-        AutomationProperties.SetHelpText(apply, Loc.Get("Language_SwitchBody"));
         AutomationProperties.SetAutomationId(apply, "SettingsLanguageApplyButton");
-        bar.ActionButton = apply;
+        var sheet = new StackPanel { Spacing = 10, Width = 380, Children = { sheetTitle, picker, line, apply } };
+        AutomationProperties.SetAutomationId(sheet, "SettingsLanguageSheet");
+        AutomationProperties.SetName(sheet, Loc.Get("Language_Sheet_Title"));
+        sheet.FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        var flyout = new Flyout { Content = sheet, Placement = Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode.BottomEdgeAlignedRight, ShouldConstrainToRootBounds = true };
+        _languageSheet = flyout;
+        change.Flyout = flyout;
 
-        void ClearPending()
+        void Render()
         {
-            pendingLanguage = null;
-            bar.IsOpen = false;
-            bar.Visibility = Visibility.Collapsed;
-            picker.Select(CurrentLanguage());
+            var state = Evaluate();
+            nativeName.Text = state.Current.NativeName;
+            englishName.Text = state.Current.EnglishName == state.Current.NativeName ? "" : state.Current.EnglishName;
+            englishName.Visibility = englishName.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+            var flagCode = LanguageList.FlagCode(state.Current, userTag, Loc.WindowsRegion());
+            var flagPath = Path.Combine(AppContext.BaseDirectory, "Assets", "Flags", flagCode + ".png");
+            if (File.Exists(flagPath)) flag.Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri(flagPath)) { DecodePixelWidth = 80 };
+            line.Text = state.Chosen is { } c ? Loc.Format(state.StatusKey, c.NativeName) : Loc.Get(state.StatusKey);
+            apply.Visibility = state.ApplyVisible ? Visibility.Visible : Visibility.Collapsed;
+            apply.IsEnabled = state.ApplyEnabled;
+            var tip = state.ApplyEnabled ? Loc.Get("Language_SwitchBody") : Loc.Get(state.ApplyDisabledReasonKey ?? "Language_SwitchBody");
+            ToolTipService.SetToolTip(apply, tip);
+            AutomationProperties.SetHelpText(apply, tip);
+            picker.Select(state.Chosen?.Tag ?? state.Current.Tag);
+            AutomationProperties.SetName(change, Loc.Get("Language_Sheet_Open") + ": " + state.Current.NativeName);
         }
 
-        picker.Chosen += language => TickGuard.Run("settings-language-choose", () =>
-        {
-            pendingLanguage = language;
-            bar.Title = Loc.Format("Language_SwitchTitle", language.NativeName);
-            bar.Message = Loc.Get("Language_RestartToApply");
-            bar.Visibility = Visibility.Visible;
-            bar.IsOpen = true;
-        });
-
-        picker.CurrentSelected += () => TickGuard.Run("settings-language-revert", ClearPending);
-        bar.Closed += (_, _) => TickGuard.Run("settings-language-dismiss", ClearPending);
+        picker.Chosen += language => TickGuard.Run("settings-language-choose", () => { chosenTag = language.Tag; Render(); });
+        picker.CurrentSelected += () => TickGuard.Run("settings-language-revert", () => { chosenTag = null; Render(); });
+        flyout.Closed += (_, _) => TickGuard.Run("settings-language-dismiss", () => { chosenTag = null; Render(); });
         apply.Click += (_, _) => TickGuard.Run("settings-language-apply", () =>
         {
-            if (pendingLanguage is not { } language) return;
-            if (_hub.ChangeLanguage is { } change) change(language.Tag, true);
+            if (Evaluate() is not { ApplyEnabled: true, Chosen: { } language }) return;
+            if (_hub.ChangeLanguage is { } switchTo) switchTo(language.Tag, true);
         });
+        _syncs.Add(Render);
 
-        _syncs.Add(() => picker.Select(pendingLanguage?.Tag ?? CurrentLanguage()));
-
-        var content = new StackPanel { Spacing = 8, Children = { picker, bar } };
-        Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Padding = new Thickness(8), Child = content });
+        var cardGrid = new Grid { ColumnSpacing = 16 };
+        cardGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        cardGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        cardGrid.Children.Add(head);
+        Grid.SetColumn(change, 1);
+        cardGrid.Children.Add(change);
+        Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = cardGrid });
+        Render();
     }
+
+    // Opens the language sheet (the capture run and the tour use it); false when the card is not on screen yet.
+    public bool OpenLanguageSheet()
+    {
+        if (_languageSheet is null || !IsLoaded) return false;
+        ScrollToSection(Loc.Get("Settings_Section_Language"));
+        var anchor = LanguageAnchor();
+        if (anchor is null) return false;
+        _languageSheet.ShowAt(anchor);
+        return true;
+    }
+
+    private FrameworkElement? LanguageAnchor() =>
+        Root.Children.OfType<Border>().Select(b => b.Child as Grid).Where(g => g is not null)
+            .SelectMany(g => g!.Children.OfType<Button>()).FirstOrDefault(b => AutomationProperties.GetAutomationId(b) == "SettingsLanguageChangeButton");
 
     private Button IconButton(string glyph, string label, string tip)
     {
@@ -821,7 +1019,7 @@ public sealed partial class SettingsPage : Page
                 IsInstalled: isInstalled,
                 ShareEvents: _s.ShareEventsWithAutomationPortal,
                 AllowControl: _s.AllowExternalControl,
-                ApprovedAppCount: _s.ApprovedControlApps.Count,
+                ApprovedAppCount: _hub.AllowedApps().Count,
                 EventsSkippedToday: n));
 
             status.Text = state.StatusFormatArg is int arg
@@ -848,8 +1046,9 @@ public sealed partial class SettingsPage : Page
 
             approvedSection.Visibility = state.ShowApprovedApps ? Visibility.Visible : Visibility.Collapsed;
             list.Children.Clear();
-            if (_s.ApprovedControlApps.Count == 0) list.Children.Add(Secondary(Loc.Get("Settings_None")));
-            foreach (var app in _s.ApprovedControlApps.ToList())
+            var allowed = _hub.AllowedApps();
+            if (allowed.Count == 0) list.Children.Add(Secondary(Loc.Get("Settings_None")));
+            foreach (var app in allowed)
             {
                 var row = new Grid { ColumnSpacing = 12 };
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -864,11 +1063,8 @@ public sealed partial class SettingsPage : Page
                 ToolTipService.SetToolTip(remove, Loc.Get("Settings_RemoveApp_Tip"));
                 AutomationProperties.SetName(remove, Loc.Format("Settings_RemoveAccessible", DeskPal.Core.Integration.CallerInfo.DisplayNameFor(app)));
                 AutomationProperties.SetHelpText(remove, Loc.Get("Settings_RemoveApp_Tip"));
-                remove.Click += (_, _) =>
-                {
-                    _s.ApprovedControlApps.RemoveAll(a => string.Equals(a, app, StringComparison.OrdinalIgnoreCase));
-                    _hub.Commit(false);
-                };
+                // Out of use at once, deleted from the settings only when the Undo toast runs out or Settings is left.
+                remove.Click += (_, _) => TickGuard.Run("settings-remove-app", () => _hub.Removals.Remove(app, DateTimeOffset.Now));
                 Grid.SetColumn(remove, 1);
                 row.Children.Add(name);
                 row.Children.Add(remove);

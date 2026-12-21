@@ -60,7 +60,7 @@ public static class DeskPalRoutes
         {
             "stretch-now", "eye-break-now", "pause", "resume", "water-add", "water-undo", "sounds-toggle", "bloop-style",
             "animate-tray-icon", "crash-reports-toggle", "exit", "snooze", "skip", "start", "restore", "retry-tray",
-            "retry-save", "dismiss", "confirm", "reorder-tile",
+            "retry-save", "dismiss", "confirm", "reorder-tile", "undo-removal",
         },
         ["os"] = new HashSet<string> { "feedback-mail", "data-folder", "store" },
         ["none"] = new HashSet<string> { "control-pipe", "tray-icon" },
@@ -244,6 +244,7 @@ public static class DeskPalRoutes
         R(Key, "Ctrl+F", "Ctrl+F (Settings search)", "surface:settings#search", 20);
         R(Key, "Ctrl+Left", "Ctrl+Left (quick panel: tile earlier)", "action:reorder-tile", 20);
         R(Key, "Ctrl+Right", "Ctrl+Right (quick panel: tile later)", "action:reorder-tile", 20);
+        R(Key, "Ctrl+Z", "Ctrl+Z (Settings: undo a removal while its toast shows)", "action:undo-removal", 20);
         R(Key, "Esc", "Esc on pop-ups", "action:dismiss", 20);
         R(Key, "Enter", "Enter on pop-ups", "action:confirm", 20);
         R(Key, "F1", "New: shortcut sheet", "sheet:shortcuts", 20);

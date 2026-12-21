@@ -37,6 +37,16 @@ internal sealed class TourWindow : Window
         _open.Activate();
     }
 
+    // The capture run's tour (--debug-scene=tour:<step> in an --offscreen run): the same window, parked far off every monitor and
+    // shown without being activated, so it never takes focus. Every other off-screen run still blocks the tour.
+    public static void OpenForCapture(int start)
+    {
+        if (!AppData.OffScreen || _open is not null) return;
+        _open = new TourWindow(new TourFlow(start: start));
+        _open.Closed += (_, _) => _open = null;
+        _open.AppWindow.Show(false);
+    }
+
     public static void CloseOpen()
     {
         if (_open is not { } w) return;
@@ -112,7 +122,7 @@ internal sealed class TourWindow : Window
         Appearance.Register(this, _root, Appearance.Role.Chrome);
         // Esc skips from anywhere in the window; Enter goes on unless a button has focus and uses it itself.
         Keys.Wire(_root, Skip, () => Keys.Invoke(_next));
-        if (AppWindow.Presenter is OverlappedPresenter p) { p.IsMaximizable = false; p.IsMinimizable = false; p.IsResizable = false; p.IsAlwaysOnTop = true; }
+        if (AppWindow.Presenter is OverlappedPresenter p) { p.IsMaximizable = false; p.IsMinimizable = false; p.IsResizable = false; p.IsAlwaysOnTop = !AppData.OffScreen; }
 
         Render();
         var dq = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
@@ -175,7 +185,7 @@ internal sealed class TourWindow : Window
     {
         var step = _flow.Current;
         if (step.Page is null) return;
-        var tag = step.SectionKey is null ? step.Page : step.Page + "#" + Loc.Get(step.SectionKey);
+        var tag = step.SectionKey is not null ? step.Page + "#" + Loc.Get(step.SectionKey) : step.Section is not null ? step.Page + "#" + step.Section : step.Page;
         _navigate?.Invoke(tag);
     }
 
@@ -224,6 +234,8 @@ internal sealed class TourWindow : Window
             var y = area.Y + area.Height - h - (int)(16 * scale);
             if (!_first && AppWindow.Size.Width == w && Math.Abs(AppWindow.Size.Height - h) < 2) return;
             _first = false;
+            // Capture runs park it beside the parked main window, far off every monitor.
+            if (AppData.OffScreen) { AppWindow.MoveAndResize(new RectInt32(OffscreenMode.ParkX, OffscreenMode.ParkY + 40, w, h)); return; }
             AppWindow.MoveAndResize(new RectInt32(Math.Max(area.X, x), Math.Max(area.Y, y), w, h));
         }
         catch (Exception ex) { Logger.Log("tour fit failed: " + ex.Message); }

@@ -68,8 +68,8 @@ public sealed class AutomationPortalLink : IControlHost, IDisposable
         return tcs.Task;
     }
 
-    public bool IsApproved(string appId) =>
-        _hub.Settings.ApprovedControlApps.Contains(appId, StringComparer.OrdinalIgnoreCase);
+    // A removal waiting for its Undo toast already counts as removed: control is refused from the moment of Remove.
+    public bool IsApproved(string appId) => _hub.IsAllowedApp(appId);
 
     public async Task<bool?> AskApprovalAsync(CallerInfo caller, TimeSpan wait)
     {
@@ -118,6 +118,8 @@ public sealed class AutomationPortalLink : IControlHost, IDisposable
         var id = _asking;
         if (id is null) return;
         Logger.Log("control approval " + (allow ? "allowed" : "not now"));
+        // Allowing an app whose removal is still waiting for its toast is the same as taking the removal back.
+        if (allow && _hub.Removals.IsPending(id)) _hub.Removals.UndoKey(id);
         if (allow && !IsApproved(id))
         {
             var apps = _hub.Settings.ApprovedControlApps;

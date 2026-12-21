@@ -3,12 +3,44 @@ using DeskPal.Core;
 namespace DeskPal;
 
 // Single owner of the live settings object: saves it, restarts the timers and tells every view to refresh.
-public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler scheduler, SettingsFile file)
+public sealed class SettingsHub
 {
-    public DeskPalSettings Settings { get; } = settings;
+    private readonly NudgeScheduler _scheduler;
+
+    public SettingsHub(DeskPalSettings settings, NudgeScheduler scheduler, SettingsFile file)
+    {
+        Settings = settings;
+        _scheduler = scheduler;
+        File = file;
+        SaveBlocked = JsonFileStore.IsWriteProtected(AppData.SettingsPath) && !file.IsNewerVersion;
+        // Removing an allowed app is two steps (Remove with Undo): out of use at once, deleted from the settings when the toast
+        // runs out. The delete is this app's own settings list, saved through Commit; if the save fails the app goes back in.
+        Removals = new RemoveUndoModel<string>(
+            keyOf: app => app,
+            find: app => settings.ApprovedControlApps.FirstOrDefault(a => string.Equals(a, app, StringComparison.OrdinalIgnoreCase)),
+            delete: apps =>
+            {
+                var before = settings.ApprovedControlApps.ToList();
+                foreach (var app in apps) settings.ApprovedControlApps.RemoveAll(a => string.Equals(a, app, StringComparison.OrdinalIgnoreCase));
+                if (Commit(false)) return true;
+                settings.ApprovedControlApps.Clear();
+                settings.ApprovedControlApps.AddRange(before);
+                return false;
+            });
+    }
+
+    public DeskPalSettings Settings { get; }
+
+    // Remove with Undo for the apps allowed to control Desk Pal: a removal waiting for its toast is out of use already.
+    public RemoveUndoModel<string> Removals { get; }
+
+    // The allowed apps in use now: the saved list without the removals that are waiting for their Undo toast.
+    public IReadOnlyList<string> AllowedApps() => Settings.ApprovedControlApps.Where(a => !Removals.IsPending(a)).ToList();
+
+    public bool IsAllowedApp(string appId) => Settings.ApprovedControlApps.Contains(appId, StringComparer.OrdinalIgnoreCase) && !Removals.IsPending(appId);
 
     // The settings file and its newer-version guard: when the file comes from a newer Desk Pal nothing is saved over it.
-    public SettingsFile File { get; } = file;
+    public SettingsFile File { get; }
 
     public event Action? Changed;
 
@@ -33,7 +65,7 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
 
     // True when settings could not be read/written cleanly and changes may not persist.
     // A newer file is its own state with its own status line (SettingsFile.StatusLine), not "could not save".
-    public bool SaveBlocked { get; private set; } = JsonFileStore.IsWriteProtected(AppData.SettingsPath) && !file.IsNewerVersion;
+    public bool SaveBlocked { get; private set; }
 
     // System tray icon status, updated by App so pages can show a Retry action when creation exhausts.
     public bool TrayIconCreated { get; private set; }
@@ -74,7 +106,7 @@ public sealed class SettingsHub(DeskPalSettings settings, NudgeScheduler schedul
         catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); SaveFailed?.Invoke(); }
         LastSaveSucceeded = saved;
         SaveBlocked = !File.IsNewerVersion && (!saved || JsonFileStore.IsWriteProtected(AppData.SettingsPath));
-        if (reminders) scheduler.ApplySettings();
+        if (reminders) _scheduler.ApplySettings();
         Changed?.Invoke();
         return saved;
     }

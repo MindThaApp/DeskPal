@@ -55,6 +55,11 @@ public static class AppData
 #else
     public const int DebugTour = -1;
 #endif
+    // --debug-scene=<language-sheet|remove-undo|day-bottom|tour:<step>>: with --debug-main, puts the main window in that state a moment after it
+    // is up (the capture run uses it for states that need a click: the sheet, the toast, the scrolled day column). It calls the same
+    // code a click calls; it never sends input.
+    public static readonly string? DebugScene = IsDebugRunStart() ? ArgValue("--debug-scene=") : null;
+    private static bool IsDebugRunStart() => OffScreen || HasArg("--debug-main");
     // --debug-whatsnew: opens the What's new window at start (UI checks).
     public static readonly bool DebugWhatsNew = !OffScreen && HasArg("--debug-whatsnew");
     public static readonly bool IsDebugRun = OffScreen || DebugWhatsNew || DebugSettings || DebugMain || DebugEyeCue || DebugNudge || DebugApproval || DebugCrash || DebugTray || DebugQuickPanel || DebugTrayMenu || Debug3D || DebugPoke || DebugPro || DebugTour >= 0 || DebugWizardPage >= 0 || DebugGesture is not null;

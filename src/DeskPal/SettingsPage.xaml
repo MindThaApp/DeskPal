@@ -13,20 +13,54 @@
     <Grid x:Name="LayoutRoot">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition x:Name="SideColumn" Width="Auto" />
             <ColumnDefinition x:Name="MainColumn" Width="*" />
         </Grid.ColumnDefinitions>
-        <StackPanel x:Name="SidePane" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="210" Padding="16,20,0,16" Spacing="8">
+        <!-- The Revert bar: every change on this surface applies at once; Revert puts everything back as it was when it opened. -->
+        <Border x:Name="RevertBar" Grid.Row="0" Grid.ColumnSpan="2" Style="{StaticResource CardBorder}" Margin="16,2,16,6" Padding="14,8,10,8"
+                AutomationProperties.AutomationId="SettingsRevertBar">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="RevertLine" TextWrapping="Wrap" VerticalAlignment="Center" IsTextSelectionEnabled="True"
+                           AutomationProperties.AutomationId="SettingsRevertLine" />
+                <Button x:Name="RevertButton" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.AutomationId="SettingsRevertButton">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE7A7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                        <TextBlock x:Name="RevertLabel" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+        <StackPanel x:Name="SidePane" Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" Width="210" Padding="16,20,0,16" Spacing="8">
             <AutoSuggestBox x:Name="Search" QueryIcon="Find" />
             <ComboBox x:Name="SectionPicker" HorizontalAlignment="Stretch" Visibility="Collapsed" />
             <ListView x:Name="Sections" SelectionMode="Single" IsItemClickEnabled="True" />
         </StackPanel>
-        <ScrollViewer x:Name="Scroller" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" IsTabStop="False"
+        <ScrollViewer x:Name="Scroller" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" IsTabStop="False"
                       VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
             <StackPanel x:Name="Root" Padding="28,20,28,28" Spacing="8" MaxWidth="720" HorizontalAlignment="Stretch" />
         </ScrollViewer>
+        <!-- The Undo toast: "Removed {name}" with Undo; it commits when it runs out or when you leave Settings. -->
+        <Border x:Name="UndoToast" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource DpToastStyle}" Visibility="Collapsed"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="16,0,16,24" Padding="16,6,8,6" MaxWidth="560"
+                AutomationProperties.AutomationId="SettingsUndoToast">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="UndoToastText" Style="{StaticResource DpToastTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center"
+                           IsTextSelectionEnabled="True" AutomationProperties.AutomationId="SettingsUndoToastText" />
+                <HyperlinkButton x:Name="UndoToastButton" Grid.Column="1" Style="{StaticResource DpToastActionStyle}" VerticalAlignment="Center"
+                                 AutomationProperties.AutomationId="SettingsUndoButton" />
+            </Grid>
+        </Border>
     </Grid>
 </Page>
