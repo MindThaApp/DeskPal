@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Desk Pal-Menü</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Räume, Hilfe, Info und Beenden</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Alles finden oder erledigen</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Befehle, Räume und Einstellungen durchsuchen</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Einstellungen öffnen</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Räume</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Zurück zu {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Tastenkombinationen</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Fenster ausblenden</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Desk Pal beenden</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Tastenkombinationen</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Heute: Bloops Schreibtisch</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Heute: dein Tag im Detail</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>In den Einstellungen suchen</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Aus Einstellungen, Pro oder Info zurückgehen</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bloops Schreibtisch und wie dein Tag läuft</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Bloops Aussehen, Klänge und Spiel</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Sprouts Garten</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Du bist in {0}.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Die Einstellungen sind geöffnet. Esc führt zurück zu {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Die Einstellungen sind geöffnet, aber schreibgeschützt: Sie stammen von einem neueren Desk Pal. Esc führt zurück zu {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution ist geöffnet. Esc führt zurück zu {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Info ist geöffnet. Esc führt zurück zu {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Deine Einstellungen wurden von einem neueren Desk Pal gespeichert (Einstellungsversion {0}). Diese Version nutzt ihre Standardwerte und ändert die Datei nicht. Eine Kopie liegt unter {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Deine Einstellungen wurden von einem neueren Desk Pal gespeichert (Einstellungsversion {0}). Diese Version nutzt ihre Standardwerte und ändert die Datei nicht. Es konnte keine Kopie angelegt werden.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>Einstellungsdatei: {0}
+Einstellungsversion in der Datei: {1}
+Dieser Desk Pal liest bis Version: {2}
+Kopie: {3}
+Jetzt vorgenommene Änderungen werden nicht gespeichert.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Details kopieren</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Alle Details in die Zwischenablage kopieren</value>
+  </data>
 </root>

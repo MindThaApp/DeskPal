@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Меню Desk Pal</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Комнаты, справка, О программе и выход</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Найти или сделать что угодно</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Поиск команд, комнат и настроек</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Открыть настройки</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Комнаты</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Назад: {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Сочетания клавиш</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Скрыть окно</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Выйти из Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Сочетания клавиш</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Сегодня: стол Блупа</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Сегодня: ваш день подробно</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Поиск в настройках</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Вернуться из настроек, Pro или «О программе»</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Стол Блупа и как проходит ваш день</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Облик, звуки и игры Блупа</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Сад Спраута</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Вы в комнате «{0}».</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Открыты настройки. Esc — назад: {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Настройки открыты только для чтения: они из более новой версии Desk Pal. Esc — назад: {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Открыт Desk Pal Evolution. Esc — назад: {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Открыт раздел «О программе». Esc — назад: {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Настройки сохранены более новой версией Desk Pal (версия настроек {0}). Эта версия использует значения по умолчанию и не изменит этот файл. Копия сохранена как {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Настройки сохранены более новой версией Desk Pal (версия настроек {0}). Эта версия использует значения по умолчанию и не изменит этот файл. Создать копию не удалось.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>Файл настроек: {0}
+Версия настроек в файле: {1}
+Этот Desk Pal читает версии до: {2}
+Копия: {3}
+Изменения, сделанные сейчас, не сохраняются.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Копировать подробности</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Скопировать все подробности в буфер обмена</value>
+  </data>
 </root>

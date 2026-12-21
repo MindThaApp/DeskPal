@@ -2101,4 +2101,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Menu Desk Pal</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Phòng, trợ giúp, Giới thiệu và Thoát</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Tìm hoặc làm bất cứ điều gì</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Tìm lệnh, phòng và cài đặt</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Mở Cài đặt</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Phòng</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Quay lại {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Phím tắt</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Ẩn cửa sổ</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Thoát Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Phím tắt</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Hôm nay: bàn của Bloop</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Hôm nay: chi tiết ngày của bạn</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Tìm trong Cài đặt</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Quay lại từ Cài đặt, Pro hoặc Giới thiệu</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bàn của Bloop và ngày của bạn thế nào</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Diện mạo, âm thanh và trò chơi của Bloop</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Khu vườn của Sprout</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Bạn đang ở {0}.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Cài đặt đang mở. Esc quay lại {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Cài đặt đang mở nhưng chỉ đọc: chúng đến từ Desk Pal mới hơn. Esc quay lại {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution đang mở. Esc quay lại {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Giới thiệu đang mở. Esc quay lại {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Cài đặt của bạn được lưu bởi Desk Pal mới hơn (phiên bản cài đặt {0}). Phiên bản này dùng giá trị mặc định và sẽ không thay đổi tệp đó. Một bản sao được giữ là {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Cài đặt của bạn được lưu bởi Desk Pal mới hơn (phiên bản cài đặt {0}). Phiên bản này dùng giá trị mặc định và sẽ không thay đổi tệp đó. Không thể tạo bản sao.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>Tệp cài đặt: {0}
+Phiên bản cài đặt trong tệp: {1}
+Desk Pal này đọc đến phiên bản: {2}
+Bản sao: {3}
+Các thay đổi bây giờ sẽ không được lưu.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Sao chép chi tiết</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Sao chép toàn bộ chi tiết vào bộ nhớ tạm</value>
+  </data>
 </root>

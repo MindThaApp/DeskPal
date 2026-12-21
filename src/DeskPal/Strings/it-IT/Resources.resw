@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Menu di Desk Pal</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Stanze, guida, Informazioni ed Esci</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Trova o fai qualsiasi cosa</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Cerca comandi, stanze e impostazioni</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Apri Impostazioni</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Stanze</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Indietro</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Torna a {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Scorciatoie da tastiera</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Nascondi finestra</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Esci da Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Scorciatoie da tastiera</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Oggi: la scrivania di Bloop</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Oggi: la tua giornata nel dettaglio</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Cerca nelle Impostazioni</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Torna indietro da Impostazioni, Pro o Informazioni</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>La scrivania di Bloop e come va la tua giornata</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Aspetto, suoni e gioco di Bloop</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Il giardino di Sprout</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Sei in {0}.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Le impostazioni sono aperte. Esc torna a {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Le impostazioni sono aperte in sola lettura: provengono da un Desk Pal più recente. Esc torna a {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution è aperto. Esc torna a {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Informazioni è aperto. Esc torna a {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Le impostazioni sono state salvate da un Desk Pal più recente (versione impostazioni {0}). Questa versione usa i valori predefiniti e non modificherà il file. Una copia è conservata come {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Le impostazioni sono state salvate da un Desk Pal più recente (versione impostazioni {0}). Questa versione usa i valori predefiniti e non modificherà il file. Non è stato possibile farne una copia.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>File delle impostazioni: {0}
+Versione impostazioni nel file: {1}
+Questo Desk Pal legge fino alla versione: {2}
+Copia: {3}
+Le modifiche fatte ora non vengono salvate.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Copia dettagli</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Copia tutti i dettagli negli appunti</value>
+  </data>
 </root>

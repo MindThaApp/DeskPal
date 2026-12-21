@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Menu Desk Pal</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Pokoje, pomoc, Informacje i Zakończ</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Znajdź lub zrób cokolwiek</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Szukaj poleceń, pokojów i ustawień</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Otwórz Ustawienia</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Pokoje</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Wstecz</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Wróć do: {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Skróty klawiaturowe</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Ukryj okno</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Zamknij Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Skróty klawiaturowe</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Dziś: biurko Bloopa</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Dziś: twój dzień w szczegółach</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Szukaj w Ustawieniach</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Wróć z Ustawień, Pro lub Informacji</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Biurko Bloopa i jak mija twój dzień</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Wygląd, dźwięki i zabawa Bloopa</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Ogród Sprouta</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Jesteś w: {0}.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Ustawienia są otwarte. Esc wraca do: {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Ustawienia są otwarte tylko do odczytu: pochodzą z nowszej wersji Desk Pal. Esc wraca do: {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution jest otwarte. Esc wraca do: {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Informacje są otwarte. Esc wraca do: {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Ustawienia zapisała nowsza wersja Desk Pal (wersja ustawień {0}). Ta wersja używa wartości domyślnych i nie zmieni tego pliku. Kopia jest zapisana jako {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Ustawienia zapisała nowsza wersja Desk Pal (wersja ustawień {0}). Ta wersja używa wartości domyślnych i nie zmieni tego pliku. Nie udało się utworzyć kopii.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>Plik ustawień: {0}
+Wersja ustawień w pliku: {1}
+Ten Desk Pal odczytuje do wersji: {2}
+Kopia: {3}
+Zmiany wprowadzone teraz nie są zapisywane.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Kopiuj szczegóły</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Skopiuj wszystkie szczegóły do schowka</value>
+  </data>
 </root>

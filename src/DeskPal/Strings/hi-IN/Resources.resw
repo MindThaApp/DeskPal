@@ -2101,4 +2101,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Desk Pal मेनू</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>कमरे, सहायता, परिचय और बाहर निकलें</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>कुछ भी खोजें या करें</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>आदेश, कमरे और सेटिंग खोजें</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>सेटिंग खोलें</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>कमरे</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>वापस</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>{0} पर वापस जाएं</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>कीबोर्ड शॉर्टकट</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>विंडो छिपाएं</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Desk Pal से बाहर निकलें</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>कीबोर्ड शॉर्टकट</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>आज: Bloop की मेज़</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>आज: आपका दिन विस्तार से</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>सेटिंग में खोजें</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>सेटिंग, Pro या परिचय से वापस जाएं</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bloop की मेज़ और आपका दिन कैसा जा रहा है</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Bloop का रूप, आवाज़ें और खेल</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Sprout का बगीचा</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>आप {0} में हैं।</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>सेटिंग खुली हैं। Esc से {0} पर वापस जाएं।</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>सेटिंग खुली हैं पर केवल पढ़ने के लिए: ये नए Desk Pal से हैं। Esc से {0} पर वापस जाएं।</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution खुला है। Esc से {0} पर वापस जाएं।</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>परिचय खुला है। Esc से {0} पर वापस जाएं।</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>आपकी सेटिंग नए Desk Pal ने सहेजी थीं (सेटिंग संस्करण {0})। यह संस्करण डिफ़ॉल्ट मान इस्तेमाल करता है और उस फ़ाइल को नहीं बदलेगा। एक प्रति {1} के रूप में रखी गई है।</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>आपकी सेटिंग नए Desk Pal ने सहेजी थीं (सेटिंग संस्करण {0})। यह संस्करण डिफ़ॉल्ट मान इस्तेमाल करता है और उस फ़ाइल को नहीं बदलेगा। कोई प्रति नहीं बन सकी।</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>सेटिंग फ़ाइल: {0}
+फ़ाइल में सेटिंग संस्करण: {1}
+यह Desk Pal इस संस्करण तक पढ़ता है: {2}
+प्रति: {3}
+अभी किए गए बदलाव सहेजे नहीं जाते।</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>विवरण कॉपी करें</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>पूरा विवरण क्लिपबोर्ड पर कॉपी करें</value>
+  </data>
 </root>

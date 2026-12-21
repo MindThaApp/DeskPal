@@ -1,0 +1,107 @@
+namespace DeskPal.Core;
+
+// The main window's shell in one of these states. Each has its own status line (never shared between two states).
+public enum ShellStateKind { Room, Settings, SettingsReadOnly, Pro, About }
+
+public sealed record RoomSwitcherInput(
+    ShellRoom Room,
+    ShellSurface Surface,
+    // Width of the window's content in device-independent pixels.
+    double WidthDip,
+    // Rooms that cannot be opened right now, each with the resource key of its reason. Today can never be locked.
+    IReadOnlyDictionary<ShellRoom, string>? Locked = null,
+    // The settings file is from a newer Desk Pal: Settings opens, but nothing is saved.
+    bool SettingsReadOnly = false);
+
+public sealed record RoomSegment(
+    ShellRoom Room,
+    string LabelKey,
+    string Glyph,
+    string Shortcut,
+    bool Selected,
+    bool Enabled,
+    // Tooltip and automation help text: what the room holds, or why it is locked.
+    string TooltipKey);
+
+// The room switcher and the title bar in one model: which segment is selected, which work, whether the window is narrow,
+// whether a surface (Settings, Pro, About) is open over the rooms with a Back button, and the one status line.
+public sealed record RoomSwitcherState(
+    ShellStateKind Kind,
+    bool Narrow,
+    IReadOnlyList<RoomSegment> Segments,
+    // The room the switcher shows as selected; null while a surface is open (no room is on screen then).
+    ShellRoom? Selected,
+    // The room underneath: where Back (Esc) returns to.
+    ShellRoom Room,
+    ShellSurface Surface,
+    bool BackVisible,
+    string StatusKey,
+    // Wide windows show the Pro trial chip in the title bar; narrow ones keep it in the app menu (Desk Pal Evolution).
+    bool ProChipInTitleBar,
+    double PalettePillWidth,
+    double SegmentMinWidth,
+    double SegmentPadding)
+{
+    // Below this width the day column drops under the stage, the switcher tightens and the title bar drops the Pro chip.
+    public const double NarrowBelow = 900;
+
+    public static readonly IReadOnlyDictionary<ShellRoom, (string LabelKey, string Glyph, string Shortcut, string TipKey)> RoomInfo =
+        new Dictionary<ShellRoom, (string, string, string, string)>
+        {
+            [ShellRoom.Today] = ("Main_Nav_Today", "\uE706", "Ctrl+1", "Shell_Room_Today_Tip"),
+            [ShellRoom.Bloop] = ("Main_Nav_Bloop", "\uE76E", "Ctrl+3", "Shell_Room_Bloop_Tip"),
+            [ShellRoom.Garden] = ("Main_Nav_Garden", "\uE734", "Ctrl+4", "Shell_Room_Garden_Tip"),
+        };
+
+    public static RoomSwitcherState Evaluate(RoomSwitcherInput input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        var locked = input.Locked ?? new Dictionary<ShellRoom, string>();
+        bool IsLocked(ShellRoom r) => r != ShellRoom.Today && locked.ContainsKey(r);
+        // A locked room is never on screen: asking for it shows Today.
+        var room = IsLocked(input.Room) ? ShellRoom.Today : input.Room;
+        var surface = input.Surface;
+        var narrow = input.WidthDip > 0 && input.WidthDip < NarrowBelow;
+
+        var kind = surface switch
+        {
+            ShellSurface.Settings => input.SettingsReadOnly ? ShellStateKind.SettingsReadOnly : ShellStateKind.Settings,
+            ShellSurface.Pro => ShellStateKind.Pro,
+            ShellSurface.About => ShellStateKind.About,
+            _ => ShellStateKind.Room,
+        };
+        var statusKey = kind switch
+        {
+            ShellStateKind.Settings => "Shell_Status_Settings",
+            ShellStateKind.SettingsReadOnly => "Shell_Status_SettingsReadOnly",
+            ShellStateKind.Pro => "Shell_Status_Pro",
+            ShellStateKind.About => "Shell_Status_About",
+            _ => "Shell_Status_Room",
+        };
+        ShellRoom? selected = kind == ShellStateKind.Room ? room : null;
+
+        var segments = ShellRoutes.Rooms.Select(r =>
+        {
+            var info = RoomInfo[r];
+            var isLocked = IsLocked(r);
+            return new RoomSegment(r, info.LabelKey, info.Glyph, info.Shortcut,
+                Selected: selected == r,
+                Enabled: !isLocked,
+                TooltipKey: isLocked ? locked[r] : info.TipKey);
+        }).ToList();
+
+        return new RoomSwitcherState(
+            Kind: kind,
+            Narrow: narrow,
+            Segments: segments,
+            Selected: selected,
+            Room: room,
+            Surface: surface,
+            BackVisible: kind != ShellStateKind.Room,
+            StatusKey: statusKey,
+            ProChipInTitleBar: !narrow,
+            PalettePillWidth: narrow ? 240 : 420,
+            SegmentMinWidth: narrow ? 0 : 88,
+            SegmentPadding: narrow ? 10 : 14);
+    }
+}

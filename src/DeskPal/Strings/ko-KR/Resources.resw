@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Desk Pal 메뉴</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>방, 도움말, 정보 및 종료</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>무엇이든 찾거나 실행</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>명령, 방 및 설정 검색</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>설정 열기</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>방</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>뒤로</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>{0}(으)로 돌아가기</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>바로 가기 키</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>창 숨기기</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Desk Pal 종료</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>바로 가기 키</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>오늘: Bloop의 책상</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>오늘: 하루 자세히 보기</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>설정에서 검색</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>설정, Pro 또는 정보에서 돌아가기</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bloop의 책상과 오늘 하루의 흐름</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Bloop의 모습, 소리 및 놀이</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Sprout의 정원</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>{0}에 있습니다.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>설정이 열려 있습니다. Esc를 누르면 {0}(으)로 돌아갑니다.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>설정이 읽기 전용으로 열려 있습니다. 최신 Desk Pal에서 저장된 설정입니다. Esc를 누르면 {0}(으)로 돌아갑니다.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution이 열려 있습니다. Esc를 누르면 {0}(으)로 돌아갑니다.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>정보가 열려 있습니다. Esc를 누르면 {0}(으)로 돌아갑니다.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>설정이 최신 Desk Pal에서 저장되었습니다(설정 버전 {0}). 이 버전은 기본값을 사용하며 해당 파일을 변경하지 않습니다. 사본을 {1}(으)로 보관했습니다.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>설정이 최신 Desk Pal에서 저장되었습니다(설정 버전 {0}). 이 버전은 기본값을 사용하며 해당 파일을 변경하지 않습니다. 사본을 만들 수 없었습니다.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>설정 파일: {0}
+파일의 설정 버전: {1}
+이 Desk Pal이 읽을 수 있는 버전: {2}까지
+사본: {3}
+지금 변경한 내용은 저장되지 않습니다.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>세부 정보 복사</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>전체 세부 정보를 클립보드에 복사</value>
+  </data>
 </root>

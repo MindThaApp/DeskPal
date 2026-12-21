@@ -113,6 +113,156 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+            <!-- Title-bar buttons (app menu, Pro chip, gear, Back): no fill until hovered. Focus rings show for keyboard focus only
+                 (system focus visuals) and use the identity link colour (Hotlight in high contrast). -->
+            <Style x:Key="DpTitleBarButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="8,4,8,4" />
+                <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+                <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+                <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource DpIdentityLinkBrush}" />
+                <Setter Property="FocusVisualMargin" Value="-2" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter x:Name="ContentPresenter"
+                                              Background="{TemplateBinding Background}"
+                                              BorderBrush="{TemplateBinding BorderBrush}"
+                                              BorderThickness="{TemplateBinding BorderThickness}"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              CornerRadius="{TemplateBinding CornerRadius}"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              Padding="{TemplateBinding Padding}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="Center"
+                                              AutomationProperties.AccessibilityView="Raw">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                            </ContentPresenter>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- Shell pieces built in code: styles, so every brush resolves against the element's own theme (ThemeResource). -->
+            <Style x:Key="DpSwitcherTrackStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpSwitcherTrackBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource DpSwitcherTrackBorderBrush}" />
+            </Style>
+            <Style x:Key="DpSwitcherIndicatorStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpSwitcherIndicatorBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource DpSwitcherIndicatorBorderBrush}" />
+            </Style>
+            <Style x:Key="DpSwitcherUnderlineStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpSwitcherUnderlineBrush}" />
+            </Style>
+            <Style x:Key="DpSwitcherTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource DpSwitcherTextBrush}" />
+            </Style>
+            <Style x:Key="DpSwitcherSelectedTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource DpSwitcherIndicatorTextBrush}" />
+            </Style>
+            <Style x:Key="DpSwitcherIconStyle" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource DpSwitcherTextBrush}" />
+            </Style>
+            <Style x:Key="DpSwitcherSelectedIconStyle" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource DpSwitcherIndicatorTextBrush}" />
+            </Style>
+            <Style x:Key="DpKeycapStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource ControlFillColorSecondaryBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="DpCautionIconStyle" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCautionBrush}" />
+            </Style>
+            <Style x:Key="DpAppTitleStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            </Style>
+            <!-- The "Find or do anything" pill in the title bar: 30 px high, radius 15, a Ctrl K keycap at its end. -->
+            <Style x:Key="DpPalettePillStyle" TargetType="Button" BasedOn="{StaticResource DpTitleBarButtonStyle}">
+                <Setter Property="Background" Value="{ThemeResource ControlFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+                <Setter Property="CornerRadius" Value="15" />
+            </Style>
+            <!-- One room of the room switcher. A RadioButton, so UI Automation reports a SelectionItem; the selected card and its
+                 identity underline are drawn by the switcher behind the row and glide between rooms. -->
+            <Style x:Key="DpRoomSegmentStyle" TargetType="RadioButton">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{ThemeResource DpSwitcherTextBrush}" />
+                <Setter Property="Padding" Value="14,5,14,6" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="CornerRadius" Value="7" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+                <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource DpIdentityLinkBrush}" />
+                <Setter Property="FocusVisualMargin" Value="-1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid x:Name="RootGrid" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Checked" />
+                                        <VisualState x:Name="Unchecked" />
+                                        <VisualState x:Name="Indeterminate" />
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <ContentPresenter x:Name="ContentPresenter"
+                                                  Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  Padding="{TemplateBinding Padding}"
+                                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalContentAlignment="Center"
+                                                  AutomationProperties.AccessibilityView="Raw" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

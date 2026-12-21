@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Desk Pal 菜单</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>房间、帮助、关于和退出</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>查找或执行任何操作</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>搜索命令、房间和设置</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>房间</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>返回{0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>键盘快捷方式</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>隐藏窗口</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>退出 Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>键盘快捷方式</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>今天：Bloop 的书桌</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>今天：当天详情</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>在设置中搜索</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>从设置、Pro 或关于返回</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bloop 的书桌和你今天的进展</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Bloop 的外观、声音和玩耍</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Sprout 的花园</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>你在{0}。</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>设置已打开。按 Esc 返回{0}。</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>设置已打开但为只读：它们来自更新版本的 Desk Pal。按 Esc 返回{0}。</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution 已打开。按 Esc 返回{0}。</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>“关于”已打开。按 Esc 返回{0}。</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>你的设置由更新版本的 Desk Pal 保存（设置版本 {0}）。此版本使用默认值，不会更改该文件。已保留一份副本：{1}。</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>你的设置由更新版本的 Desk Pal 保存（设置版本 {0}）。此版本使用默认值，不会更改该文件。无法创建副本。</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>设置文件：{0}
+文件中的设置版本：{1}
+此 Desk Pal 可读取的最高版本：{2}
+副本：{3}
+现在所做的更改不会保存。</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>复制详细信息</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>将完整详细信息复制到剪贴板</value>
+  </data>
 </root>

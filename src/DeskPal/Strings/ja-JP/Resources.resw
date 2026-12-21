@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Desk Pal メニュー</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>ルーム、ヘルプ、バージョン情報、終了</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>検索、または操作を実行</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>コマンド、ルーム、設定を検索</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>ルーム</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>{0} に戻る</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>キーボード ショートカット</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>ウィンドウを隠す</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Desk Pal を終了</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>キーボード ショートカット</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>今日: Bloop の机</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>今日: 一日の詳細</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>設定内を検索</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>設定、Pro、バージョン情報から戻る</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bloop の机と今日の様子</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Bloop の見た目、サウンド、遊び</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Sprout の庭</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>{0} を表示中です。</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>設定が開いています。Esc で {0} に戻ります。</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>設定は読み取り専用で開いています。新しい Desk Pal で保存されたものです。Esc で {0} に戻ります。</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution が開いています。Esc で {0} に戻ります。</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>バージョン情報が開いています。Esc で {0} に戻ります。</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>設定は新しい Desk Pal で保存されています (設定バージョン {0})。このバージョンは既定値を使い、そのファイルは変更しません。コピーを {1} として保存しました。</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>設定は新しい Desk Pal で保存されています (設定バージョン {0})。このバージョンは既定値を使い、そのファイルは変更しません。コピーを作成できませんでした。</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>設定ファイル: {0}
+ファイルの設定バージョン: {1}
+この Desk Pal が読めるバージョン: {2} まで
+コピー: {3}
+今行った変更は保存されません。</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>詳細をコピー</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>詳細をすべてクリップボードにコピー</value>
+  </data>
 </root>

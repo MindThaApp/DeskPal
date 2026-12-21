@@ -2101,4 +2101,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Menu Desk Pal</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Ruang, bantuan, Tentang, dan Keluar</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Cari atau lakukan apa saja</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Cari perintah, ruang, dan pengaturan</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Buka Pengaturan</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Ruang</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Kembali ke {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Pintasan keyboard</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Sembunyikan jendela</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Keluar dari Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Pintasan keyboard</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Hari ini: meja Bloop</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Hari ini: detail hari Anda</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Cari di Pengaturan</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Kembali dari Pengaturan, Pro, atau Tentang</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Meja Bloop dan bagaimana hari Anda</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Tampilan, suara, dan permainan Bloop</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Kebun Sprout</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Anda ada di {0}.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Pengaturan terbuka. Esc kembali ke {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Pengaturan terbuka tetapi hanya-baca: berasal dari Desk Pal yang lebih baru. Esc kembali ke {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution terbuka. Esc kembali ke {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Tentang terbuka. Esc kembali ke {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Pengaturan Anda disimpan oleh Desk Pal yang lebih baru (versi pengaturan {0}). Versi ini memakai nilai bawaan dan tidak akan mengubah file itu. Salinannya disimpan sebagai {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Pengaturan Anda disimpan oleh Desk Pal yang lebih baru (versi pengaturan {0}). Versi ini memakai nilai bawaan dan tidak akan mengubah file itu. Salinan tidak dapat dibuat.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>File pengaturan: {0}
+Versi pengaturan dalam file: {1}
+Desk Pal ini membaca hingga versi: {2}
+Salinan: {3}
+Perubahan yang dibuat sekarang tidak disimpan.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Salin detail</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Salin semua detail ke papan klip</value>
+  </data>
 </root>

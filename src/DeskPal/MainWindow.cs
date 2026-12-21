@@ -1,13 +1,18 @@
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 using DeskPal.Core;
+using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Portal.Shell.Flyouts;
+using Windows.ApplicationModel.DataTransfer;
 using Windows.Graphics;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
@@ -16,16 +21,30 @@ using WinRT.Interop;
 
 namespace DeskPal;
 
-// The app's real window. Closing only hides it, so the tray app is never left without its window object;
-// the Home page's 3D surface sleeps whenever this window is hidden, minimized or on another page.
+// The app's real window: a 40 px title bar (app menu, palette pill, Pro chip, Pause, gear), the centred room switcher
+// (Today, Bloop, Garden) and the content area. Settings, Pro and About open over the rooms with a Back button (Esc).
+// Rooms and surfaces are built once and kept; switching never rebuilds them. Closing only hides the window, so the tray
+// app is never left without its window object; the Today room's 3D surface sleeps whenever it is not on screen.
 public sealed class MainWindow : Window
 {
     private readonly MainContext _ctx;
     private readonly MainWindowUi _ui;
     private readonly Action _saveUi;
     private readonly Action _firstClose;
-    private readonly NavigationView _nav = new();
-    private readonly NavigationViewItem _homeItem = new() { Content = Loc.Get("Main_Nav_Home"), Icon = new SymbolIcon(Symbol.Home), Tag = "home" };
+    private readonly Action _exitApp;
+
+    private readonly Grid _root = new();
+    private readonly ShellTitleBar _titleBar;
+    private readonly RoomSwitcher _switcher = new();
+    private readonly Grid _surfaceBar;
+    private readonly Button _back;
+    private readonly TextBlock _surfaceTitle;
+    private readonly Border _guardLine;
+    private readonly TextBlock _guardText;
+    private readonly Grid _host = new();
+    private readonly TranslateTransform _hostSlide = new();
+    private readonly DispatcherTimer _refresh = new() { Interval = TimeSpan.FromSeconds(10) };
+
     private readonly HomePage _home;
     private TodayPage? _todayPage;
     private BloopPage? _bloopPage;
@@ -33,58 +52,163 @@ public sealed class MainWindow : Window
     private AboutPage? _aboutPage;
     private ProPage? _proPage;
     private SettingsPage? _settingsPage;
-    private string _page = "home";
-    private bool _quit;
-    private string? _pendingPage;
 
-    public MainWindow(MainContext ctx, MainWindowUi ui, Action saveUi, Action firstClose)
+    private ShellRoom _room = ShellRoom.Today;
+    private string _roomView = "home";
+    private ShellSurface _surface = ShellSurface.None;
+    private string _view = "home";
+    private RoomSwitcherState _state;
+    private bool _quit;
+
+    public MainWindow(MainContext ctx, MainWindowUi ui, Action saveUi, Action firstClose, Action exitApp)
     {
         _ctx = ctx;
         _ui = ui;
         _saveUi = saveUi;
         _firstClose = firstClose;
+        _exitApp = exitApp;
         _home = new HomePage(ctx);
 
         Title = Loc.Get("Main_Title");
-        SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
+        SystemBackdrop = new MicaBackdrop();
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
         AppWindow.SetIcon(iconPath);
-        ApplyTaskbarIcon(WinRT.Interop.WindowNative.GetWindowHandle(this), iconPath);
+        ApplyTaskbarIcon(WindowNative.GetWindowHandle(this), iconPath);
+        // No SetTitleBar: the window owns the caption region (the bar minus the caption buttons) and the passthrough
+        // rects of the bar's controls itself (UpdateDragRegions), so WinUI's own layout passes cannot undo them.
+        ExtendsContentIntoTitleBar = true;
+        AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Standard;
+        if (AppWindow.Presenter is OverlappedPresenter presenter)
+        {
+            presenter.PreferredMinimumWidth = 640;
+            presenter.PreferredMinimumHeight = 480;
+        }
         RestoreBounds();
         if (AppData.OffScreen) ParkOffscreen();
 
-        _nav.PaneDisplayMode = NavigationViewPaneDisplayMode.Auto;
-        _nav.CompactModeThresholdWidth = 640;
-        _nav.ExpandedModeThresholdWidth = 900;
-        _nav.IsBackButtonVisible = NavigationViewBackButtonVisible.Collapsed;
-        _nav.IsSettingsVisible = true;
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(_homeItem, "MainNavHome");
-        _nav.MenuItems.Add(_homeItem);
-        var todayItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_Today"), Icon = new SymbolIcon(Symbol.Calendar), Tag = "today" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(todayItem, "MainNavToday");
-        _nav.MenuItems.Add(todayItem);
-        var bloopItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_Bloop"), Icon = new SymbolIcon(Symbol.Emoji2), Tag = "bloop" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(bloopItem, "MainNavBloop");
-        _nav.MenuItems.Add(bloopItem);
-        var gardenItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_Garden"), Icon = new SymbolIcon(Symbol.Favorite), Tag = "garden" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(gardenItem, "MainNavGarden");
-        _nav.MenuItems.Add(gardenItem);
-        var proItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_Pro"), Icon = new SymbolIcon(Symbol.OutlineStar), Tag = "pro" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(proItem, "MainNavPro");
-        _nav.FooterMenuItems.Add(proItem);
-        var aboutItem = new NavigationViewItem { Content = Loc.Get("Main_Nav_About"), Icon = new SymbolIcon(Symbol.Help), Tag = "about" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(aboutItem, "MainNavAbout");
-        _nav.FooterMenuItems.Add(aboutItem);
-        BuildTrialChip();
-        _nav.SelectionChanged += (_, e) =>
-            TickGuard.Run("main-nav", () => Show(e.IsSettingsSelected ? "settings" : (e.SelectedItem as NavigationViewItem)?.Tag as string ?? "home"));
-        _nav.DisplayModeChanged += (_, _) => UpdateMinimalContentPadding();
-        _nav.Loaded += (_, _) => UpdateMinimalContentPadding();
-        Content = _nav;
-        Appearance.Register(this, _nav, Appearance.Role.Chrome);
-        _nav.SelectedItem = _homeItem;
+        _state = RoomSwitcherState.Evaluate(new RoomSwitcherInput(_room, _surface, 0, SettingsReadOnly: ctx.Hub.File.IsNewerVersion));
+
+        // ---- rows: title bar, switcher, the settings-file line, content ----
+        _root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(ShellTitleBar.Height40) });
+        _root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+
+        _titleBar = new ShellTitleBar(ctx);
+        _titleBar.MenuCommand += RunMenuCommand;
+        _titleBar.PaletteRequested += anchor => CommandPaletteFlyout.Show(_root, _ctx, anchor);
+        _titleBar.SettingsRequested += () => Navigate("settings");
+        _titleBar.ProRequested += () => Navigate("pro");
+        _root.Children.Add(_titleBar);
+
+        // The switcher row: the Back bar of an open surface on the left, the room switcher in the centre.
+        var backIcon = new FontIcon { Glyph = "\uE72B", FontSize = 14 };
+        AutomationProperties.SetAccessibilityView(backIcon, AccessibilityView.Raw);
+        _back = new Button
+        {
+            Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { backIcon, new TextBlock { Text = Loc.Get("Shell_Back") } } },
+            Style = (Style)Application.Current.Resources["DpTitleBarButtonStyle"],
+            Padding = new Thickness(10, 6, 12, 6),
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        AutomationProperties.SetAutomationId(_back, ShellRoutes.BackId);
+        AutomationProperties.SetName(_back, Loc.Get("Shell_Back"));
+        _back.Click += (_, _) => TickGuard.Run("surface-back", CloseSurface);
+        _surfaceTitle = new TextBlock
+        {
+            FontSize = 14,
+            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+            VerticalAlignment = VerticalAlignment.Center,
+            IsTextSelectionEnabled = true,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+        };
+        // Back keeps its size; the surface name takes what is left of the left third and trims (the full name is selectable).
+        _surfaceBar = new Grid
+        {
+            ColumnSpacing = 8,
+            Margin = new Thickness(12, 0, 8, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            Visibility = Visibility.Collapsed,
+            Children = { _back, _surfaceTitle },
+        };
+        _surfaceBar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        _surfaceBar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        Grid.SetColumn(_surfaceTitle, 1);
+        // Three columns: equal outer thirds keep the switcher centred, and the Back bar can never run under it.
+        var switcherRow = new Grid { Margin = new Thickness(0, 2, 0, 10), Children = { _surfaceBar, _switcher } };
+        switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        Grid.SetColumn(_switcher, 1);
+        _switcher.RoomInvoked += room => Navigate(room switch { ShellRoom.Bloop => "bloop", ShellRoom.Garden => "garden", _ => _roomView is "today" && _room == ShellRoom.Today ? "today" : "home" });
+        Grid.SetRow(switcherRow, 1);
+        _root.Children.Add(switcherRow);
+
+        // The one status line for a settings file written by a newer Desk Pal: selectable, with Copy details.
+        _guardText = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, VerticalAlignment = VerticalAlignment.Center };
+        var warn = new FontIcon { Glyph = "\uE7BA", FontSize = 16, Style = (Style)Application.Current.Resources["DpCautionIconStyle"] };
+        AutomationProperties.SetAccessibilityView(warn, AccessibilityView.Raw);
+        var copy = new Button { Content = Loc.Get("Common_CopyDetails"), VerticalAlignment = VerticalAlignment.Center };
+        AutomationProperties.SetAutomationId(copy, "ShellSettingsNewerCopy");
+        AutomationProperties.SetName(copy, Loc.Get("Common_CopyDetails"));
+        ToolTipService.SetToolTip(copy, Loc.Get("Common_CopyDetails_Tip"));
+        AutomationProperties.SetHelpText(copy, Loc.Get("Common_CopyDetails_Tip"));
+        copy.Click += (_, _) => TickGuard.Run("settings-newer-copy", CopyGuardDetails);
+        var guardGrid = new Grid { ColumnSpacing = 12 };
+        guardGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        guardGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        guardGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        guardGrid.Children.Add(warn);
+        Grid.SetColumn(_guardText, 1);
+        guardGrid.Children.Add(_guardText);
+        Grid.SetColumn(copy, 2);
+        guardGrid.Children.Add(copy);
+        _guardLine = new Border
+        {
+            Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(14, 10, 10, 10),
+            Margin = new Thickness(16, 0, 16, 10),
+            Child = guardGrid,
+            Visibility = Visibility.Collapsed,
+        };
+        AutomationProperties.SetAutomationId(_guardLine, "ShellSettingsNewerLine");
+        AutomationProperties.SetLiveSetting(_guardLine, AutomationLiveSetting.Polite);
+        Grid.SetRow(_guardLine, 2);
+        _root.Children.Add(_guardLine);
+        Action onNewer = () => DispatcherQueue.TryEnqueue(() => TickGuard.Run("settings-newer", () => { RefreshGuardLine(); ApplyState(animate: false); }));
+        ctx.Hub.File.StatusChanged += onNewer;
+        Closed += (_, _) => ctx.Hub.File.StatusChanged -= onNewer;
+
+        _host.RenderTransform = _hostSlide;
+        AutomationProperties.SetAutomationId(_host, ShellRoutes.ContentId);
+        Grid.SetRow(_host, 3);
+        _root.Children.Add(_host);
+
+        Content = _root;
+        Appearance.Register(this, _root, Appearance.Role.Chrome);
         AddShortcuts();
-        AddSearchItem();
+        RefreshGuardLine();
+        Show("home", 0);
+        ApplyState(animate: false);
+
+        _root.SizeChanged += (_, e) => TickGuard.Run("main-size", () => { ApplyState(animate: false); UpdateDragRegions(); });
+        _titleBar.LayoutUpdated += (_, _) => UpdateDragRegionsSoon();
+        _root.Loaded += (_, _) => TickGuard.Run("main-loaded", () =>
+        {
+            UpdateDragRegions();
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => TickGuard.Run("shell-fit", LogFit));
+        });
+
+        Action onProChanged = () => DispatcherQueue.TryEnqueue(() => _titleBar.Refresh());
+        Pro.Changed += onProChanged;
+        Closed += (_, _) => Pro.Changed -= onProChanged;
+        Action<SchedulerEvent> onDay = _ => DispatcherQueue.TryEnqueue(() => TickGuard.Run("main-day", _titleBar.Refresh));
+        ctx.Scheduler.Event += onDay;
+        Closed += (_, _) => ctx.Scheduler.Event -= onDay;
+        _refresh.Tick += (_, _) => TickGuard.Run("main-refresh", _titleBar.Refresh);
+        Activated += (_, _) => _titleBar.Refresh();
 
         AppWindow.Closing += (_, e) =>
         {
@@ -101,118 +225,44 @@ public sealed class MainWindow : Window
         AppWindow.Changed += (_, e) =>
         {
             if (e.DidVisibilityChange || e.DidPresenterChange) TickGuard.Run("main-visibility", UpdateSurface);
+            if (e.DidSizeChange || e.DidPresenterChange) UpdateDragRegionsSoon();
         };
         VisibilityChanged += (_, _) => TickGuard.Run("main-visibility", UpdateSurface);
     }
 
-    // A small Pro-coloured chip at the foot of the pane during the trial (and after it ends, until the summary is read).
-    // It opens the Pro page; the explanation sits in its tooltip.
-    private void BuildTrialChip()
-    {
-        var label = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = ProMark.Foreground(), TextTrimming = TextTrimming.CharacterEllipsis };
-        var trialIcon = new FontIcon { Glyph = "", FontSize = 12, Foreground = ProMark.Foreground() };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAccessibilityView(trialIcon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
-        var face = new Border
-        {
-            CornerRadius = new CornerRadius(8),
-            Padding = new Thickness(8, 4, 8, 5),
-            Background = ProMark.Background(),
-            Child = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Spacing = 6,
-                Children = { trialIcon, label },
-            },
-        };
-        var chip = new Button
-        {
-            Content = face,
-            Padding = new Thickness(0),
-            Margin = new Thickness(12, 4, 12, 8),
-            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent),
-            BorderThickness = new Thickness(0),
-            HorizontalAlignment = HorizontalAlignment.Left,
-            Visibility = Visibility.Collapsed,
-        };
-        ToolTipService.SetToolTip(chip, Loc.Get("Pro_Chip_Tip"));
-        chip.Click += (_, _) => TickGuard.Run("main-trial-chip", () => Navigate("pro"));
-        _nav.PaneFooter = chip;
+    // ---- keyboard ----
 
-        void Update()
-        {
-            var text = Pro.ChipText();
-            chip.Visibility = text is null ? Visibility.Collapsed : Visibility.Visible;
-            if (text is null) return;
-            label.Text = text;
-            ToolTipService.SetToolTip(chip, text + ". " + Loc.Get("Pro_Chip_Tip"));
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(chip, text);
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(chip, Loc.Get("Pro_Chip_Tip"));
-            // A narrow pane shows the star alone; the words appear with the open pane.
-            label.Visibility = _nav.IsPaneOpen ? Visibility.Visible : Visibility.Collapsed;
-            chip.Margin = _nav.IsPaneOpen ? new Thickness(12, 4, 12, 8) : new Thickness(6, 4, 6, 8);
-        }
-        _nav.PaneOpening += (_, _) => DispatcherQueue.TryEnqueue(Update);
-        _nav.PaneClosing += (_, _) => DispatcherQueue.TryEnqueue(Update);
-        _nav.DisplayModeChanged += (_, _) => DispatcherQueue.TryEnqueue(Update);
-        Action onProChanged = () => DispatcherQueue.TryEnqueue(Update);
-        Pro.Changed += onProChanged;
-        Closed += (_, _) => Pro.Changed -= onProChanged;
-        _nav.Loaded += (_, _) => Update();
-        Activated += (_, _) => Update();
-        Update();
-    }
-
-    // A visible way into the Ctrl+K palette: a pane item that opens it instead of selecting a page.
-    private void AddSearchItem()
-    {
-        var search = new NavigationViewItem { Content = Loc.Get("Nav_Search"), Icon = new SymbolIcon(Symbol.Find), SelectsOnInvoked = false };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(search, Loc.Get("Nav_Search"));
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(search, "MainNavSearch");
-        Keys.Annotate(search, Loc.Get("Nav_Search_Tip"), "Ctrl+K");
-        _nav.MenuItems.Insert(0, search);
-        _nav.ItemInvoked += (_, e) =>
-        {
-            if (ReferenceEquals(e.InvokedItemContainer, search))
-                TickGuard.Run("main-search", () => CommandPaletteFlyout.Show(_nav, _ctx, search));
-        };
-    }
-
-    // Ctrl+1..9 jump to the nav pages in order (top items, then Pro and About); Ctrl+, opens Settings.
+    // Ctrl+1..6 keep the targets they had in the old pane (Home, Today, Bloop, Garden, Pro, About); Ctrl+, opens Settings,
+    // Ctrl+K (and Ctrl+Shift+P) the palette, F1 and Ctrl+/ the shortcut sheet. Esc goes back from an open surface.
     private void AddShortcuts()
     {
-        var items = _nav.MenuItems.Concat(_nav.FooterMenuItems).OfType<NavigationViewItem>().Take(9).ToList();
-        for (var i = 0; i < items.Count; i++)
+        for (var i = 0; i < ShellRoutes.NumberKeyTags.Count; i++)
         {
-            var item = items[i];
-            var key = VirtualKey.Number1 + i;
-            var accel = new KeyboardAccelerator { Key = key, Modifiers = VirtualKeyModifiers.Control };
-            accel.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => _nav.SelectedItem = item); };
-            _nav.KeyboardAccelerators.Add(accel);
-            Keys.Annotate(item, item.Content?.ToString() ?? "", $"Ctrl+{i + 1}");
+            var tag = ShellRoutes.NumberKeyTags[i];
+            Accelerator(VirtualKey.Number1 + i, VirtualKeyModifiers.Control, () => Navigate(tag));
         }
-        var settings = new KeyboardAccelerator { Key = (VirtualKey)0xBC /* VK_OEM_COMMA */, Modifiers = VirtualKeyModifiers.Control };
-        settings.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => Navigate("settings")); };
-        _nav.KeyboardAccelerators.Add(settings);
-        var palette = new KeyboardAccelerator { Key = VirtualKey.K, Modifiers = VirtualKeyModifiers.Control };
-        palette.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteFlyout.Show(_nav, _ctx)); };
-        _nav.KeyboardAccelerators.Add(palette);
-        var paletteAlt = new KeyboardAccelerator { Key = VirtualKey.P, Modifiers = VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift };
-        paletteAlt.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", () => CommandPaletteFlyout.Show(_nav, _ctx)); };
-        _nav.KeyboardAccelerators.Add(paletteAlt);
-        _nav.Loaded += (_, _) =>
+        Accelerator((VirtualKey)0xBC /* VK_OEM_COMMA */, VirtualKeyModifiers.Control, () => Navigate("settings"));
+        Accelerator(VirtualKey.K, VirtualKeyModifiers.Control, ShowCommandPalette);
+        Accelerator(VirtualKey.P, VirtualKeyModifiers.Control | VirtualKeyModifiers.Shift, ShowCommandPalette);
+        Accelerator(VirtualKey.F1, VirtualKeyModifiers.None, ShowShortcuts);
+        Accelerator((VirtualKey)0xBF /* VK_OEM_2, the / key */, VirtualKeyModifiers.Control, ShowShortcuts);
+        _root.KeyDown += (_, e) =>
         {
-            if (_pendingPage is { } pending)
-            {
-                _pendingPage = null;
-                TickGuard.Run("main-pending-nav", () => Navigate(pending));
-            }
-            if (_nav.SettingsItem is NavigationViewItem s)
-            {
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(s, "MainNavSettings");
-                Keys.Annotate(s, s.Content?.ToString() ?? "", "Ctrl+,");
-            }
+            if (e.Key != VirtualKey.Escape || e.Handled || _surface == ShellSurface.None) return;
+            if (e.OriginalSource is ComboBox { IsDropDownOpen: true }) return;
+            e.Handled = true;
+            TickGuard.Run("surface-escape", CloseSurface);
         };
     }
+
+    private void Accelerator(VirtualKey key, VirtualKeyModifiers modifiers, Action run)
+    {
+        var accel = new KeyboardAccelerator { Key = key, Modifiers = modifiers };
+        accel.Invoked += (_, e) => { e.Handled = true; TickGuard.Run("main-shortcut", run); };
+        _root.KeyboardAccelerators.Add(accel);
+    }
+
+    // ---- navigation ----
 
     public void ShowMain(string? page = null)
     {
@@ -231,19 +281,212 @@ public sealed class MainWindow : Window
         UpdateSurface();
     }
 
+    // Takes the old page tags ("home", "today", "bloop", "garden", "pro", "about", "settings", "settings#<heading>") from
+    // links, the palette, the tour, the tray and toasts; ShellRoutes says where each lands in the new shell.
     public void Navigate(string tag)
     {
-        // "settings#<heading>" opens Settings scrolled to that section (the tour uses it).
-        string? section = null;
-        if (tag.IndexOf('#') is var hash and > 0) { section = tag[(hash + 1)..]; tag = tag[..hash]; }
-        // The settings item only exists once the NavigationView has loaded, so an early request waits for Loaded.
-        if (!_nav.IsLoaded) { _pendingPage = section is null ? tag : tag + "#" + section; return; }
-        if (tag == "settings") _nav.SelectedItem = _nav.SettingsItem;
+        var target = ShellRoutes.ForNavTag(tag);
+        var oldRoom = _room;
+        var oldSurface = _surface;
+        if (ShellRoutes.RoomOf(target) is { } room)
+        {
+            _room = room;
+            _roomView = target.View ?? "home";
+            _surface = ShellSurface.None;
+        }
         else
-            foreach (var o in _nav.MenuItems.Concat(_nav.FooterMenuItems))
-                if (o is NavigationViewItem { Tag: string t } item && t == tag) _nav.SelectedItem = item;
-        if (section is not null && tag == "settings") _settingsPage?.ScrollToSection(section);
+        {
+            _surface = ShellRoutes.SurfaceOf(target);
+        }
+        var direction = _surface != ShellSurface.None || oldSurface != ShellSurface.None ? 0 : Math.Sign((int)_room - (int)oldRoom);
+        Show(_surface == ShellSurface.None ? _roomView : target.View ?? "settings", direction);
+        ApplyState(animate: true);
+        if (target.Section is { } section && _surface == ShellSurface.Settings) _settingsPage?.ScrollToSection(section);
     }
+
+    private void CloseSurface()
+    {
+        if (_surface == ShellSurface.None) return;
+        _surface = ShellSurface.None;
+        Show(_roomView, 0);
+        ApplyState(animate: true);
+    }
+
+    private void RunMenuCommand(string id)
+    {
+        var entry = ShellRoutes.AppMenu.FirstOrDefault(m => m.Id == id);
+        if (entry?.Tag is { } tag) { Navigate(tag); return; }
+        switch (id)
+        {
+            case "shortcuts": ShowShortcuts(); break;
+            case "whatsNew": WhatsNewWindow.Open(_ctx.Navigate); break;
+            case "tour": TourWindow.Open(); break;
+            case "feedback": FeedbackLink.Open(); break;
+            case "hide": HideMain(); break;
+            case "exit": _exitApp(); break;
+        }
+    }
+
+    public void ShowCommandPalette() => CommandPaletteFlyout.Show(_root, _ctx);
+
+    // The keyboard shortcut sheet: a light-dismiss flyout under the app menu; every line can be selected and copied.
+    private void ShowShortcuts()
+    {
+        if (_root.XamlRoot is null) return;
+        var grid = new Grid { ColumnSpacing = 16, RowSpacing = 6 };
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        var row = 0;
+        foreach (var (keys, labelKey) in ShellRoutes.Shortcuts)
+        {
+            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            var key = new TextBlock { Text = keys, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, IsTextSelectionEnabled = true };
+            var label = new TextBlock { Text = Loc.Get(labelKey), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+            Grid.SetRow(key, row);
+            Grid.SetRow(label, row);
+            Grid.SetColumn(label, 1);
+            grid.Children.Add(key);
+            grid.Children.Add(label);
+            row++;
+        }
+        var panel = new StackPanel
+        {
+            Spacing = 12,
+            MaxWidth = 380,
+            FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
+            Children =
+            {
+                new TextBlock { Text = Loc.Get("Shell_Shortcuts_Title"), FontSize = 16, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, IsTextSelectionEnabled = true },
+                grid,
+            },
+        };
+        AutomationProperties.SetAutomationId(panel, ShellRoutes.ShortcutSheetId);
+        AutomationProperties.SetName(panel, Loc.Get("Shell_Shortcuts_Title"));
+        var flyout = new Flyout { Content = panel, ShouldConstrainToRootBounds = true, LightDismissOverlayMode = LightDismissOverlayMode.Off };
+        flyout.Opened += (_, _) => Motion.Fade(panel, 0, 1, 150, isOpen: true);
+        flyout.ShowAt(_titleBar.MenuAnchor, new FlyoutShowOptions { Placement = FlyoutPlacementMode.BottomEdgeAlignedLeft });
+    }
+
+    // Puts a cached page in the content area. direction: -1 / +1 slides in from the left / right (room order), 0 fades in
+    // with a short 8 px rise (surfaces). Motion tokens only; Reduced or Off motion fades or snaps.
+    private void Show(string view, int direction)
+    {
+        FrameworkElement page = view switch
+        {
+            "today" => _todayPage ??= new TodayPage(_ctx),
+            "bloop" => _bloopPage ??= new BloopPage(_ctx),
+            "garden" => _gardenPage ??= new GardenPage(_ctx),
+            "about" => _aboutPage ??= new AboutPage(_ctx),
+            "pro" => _proPage ??= new ProPage(_ctx),
+            "settings" => _settingsPage ??= new SettingsPage(_ctx.Hub, () => WindowNative.GetWindowHandle(this)),
+            _ => _home,
+        };
+        _view = view;
+        if (_host.Children.Count == 1 && ReferenceEquals(_host.Children[0], page)) { UpdateSurface(); return; }
+        _host.Children.Clear();
+        _host.Children.Add(page);
+        if (_root.FlowDirection == FlowDirection.RightToLeft) direction = -direction;
+        if (direction != 0) Motion.FadeAndSlide(_host, 0, 1, _hostSlide, "X", 24 * direction, 0, 192);
+        else Motion.FadeAndSlide(_host, 0, 1, _hostSlide, "Y", 8, 0, 192);
+        UpdateSurface();
+    }
+
+    private void ApplyState(bool animate)
+    {
+        var width = _root.ActualWidth > 0 ? _root.ActualWidth : AppWindow.ClientSize.Width / Math.Max(1, _root.XamlRoot?.RasterizationScale ?? 1);
+        _state = RoomSwitcherState.Evaluate(new RoomSwitcherInput(_room, _surface, width, SettingsReadOnly: _ctx.Hub.File.IsNewerVersion));
+        _switcher.Apply(_state, animate);
+        _titleBar.ApplyLayout(_state);
+        _surfaceBar.Visibility = _state.BackVisible ? Visibility.Visible : Visibility.Collapsed;
+        if (_state.BackVisible)
+        {
+            _surfaceTitle.Text = Loc.Get(_state.Surface switch
+            {
+                ShellSurface.Pro => "Main_Nav_Pro",
+                ShellSurface.About => "Main_Nav_About",
+                _ => "Settings_Title",
+            });
+            var roomName = Loc.Get(RoomSwitcherState.RoomInfo[_state.Room].LabelKey);
+            var status = Loc.Format(_state.StatusKey, roomName);
+            Keys.Annotate(_back, Loc.Format("Shell_Back_Tip", roomName), "Esc");
+            // The status line of the shell state (Settings open, read-only, Pro, About), read out with the Back button.
+            AutomationProperties.SetHelpText(_back, status);
+        }
+        AutomationProperties.SetAutomationId(_surfaceBar, _state.Surface == ShellSurface.None ? "ShellSurfaceBar" : ShellRoutes.SurfaceAutomationId(_state.Surface));
+    }
+
+    private void RefreshGuardLine()
+    {
+        if (_ctx.Hub.File.StatusLine() is { } line)
+        {
+            _guardText.Text = Loc.Format(line.Key, line.Args);
+            AutomationProperties.SetName(_guardLine, _guardText.Text);
+            _guardLine.Visibility = Visibility.Visible;
+        }
+        else _guardLine.Visibility = Visibility.Collapsed;
+    }
+
+    private void CopyGuardDetails()
+    {
+        if (_ctx.Hub.File.Details() is not { } details) return;
+        var text = _guardText.Text + Environment.NewLine + Environment.NewLine + Loc.Format(details.Key, details.Args);
+        var package = new DataPackage();
+        package.SetText(text);
+        Clipboard.SetContent(package);
+    }
+
+    // ---- title bar regions ----
+
+    private bool _dragQueued;
+
+    private void UpdateDragRegionsSoon()
+    {
+        if (_dragQueued) return;
+        _dragQueued = true;
+        DispatcherQueue.TryEnqueue(() => { _dragQueued = false; TickGuard.Run("main-drag-regions", UpdateDragRegions); });
+    }
+
+    // The caption (drag) region is the whole bar up to the caption buttons; each control in the bar passes its clicks
+    // through. Recomputed on every size change and layout pass of the bar.
+    private void UpdateDragRegions()
+    {
+        if (_root.XamlRoot is not { } root || _titleBar.ActualWidth <= 0) return;
+        var scale = root.RasterizationScale;
+        _titleBar.SetCaptionInset(AppWindow.TitleBar.RightInset / scale);
+        var source = InputNonClientPointerSource.GetForWindowId(AppWindow.Id);
+        var barWidth = Math.Max(1, Math.Min((int)Math.Ceiling(_titleBar.ActualWidth * scale), AppWindow.ClientSize.Width) - AppWindow.TitleBar.RightInset);
+        RectInt32[] caption = [new(0, 0, barWidth, (int)Math.Ceiling(ShellTitleBar.Height40 * scale))];
+        var pass = new List<RectInt32>();
+        foreach (var element in _titleBar.InteractiveElements())
+        {
+            if (element.ActualWidth <= 0 || element.Visibility != Visibility.Visible) continue;
+            var b = element.TransformToVisual(_root).TransformBounds(new Windows.Foundation.Rect(0, 0, element.ActualWidth, element.ActualHeight));
+            pass.Add(new RectInt32((int)Math.Floor(b.X * scale), (int)Math.Floor(b.Y * scale), (int)Math.Ceiling(b.Width * scale), (int)Math.Ceiling(b.Height * scale)));
+        }
+        if (!caption.AsSpan().SequenceEqual(source.GetRegionRects(NonClientRegionKind.Caption))) source.SetRegionRects(NonClientRegionKind.Caption, caption);
+        var rects = pass.ToArray();
+        if (!rects.AsSpan().SequenceEqual(source.GetRegionRects(NonClientRegionKind.Passthrough))) source.SetRegionRects(NonClientRegionKind.Passthrough, rects);
+    }
+
+    // Capture and test runs write the measured fit of the switcher labels to the log: a label that needs more room than it
+    // got is clipped. The capture harness reads these lines.
+    private void LogFit()
+    {
+        if (!AppData.OffScreen) return;
+        // One line per check, measured on the real controls after layout; the capture harness fails a run on CLIPPED.
+        var clipped = false;
+        var rooms = string.Join(", ", _switcher.Fit().Select(f =>
+        {
+            var bad = f.Needed > f.Given + 0.5;
+            clipped |= bad;
+            return $"{f.Room} {f.Needed:F0}/{f.Given:F0}";
+        }));
+        var pill = _titleBar.PaletteWidth;
+        clipped |= _titleBar.IsClipped();
+        Logger.Log($"shell fit: width {_root.ActualWidth:F0} narrow {_state.Narrow} rooms [{rooms}] pill {pill:F0} {(clipped ? "CLIPPED" : "ok")}");
+    }
+
+    // ---- visibility and lifetime ----
 
     public void HideMain()
     {
@@ -252,12 +495,10 @@ public sealed class MainWindow : Window
         UpdateSurface();
     }
 
-    public void ShowCommandPalette() => CommandPaletteFlyout.Show(_nav, _ctx);
-
     internal async Task CaptureQaSnapshotAsync()
     {
         var snapshotDir = Environment.GetEnvironmentVariable("DESKPAL_QA_SNAPSHOT_DIR");
-        if (!AppData.IsDebugRun || string.IsNullOrWhiteSpace(snapshotDir) || _nav.XamlRoot is null) return;
+        if (!AppData.IsDebugRun || string.IsNullOrWhiteSpace(snapshotDir) || _root.XamlRoot is null) return;
 
         var fullDir = Path.GetFullPath(snapshotDir);
         var requestPath = Path.Combine(fullDir, "request.txt");
@@ -276,13 +517,13 @@ public sealed class MainWindow : Window
             Directory.CreateDirectory(fullDir);
 
             var rtb = new RenderTargetBitmap();
-            await rtb.RenderAsync(_nav);
+            await rtb.RenderAsync(_root);
             var w = rtb.PixelWidth;
             var h = rtb.PixelHeight;
             var pixels = (await rtb.GetPixelsAsync()).ToArray();
             if (w <= 0 || h <= 0 || pixels.Length < w * h * 4) return;
 
-            var dark = _nav.ActualTheme == ElementTheme.Dark;
+            var dark = _root.ActualTheme == ElementTheme.Dark;
             byte bg = dark ? (byte)0x20 : (byte)0xF3;
             for (var i = 0; i + 3 < pixels.Length; i += 4)
             {
@@ -322,6 +563,7 @@ public sealed class MainWindow : Window
     {
         SaveBounds();
         _quit = true;
+        _refresh.Stop();
         FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);
         _home.SetActive(false);
         _home.Dispose();
@@ -329,35 +571,11 @@ public sealed class MainWindow : Window
         Close();
     }
 
-    private void Show(string tag)
-    {
-        _page = tag;
-        _nav.Content = tag switch
-        {
-            "today" => _todayPage ??= new TodayPage(_ctx),
-            "bloop" => _bloopPage ??= new BloopPage(_ctx),
-            "garden" => _gardenPage ??= new GardenPage(_ctx),
-            "about" => _aboutPage ??= new AboutPage(_ctx),
-            "pro" => _proPage ??= new ProPage(_ctx),
-            "settings" => _settingsPage ??= new SettingsPage(_ctx.Hub, () => WindowNative.GetWindowHandle(this)),
-            _ => _home,
-        };
-        UpdateMinimalContentPadding();
-        UpdateSurface();
-    }
-
-    private void UpdateMinimalContentPadding()
-    {
-        if (_nav.Content is FrameworkElement page)
-            page.Margin = _nav.DisplayMode == NavigationViewDisplayMode.Minimal
-                ? new Thickness(0, 46, 0, 0)
-                : new Thickness(0);
-    }
-
     private void UpdateSurface()
     {
         var shown = AppWindow.IsVisible && AppWindow.Presenter is not OverlappedPresenter { State: OverlappedPresenterState.Minimized };
-        _home.SetActive(shown && _page == "home");
+        _home.SetActive(shown && _view == "home");
+        if (shown) _refresh.Start(); else _refresh.Stop();
     }
 
     private void RestoreBounds()

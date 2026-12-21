@@ -18,6 +18,14 @@ public static class DpPalette
     public const string FamilyMove = "DpFamilyMoveBrush";
     public const string FamilyEyes = "DpFamilyEyesBrush";
     public const string FamilyWater = "DpFamilyWaterBrush";
+    // The room switcher: its track, the selected room's card with its identity underline, and the labels.
+    public const string SwitcherTrack = "DpSwitcherTrackBrush";
+    public const string SwitcherTrackBorder = "DpSwitcherTrackBorderBrush";
+    public const string SwitcherText = "DpSwitcherTextBrush";
+    public const string SwitcherIndicator = "DpSwitcherIndicatorBrush";
+    public const string SwitcherIndicatorBorder = "DpSwitcherIndicatorBorderBrush";
+    public const string SwitcherIndicatorText = "DpSwitcherIndicatorTextBrush";
+    public const string SwitcherUnderline = "DpSwitcherUnderlineBrush";
 
     public const string SysPrefix = "sys:";
     public const string Highlight = "sys:SystemColorHighlightColor";
@@ -25,11 +33,14 @@ public static class DpPalette
     public const string Hotlight = "sys:SystemColorHotlightColor";
     public const string WindowText = "sys:SystemColorWindowTextColor";
     public const string ButtonText = "sys:SystemColorButtonTextColor";
+    public const string Window = "sys:SystemColorWindowColor";
+    public const string ButtonFace = "sys:SystemColorButtonFaceColor";
 
     public static readonly IReadOnlyList<string> Keys =
     [
         Identity, IdentityOn, IdentityHover, IdentityPressed, IdentityBorder, IdentityLink, IdentityLinkHover,
         FamilyMove, FamilyEyes, FamilyWater,
+        SwitcherTrack, SwitcherTrackBorder, SwitcherText, SwitcherIndicator, SwitcherIndicatorBorder, SwitcherIndicatorText, SwitcherUnderline,
     ];
 
     public static IReadOnlyDictionary<string, string> For(DpTheme theme) => theme switch
@@ -41,6 +52,9 @@ public static class DpPalette
             [IdentityBorder] = "#00000000",
             [IdentityLink] = "#012837", [IdentityLinkHover] = "#0E3A4C",
             [FamilyMove] = "#B34A0A", [FamilyEyes] = "#4F52D9", [FamilyWater] = "#0A6E69",
+            [SwitcherTrack] = "#EAEAEA", [SwitcherTrackBorder] = "#D4D4D4", [SwitcherText] = "#3B3B3B",
+            [SwitcherIndicator] = "#FFFFFF", [SwitcherIndicatorBorder] = "#D4D4D4", [SwitcherIndicatorText] = "#1A1A1A",
+            [SwitcherUnderline] = "#012837",
         },
         DpTheme.Dark => new Dictionary<string, string>
         {
@@ -49,6 +63,9 @@ public static class DpPalette
             [IdentityBorder] = "#00000000",
             [IdentityLink] = "#A3EAF5", [IdentityLinkHover] = "#8FDCE9",
             [FamilyMove] = "#FF9F5A", [FamilyEyes] = "#9496FF", [FamilyWater] = "#45C9C0",
+            [SwitcherTrack] = "#2A2A2A", [SwitcherTrackBorder] = "#3A3A3A", [SwitcherText] = "#D6D6D6",
+            [SwitcherIndicator] = "#3D3D3D", [SwitcherIndicatorBorder] = "#4A4A4A", [SwitcherIndicatorText] = "#FFFFFF",
+            [SwitcherUnderline] = "#A3EAF5",
         },
         _ => new Dictionary<string, string>
         {
@@ -57,6 +74,10 @@ public static class DpPalette
             [IdentityBorder] = ButtonText,
             [IdentityLink] = Hotlight, [IdentityLinkHover] = Hotlight,
             [FamilyMove] = WindowText, [FamilyEyes] = WindowText, [FamilyWater] = WindowText,
+            // High contrast: the track is the window with a ButtonText edge, the selected room is Highlight / HighlightText.
+            [SwitcherTrack] = Window, [SwitcherTrackBorder] = ButtonText, [SwitcherText] = WindowText,
+            [SwitcherIndicator] = Highlight, [SwitcherIndicatorBorder] = ButtonText, [SwitcherIndicatorText] = HighlightText,
+            [SwitcherUnderline] = HighlightText,
         },
     };
 
@@ -68,6 +89,8 @@ public static class DpPalette
         if (theme == DpTheme.HighContrast) return map;
         var fill = theme == DpTheme.Dark ? darkHex : lightHex;
         map[Identity] = fill;
+        // The selected room's underline is the accent too (one accent per surface).
+        map[SwitcherUnderline] = fill;
         map[IdentityOn] = theme == DpTheme.Dark ? "#101010" : "#FFFFFF";
         var rgb = fill.TrimStart('#');
         map[IdentityHover] = "#E6" + rgb;

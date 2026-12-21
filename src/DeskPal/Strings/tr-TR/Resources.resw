@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Desk Pal menüsü</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Odalar, yardım, Hakkında ve Çıkış</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Her şeyi bul veya yap</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Komutları, odaları ve ayarları ara</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Odalar</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>{0} odasına dön</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Klavye kısayolları</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Pencereyi gizle</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Desk Pal'dan çık</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Klavye kısayolları</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Bugün: Bloop'un masası</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Bugün: gününüzün ayrıntıları</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Ayarlarda ara</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Ayarlar, Pro veya Hakkında'dan geri dön</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bloop'un masası ve gününüzün gidişatı</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Bloop'un görünümü, sesleri ve oyunu</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Sprout'un bahçesi</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>{0} odasındasınız.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Ayarlar açık. Esc ile {0} odasına dönülür.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Ayarlar açık ama salt okunur: daha yeni bir Desk Pal'dan geliyor. Esc ile {0} odasına dönülür.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution açık. Esc ile {0} odasına dönülür.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Hakkında açık. Esc ile {0} odasına dönülür.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Ayarlarınız daha yeni bir Desk Pal tarafından kaydedildi (ayar sürümü {0}). Bu sürüm varsayılanları kullanır ve o dosyayı değiştirmez. Bir kopyası {1} olarak saklandı.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Ayarlarınız daha yeni bir Desk Pal tarafından kaydedildi (ayar sürümü {0}). Bu sürüm varsayılanları kullanır ve o dosyayı değiştirmez. Kopya oluşturulamadı.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>Ayar dosyası: {0}
+Dosyadaki ayar sürümü: {1}
+Bu Desk Pal'ın okuyabildiği en yüksek sürüm: {2}
+Kopya: {3}
+Şimdi yapılan değişiklikler kaydedilmez.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Ayrıntıları kopyala</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Tüm ayrıntıları panoya kopyala</value>
+  </data>
 </root>

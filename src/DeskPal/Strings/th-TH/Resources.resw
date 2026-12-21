@@ -2101,4 +2101,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>เมนู Desk Pal</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>ห้อง ความช่วยเหลือ เกี่ยวกับ และออก</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>ค้นหาหรือทำอะไรก็ได้</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>ค้นหาคำสั่ง ห้อง และการตั้งค่า</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>เปิดการตั้งค่า</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>ห้อง</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>ย้อนกลับ</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>กลับไปที่ {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>แป้นพิมพ์ลัด</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>ซ่อนหน้าต่าง</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>ออกจาก Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>แป้นพิมพ์ลัด</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>วันนี้: โต๊ะของ Bloop</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>วันนี้: รายละเอียดวันของคุณ</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>ค้นหาในการตั้งค่า</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>ย้อนกลับจากการตั้งค่า Pro หรือเกี่ยวกับ</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>โต๊ะของ Bloop และวันของคุณเป็นอย่างไร</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>รูปลักษณ์ เสียง และการเล่นของ Bloop</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>สวนของ Sprout</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>คุณอยู่ใน {0}</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>การตั้งค่าเปิดอยู่ กด Esc เพื่อกลับไปที่ {0}</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>การตั้งค่าเปิดอยู่แบบอ่านอย่างเดียว เพราะมาจาก Desk Pal รุ่นใหม่กว่า กด Esc เพื่อกลับไปที่ {0}</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution เปิดอยู่ กด Esc เพื่อกลับไปที่ {0}</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>หน้าเกี่ยวกับเปิดอยู่ กด Esc เพื่อกลับไปที่ {0}</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>การตั้งค่าของคุณถูกบันทึกโดย Desk Pal รุ่นใหม่กว่า (การตั้งค่ารุ่น {0}) รุ่นนี้ใช้ค่าเริ่มต้นและจะไม่เปลี่ยนไฟล์นั้น เก็บสำเนาไว้เป็น {1}</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>การตั้งค่าของคุณถูกบันทึกโดย Desk Pal รุ่นใหม่กว่า (การตั้งค่ารุ่น {0}) รุ่นนี้ใช้ค่าเริ่มต้นและจะไม่เปลี่ยนไฟล์นั้น ไม่สามารถสร้างสำเนาได้</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>ไฟล์การตั้งค่า: {0}
+รุ่นการตั้งค่าในไฟล์: {1}
+Desk Pal นี้อ่านได้ถึงรุ่น: {2}
+สำเนา: {3}
+การเปลี่ยนแปลงตอนนี้จะไม่ถูกบันทึก</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>คัดลอกรายละเอียด</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>คัดลอกรายละเอียดทั้งหมดไปยังคลิปบอร์ด</value>
+  </data>
 </root>

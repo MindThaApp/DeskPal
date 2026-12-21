@@ -2101,4 +2101,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Desk Pal-meny</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Rum, hjälp, Om och Avsluta</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Hitta eller gör vad som helst</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Sök kommandon, rum och inställningar</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Öppna Inställningar</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Rum</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Tillbaka till {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Kortkommandon</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Dölj fönstret</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Avsluta Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Kortkommandon</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Idag: Bloops skrivbord</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Idag: din dag i detalj</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Sök i Inställningar</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Gå tillbaka från Inställningar, Pro eller Om</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bloops skrivbord och hur din dag går</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Bloops utseende, ljud och lek</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Sprouts trädgård</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Du är i {0}.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Inställningarna är öppna. Esc går tillbaka till {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Inställningarna är öppna men skrivskyddade: de kommer från en nyare Desk Pal. Esc går tillbaka till {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution är öppet. Esc går tillbaka till {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Om är öppet. Esc går tillbaka till {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Dina inställningar sparades av en nyare Desk Pal (inställningsversion {0}). Den här versionen använder sina standardvärden och ändrar inte filen. En kopia finns som {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Dina inställningar sparades av en nyare Desk Pal (inställningsversion {0}). Den här versionen använder sina standardvärden och ändrar inte filen. Ingen kopia kunde göras.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>Inställningsfil: {0}
+Inställningsversion i filen: {1}
+Den här Desk Pal läser upp till version: {2}
+Kopia: {3}
+Ändringar som görs nu sparas inte.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Kopiera detaljer</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Kopiera alla detaljer till urklipp</value>
+  </data>
 </root>

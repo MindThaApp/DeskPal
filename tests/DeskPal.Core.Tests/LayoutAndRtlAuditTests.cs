@@ -24,12 +24,13 @@ public class LayoutAndRtlAuditTests
     }
 
     [Fact]
-    public void MainWindow_ConfiguresResponsiveNavThresholds_AndMinimalTopPadding()
+    public void MainWindow_GoesNarrowBelow900_ThroughTheSwitcherModel()
     {
+        // The pane's 640/900 thresholds are gone with the pane; the room switcher's model owns the narrow layout now.
         var text = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "MainWindow.cs"));
-        Assert.Contains("CompactModeThresholdWidth = 640", text, StringComparison.Ordinal);
-        Assert.Contains("ExpandedModeThresholdWidth = 900", text, StringComparison.Ordinal);
-        Assert.Contains("UpdateMinimalContentPadding", text, StringComparison.Ordinal);
+        Assert.Contains("RoomSwitcherState.Evaluate(", text, StringComparison.Ordinal);
+        Assert.Contains("SizeChanged", text, StringComparison.Ordinal);
+        Assert.Equal(900, RoomSwitcherState.NarrowBelow);
     }
 
     [Fact]

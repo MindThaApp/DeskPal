@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Desk Pal-menu</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Kamers, hulp, Over en Afsluiten</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Alles vinden of doen</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Zoek opdrachten, kamers en instellingen</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Instellingen openen</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Kamers</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Terug</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Terug naar {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Sneltoetsen</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Venster verbergen</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Desk Pal afsluiten</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Sneltoetsen</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Vandaag: Bloops bureau</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Vandaag: je dag in detail</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Zoeken in Instellingen</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Terug vanuit Instellingen, Pro of Over</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Bloops bureau en hoe je dag gaat</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>Bloops uiterlijk, geluiden en spel</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Sprouts tuin</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Je bent in {0}.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Instellingen zijn geopend. Esc gaat terug naar {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Instellingen zijn geopend maar alleen-lezen: ze komen van een nieuwere Desk Pal. Esc gaat terug naar {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution is geopend. Esc gaat terug naar {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>Over is geopend. Esc gaat terug naar {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Je instellingen zijn opgeslagen door een nieuwere Desk Pal (instellingenversie {0}). Deze versie gebruikt de standaardwaarden en wijzigt dat bestand niet. Er is een kopie bewaard als {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Je instellingen zijn opgeslagen door een nieuwere Desk Pal (instellingenversie {0}). Deze versie gebruikt de standaardwaarden en wijzigt dat bestand niet. Er kon geen kopie worden gemaakt.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>Instellingenbestand: {0}
+Instellingenversie in het bestand: {1}
+Deze Desk Pal leest tot versie: {2}
+Kopie: {3}
+Wijzigingen die je nu maakt, worden niet opgeslagen.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Details kopiëren</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Alle details naar het klembord kopiëren</value>
+  </data>
 </root>

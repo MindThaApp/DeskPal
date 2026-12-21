@@ -2105,4 +2105,95 @@
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
     <value>Midnight Ink</value>
   </data>
+  <data name="Shell_AppMenu_Name" xml:space="preserve">
+    <value>Menu Desk Pal</value>
+  </data>
+  <data name="Shell_AppMenu_Tip" xml:space="preserve">
+    <value>Pièces, aide, À propos et Quitter</value>
+  </data>
+  <data name="Shell_Palette_Pill" xml:space="preserve">
+    <value>Tout trouver ou tout faire</value>
+  </data>
+  <data name="Shell_Palette_Tip" xml:space="preserve">
+    <value>Rechercher des commandes, des pièces et des paramètres</value>
+  </data>
+  <data name="Shell_Settings_Tip" xml:space="preserve">
+    <value>Ouvrir les paramètres</value>
+  </data>
+  <data name="Shell_Rooms_Name" xml:space="preserve">
+    <value>Pièces</value>
+  </data>
+  <data name="Shell_Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Shell_Back_Tip" xml:space="preserve">
+    <value>Retour à {0}</value>
+  </data>
+  <data name="Shell_Menu_Shortcuts" xml:space="preserve">
+    <value>Raccourcis clavier</value>
+  </data>
+  <data name="Shell_Menu_Hide" xml:space="preserve">
+    <value>Masquer la fenêtre</value>
+  </data>
+  <data name="Shell_Menu_Exit" xml:space="preserve">
+    <value>Quitter Desk Pal</value>
+  </data>
+  <data name="Shell_Shortcuts_Title" xml:space="preserve">
+    <value>Raccourcis clavier</value>
+  </data>
+  <data name="Shell_Shortcut_TodayStage" xml:space="preserve">
+    <value>Aujourd'hui : le bureau de Bloop</value>
+  </data>
+  <data name="Shell_Shortcut_TodayDay" xml:space="preserve">
+    <value>Aujourd'hui : votre journée en détail</value>
+  </data>
+  <data name="Shell_Shortcut_SettingsSearch" xml:space="preserve">
+    <value>Rechercher dans les paramètres</value>
+  </data>
+  <data name="Shell_Shortcut_Back" xml:space="preserve">
+    <value>Revenir depuis les paramètres, Pro ou À propos</value>
+  </data>
+  <data name="Shell_Room_Today_Tip" xml:space="preserve">
+    <value>Le bureau de Bloop et le déroulé de votre journée</value>
+  </data>
+  <data name="Shell_Room_Bloop_Tip" xml:space="preserve">
+    <value>L'apparence, les sons et les jeux de Bloop</value>
+  </data>
+  <data name="Shell_Room_Garden_Tip" xml:space="preserve">
+    <value>Le jardin de Sprout</value>
+  </data>
+  <data name="Shell_Status_Room" xml:space="preserve">
+    <value>Vous êtes dans {0}.</value>
+  </data>
+  <data name="Shell_Status_Settings" xml:space="preserve">
+    <value>Les paramètres sont ouverts. Échap revient à {0}.</value>
+  </data>
+  <data name="Shell_Status_SettingsReadOnly" xml:space="preserve">
+    <value>Les paramètres sont ouverts en lecture seule : ils viennent d'un Desk Pal plus récent. Échap revient à {0}.</value>
+  </data>
+  <data name="Shell_Status_Pro" xml:space="preserve">
+    <value>Desk Pal Evolution est ouvert. Échap revient à {0}.</value>
+  </data>
+  <data name="Shell_Status_About" xml:space="preserve">
+    <value>À propos est ouvert. Échap revient à {0}.</value>
+  </data>
+  <data name="Settings_Newer_Status" xml:space="preserve">
+    <value>Vos paramètres ont été enregistrés par un Desk Pal plus récent (version des paramètres {0}). Cette version utilise ses valeurs par défaut et ne modifiera pas ce fichier. Une copie est conservée sous {1}.</value>
+  </data>
+  <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
+    <value>Vos paramètres ont été enregistrés par un Desk Pal plus récent (version des paramètres {0}). Cette version utilise ses valeurs par défaut et ne modifiera pas ce fichier. Aucune copie n'a pu être faite.</value>
+  </data>
+  <data name="Settings_Newer_Details" xml:space="preserve">
+    <value>Fichier de paramètres : {0}
+Version des paramètres dans le fichier : {1}
+Ce Desk Pal lit jusqu'à la version : {2}
+Copie : {3}
+Les modifications faites maintenant ne sont pas enregistrées.</value>
+  </data>
+  <data name="Common_CopyDetails" xml:space="preserve">
+    <value>Copier les détails</value>
+  </data>
+  <data name="Common_CopyDetails_Tip" xml:space="preserve">
+    <value>Copier tous les détails dans le presse-papiers</value>
+  </data>
 </root>

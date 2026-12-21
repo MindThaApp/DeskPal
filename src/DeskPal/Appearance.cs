@@ -378,8 +378,10 @@ internal static class Appearance
             var press = dark ? Hex("444444") : Hex("CCCCCC");
             tb.BackgroundColor = bg; tb.ForegroundColor = fg;
             tb.InactiveBackgroundColor = bg; tb.InactiveForegroundColor = dim;
-            tb.ButtonBackgroundColor = bg; tb.ButtonForegroundColor = fg;
-            tb.ButtonInactiveBackgroundColor = bg; tb.ButtonInactiveForegroundColor = dim;
+            // A window that draws its own title bar (the main window) keeps its caption buttons see-through over its backdrop.
+            var buttonBg = w.ExtendsContentIntoTitleBar ? Microsoft.UI.Colors.Transparent : bg;
+            tb.ButtonBackgroundColor = buttonBg; tb.ButtonForegroundColor = fg;
+            tb.ButtonInactiveBackgroundColor = buttonBg; tb.ButtonInactiveForegroundColor = dim;
             tb.ButtonHoverBackgroundColor = hover; tb.ButtonHoverForegroundColor = fg;
             tb.ButtonPressedBackgroundColor = press; tb.ButtonPressedForegroundColor = fg;
         }
@@ -550,6 +552,8 @@ internal static class Appearance
             "SystemColorHighlightTextColor" => 14,
             "SystemColorHotlightColor" => 26,
             "SystemColorButtonTextColor" => 18,
+            "SystemColorWindowColor" => 5,
+            "SystemColorButtonFaceColor" => 15,
             _ => 8, // SystemColorWindowTextColor
         };
         var c = GetSysColor(index);

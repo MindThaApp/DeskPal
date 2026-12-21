@@ -68,7 +68,8 @@ public class DeskPalRoutesWalkTests
     [Fact]
     public void EveryNavigationTag_InTheMainWindow_HasARoute()
     {
-        var tags = Regex.Matches(TestRepo.ReadApp("MainWindow.cs"), "Tag = \"(\\w+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
+        // The shell has no pane: its rooms, surfaces, number keys and app menu all navigate by these tags.
+        var tags = ShellRoutes.NavTags.Concat(ShellRoutes.NumberKeyTags).Concat(ShellRoutes.AppMenu.Select(m => m.Tag).OfType<string>()).Distinct().ToList();
         Assert.True(tags.Count >= 6, "Expected at least six navigation tags, found " + tags.Count);
         foreach (var tag in tags)
             Assert.True(DeskPalRoutes.Find(DeskPalRouteKind.NavTarget, tag) is not null, "No NavTarget route for tag " + tag);
