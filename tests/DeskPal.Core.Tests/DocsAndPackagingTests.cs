@@ -1,4 +1,7 @@
 using System.Diagnostics;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using DeskPal.Core;
@@ -152,6 +155,334 @@ public class DocsAndPackagingTests
             var keys = doc.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToList();
             Assert.Equal(766, keys.Count);
             Assert.True(enKeys.SetEquals(keys), $"Key parity mismatch in {file}");
+        }
+    }
+
+    [Fact]
+    public void ReleasePublish_EmitsZeroPdbsAndZeroRepoPathLeaksAcrossCasings()
+    {
+        var root = RepoRoot();
+        var mainRoot = FindMainCheckoutRoot(root);
+        var variants = BuildCasingVariants(root);
+        var problems = new List<string>();
+        var first = true;
+
+        foreach (var (label, spelledRoot) in variants)
+        {
+            Assert.True(Directory.Exists(spelledRoot), $"Respelled root does not exist: {spelledRoot}");
+            var hits = PublishReleaseAndScanBinaries(spelledRoot, root, mainRoot, rebuild: first);
+            first = false;
+            if (hits.Count > 0)
+            {
+                problems.Add($"[{label}] {string.Join(" | ", hits.Take(5))}");
+            }
+        }
+
+        Assert.True(problems.Count == 0, "Release publish path leak(s): " + string.Join(" || ", problems));
+    }
+
+    private static List<(string Label, string Path)> BuildCasingVariants(string root)
+    {
+        const string devMarker = @"\Dev\";
+        var idx = root.IndexOf(devMarker, StringComparison.OrdinalIgnoreCase);
+        if (idx == 2)
+        {
+            var rest = root[(idx + devMarker.Length)..];
+            return
+            [
+                (@"C:\DEV\", @"C:\DEV\" + rest),
+                (@"C:\dev\", @"C:\dev\" + rest),
+                (@"c:\dev\", @"c:\dev\" + rest),
+                (@"C:\Dev\", @"C:\Dev\" + rest),
+            ];
+        }
+
+        return
+        [
+            ("native", root),
+            ("lowercase", root.ToLowerInvariant()),
+        ];
+    }
+
+    private static List<string> PublishReleaseAndScanBinaries(
+        string spelledRoot,
+        string canonicalRoot,
+        string mainRoot,
+        bool rebuild)
+    {
+        var scratch = Path.Combine(Path.GetTempPath(), $"dp-pack-rel-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(scratch);
+        try
+        {
+            var appCsproj = Path.Combine(spelledRoot, "src", "DeskPal", "DeskPal.csproj");
+            var args = rebuild
+                ? new[]
+                {
+                    "msbuild",
+                    appCsproj,
+                    "-restore",
+                    "-t:Rebuild;Publish",
+                    "-p:Configuration=Release",
+                    "-p:RuntimeIdentifier=win-x64",
+                    "-p:_IsPublishing=true",
+                    "-p:Platform=x64",
+                    "-p:NoPdb=true",
+                    "-p:Deterministic=true",
+                    $"-p:PublishDir={scratch}\\",
+                    "-m:1",
+                    "-nr:false",
+                    "-v", "q",
+                    "-nologo",
+                }
+                : new[]
+                {
+                    "publish",
+                    appCsproj,
+                    "-c", "Release",
+                    "-r", "win-x64",
+                    "-p:Platform=x64",
+                    "-p:NoPdb=true",
+                    "-p:Deterministic=true",
+                    "-o", scratch,
+                    "-m:1",
+                    "-nr:false",
+                    "-v", "q",
+                    "-nologo",
+                };
+
+            var (exitCode, stdout, stderr) = RunDotnet(spelledRoot, args);
+            Assert.True(exitCode == 0, $"Release publish failed ({spelledRoot}):\n{stdout}\n{stderr}");
+
+            var publishedFiles = Directory.GetFiles(scratch, "*", SearchOption.AllDirectories);
+            Assert.NotEmpty(publishedFiles);
+
+            var pdbFiles = publishedFiles.Where(f => f.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase)).ToList();
+            Assert.Empty(pdbFiles);
+
+            var binaryFiles = publishedFiles
+                .Where(f =>
+                    f.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
+                    f.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ||
+                    f.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            Assert.NotEmpty(binaryFiles);
+
+            var needles = BuildLocalPathNeedles(canonicalRoot, mainRoot);
+            return ScanBinaryFilesForLeaks(scratch, binaryFiles, needles);
+        }
+        finally
+        {
+            TryDeleteDirectory(scratch);
+        }
+    }
+
+    private static string[] BuildLocalPathNeedles(string root, string mainRoot)
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            @"C:\Dev\Projects",
+            @"C:/Dev/Projects",
+        };
+
+        foreach (var candidate in new[] { root.TrimEnd('\\', '/'), mainRoot.TrimEnd('\\', '/') })
+        {
+            if (string.IsNullOrWhiteSpace(candidate)) continue;
+            set.Add(candidate);
+            set.Add(candidate.Replace('\\', '/'));
+
+            const string devMarker = @"\Dev\";
+            var idx = candidate.IndexOf(devMarker, StringComparison.OrdinalIgnoreCase);
+            if (idx == 2 && candidate.Length > idx + devMarker.Length)
+            {
+                var tail = candidate[(idx + devMarker.Length)..];
+                set.Add(tail);
+                set.Add(tail.Replace('\\', '/'));
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(Environment.UserName))
+        {
+            set.Add(Environment.UserName);
+        }
+
+        return [.. set];
+    }
+
+    private static List<string> ScanBinaryFilesForLeaks(
+        string baseDir,
+        IEnumerable<string> files,
+        string[] needles)
+    {
+        var hits = new List<string>();
+        foreach (var file in files)
+        {
+            var rel = Path.GetRelativePath(baseDir, file);
+            var bytes = File.ReadAllBytes(file);
+
+            foreach (var needle in needles)
+            {
+                if (ContainsAsciiIgnoreCase(bytes, needle) || ContainsUtf16IgnoreCase(bytes, needle))
+                {
+                    hits.Add($"{rel} :: {needle}");
+                }
+            }
+
+            if (!string.Equals(Path.GetFileName(file), "Sentry.dll", StringComparison.OrdinalIgnoreCase) &&
+                (ContainsAsciiIgnoreCase(bytes, "Sentry.ProjectDirectory") || ContainsUtf16IgnoreCase(bytes, "Sentry.ProjectDirectory")))
+            {
+                hits.Add($"{rel} :: Sentry.ProjectDirectory");
+            }
+
+            var fileName = Path.GetFileName(file);
+            if (fileName.StartsWith("DeskPal", StringComparison.OrdinalIgnoreCase) &&
+                fileName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (var doc in ReadEmbeddedPdbDocuments(bytes))
+                {
+                    foreach (var needle in needles)
+                    {
+                        if (doc.Contains(needle, StringComparison.OrdinalIgnoreCase))
+                        {
+                            hits.Add($"{rel} [EmbeddedPdb] :: {doc}");
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        return hits;
+    }
+
+    private static List<string> ReadEmbeddedPdbDocuments(byte[] peBytes)
+    {
+        var docs = new List<string>();
+        using var stream = new MemoryStream(peBytes, writable: false);
+        using var pe = new PEReader(stream);
+        if (!pe.HasMetadata)
+        {
+            return docs;
+        }
+
+        foreach (var entry in pe.ReadDebugDirectory())
+        {
+            if (entry.Type != DebugDirectoryEntryType.EmbeddedPortablePdb)
+            {
+                continue;
+            }
+
+            using var provider = pe.ReadEmbeddedPortablePdbDebugDirectoryData(entry);
+            var reader = provider.GetMetadataReader();
+            foreach (var handle in reader.Documents)
+            {
+                docs.Add(reader.GetString(reader.GetDocument(handle).Name));
+            }
+        }
+
+        return docs;
+    }
+
+    private static bool ContainsAsciiIgnoreCase(byte[] data, string needle) =>
+        ContainsEncodedIgnoreCase(data, Encoding.UTF8.GetBytes(needle.ToLowerInvariant()), step: 1);
+
+    private static bool ContainsUtf16IgnoreCase(byte[] data, string needle) =>
+        ContainsEncodedIgnoreCase(data, Encoding.Unicode.GetBytes(needle.ToLowerInvariant()), step: 2);
+
+    private static bool ContainsEncodedIgnoreCase(byte[] data, byte[] needleLower, int step)
+    {
+        if (needleLower.Length == 0 || data.Length < needleLower.Length) return false;
+        byte f0 = needleLower[0];
+        byte f0Upper = f0 is >= (byte)'a' and <= (byte)'z' ? (byte)(f0 - 32) : f0;
+        var span = data.AsSpan();
+        var pos = 0;
+        while (pos <= data.Length - needleLower.Length)
+        {
+            var idx = f0 == f0Upper
+                ? span[pos..].IndexOf(f0)
+                : span[pos..].IndexOfAny(f0, f0Upper);
+            if (idx < 0) return false;
+            var candidate = pos + idx;
+            if (candidate + needleLower.Length > data.Length) return false;
+
+            var match = true;
+            for (var j = 1; j < needleLower.Length; j++)
+            {
+                var b = data[candidate + j];
+                if ((step == 1 || (j & 1) == 0) && b is >= (byte)'A' and <= (byte)'Z')
+                    b = (byte)(b + 32);
+                if (b != needleLower[j])
+                {
+                    match = false;
+                    break;
+                }
+            }
+            if (match) return true;
+            pos = candidate + 1;
+        }
+        return false;
+    }
+
+    private static string FindMainCheckoutRoot(string repoRoot)
+    {
+        var psi = new ProcessStartInfo("git")
+        {
+            WorkingDirectory = repoRoot,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        };
+        psi.ArgumentList.Add("-C");
+        psi.ArgumentList.Add(repoRoot);
+        psi.ArgumentList.Add("rev-parse");
+        psi.ArgumentList.Add("--git-common-dir");
+
+        using var proc = Process.Start(psi);
+        if (proc is not null)
+        {
+            var stdout = proc.StandardOutput.ReadToEnd();
+            if (proc.WaitForExit(10_000) && proc.ExitCode == 0 && !string.IsNullOrWhiteSpace(stdout))
+            {
+                var commonDir = Path.GetFullPath(Path.Combine(repoRoot, stdout.Trim()));
+                var parent = Directory.GetParent(commonDir)?.FullName;
+                if (!string.IsNullOrEmpty(parent) && Directory.Exists(parent))
+                {
+                    return parent;
+                }
+            }
+        }
+        return repoRoot;
+    }
+
+    private static (int ExitCode, string Stdout, string Stderr) RunDotnet(string workingDir, IReadOnlyList<string> args)
+    {
+        var psi = new ProcessStartInfo("dotnet")
+        {
+            WorkingDirectory = workingDir,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        };
+        foreach (var arg in args) psi.ArgumentList.Add(arg);
+
+        using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start dotnet.");
+        var outTask = proc.StandardOutput.ReadToEndAsync();
+        var errTask = proc.StandardError.ReadToEndAsync();
+        Assert.True(proc.WaitForExit(300_000), "dotnet publish timed out.");
+        return (proc.ExitCode, outTask.GetAwaiter().GetResult(), errTask.GetAwaiter().GetResult());
+    }
+
+    private static void TryDeleteDirectory(string path)
+    {
+        try
+        {
+            if (Directory.Exists(path))
+            {
+                Directory.Delete(path, recursive: true);
+            }
+        }
+        catch
+        {
         }
     }
 }
