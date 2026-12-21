@@ -44,7 +44,8 @@ public class DeskPalRoutesWalkTests
     public void OnlyThePaneToggle_IsRemoved()
     {
         var removed = DeskPalRoutes.All.Where(r => r.Resolved.Surface == "removed").Select(r => r.Id).ToList();
-        Assert.Equal(["NavTarget:pane-toggle"], removed);
+        Assert.Single(removed);
+        Assert.Equal("NavTarget:pane-toggle", removed[0]);
     }
 
     // ---- links ----

@@ -1,3 +1,5 @@
+using DeskPal.Core;
+
 namespace DeskPal;
 
 public static class AppData
