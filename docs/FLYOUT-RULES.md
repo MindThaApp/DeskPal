@@ -72,9 +72,9 @@ Every Portal tray app adopting `Portal.Shell.Flyouts` should include both:
    - Second tray click hides when open and suppresses accidental immediate reopen within `TrayToggleGraceMs`, while allowing reopen after `Esc` or `ProgrammaticHide` or after the grace window expires.
    - `FlyoutInstanceRegistry` enforces a single active flyout at a time.
    - Rapid open/close, `Close` idempotency, and all system lifecycle events (`SessionLock`, `SessionUnlock`, `PowerSuspend`, `PowerResume`, `DisplayChanged`, `DpiChanged` with layout suppression, `ExplorerRestarted`) dismiss cleanly.
-2. **Automated UIA / Win32 top-level window audit test (gated on `owner-away.flag` and serialized with `Global\PortalMarathonUiSmokeLock`):**
+2. **Automated UIA / Win32 top-level window audit test (UI Automation only, no injected input, windows parked off-screen, serialized with `Global\PortalMarathonUiSmokeLock`):**
    - Launch the app against an isolated temp data root (`DESKPAL_DEBUG_DATA_DIR`).
    - Wait for the flyout HWND to appear via Win32 `EnumWindows` + UIA.
    - Verify clicking/invoking an inside control keeps the flyout open.
-   - Verify activating another window (or sending `Esc`) dismisses the flyout.
+   - Verify activating another window (by UI Automation, never a key press) dismisses the flyout.
    - Poll briefly for any companion fade-out, then run `EnumWindows` and UIA top-level child inspection and assert **zero** visible top-level HWNDs remain for the app process.

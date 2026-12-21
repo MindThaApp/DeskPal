@@ -18,8 +18,6 @@ public sealed class UiSmokeLockFixture : IDisposable
 
     public UiSmokeLockFixture()
     {
-        if (!OwnerAwayFlagExists()) return;
-
         _queue = new BlockingCollection<(Action, TaskCompletionSource)>();
         _ready = new ManualResetEventSlim(false);
         _staThread = new Thread(RunLoop) { IsBackground = true };
@@ -32,9 +30,8 @@ public sealed class UiSmokeLockFixture : IDisposable
 
     public void Run(Action action)
     {
-        if (_queue is null) return;
         var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        _queue.Add((action, tcs));
+        _queue!.Add((action, tcs));
         tcs.Task.GetAwaiter().GetResult();
     }
 
@@ -91,19 +88,6 @@ public sealed class UiSmokeLockFixture : IDisposable
         _queue.Dispose();
         _ready?.Dispose();
     }
-
-    internal static bool OwnerAwayFlagExists()
-    {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            var docs = Path.Combine(dir.FullName, "docs");
-            if (Directory.Exists(docs) && Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).Any())
-                return true;
-            dir = dir.Parent;
-        }
-        return false;
-    }
 }
 
 public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSmokeLockFixture>
@@ -112,7 +96,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     [Fact]
     public void QuickPanel_InsideClickPreserved_DeactivationDismisses_ZeroGhostWindows()
     {
-        RunIfOwnerAway(() =>
+        RunSerialized(() =>
         {
             var exe = FindDeskPalExe();
             using var tempDir = new TempDataDir();
@@ -161,7 +145,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     [Fact]
     public void TrayMenu_InsideExpanderPreserved_UiaCloseDismisses_ZeroGhostWindows()
     {
-        RunIfOwnerAway(() =>
+        RunSerialized(() =>
         {
             var exe = FindDeskPalExe();
             using var tempDir = new TempDataDir();
@@ -209,7 +193,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     [Fact]
     public void TrayExit_ClosesMainWindowWithDialogQuickPanelAndEyePill_ZeroExitCodeAndZeroLeftoverProcs()
     {
-        RunIfOwnerAway(() =>
+        RunSerialized(() =>
         {
             var exe = FindDeskPalExe();
             using var tempDir = new TempDataDir();
@@ -278,7 +262,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     [Fact]
     public void MainWindow_StatusAndEmptyStateActionButtons_HaveUiaNamesHelpTextAndKeyboardTabReachability()
     {
-        RunIfOwnerAway(() =>
+        RunSerialized(() =>
         {
             var exe = FindDeskPalExe();
             using var tempDir = new TempDataDir(discoverTipSeen: false);
@@ -381,7 +365,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     [Fact]
     public void QuickPanel_PausedStatusAction_HasUiaAndResumes()
     {
-        RunIfOwnerAway(() =>
+        RunSerialized(() =>
         {
             var exe = FindDeskPalExe();
             var until = DateTimeOffset.UtcNow.AddMinutes(30).ToString("O");
@@ -418,7 +402,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     [Fact]
     public void CommandPaletteFlyout_AndSettingsLanguageInfoBar_AreNonModalLightDismissAndReversible()
     {
-        RunIfOwnerAway(() =>
+        RunSerialized(() =>
         {
             var exe = FindDeskPalExe();
             using var tempDir = new TempDataDir(discoverTipSeen: false);
@@ -510,7 +494,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     [Fact]
     public void VisualQa_ScreenshotMatrix_OffscreenLightAndDark_AcrossResolutions()
     {
-        RunIfOwnerAway(() =>
+        RunSerialized(() =>
         {
             var outDir = FindVisualQaOutputDirectory();
             Directory.CreateDirectory(outDir);
@@ -646,7 +630,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         return false;
     }
 
-    private void RunIfOwnerAway(Action action) => smokeLock.Run(action);
+    private void RunSerialized(Action action) => smokeLock.Run(action);
 
     private static string RepoRoot()
     {
@@ -904,18 +888,6 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     {
         var envDir = Environment.GetEnvironmentVariable("DESKPAL_VISUAL_QA_DIR");
         if (!string.IsNullOrWhiteSpace(envDir)) return envDir;
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            var docs = Path.Combine(dir.FullName, "docs");
-            if (Directory.Exists(docs))
-            {
-                var flag = Directory.EnumerateFiles(docs, "owner-away.flag", SearchOption.AllDirectories).FirstOrDefault();
-                if (flag is not null && Path.GetDirectoryName(flag) is { } statusDir)
-                    return Path.Combine(statusDir, "screenshots", "fleet-deskpal-no-modal-search-store-guard");
-            }
-            dir = dir.Parent;
-        }
         return Path.Combine(Path.GetTempPath(), "deskpal-visual-qa");
     }
 
