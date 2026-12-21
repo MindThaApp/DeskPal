@@ -214,6 +214,9 @@ internal sealed class DayRibbonView : Canvas
         }
     }
 
+    // A skipped break is a dashed ring (the dash pattern cannot be set from a style).
+    private static DoubleCollection Dashes() => [2, 2];
+
     private void AddBead(RibbonBead bead, double cx, Func<NudgeKind, string> kindName)
     {
         var style = bead.State switch
@@ -223,6 +226,7 @@ internal sealed class DayRibbonView : Canvas
             _ => "DpBeadSkippedStyle",
         };
         var dot = new Ellipse { Width = Bead, Height = Bead, Style = Res<Style>(style) };
+        if (bead.State == BeadState.Skipped) dot.StrokeDashArray = Dashes();
         var button = new Button
         {
             Style = Res<Style>("DpBeadButtonStyle"),
@@ -312,7 +316,12 @@ internal sealed class DayRibbonView : Canvas
             var label = new TextBlock { Text = text, FontSize = 12, Style = DpStyles.Secondary, VerticalAlignment = VerticalAlignment.Center, IsTextSelectionEnabled = true, TextWrapping = TextWrapping.NoWrap };
             row.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5, Children = { shape, label } });
         }
-        Ellipse Dot(string style) => new() { Width = 10, Height = 10, Style = Res<Style>(style), VerticalAlignment = VerticalAlignment.Center };
+        Ellipse Dot(string style)
+        {
+            var e = new Ellipse { Width = 10, Height = 10, Style = Res<Style>(style), VerticalAlignment = VerticalAlignment.Center };
+            if (style == "DpBeadSkippedStyle") e.StrokeDashArray = Dashes();
+            return e;
+        }
         Item(Dot("DpBeadMoveStyle"), Loc.Get("Ribbon_Family_Move"));
         Item(Dot("DpBeadEyesStyle"), Loc.Get("Ribbon_Family_Eyes"));
         Item(Dot("DpBeadWaterStyle"), Loc.Get("Ribbon_Family_Water"));

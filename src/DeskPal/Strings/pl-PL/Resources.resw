@@ -2180,6 +2180,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>Ustawienia zapisała nowsza wersja Desk Pal (wersja ustawień {0}). Ta wersja używa wartości domyślnych i nie zmieni tego pliku. Kopia jest zapisana jako {1}.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>Nowsza wersja Desk Pal zapisała swoje ustawienia (wersja ustawień {0}) w tej samej chwili. Jej plik jest zachowany jako {1} i nic więcej nie zostanie na nim zapisane.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>Ustawienia zapisała nowsza wersja Desk Pal (wersja ustawień {0}). Ta wersja używa wartości domyślnych i nie zmieni tego pliku. Nie udało się utworzyć kopii.</value>
   </data>

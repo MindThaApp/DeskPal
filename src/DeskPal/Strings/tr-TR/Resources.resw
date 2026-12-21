@@ -2180,6 +2180,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>Ayarlarınız daha yeni bir Desk Pal tarafından kaydedildi (ayar sürümü {0}). Bu sürüm varsayılanları kullanır ve o dosyayı değiştirmez. Bir kopyası {1} olarak saklandı.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>Daha yeni bir Desk Pal ayarlarını (ayar sürümü {0}) aynı anda kaydetti. Dosyası {1} olarak saklandı ve üzerine başka bir şey kaydedilmeyecek.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>Ayarlarınız daha yeni bir Desk Pal tarafından kaydedildi (ayar sürümü {0}). Bu sürüm varsayılanları kullanır ve o dosyayı değiştirmez. Kopya oluşturulamadı.</value>
   </data>

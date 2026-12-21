@@ -72,7 +72,7 @@
                             <Rectangle Height="8" VerticalAlignment="Bottom" Fill="#B5683C" RadiusX="2" RadiusY="2" />
                         </Grid>
                         <!-- the wall clock -->
-                        <Grid x:Name="ClockArt" Width="92" Height="92" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,36,232,0">
+                        <Grid x:Name="ClockArt" Grid.ColumnSpan="3" Width="92" Height="92" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,36,232,0">
                             <Ellipse Fill="{ThemeResource DpWallBrush}" Stroke="#8A7A9B" StrokeThickness="4" />
                             <Line X1="46" Y1="8" X2="46" Y2="14" Stroke="#8A7A9B" StrokeThickness="2" />
                             <Line X1="46" Y1="78" X2="46" Y2="84" Stroke="#8A7A9B" StrokeThickness="2" />
@@ -122,7 +122,7 @@
                         <Border x:Name="StatusPill" Style="{StaticResource CardSurfaceStyle}" BorderThickness="1" CornerRadius="16" Padding="12,5,14,6" HorizontalAlignment="Left">
                             <TextBlock x:Name="NextText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Typography.NumeralAlignment="Tabular" />
                         </Border>
-                        <Grid x:Name="Dock" ColumnSpacing="8" RowSpacing="8" AutomationProperties.AutomationId="TodayDock">
+                        <Grid x:Name="Dock" HorizontalAlignment="Left" ColumnSpacing="8" RowSpacing="8" AutomationProperties.AutomationId="TodayDock">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="*" />

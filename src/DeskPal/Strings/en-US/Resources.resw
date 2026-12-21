@@ -2186,6 +2186,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>Your settings were saved by a newer Desk Pal (settings version {0}). This version uses its defaults and won't change that file. A copy is kept as {1}.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>A newer Desk Pal saved its settings (settings version {0}) at the same moment as this one. Its file is kept as {1}, and nothing more is saved over it.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>Your settings were saved by a newer Desk Pal (settings version {0}). This version uses its defaults and won't change that file. No copy could be made.</value>
   </data>

@@ -211,12 +211,14 @@ public sealed class MainWindow : Window
             VerticalAlignment = VerticalAlignment.Center,
             IsTextSelectionEnabled = true,
             TextTrimming = TextTrimming.CharacterEllipsis,
+            // The page below carries its own big heading; this one names the panel for assistive technology only.
+            Visibility = Visibility.Collapsed,
         };
-        AutomationProperties.SetHeadingLevel(_panelTitle, AutomationHeadingLevel.Level1);
         var panelHead = new Grid { ColumnSpacing = 8, Margin = new Thickness(16, 8, 8, 4) };
         panelHead.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         panelHead.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         panelHead.Children.Add(_panelTitle);
+        _panelClose.HorizontalAlignment = HorizontalAlignment.Right;
         Grid.SetColumn(_panelClose, 1);
         panelHead.Children.Add(_panelClose);
         var panelGrid = new Grid { Children = { panelHead, _panelBody } };
@@ -227,9 +229,7 @@ public sealed class MainWindow : Window
         _panelBody.VerticalContentAlignment = VerticalAlignment.Stretch;
         _panel = new Border
         {
-            Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(12),
+            Style = (Style)Application.Current.Resources["DpPanelStyle"],
             Margin = new Thickness(0, 0, 12, 12),
             HorizontalAlignment = HorizontalAlignment.Right,
             Width = 420,
@@ -254,6 +254,13 @@ public sealed class MainWindow : Window
         {
             UpdateDragRegions();
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => TickGuard.Run("shell-fit", LogFit));
+            if (AppData.OffScreen)
+            {
+                // A second reading once the day's data has been drawn (the capture harness reads the last lines).
+                var again = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+                again.Tick += (_, _) => { again.Stop(); TickGuard.Run("shell-fit", LogFit); };
+                again.Start();
+            }
         });
 
         Action onProChanged = () => DispatcherQueue.TryEnqueue(() => _titleBar.Refresh());

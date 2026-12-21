@@ -2176,6 +2176,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>Dina inställningar sparades av en nyare Desk Pal (inställningsversion {0}). Den här versionen använder sina standardvärden och ändrar inte filen. En kopia finns som {1}.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>En nyare Desk Pal sparade sina inställningar (inställningsversion {0}) i samma ögonblick. Dess fil sparas som {1}, och inget mer sparas över den.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>Dina inställningar sparades av en nyare Desk Pal (inställningsversion {0}). Den här versionen använder sina standardvärden och ändrar inte filen. Ingen kopia kunde göras.</value>
   </data>

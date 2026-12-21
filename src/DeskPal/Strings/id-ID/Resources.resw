@@ -2176,6 +2176,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>Pengaturan Anda disimpan oleh Desk Pal yang lebih baru (versi pengaturan {0}). Versi ini memakai nilai bawaan dan tidak akan mengubah file itu. Salinannya disimpan sebagai {1}.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>Desk Pal yang lebih baru menyimpan pengaturannya (versi pengaturan {0}) pada saat yang sama. Filenya disimpan sebagai {1}, dan tidak ada lagi yang akan disimpan di atasnya.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>Pengaturan Anda disimpan oleh Desk Pal yang lebih baru (versi pengaturan {0}). Versi ini memakai nilai bawaan dan tidak akan mengubah file itu. Salinan tidak dapat dibuat.</value>
   </data>

@@ -10,7 +10,9 @@ public enum SettingsFileStatus
     NewerVersion,
 }
 
-public enum SettingsSaveResult { Saved, KeptNewerFile }
+// SavedOverNewerFile: a newer file appeared in the instant between the check and the write, so the write replaced it;
+// the replaced file is the settings.json.bak next to the settings, which is kept as it is from then on.
+public enum SettingsSaveResult { Saved, KeptNewerFile, SavedOverNewerFile }
 
 // The one way the app reads and writes settings.json. Settings never go backwards: a file with a higher SettingsVersion
 // than this build knows would lose every field this build does not know about if it were loaded and saved again, so it is
@@ -27,6 +29,13 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
     public string? BackupError { get; private set; }
 
     public bool IsNewerVersion => Status == SettingsFileStatus.NewerVersion;
+
+    // True when a newer file slipped in between the check and the write: it was replaced, and is kept as the .bak.
+    public bool RaceKept { get; private set; }
+
+    // Runs after the version check and before the write: the window in which a newer file can appear.
+    // The app leaves it empty; tests use it to put a newer file into that window.
+    public Action? AfterCheckBeforeWrite { get; set; }
 
     // Raised once, when a newer file is found (at start or before a save).
     public event Action? StatusChanged;
@@ -109,13 +118,33 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
     public SettingsSaveResult Save(DeskPalSettings settings)
     {
         if (CheckNewer()) return SettingsSaveResult.KeptNewerFile;
+        AfterCheckBeforeWrite?.Invoke();
         JsonFileStore.Save(Path, settings);
-        return SettingsSaveResult.Saved;
+        return CheckReplacedNewer() ? SettingsSaveResult.SavedOverNewerFile : SettingsSaveResult.Saved;
+    }
+
+    // The write turns the file it replaces into "<name>.bak". When that file is from a newer Desk Pal, it appeared after the
+    // check: its bytes are in the .bak (the store only renames it, never edits it). Further saves are blocked, because the next
+    // one would turn our own file into the .bak and lose the newer bytes, and the status line names the .bak.
+    private bool CheckReplacedNewer()
+    {
+        var bak = Path + ".bak";
+        if (ReadVersion(bak) is not { } v || v <= CurrentVersion) return false;
+        FileVersion = v;
+        JsonFileStore.BlockWrites(Path);
+        BackupPath = System.IO.Path.GetFullPath(bak);
+        BackupError = null;
+        RaceKept = true;
+        Status = SettingsFileStatus.NewerVersion;
+        StatusChanged?.Invoke();
+        return true;
     }
 
     // The one status line for the newer-file state (resource key and its arguments); null in the normal state.
     public (string Key, object[] Args)? StatusLine() => !IsNewerVersion
         ? null
+        : RaceKept && BackupPath is not null
+            ? ("Settings_Newer_StatusRaced", [FileVersion ?? 0, System.IO.Path.GetFileName(BackupPath)])
         : BackupPath is not null
             ? ("Settings_Newer_Status", [FileVersion ?? 0, System.IO.Path.GetFileName(BackupPath)])
             : ("Settings_Newer_StatusNoCopy", [FileVersion ?? 0]);

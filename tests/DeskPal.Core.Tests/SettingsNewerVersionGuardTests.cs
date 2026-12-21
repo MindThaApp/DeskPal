@@ -161,6 +161,70 @@ public sealed class SettingsNewerVersionGuardTests : IDisposable
     }
 
     [Fact]
+    public void ANewerFile_ThatAppearsBetweenTheCheckAndTheWrite_StaysIntactAsTheBak_AndTheStatusNamesIt()
+    {
+        var file = new SettingsFile(SettingsPath, Time);
+        var settings = file.Load();
+        Assert.Equal(SettingsSaveResult.Saved, file.Save(settings));
+        Assert.False(file.IsNewerVersion);
+        var raised = 0;
+        file.StatusChanged += () => raised++;
+
+        // The version check has passed; in the instant before the write, a newer Desk Pal writes the file.
+        byte[] newer = [];
+        file.AfterCheckBeforeWrite = () => { newer = WriteNewer(); file.AfterCheckBeforeWrite = null; };
+        settings.StretchMinutes = 60;
+        Assert.Equal(SettingsSaveResult.SavedOverNewerFile, file.Save(settings));
+
+        // The newer bytes are in settings.json.bak, byte for byte.
+        var bak = SettingsPath + ".bak";
+        Assert.True(File.Exists(bak));
+        Assert.Equal(newer, File.ReadAllBytes(bak));
+        Assert.Equal(1, raised);
+        Assert.True(file.IsNewerVersion);
+        Assert.True(file.RaceKept);
+
+        // The status line names the .bak and the version; Copy details holds its full path.
+        var line = file.StatusLine();
+        Assert.NotNull(line);
+        Assert.Equal("Settings_Newer_StatusRaced", line!.Value.Key);
+        Assert.Equal([99, "settings.json.bak"], line.Value.Args);
+        var details = file.Details();
+        Assert.NotNull(details);
+        Assert.Contains(Path.GetFullPath(bak), details!.Value.Args.Select(a => a.ToString()));
+
+        // Later saves cannot turn our own file into the .bak and lose the newer bytes.
+        settings.StretchMinutes = 90;
+        Assert.Equal(SettingsSaveResult.KeptNewerFile, file.Save(settings));
+        Assert.Equal(newer, File.ReadAllBytes(bak));
+        Assert.Equal(1, raised);
+    }
+
+    [Fact]
+    public void AnOrdinarySave_DoesNotReportARace()
+    {
+        var file = new SettingsFile(SettingsPath, Time);
+        var settings = file.Load();
+        for (var i = 0; i < 3; i++) Assert.Equal(SettingsSaveResult.Saved, file.Save(settings));
+        Assert.False(file.RaceKept);
+        Assert.Null(file.StatusLine());
+    }
+
+    [Fact]
+    public void TheRaceStatus_HasItsOwnTextInEveryLanguage_WithBothPlaceholders()
+    {
+        var root = TestRepo.App("Strings");
+        foreach (var dir in Directory.EnumerateDirectories(root))
+        {
+            var text = File.ReadAllText(Path.Combine(dir, "Resources.resw"));
+            var m = System.Text.RegularExpressions.Regex.Match(text, "<data name=\"Settings_Newer_StatusRaced\"[^>]*>\\s*<value>(.*?)</value>", System.Text.RegularExpressions.RegexOptions.Singleline);
+            Assert.True(m.Success, Path.GetFileName(dir));
+            Assert.Contains("{0}", m.Groups[1].Value);
+            Assert.Contains("{1}", m.Groups[1].Value);
+        }
+    }
+
+    [Fact]
     public void StatusLine_IsNullWhenNormal_AndNamesTheVersionAndTheCopyWhenNewer()
     {
         var normal = new SettingsFile(SettingsPath, Time);

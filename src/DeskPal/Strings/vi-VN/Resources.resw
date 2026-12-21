@@ -2176,6 +2176,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>Cài đặt của bạn được lưu bởi Desk Pal mới hơn (phiên bản cài đặt {0}). Phiên bản này dùng giá trị mặc định và sẽ không thay đổi tệp đó. Một bản sao được giữ là {1}.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>Một Desk Pal mới hơn đã lưu cài đặt của nó (phiên bản cài đặt {0}) cùng lúc. Tệp của nó được giữ lại với tên {1} và sẽ không có gì được lưu đè lên nữa.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>Cài đặt của bạn được lưu bởi Desk Pal mới hơn (phiên bản cài đặt {0}). Phiên bản này dùng giá trị mặc định và sẽ không thay đổi tệp đó. Không thể tạo bản sao.</value>
   </data>

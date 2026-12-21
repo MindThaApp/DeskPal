@@ -2180,6 +2180,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>Je instellingen zijn opgeslagen door een nieuwere Desk Pal (instellingenversie {0}). Deze versie gebruikt de standaardwaarden en wijzigt dat bestand niet. Er is een kopie bewaard als {1}.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>Een nieuwere Desk Pal heeft op hetzelfde moment zijn instellingen opgeslagen (instellingenversie {0}). Het bestand blijft bewaard als {1} en er wordt niets meer overheen opgeslagen.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>Je instellingen zijn opgeslagen door een nieuwere Desk Pal (instellingenversie {0}). Deze versie gebruikt de standaardwaarden en wijzigt dat bestand niet. Er kon geen kopie worden gemaakt.</value>
   </data>

@@ -160,8 +160,8 @@ public sealed partial class HomePage : Page, IDisposable
         if (_narrow)
         {
             Root.Height = double.NaN;
-            Place(DayScroller, 1, 0, 2, 1);
-            Place(RibbonCard, 2, 0, 2, 1);
+            Place(RibbonCard, 1, 0, 2, 1);
+            Place(DayScroller, 2, 0, 2, 1);
             DayScroller.VerticalScrollMode = ScrollMode.Disabled;
             DayScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
             Grid.SetColumnSpan(SceneCard, 2);
@@ -218,9 +218,15 @@ public sealed partial class HomePage : Page, IDisposable
         DeskLabel.Visibility = w >= 560 ? Visibility.Visible : Visibility.Collapsed;
         StageCanvas.Margin = new Thickness(0, 0, 0, Desk.Height - 54);
         SceneText.MaxWidth = Math.Max(240, Math.Min(w - 56 - (art && rich ? 200 : 0), 620));
-        LayoutDock(DockLayout.Columns(_narrow, SceneText.MaxWidth, DockNaturalWidths()));
+        var natural = DockNaturalWidths();
+        var columns = DockLayout.Columns(_narrow, SceneText.MaxWidth, natural);
+        LayoutDock(columns);
+        // Four equal buttons, as wide as the widest label needs (never wider than the text block).
+        var cell = natural.Count == 0 ? 0 : Math.Ceiling(natural.Max());
+        Dock.Width = cell <= 0 ? double.NaN : Math.Min(SceneText.MaxWidth, columns * cell + (columns - 1) * DockLayout.Gap);
         SceneText.Measure(new Windows.Foundation.Size(SceneText.MaxWidth, double.PositiveInfinity));
-        var need = Math.Ceiling(SceneText.DesiredSize.Height) + 22 + 12 + 320 + (Desk.Height - 54);
+        // Bloop's picture has about 70 px of empty headroom, so the text block may reach into the top of the stage.
+        var need = Math.Ceiling(SceneText.DesiredSize.Height) + 22 + 8 + (320 - 70) + (Desk.Height - 54);
         if (Math.Abs(StageRowDef.MinHeight - need) > 0.5 || Math.Abs(SceneCard.MinHeight - need) > 0.5)
         {
             StageRowDef.MinHeight = need;
@@ -300,7 +306,7 @@ public sealed partial class HomePage : Page, IDisposable
             var t = SceneText.TransformToVisual(SceneCard).TransformBounds(new Windows.Foundation.Rect(0, 0, SceneText.ActualWidth, SceneText.ActualHeight));
             var bad = t.Bottom > SceneCard.ActualHeight - Desk.ActualHeight + 1.5;
             var s = StageCanvas.TransformToVisual(SceneCard).TransformBounds(new Windows.Foundation.Rect(0, 0, 320, 320));
-            bad |= t.Bottom > s.Top + 30;
+            bad |= t.Bottom > s.Top + 70;
             rows.Add(new FitRow("scene-text", bad, $"bottom {t.Bottom:F0} stage top {s.Top:F0}"));
         }
         foreach (var (n, e) in new (string, FrameworkElement)[] { ("next-title", NextTitle), ("next-then", HoldsText), ("ring-move", MoveTile), ("ring-eyes", EyesTile), ("ring-water", WaterCard),

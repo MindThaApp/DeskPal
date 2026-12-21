@@ -2180,6 +2180,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>설정이 최신 Desk Pal에서 저장되었습니다(설정 버전 {0}). 이 버전은 기본값을 사용하며 해당 파일을 변경하지 않습니다. 사본을 {1}(으)로 보관했습니다.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>더 새로운 Desk Pal이 같은 순간에 설정(설정 버전 {0})을 저장했습니다. 해당 파일은 {1}(으)로 보관되며, 그 위에는 더 이상 아무것도 저장되지 않습니다.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>설정이 최신 Desk Pal에서 저장되었습니다(설정 버전 {0}). 이 버전은 기본값을 사용하며 해당 파일을 변경하지 않습니다. 사본을 만들 수 없었습니다.</value>
   </data>

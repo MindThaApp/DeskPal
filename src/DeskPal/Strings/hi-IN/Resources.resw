@@ -2176,6 +2176,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>आपकी सेटिंग नए Desk Pal ने सहेजी थीं (सेटिंग संस्करण {0})। यह संस्करण डिफ़ॉल्ट मान इस्तेमाल करता है और उस फ़ाइल को नहीं बदलेगा। एक प्रति {1} के रूप में रखी गई है।</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>Desk Pal के एक नए संस्करण ने उसी क्षण अपनी सेटिंग्स (सेटिंग्स संस्करण {0}) सहेजीं। उसकी फ़ाइल {1} के रूप में सुरक्षित रखी गई है, और उसके ऊपर अब कुछ भी नहीं सहेजा जाएगा।</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>आपकी सेटिंग नए Desk Pal ने सहेजी थीं (सेटिंग संस्करण {0})। यह संस्करण डिफ़ॉल्ट मान इस्तेमाल करता है और उस फ़ाइल को नहीं बदलेगा। कोई प्रति नहीं बन सकी।</value>
   </data>

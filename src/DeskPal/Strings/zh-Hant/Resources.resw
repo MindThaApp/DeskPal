@@ -2176,6 +2176,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>你的設定由較新版本的 Desk Pal 儲存（設定版本 {0}）。此版本使用預設值，不會變更該檔案。已保留一份副本：{1}。</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>較新版本的 Desk Pal 在同一時刻儲存了它的設定（設定版本 {0}）。它的檔案已保留為 {1}，不會再有任何內容儲存到其上。</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>你的設定由較新版本的 Desk Pal 儲存（設定版本 {0}）。此版本使用預設值，不會變更該檔案。無法建立副本。</value>
   </data>

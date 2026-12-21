@@ -2176,6 +2176,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>حفظ إصدار أحدث من Desk Pal إعداداتك (إصدار الإعدادات {0}). يستخدم هذا الإصدار القيم الافتراضية ولن يغيّر ذلك الملف. تم الاحتفاظ بنسخة باسم {1}.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>حفظت نسخة أحدث من Desk Pal إعداداتها (إصدار الإعدادات {0}) في اللحظة نفسها. تم الاحتفاظ بملفها باسم {1}، ولن يُحفظ شيء فوقه بعد الآن.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>حفظ إصدار أحدث من Desk Pal إعداداتك (إصدار الإعدادات {0}). يستخدم هذا الإصدار القيم الافتراضية ولن يغيّر ذلك الملف. تعذّر إنشاء نسخة.</value>
   </data>

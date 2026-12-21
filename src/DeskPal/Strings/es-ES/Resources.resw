@@ -2180,6 +2180,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>Tu configuración la guardó un Desk Pal más reciente (versión de configuración {0}). Esta versión usa sus valores predeterminados y no cambiará ese archivo. Se guardó una copia como {1}.</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>Un Desk Pal más reciente guardó su configuración (versión de configuración {0}) en el mismo instante. Su archivo se conserva como {1} y no se guardará nada más sobre él.</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>Tu configuración la guardó un Desk Pal más reciente (versión de configuración {0}). Esta versión usa sus valores predeterminados y no cambiará ese archivo. No se pudo hacer una copia.</value>
   </data>

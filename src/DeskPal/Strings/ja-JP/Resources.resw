@@ -2180,6 +2180,9 @@
   <data name="Settings_Newer_Status" xml:space="preserve">
     <value>設定は新しい Desk Pal で保存されています (設定バージョン {0})。このバージョンは既定値を使い、そのファイルは変更しません。コピーを {1} として保存しました。</value>
   </data>
+  <data name="Settings_Newer_StatusRaced" xml:space="preserve">
+    <value>新しい Desk Pal が同じタイミングで設定（設定バージョン {0}）を保存しました。そのファイルは {1} として保管され、今後その上には何も保存されません。</value>
+  </data>
   <data name="Settings_Newer_StatusNoCopy" xml:space="preserve">
     <value>設定は新しい Desk Pal で保存されています (設定バージョン {0})。このバージョンは既定値を使い、そのファイルは変更しません。コピーを作成できませんでした。</value>
   </data>

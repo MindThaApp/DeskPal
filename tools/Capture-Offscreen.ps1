@@ -19,7 +19,13 @@ param(
     [string[]]$Pages = @("today", "home", "bloop", "garden", "settings"),
     # Device-independent pixels, for example 1280x800.
     [string]$Size = "1280x800",
-    [int]$SettleSeconds = 4
+    [int]$SettleSeconds = 4,
+    # Throwaway data for the shot: none (a bare settings file), empty (a first day with working hours around now: no breaks
+    # answered yet) or rich (a day in progress around now: done, skipped and upcoming breaks, a hold, a streak, 750 ml of water).
+    # Times are computed from the clock at the start of each shot; nothing here touches real data.
+    [ValidateSet("none", "empty", "rich")][string]$Seed = "none",
+    # Added to the file name, so several seeds can share a folder (for example "-rich").
+    [string]$Suffix = ""
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
@@ -51,6 +57,9 @@ public static class ShotNative {
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
     [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowTextW(IntPtr h, StringBuilder sb, int n);
+    public static int PidOf(IntPtr h) { uint p; GetWindowThreadProcessId(h, out p); return (int)p; }
+    public static string TitleOf(IntPtr h) { var sb = new StringBuilder(256); GetWindowTextW(h, sb, 256); return sb.ToString(); }
     [StructLayout(LayoutKind.Sequential)] struct RECT { public int L, T, R, B; }
     public static List<IntPtr> VisibleWindows(int pid) {
         var list = new List<IntPtr>();
@@ -100,6 +109,55 @@ function Get-RawKeys([IntPtr]$hwnd) {
     @($names | Where-Object { $_ -and $_ -match $rawKey } | Sort-Object -Unique)
 }
 
+# Who holds the foreground: process name, id, exe path and window title (read only; nothing is activated or restored).
+function Describe-Window([IntPtr]$h) {
+    if ($h -eq [IntPtr]::Zero) { return "none" }
+    $procId = [ShotNative]::PidOf($h)
+    $name = ""; $path = ""
+    try { $p = Get-Process -Id $procId -ErrorAction Stop; $name = $p.ProcessName; try { $path = $p.Path } catch { } } catch { $name = "gone" }
+    return ("{0} pid {1} [{2}] class {3} title '{4}'" -f $name, $procId, $path, [ShotNative]::ClassName($h), [ShotNative]::TitleOf($h))
+}
+
+# The throwaway data of a shot. Entries are placed relative to the clock so the day always looks like a day in progress.
+function New-SeedFiles([string]$kind, [string]$dataDir) {
+    $settings = [ordered]@{ CrashReports = "Never" }
+    $state = [ordered]@{ Ui = [ordered]@{ FirstRunShown = $true; DiscoverTipSeen = $false; WhatsNewSeen = "1.3.5" } }
+    if ($kind -ne "none") {
+        $now = [DateTimeOffset]::Now
+        $startHour = [Math]::Max(0, [Math]::Min(13, $now.Hour - 5))
+        $start = [TimeSpan]::FromHours($startHour)
+        $end = if ($startHour + 10 -ge 24) { [TimeSpan]::FromMinutes(23 * 60 + 59) } else { [TimeSpan]::FromHours($startHour + 10) }
+        $settings = [ordered]@{
+            CrashReports = "Never"; SettingsVersion = 4; StretchMinutes = 45; EyesMinutes = 30; Water = "Hourly"
+            WorkingHours = [ordered]@{ Days = @("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"); Start = $start.ToString("hh\:mm\:ss"); End = $end.ToString("hh\:mm\:ss") }
+        }
+        $state["CountersDate"] = $now.ToString("yyyy-MM-dd")
+    }
+    if ($kind -eq "rich") {
+        function At([int]$minutesAgo) { $now.AddMinutes(-$minutesAgo).ToString("o") }
+        $log = @(
+            @{ At = (At 270); Kind = "Stretch"; Outcome = "Done" },
+            @{ At = (At 240); Kind = "Eyes"; Outcome = "Done" },
+            @{ At = (At 205); Kind = "Water"; Outcome = "Done" },
+            @{ At = (At 180); Kind = "Stretch"; Outcome = "Done" },
+            @{ At = (At 150); Kind = "Eyes"; Outcome = "Skipped" },
+            @{ At = (At 120); Kind = "Stretch"; Outcome = "Skipped" },
+            @{ At = (At 90); Kind = "Eyes"; Outcome = "Done" },
+            @{ At = (At 60); Kind = "Stretch"; Outcome = "Done" },
+            @{ At = (At 40); Kind = "Eyes"; Outcome = "Done" }
+        )
+        $history = foreach ($d in 9..1) {
+            [ordered]@{ Date = $now.AddDays(-$d).ToString("yyyy-MM-dd"); Stretches = 12; EyeBreaks = 18; Walks = 3; GoalStretches = 10; GoalEyes = 14; GoalWalks = 3; WaterMl = 2000; GoalWaterMl = 2000; Relaxed = $false }
+        }
+        $state["StretchesToday"] = 3; $state["EyeBreaksToday"] = 3; $state["WalksToday"] = 0; $state["WaterMlToday"] = 750; $state["CarePoints"] = 120
+        $state["BreakLog"] = @($log)
+        $state["HoldSpans"] = @(@{ Source = "calendar"; Reason = "Team call"; From = (At 112); Until = (At 82); Active = $false })
+        $state["Streaks"] = [ordered]@{ History = @($history); Bests = @(9, 9, 9, 9); Celebrated = @(9, 9, 9, 9) }
+    }
+    ($settings | ConvertTo-Json -Depth 8) | Set-Content -Path (Join-Path $dataDir "settings.json") -Encoding UTF8
+    ($state | ConvertTo-Json -Depth 8) | Set-Content -Path (Join-Path $dataDir "state.json") -Encoding UTF8
+}
+
 $results = @()
 try {
     New-Item -ItemType Directory -Force -Path $appDir | Out-Null
@@ -110,14 +168,16 @@ try {
         foreach ($page in $Pages) {
             $dataDir = Join-Path $tempRoot ("data-$theme-$page")
             New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
-            Set-Content -Path (Join-Path $dataDir "settings.json") -Value '{"CrashReports":"Never"}' -Encoding UTF8
-            Set-Content -Path (Join-Path $dataDir "state.json") -Value '{"Ui":{"FirstRunShown":true,"DiscoverTipSeen":false,"WhatsNewSeen":"1.3.5"}}' -Encoding UTF8
+            New-SeedFiles $Seed $dataDir
             $env:DESKPAL_DEBUG_DATA_DIR = $dataDir
             $env:DESKPAL_OFFSCREEN_THEME = $theme
             $env:DESKPAL_OFFSCREEN_SIZE = $Size
             $before = [ShotNative]::GetForegroundWindow()
+            $started = [DateTime]::UtcNow
             $proc = Start-Process -FilePath $exe -ArgumentList "--offscreen", "--debug-main", "--debug-page=$page" -WorkingDirectory $appDir -PassThru
-            $row = [ordered]@{ Theme = $theme; Page = $page; Png = ""; Bounds = ""; ForegroundUnchanged = $false; Status = ""; RawKeys = ""; Fit = "" }
+            $row = [ordered]@{ Theme = $theme; Page = $page; Png = ""; Bounds = ""; ForegroundUnchanged = $false; ForegroundBefore = (Describe-Window $before); ForegroundAfter = ""; ForegroundTrail = ""; Status = ""; RawKeys = ""; Fit = "" }
+            $trail = New-Object System.Collections.Generic.List[string]
+            $last = $before
             try {
                 $hwnd = [IntPtr]::Zero
                 $deadline = [DateTime]::UtcNow.AddSeconds(30)
@@ -125,15 +185,28 @@ try {
                     foreach ($h in [ShotNative]::VisibleWindows($proc.Id)) {
                         if ([ShotNative]::ClassName($h) -like "WinUIDesktopWin32WindowClass*") { $hwnd = $h; break }
                     }
+                    $now2 = [ShotNative]::GetForegroundWindow()
+                    if ($now2 -ne $last) { $trail.Add(("+{0:F1}s {1}" -f ([DateTime]::UtcNow - $started).TotalSeconds, (Describe-Window $now2))); $last = $now2 }
                     if ($hwnd -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 250 }
                 }
                 if ($hwnd -eq [IntPtr]::Zero) { $row.Status = if ($proc.HasExited) { "exited " + $proc.ExitCode } else { "no window" }; continue }
-                Start-Sleep -Seconds $SettleSeconds
+                # The settle wait watches the foreground (read only) so a change is caught with its time and its window.
+                $settleEnd = [DateTime]::UtcNow.AddSeconds($SettleSeconds)
+                while ([DateTime]::UtcNow -lt $settleEnd) {
+                    $now2 = [ShotNative]::GetForegroundWindow()
+                    if ($now2 -ne $last) { $trail.Add(("+{0:F1}s {1}" -f ([DateTime]::UtcNow - $started).TotalSeconds, (Describe-Window $now2))); $last = $now2 }
+                    Start-Sleep -Milliseconds 200
+                }
                 $row.Bounds = [ShotNative]::Bounds($hwnd)
-                $png = Join-Path $OutDir ("$theme-$page.png")
-                if (Test-Path $png) { $png = Join-Path $OutDir ("$theme-$page ($tag).png") }
+                $png = Join-Path $OutDir ("$theme-$page$Suffix.png")
+                if (Test-Path $png) { $png = Join-Path $OutDir ("$theme-$page$Suffix ($tag).png") }
                 if ([ShotNative]::Capture($hwnd, $png)) { $row.Png = $png; $row.Status = "ok" } else { $row.Status = "capture failed" }
-                $row.ForegroundUnchanged = ([ShotNative]::GetForegroundWindow() -eq $before)
+                $after = [ShotNative]::GetForegroundWindow()
+                $row.ForegroundUnchanged = ($after -eq $before)
+                $row.ForegroundAfter = Describe-Window $after
+                $row.ForegroundTrail = ($trail -join " | ")
+                # The app's own window or process holding the foreground is flagged: that would be the app's doing.
+                if (-not $row.ForegroundUnchanged) { $row.ForegroundAfter += $(if ([ShotNative]::PidOf($after) -eq $proc.Id) { "  <== THE APP" } else { "  (not the app)" }) }
                 $raw = @(Get-RawKeys $hwnd)
                 if ($raw.Count -gt 0) { $row.RawKeys = ($raw -join ", "); $row.Status = "raw resource keys on screen" }
             }
@@ -159,6 +232,7 @@ finally {
     Write-Host ("cleanup: leftover processes=" + $left + ", temp folder removed=" + (-not (Test-Path $tempRoot)))
 }
 $results | Format-Table Theme, Page, Status, ForegroundUnchanged, RawKeys, Bounds -AutoSize | Out-String | Write-Host
+$results | Where-Object { -not $_.ForegroundUnchanged } | ForEach-Object { Write-Host ("FOREGROUND CHANGED " + $_.Theme + "-" + $_.Page + ": before = " + $_.ForegroundBefore + " ; after = " + $_.ForegroundAfter + " ; trail = " + $_.ForegroundTrail) }
 $results | Where-Object { $_.Fit } | ForEach-Object { Write-Host ("fit " + $_.Theme + "-" + $_.Page + ": " + $_.Fit) }
 if (@($results | Where-Object { $_.Status -ne "ok" -or -not $_.ForegroundUnchanged }).Count -gt 0) { exit 1 }
 exit 0

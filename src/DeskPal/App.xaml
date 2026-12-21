@@ -311,11 +311,13 @@
                 <Setter Property="Fill" Value="Transparent" />
                 <Setter Property="Stroke" Value="{ThemeResource DpRibbonTrackBrush}" />
                 <Setter Property="StrokeThickness" Value="2" />
-                <Setter Property="StrokeDashArray">
-                    <Setter.Value>
-                        <DoubleCollection>2,2</DoubleCollection>
-                    </Setter.Value>
-                </Setter>
+            </Style>
+            <!-- A side panel over the room: opaque (the room stays readable around it, never through it). -->
+            <Style x:Key="DpPanelStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorSecondaryBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
             </Style>
             <Style x:Key="DpRibbonTrackLineStyle" TargetType="Rectangle">
                 <Setter Property="Fill" Value="{ThemeResource DpRibbonTrackBrush}" />
