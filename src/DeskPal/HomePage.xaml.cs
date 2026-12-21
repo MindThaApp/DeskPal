@@ -210,7 +210,6 @@ public sealed partial class HomePage : Page, IDisposable
         var rich = w >= 860;
         WindowArt.Visibility = rich ? Visibility.Visible : Visibility.Collapsed;
         ShelfArt.Visibility = rich ? Visibility.Visible : Visibility.Collapsed;
-        ClockArt.Visibility = rich ? Visibility.Visible : Visibility.Collapsed;
         LampArt.Visibility = w >= 700 ? Visibility.Visible : Visibility.Collapsed;
         MugArt.Visibility = w >= 520 ? Visibility.Visible : Visibility.Collapsed;
         MugArt.Margin = new Thickness(40, 0, 0, Desk.Height - 10);
@@ -225,6 +224,7 @@ public sealed partial class HomePage : Page, IDisposable
         var cell = natural.Count == 0 ? 0 : Math.Ceiling(natural.Max());
         Dock.Width = cell <= 0 ? double.NaN : Math.Min(SceneText.MaxWidth, columns * cell + (columns - 1) * DockLayout.Gap);
         SceneText.Measure(new Windows.Foundation.Size(SceneText.MaxWidth, double.PositiveInfinity));
+        PlaceClock(w, rich && art, SceneText.Margin.Left + Math.Max(SceneText.DesiredSize.Width, double.IsNaN(Dock.Width) ? 0 : Dock.Width), SceneText.Margin.Top + SceneText.DesiredSize.Height);
         // Bloop's picture has about 70 px of empty headroom, so the text block may reach into the top of the stage.
         var need = Math.Ceiling(SceneText.DesiredSize.Height) + 22 + 8 + (320 - 70) + (Desk.Height - 54);
         if (Math.Abs(StageRowDef.MinHeight - need) > 0.5 || Math.Abs(SceneCard.MinHeight - need) > 0.5)
@@ -233,6 +233,22 @@ public sealed partial class HomePage : Page, IDisposable
             SceneCard.MinHeight = need;
         }
         UpdateRootMinHeight();
+    }
+
+    // The wall clock sits top right beside the window. When the text block reaches it, it moves below the dock; when it then
+    // would sit on Bloop, it is left out (it is only a picture).
+    private void PlaceClock(double cardWidth, bool visible, double textRight, double textBottom)
+    {
+        const double size = 92, windowSide = 232;
+        var left = cardWidth - windowSide - size;
+        var top = 36d;
+        if (left < textRight + 16)
+        {
+            top = textBottom + 14;
+            if (left < cardWidth / 2 + 110) visible = false;
+        }
+        ClockArt.Margin = new Thickness(0, top, windowSide, 0);
+        ClockArt.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private IReadOnlyList<double> DockNaturalWidths()

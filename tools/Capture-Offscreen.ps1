@@ -66,6 +66,11 @@ public static class ShotNative {
         EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p); if (p == (uint)pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero);
         return list;
     }
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern uint RegisterWindowMessageW(string s);
+    [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+    // Asks the app (a debug run) to render its own window to a PNG with the XAML renderer. This works when the display
+    // composes nothing (locked screen), and it is a window message to the app's own window, not keyboard or mouse input.
+    public static bool RequestSnapshot(IntPtr h) { uint m = RegisterWindowMessageW("DeskPal.Debug.CaptureSnapshot"); return m != 0 && PostMessage(h, m, IntPtr.Zero, IntPtr.Zero); }
     public static string ClassName(IntPtr h) { var sb = new StringBuilder(128); GetClassNameW(h, sb, 128); return sb.ToString(); }
     public static string Bounds(IntPtr h) { RECT r; GetWindowRect(h, out r); return r.L + "," + r.T + "," + (r.R - r.L) + "," + (r.B - r.T); }
     // PW_RENDERFULLCONTENT (2) asks DWM for the composed content of this window only.
@@ -78,6 +83,11 @@ public static class ShotNative {
             bool ok = PrintWindow(h, hdc, 2);
             g.ReleaseHdc(hdc);
             if (!ok) return false;
+            // A locked screen or a sleeping display composes nothing: the frame is one flat colour. Refuse to save it.
+            var seen = new HashSet<int>();
+            for (int y = 60; y < ht; y += Math.Max(1, (ht - 60) / 24))
+                for (int x = 40; x < w - 40; x += Math.Max(1, w / 40)) seen.Add(bmp.GetPixel(x, y).ToArgb());
+            if (seen.Count <= 1) return false;
             bmp.Save(path, ImageFormat.Png);
         }
         return true;
@@ -172,6 +182,9 @@ try {
             $env:DESKPAL_DEBUG_DATA_DIR = $dataDir
             $env:DESKPAL_OFFSCREEN_THEME = $theme
             $env:DESKPAL_OFFSCREEN_SIZE = $Size
+            $snapDir = Join-Path $tempRoot ("snap-$theme-$page")
+            New-Item -ItemType Directory -Force -Path $snapDir | Out-Null
+            $env:DESKPAL_QA_SNAPSHOT_DIR = $snapDir
             $before = [ShotNative]::GetForegroundWindow()
             $started = [DateTime]::UtcNow
             $proc = Start-Process -FilePath $exe -ArgumentList "--offscreen", "--debug-main", "--debug-page=$page" -WorkingDirectory $appDir -PassThru
@@ -200,7 +213,17 @@ try {
                 $row.Bounds = [ShotNative]::Bounds($hwnd)
                 $png = Join-Path $OutDir ("$theme-$page$Suffix.png")
                 if (Test-Path $png) { $png = Join-Path $OutDir ("$theme-$page$Suffix ($tag).png") }
-                if ([ShotNative]::Capture($hwnd, $png)) { $row.Png = $png; $row.Status = "ok" } else { $row.Status = "capture failed" }
+                if ([ShotNative]::Capture($hwnd, $png)) { $row.Png = $png; $row.Status = "ok" }
+                else {
+                    # A blank frame means the display composes nothing (screen locked): ask the app to render itself instead.
+                    "shot.png" | Set-Content -Path (Join-Path $snapDir "request.txt") -Encoding ASCII
+                    [void][ShotNative]::RequestSnapshot($hwnd)
+                    $wait = [DateTime]::UtcNow.AddSeconds(15)
+                    while ([DateTime]::UtcNow -lt $wait -and -not (Test-Path (Join-Path $snapDir "shot.png.done"))) { Start-Sleep -Milliseconds 250 }
+                    $done = Join-Path $snapDir "shot.png.done"
+                    if ((Test-Path $done) -and (Get-Content $done -Raw) -match "^ok") { Copy-Item (Join-Path $snapDir "shot.png") $png; $row.Png = $png; $row.Status = "ok (app snapshot: screen locked)" }
+                    else { $row.Status = "capture failed (blank frame, and the app snapshot failed)" }
+                }
                 $after = [ShotNative]::GetForegroundWindow()
                 $row.ForegroundUnchanged = ($after -eq $before)
                 $row.ForegroundAfter = Describe-Window $after
@@ -226,7 +249,7 @@ try {
 }
 finally {
     $stuck = Stop-Mine
-    Remove-Item Env:\DESKPAL_DEBUG_DATA_DIR, Env:\DESKPAL_OFFSCREEN_THEME, Env:\DESKPAL_OFFSCREEN_SIZE -ErrorAction SilentlyContinue
+    Remove-Item Env:\DESKPAL_DEBUG_DATA_DIR, Env:\DESKPAL_OFFSCREEN_THEME, Env:\DESKPAL_OFFSCREEN_SIZE, Env:\DESKPAL_QA_SNAPSHOT_DIR -ErrorAction SilentlyContinue
     if (Test-Path $tempRoot) { Remove-Item $tempRoot -Recurse -Force -ErrorAction SilentlyContinue }
     $left = @(Get-CimInstance Win32_Process -Filter "Name='DeskPal.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -and (($_.ExecutablePath -replace '/', '\') -like "*deskpal-shots-$tag*") }).Count
     Write-Host ("cleanup: leftover processes=" + $left + ", temp folder removed=" + (-not (Test-Path $tempRoot)))
