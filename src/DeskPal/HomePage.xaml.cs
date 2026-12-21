@@ -293,6 +293,16 @@ public sealed partial class HomePage : Page, IDisposable
         }
     }
 
+    // Scrolls the day column (the whole room when narrow) to its end, through the scroll viewer's own call, and says where it ended:
+    // the capture run uses it to show the bottom cards, and logs that the column really scrolls.
+    public string ScrollDayColumnToEnd()
+    {
+        var target = _narrow ? Scroller : DayScroller;
+        target.UpdateLayout();
+        target.ChangeView(null, target.ScrollableHeight, null, disableAnimation: true);
+        return $"{(_narrow ? "room" : "day column")} scrolls {target.ScrollableHeight:F0} px, viewport {target.ViewportHeight:F0}, bar {target.ComputedVerticalScrollBarVisibility}";
+    }
+
     // ---- fit (capture and test runs): a piece of the room that needs more room than it got is reported as CLIPPED ----
 
     public sealed record FitRow(string Name, bool Clipped, string Detail);

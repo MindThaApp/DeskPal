@@ -166,6 +166,8 @@ internal static class Appearance
 
     public static int TextStep => Current.TextStep;
     public static double BaseSize => 14 + Current.TextStep;
+    // The user's text size as a factor of the default (1.0 at the default step), for sizes that must grow with the text.
+    public static double TextScale => (14 + Current.TextStep) / 14.0;
     public static double SmallSize => 12 + Current.TextStep;
 
     public static CornerRadius CardRadius => Current.Corners switch

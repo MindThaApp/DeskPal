@@ -345,6 +345,51 @@
             <Style x:Key="DpDeskTextStyle" TargetType="TextBlock">
                 <Setter Property="Foreground" Value="{ThemeResource DpDeskTextBrush}" />
             </Style>
+            <!-- Bloop's stage in its room: the wall, with the Midnight Ink desk under the preview (same brushes as the Today stage). -->
+            <Style x:Key="DpStageCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpWallBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
+            </Style>
+            <Style x:Key="DpStageDeskStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpDeskBrush}" />
+            </Style>
+            <Style x:Key="DpStageDeskEdgeStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpDeskEdgeBrush}" />
+            </Style>
+            <!-- The Garden shelf: sky card, soil band and sill line, with the text that sits on them. -->
+            <Style x:Key="DpShelfSkyStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpShelfSkyBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
+            </Style>
+            <Style x:Key="DpShelfSoilStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpShelfSoilBrush}" />
+            </Style>
+            <Style x:Key="DpShelfSillStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpShelfSillBrush}" />
+            </Style>
+            <Style x:Key="DpShelfTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource DpShelfTextBrush}" />
+            </Style>
+            <!-- The Undo toast. -->
+            <Style x:Key="DpToastStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpToastBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource DpToastTextBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+            </Style>
+            <Style x:Key="DpToastTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource DpToastTextBrush}" />
+            </Style>
+            <Style x:Key="DpToastActionStyle" TargetType="HyperlinkButton" BasedOn="{StaticResource DefaultHyperlinkButtonStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource DpToastActionBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource DpToastActionBrush}" />
+            </Style>
             <!-- A bead on the ribbon is a button with no chrome of its own: the bead is its content, the focus ring is the control's. -->
             <Style x:Key="DpBeadButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />

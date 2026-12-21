@@ -263,6 +263,47 @@ public class DeskPalColourContrastTests
         }
     }
 
+    // The Garden shelf (sky, soil, sill, label text) and the Undo toast (surface, text, action link), added in batch 5.
+    [Fact]
+    public void TheShelfAndToastColours_ReachTheirMinimums_InSixThemes()
+    {
+        foreach (var theme in new[] { DpTheme.Light, DpTheme.Dark })
+        {
+            var b = DpPalette.For(theme);
+            Assert.True(DpPalette.Keys.All(b.ContainsKey), theme + ": a brush is missing");
+            string C(string key) => ResolveIn(b[key], null);
+            Assert.True(Ratio(C(DpPalette.ShelfText), C(DpPalette.ShelfSky)) >= 4.5, theme + ": shelf title on the sky");
+            Assert.True(Ratio(C(DpPalette.ShelfText), C(DpPalette.ShelfSoil)) >= 4.5, theme + ": stage name on the soil");
+            Assert.True(Ratio(C(DpPalette.ShelfSill), C(DpPalette.ShelfSky)) >= 3.0, theme + ": sill line against the sky");
+            Assert.True(Ratio(C(DpPalette.ShelfSill), C(DpPalette.ShelfSoil)) >= 3.0, theme + ": sill line against the soil");
+            Assert.True(Ratio(C(DpPalette.ToastText), C(DpPalette.Toast)) >= 4.5, theme + ": toast text on the toast");
+            Assert.True(Ratio(C(DpPalette.ToastAction), C(DpPalette.Toast)) >= 4.5, theme + ": Undo link on the toast");
+        }
+        foreach (var (name, hc) in HighContrast)
+        {
+            var b = DpPalette.For(DpTheme.HighContrast);
+            Assert.True(DpPalette.Keys.All(b.ContainsKey), name + ": a brush is missing");
+            string C(string key) => ResolveIn(b[key], hc);
+            Assert.True(Ratio(C(DpPalette.ShelfText), C(DpPalette.ShelfSky)) >= 4.5, name + ": shelf title on the sky");
+            Assert.True(Ratio(C(DpPalette.ShelfText), C(DpPalette.ShelfSoil)) >= 4.5, name + ": stage name on the soil");
+            Assert.True(Ratio(C(DpPalette.ShelfSill), C(DpPalette.ShelfSky)) >= 3.0, name + ": sill line against the sky");
+            Assert.True(Ratio(C(DpPalette.ToastText), C(DpPalette.Toast)) >= 4.5, name + ": toast text on the toast");
+            Assert.True(Ratio(C(DpPalette.ToastAction), C(DpPalette.Toast)) >= 4.5, name + ": Undo link (Hotlight) on the toast");
+        }
+    }
+
+    // Every theme dictionary has every key (the dictionaries are built from DpPalette.Keys, so a key missing from a map would fail here).
+    [Fact]
+    public void EveryThemeDictionary_HasEveryKey()
+    {
+        foreach (var theme in new[] { DpTheme.Light, DpTheme.Dark, DpTheme.HighContrast })
+        {
+            var b = DpPalette.For(theme);
+            foreach (var key in DpPalette.Keys) Assert.True(b.ContainsKey(key), theme + " has no " + key);
+            Assert.Equal(DpPalette.Keys.Count, b.Count);
+        }
+    }
+
     // The other accents the user can pick keep the same pairs.
     [Theory]
     [InlineData("0F6CBD", "479EF5")]

@@ -8,7 +8,8 @@ using Microsoft.UI.Xaml.Shapes;
 
 namespace DeskPal;
 
-// The Customise section on the Bloop page (a Pro feature): Bloop's colour, a hat and Sprout's pot, with a preview.
+// The Customise section of the Bloop room (a Pro feature): Bloop's colour, a hat and Sprout's pot. The preview is the room's
+// stage (StagePreview): the room places it, and every tap shows in it at once.
 // Everyone can tap every option to see it in the preview. With Pro unlocked a tap saves the choice and every Bloop
 // and Sprout follows. Without it the preview changes only, and "Keep this look" saves the choice for later and opens
 // the Pro page; the saved look shows once Pro is unlocked and is never cleared when it lapses.
@@ -19,8 +20,8 @@ internal sealed partial class CustomisePanel : UserControl
     private static readonly PotStyle[] Pots = Enum.GetValues<PotStyle>();
 
     private readonly MainContext _ctx;
-    private readonly Image _bloop = new() { Width = 170, Height = 170 };
-    private readonly Image _sprout = new() { Width = 104, Height = 104, VerticalAlignment = VerticalAlignment.Bottom };
+    private readonly Image _bloop = new() { Width = 220, Height = 220 };
+    private readonly Image _sprout = new() { Width = 132, Height = 132, VerticalAlignment = VerticalAlignment.Bottom };
     private readonly List<(BloopColour Value, ToggleButton Button)> _colourButtons = [];
     private readonly List<(BloopHat Value, ToggleButton Button, Image Picture)> _hatButtons = [];
     private readonly List<(PotStyle Value, ToggleButton Button)> _potButtons = [];
@@ -37,17 +38,17 @@ internal sealed partial class CustomisePanel : UserControl
         AutomationProperties.SetName(_bloop, Loc.Get("Custom_PreviewName"));
         AutomationProperties.SetAutomationId(_note, "CustomiseStatusText");
 
-        var colourRow = Row();
+        var colourRow = new List<UIElement>();
         foreach (var c in Colours)
         {
             var button = Tile(Loc.Get("Custom_Colour_" + c), Swatch(Brush(ColourShift.ForBloop(c), 0x7F, 0xB3, 0xE8)));
             var value = c;
             button.Click += (_, _) => Choose(_preview with { Colour = value }, s => s.Set(value));
             _colourButtons.Add((c, button));
-            colourRow.Children.Add(button);
+            colourRow.Add(button);
         }
 
-        var hatRow = Row();
+        var hatRow = new List<UIElement>();
         foreach (var h in Hats)
         {
             var picture = new Image { Width = 56, Height = 56 };
@@ -55,17 +56,17 @@ internal sealed partial class CustomisePanel : UserControl
             var value = h;
             button.Click += (_, _) => Choose(_preview with { Hat = value }, s => s.Set(value));
             _hatButtons.Add((h, button, picture));
-            hatRow.Children.Add(button);
+            hatRow.Add(button);
         }
 
-        var potRow = Row();
+        var potRow = new List<UIElement>();
         foreach (var p in Pots)
         {
             var button = Tile(Loc.Get("Custom_Pot_" + p), Swatch(Brush(ColourShift.ForPot(p), 0xC9, 0x7B, 0x4A)));
             var value = p;
             button.Click += (_, _) => Choose(_preview with { Pot = value }, s => s.Set(value));
             _potButtons.Add((p, button));
-            potRow.Children.Add(button);
+            potRow.Add(button);
         }
 
         _keep.Click += (_, _) =>
@@ -86,19 +87,7 @@ internal sealed partial class CustomisePanel : UserControl
         AutomationProperties.SetHelpText(_seePro, Loc.Get("Pro_SeeMore_Tip"));
         AutomationProperties.SetAutomationId(_seePro, "CustomiseSeeProButton");
 
-        var preview = new Border
-        {
-            CornerRadius = new CornerRadius(8),
-            Padding = new Thickness(16),
-            HorizontalAlignment = HorizontalAlignment.Left,
-            Style = (Style)Application.Current.Resources["CardFillStyle"],
-            Child = new Viewbox
-            {
-                Stretch = Stretch.Uniform,
-                StretchDirection = StretchDirection.DownOnly,
-                Child = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _bloop, _sprout } },
-            },
-        };
+        StagePreview = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, VerticalAlignment = VerticalAlignment.Bottom, Children = { _bloop, _sprout } };
 
         var header = new Grid { ColumnSpacing = 8 };
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -116,10 +105,9 @@ internal sealed partial class CustomisePanel : UserControl
             {
                 header,
                 PageKit.Body(Loc.Get("Custom_Intro"), 0.8),
-                preview,
-                PageKit.Heading(Loc.Get("Custom_Colour")), Scroll(colourRow),
-                PageKit.Heading(Loc.Get("Custom_Hat")), Scroll(hatRow),
-                PageKit.Heading(Loc.Get("Custom_Pot")), Scroll(potRow),
+                PageKit.Heading(Loc.Get("Custom_Colour")), Wrap(colourRow),
+                PageKit.Heading(Loc.Get("Custom_Hat")), Wrap(hatRow),
+                PageKit.Heading(Loc.Get("Custom_Pot")), Wrap(potRow),
                 _note,
                 new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _keep, _seePro } },
             },
@@ -139,6 +127,15 @@ internal sealed partial class CustomisePanel : UserControl
             Pro.Changed -= OnProChanged;
             _ctx.Hub.Changed -= OnSettingsChanged;
         };
+    }
+
+    // Bloop and Sprout as they will look: the room puts this on its stage. Sized by the room (SetPreviewSize).
+    public FrameworkElement StagePreview { get; }
+
+    public void SetPreviewSize(double bloop)
+    {
+        _bloop.Width = _bloop.Height = bloop;
+        _sprout.Width = _sprout.Height = Math.Round(bloop * 0.6);
     }
 
     private string PictureStyle => _ctx.Hub.Settings.AvatarStyle is "soft3d" or "3d" ? "soft3d" : "flat";
@@ -166,6 +163,14 @@ internal sealed partial class CustomisePanel : UserControl
         foreach (var (v, b) in _potButtons) b.IsChecked = v == _preview.Pot;
 
         var state = CustomisePanelState.Evaluate(new CustomisePanelInput(Pro.IsUnlocked, Looks.Saved, _preview));
+        // Locked: every tile still previews, and its tooltip says why a tap does not save.
+        foreach (var button in _colourButtons.Select(t => t.Button).Concat(_hatButtons.Select(t => t.Button)).Concat(_potButtons.Select(t => t.Button)))
+        {
+            var label = AutomationProperties.GetName(button);
+            var tip = state.SavesImmediately ? label : label + ". " + Loc.Get("Custom_Tile_PreviewOnly");
+            ToolTipService.SetToolTip(button, tip);
+            AutomationProperties.SetHelpText(button, state.SavesImmediately ? "" : Loc.Get("Custom_Tile_PreviewOnly"));
+        }
         _note.Text = Loc.Get(state.StatusKey);
         _note.Visibility = state.ShowStatusLine ? Visibility.Visible : Visibility.Collapsed;
         ApplyButton(_keep, state.KeepButton, "Custom_Keep_Tip");
@@ -207,14 +212,11 @@ internal sealed partial class CustomisePanel : UserControl
         }
     }
 
-    private static StackPanel Row() => new() { Orientation = Orientation.Horizontal, Spacing = 8 };
-
-    private static ScrollViewer Scroll(UIElement row) => new()
+    // The tiles wrap onto as many rows as the column needs: nothing hides behind a sideways scroll bar.
+    private static ItemsRepeater Wrap(List<UIElement> tiles) => new()
     {
-        Content = row,
-        IsTabStop = false,
-        HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-        VerticalScrollMode = ScrollMode.Disabled,
+        ItemsSource = tiles,
+        Layout = new UniformGridLayout { MinItemWidth = BloopRoomLayout.TileWidth(Appearance.TextScale), MinRowSpacing = 8, MinColumnSpacing = 8, ItemsStretch = UniformGridLayoutItemsStretch.Fill },
     };
 
     private static ToggleButton Tile(string label, UIElement picture)
@@ -222,7 +224,7 @@ internal sealed partial class CustomisePanel : UserControl
         var button = new ToggleButton
         {
             Padding = new Thickness(8),
-            Width = 104,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
             Content = new StackPanel
             {
                 Spacing = 4,

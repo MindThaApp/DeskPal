@@ -241,16 +241,18 @@ internal sealed class ShellTitleBar : Grid
         RefreshPause();
     }
 
+    // One state model (ProChipState) decides the chip: Free and Owned show the plain Pro mark, a trial counts its days, an ended
+    // trial says so until its summary is read. It is in the bar in every Pro state; only a narrow window moves it to the app menu.
     private void RefreshPro()
     {
-        var text = Pro.ChipText();
-        var show = text is not null && _proAllowed;
-        _proChip.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        if (text is null) return;
+        var chip = ProChipState.Evaluate(new ProChipInput(Pro.State, Pro.SummaryDue, !_proAllowed));
+        _proChip.Visibility = chip.InTitleBar ? Visibility.Visible : Visibility.Collapsed;
+        var text = chip.TextArg is { } n ? Loc.Format(chip.TextKey, n) : Loc.Get(chip.TextKey);
+        var tip = Loc.Get(chip.TipKey);
         _proText.Text = text;
         AutomationProperties.SetName(_proChip, text);
-        ToolTipService.SetToolTip(_proChip, text + ". " + Loc.Get("Pro_Chip_Tip"));
-        AutomationProperties.SetHelpText(_proChip, Loc.Get("Pro_Chip_Tip"));
+        ToolTipService.SetToolTip(_proChip, text + ". " + tip);
+        AutomationProperties.SetHelpText(_proChip, tip);
     }
 
     // One state model (DayState) decides the button: Pause 30 min, Resume or End focus; hidden when there is nothing to

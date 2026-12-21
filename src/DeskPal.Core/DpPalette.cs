@@ -36,6 +36,15 @@ public static class DpPalette
     // The day ribbon: the track line (and the dashed outline of a skipped break) and the hatching of a hold.
     public const string RibbonTrack = "DpRibbonTrackBrush";
     public const string RibbonHold = "DpRibbonHoldBrush";
+    // The Garden shelf: the sky behind the pots, the soil band they stand on, the sill line between them and the text on both.
+    public const string ShelfSky = "DpShelfSkyBrush";
+    public const string ShelfSoil = "DpShelfSoilBrush";
+    public const string ShelfSill = "DpShelfSillBrush";
+    public const string ShelfText = "DpShelfTextBrush";
+    // The Undo toast: its fill, the text on it and its Undo action (the identity link colour is for the page, not for this fill).
+    public const string Toast = "DpToastBrush";
+    public const string ToastText = "DpToastTextBrush";
+    public const string ToastAction = "DpToastActionBrush";
 
     public const string SysPrefix = "sys:";
     public const string Highlight = "sys:SystemColorHighlightColor";
@@ -52,6 +61,7 @@ public static class DpPalette
         FamilyMove, FamilyEyes, FamilyWater,
         SwitcherTrack, SwitcherTrackBorder, SwitcherText, SwitcherIndicator, SwitcherIndicatorBorder, SwitcherIndicatorText, SwitcherUnderline,
         Wall, Desk, DeskEdge, DeskText, RibbonTrack, RibbonHold,
+        ShelfSky, ShelfSoil, ShelfSill, ShelfText, Toast, ToastText, ToastAction,
     ];
 
     public static IReadOnlyDictionary<string, string> For(DpTheme theme) => theme switch
@@ -68,6 +78,8 @@ public static class DpPalette
             [SwitcherUnderline] = "#012837",
             [Wall] = "#F4EBE3", [Desk] = "#012837", [DeskEdge] = "#001B26", [DeskText] = "#FFFFFF",
             [RibbonTrack] = "#767676", [RibbonHold] = "#6B6B6B",
+            [ShelfSky] = "#E7F2E8", [ShelfSoil] = "#E6D5BF", [ShelfSill] = "#8A6A47", [ShelfText] = "#3A2A18",
+            [Toast] = "#1F2A30", [ToastText] = "#FFFFFF", [ToastAction] = "#A3EAF5",
         },
         DpTheme.Dark => new Dictionary<string, string>
         {
@@ -81,6 +93,8 @@ public static class DpPalette
             [SwitcherUnderline] = "#A3EAF5",
             [Wall] = "#222B31", [Desk] = "#12303C", [DeskEdge] = "#A3EAF5", [DeskText] = "#E8F6F8",
             [RibbonTrack] = "#8C8C8C", [RibbonHold] = "#9A9A9A",
+            [ShelfSky] = "#1C2A2B", [ShelfSoil] = "#3B3026", [ShelfSill] = "#A88B67", [ShelfText] = "#F2E8DA",
+            [Toast] = "#E9F6F8", [ToastText] = "#10242B", [ToastAction] = "#012837",
         },
         _ => new Dictionary<string, string>
         {
@@ -96,6 +110,9 @@ public static class DpPalette
             // High contrast: no scene art; the desk is the window with a WindowText rule.
             [Wall] = Window, [Desk] = Window, [DeskEdge] = WindowText, [DeskText] = WindowText,
             [RibbonTrack] = WindowText, [RibbonHold] = WindowText,
+            // High contrast: the shelf and the toast are the window, edged and written in the system colours.
+            [ShelfSky] = Window, [ShelfSoil] = Window, [ShelfSill] = WindowText, [ShelfText] = WindowText,
+            [Toast] = Window, [ToastText] = WindowText, [ToastAction] = Hotlight,
         },
     };
 

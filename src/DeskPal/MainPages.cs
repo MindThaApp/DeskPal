@@ -76,14 +76,53 @@ internal static class PageKit
     }
 }
 
+// The Bloop room ("wardrobe"): Bloop's stage with a live preview of the look being chosen, the look tiles, Customise (colour,
+// hat, pot; a Pro feature everyone can preview), sounds, and how to play. Everything applies at once. Wide windows put the
+// controls in a 400 px column beside the stage; narrow ones stack them under it (BloopRoomLayout decides from the width).
 public sealed class BloopPage : Page
 {
+    private readonly List<Border> _cards = [];
+
     public BloopPage(MainContext ctx)
     {
         var settings = ctx.Hub.Settings;
-        var row = new Grid { ColumnSpacing = 12, RowSpacing = 12 };
+        var customise = new CustomisePanel(ctx);
+
+        // ---- the stage: the wall, Bloop and Sprout in the chosen look, standing on the Midnight Ink desk ----
+        var edge = new Border { Height = 3, VerticalAlignment = VerticalAlignment.Top, Style = (Style)Application.Current.Resources["DpStageDeskEdgeStyle"] };
+        var deskLabel = new TextBlock
+        {
+            Text = Loc.Get("Bloop_Stage_Label"),
+            FontSize = 12,
+            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = new Thickness(0, 0, 16, 8),
+            IsTextSelectionEnabled = true,
+            Style = (Style)Application.Current.Resources["DpDeskTextStyle"],
+        };
+        var desk = new Border
+        {
+            Height = 64,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Style = (Style)Application.Current.Resources["DpStageDeskStyle"],
+            Child = new Grid { Children = { edge, deskLabel } },
+        };
+        customise.StagePreview.HorizontalAlignment = HorizontalAlignment.Center;
+        customise.StagePreview.VerticalAlignment = VerticalAlignment.Bottom;
+        customise.StagePreview.Margin = new Thickness(0, 24, 0, 28);
+        var stage = new Border
+        {
+            Style = (Style)Application.Current.Resources["DpStageCardStyle"],
+            MinHeight = 320,
+            Child = new Grid { Children = { desk, customise.StagePreview } },
+        };
+        AutomationProperties.SetAutomationId(stage, "BloopStage");
+        AutomationProperties.SetName(stage, Loc.Get("Custom_PreviewName"));
+
+        // ---- the look tiles: Flat, Soft 3D, 3D; the note is the tooltip, never a line under the tile ----
+        var row = new Grid { ColumnSpacing = 12 };
         for (var i = 0; i < 3; i++) row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        for (var i = 0; i < 3; i++) row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var styles = new (string Key, string Label, string Note)[]
         {
             ("flat", Loc.Get("Bloop_Style_Flat"), Loc.Get("Bloop_Style_FlatNote")),
@@ -95,11 +134,11 @@ public sealed class BloopPage : Page
         for (var idx = 0; idx < styles.Length; idx++)
         {
             var (key, label, note) = styles[idx];
-            var preview = new Image { Width = 120, Height = 120 };
+            var preview = new Image { Width = 88, Height = 88 };
             previews.Add((preview, key));
             var button = new ToggleButton
             {
-                Padding = new Thickness(14),
+                Padding = new Thickness(10),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Center,
                 IsChecked = Current(settings) == key,
@@ -115,7 +154,8 @@ public sealed class BloopPage : Page
             };
             AutomationProperties_SetName(button, label);
             AutomationProperties.SetHelpText(button, note);
-            ToolTipService.SetToolTip(button, note);
+            AutomationProperties.SetAutomationId(button, "BloopLook_" + key);
+            ToolTipService.SetToolTip(button, label + ". " + note);
             var k = key;
             button.Click += (_, _) =>
             {
@@ -126,9 +166,34 @@ public sealed class BloopPage : Page
             buttons.Add((key, button));
             row.Children.Add(button);
         }
+        var lookCard = Card(new StackPanel { Spacing = 10, Children = { PageKit.Heading(Loc.Get("Bloop_Look")), row } });
+
+        // ---- ways to play (the gestures the Today stage answers) ----
+        var playBody = PageKit.Body(Loc.Get("Bloop_PlayText"));
+        playBody.IsTextSelectionEnabled = true;
+        var playCard = Card(new StackPanel { Spacing = 6, Children = { PageKit.Heading(Loc.Get("Bloop_Play")), playBody } });
+
+        // ---- sounds ----
         var sounds = new ToggleSwitch { Header = Loc.Get("Bloop_Sounds"), OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), IsOn = ctx.Hub.InteractionSounds };
         AutomationProperties_SetName(sounds, Loc.Get("Bloop_Sounds"));
+        AutomationProperties.SetAutomationId(sounds, "BloopSounds");
         sounds.Toggled += (_, _) => ctx.Hub.InteractionSounds = sounds.IsOn;
+        var soundsCard = Card(sounds);
+
+        // ---- bond and evolution lines ----
+        var bondText = PageKit.Body(Loc.Get("Bloop_BondText"), 0.7);
+        var evolutionText = PageKit.Body(Loc.Get("Bloop_EvolutionText"), 0.7);
+        bondText.IsTextSelectionEnabled = true;
+        evolutionText.IsTextSelectionEnabled = true;
+        var bondCard = Card(new StackPanel
+        {
+            Spacing = 4,
+            Children = { PageKit.Heading(Loc.Get("Bloop_Bond")), bondText, new Border { Height = 8 }, PageKit.Heading(Loc.Get("Bloop_Evolution")), evolutionText },
+        });
+
+        // ---- Customise (colour, hat, pot): its own card in the controls column ----
+        var customiseCard = Card(customise);
+
         void OnHubChanged() => TickGuard.Run("bloop-page-settings", () =>
         {
             foreach (var (key, b) in buttons) b.IsChecked = Current(settings) == key;
@@ -145,49 +210,75 @@ public sealed class BloopPage : Page
             foreach (var (image, k) in previews) _ = LoadAsync(image, k);
         }
         void OnLook() => TickGuard.Run("bloop-page-look", Pictures);
+        void OnAppearance() => TickGuard.Run("bloop-page-appearance", () => { foreach (var card in _cards) Restyle(card); });
         Loaded += (_, _) =>
         {
             ctx.Hub.Changed -= OnHubChanged;
             ctx.Hub.Changed += OnHubChanged;
             Looks.Changed -= OnLook;
             Looks.Changed += OnLook;
+            Appearance.Applied -= OnAppearance;
+            Appearance.Applied += OnAppearance;
             OnHubChanged();
             Pictures();
+            OnAppearance();
         };
         Unloaded += (_, _) =>
         {
             ctx.Hub.Changed -= OnHubChanged;
             Looks.Changed -= OnLook;
+            Appearance.Applied -= OnAppearance;
         };
 
-        var body = new StackPanel
+        var left = new StackPanel { Spacing = 16, Children = { stage, lookCard, playCard } };
+        var right = new StackPanel { Spacing = 16, Children = { customiseCard, soundsCard, bondCard } };
+        var body = new Grid { ColumnSpacing = 16, RowSpacing = 16, MaxWidth = 1400, HorizontalAlignment = HorizontalAlignment.Stretch, Children = { left, right } };
+        body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(BloopRoomLayout.ControlsColumn) });
+        body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        Content = new ScrollViewer
         {
-            Children =
-            {
-                PageKit.Title(Loc.Get("Bloop_Title")),
-                PageKit.Heading(Loc.Get("Bloop_Look")), row,
-                PageKit.Heading(Loc.Get("Bloop_Play")), PageKit.Body(Loc.Get("Bloop_PlayText")),
-                sounds,
-                new CustomisePanel(ctx),
-                PageKit.Heading(Loc.Get("Bloop_Bond")), PageKit.Body(Loc.Get("Bloop_BondText"), 0.7),
-                PageKit.Heading(Loc.Get("Bloop_Evolution")), PageKit.Body(Loc.Get("Bloop_EvolutionText"), 0.7),
-            },
+            Content = body,
+            IsTabStop = false,
+            HorizontalScrollMode = ScrollMode.Disabled,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
         };
-        Content = PageKit.Scroll(body);
-        void LayoutBloop()
+        AutomationProperties.SetAutomationId(this, "BloopRoomPage");
+
+        void LayoutRoom()
         {
-            PageKit.ApplyResponsivePadding(body, ActualWidth);
-            var narrow = ActualWidth > 0 && ActualWidth < 600;
-            row.ColumnDefinitions[1].Width = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
-            row.ColumnDefinitions[2].Width = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
-            for (var idx = 0; idx < buttons.Count; idx++)
-            {
-                Grid.SetColumn(buttons[idx].Button, narrow ? 0 : idx);
-                Grid.SetRow(buttons[idx].Button, narrow ? idx : 0);
-            }
+            var layout = BloopRoomLayout.Evaluate(ActualWidth);
+            body.Padding = new Thickness(layout.Padding, 2, layout.Padding, layout.Padding);
+            body.ColumnDefinitions[1].Width = layout.TwoColumns ? new GridLength(layout.ControlsWidth) : new GridLength(0);
+            Grid.SetRow(left, 0);
+            Grid.SetColumn(left, 0);
+            Grid.SetColumnSpan(left, layout.TwoColumns ? 1 : 2);
+            Grid.SetRow(right, layout.TwoColumns ? 0 : 1);
+            Grid.SetColumn(right, layout.TwoColumns ? 1 : 0);
+            Grid.SetColumnSpan(right, layout.TwoColumns ? 1 : 2);
+            customise.SetPreviewSize(layout.PreviewSize);
+            // Stage height follows the preview so the desk never covers Bloop.
+            stage.MinHeight = layout.PreviewSize + 120;
         }
-        SizeChanged += (_, _) => LayoutBloop();
-        Loaded += (_, _) => LayoutBloop();
+        SizeChanged += (_, _) => LayoutRoom();
+        Loaded += (_, _) => LayoutRoom();
+    }
+
+    private Border Card(UIElement child)
+    {
+        var card = new Border { Style = (Style)Application.Current.Resources["CardSurfaceStyle"], BorderThickness = new Thickness(1), Child = child };
+        Restyle(card);
+        _cards.Add(card);
+        return card;
+    }
+
+    // Cards follow the corner and density choices live, like the Settings cards.
+    private static void Restyle(Border card)
+    {
+        card.CornerRadius = Appearance.CardRadius;
+        card.Padding = Appearance.CardPadding;
     }
 
     private static string Current(DeskPalSettings s) => s.AvatarStyle is "soft3d" or "3d" ? s.AvatarStyle : "flat";
@@ -199,59 +290,70 @@ public sealed class BloopPage : Page
         image.Source = await NudgeCardWindow.LoadAvatarAsync(style, "bloop-idle", 240);
 }
 
+// The Garden room: Sprout's four stages standing on a shelf (a sky card, a sill line and a soil band). Desk Pal does not track
+// Sprout's growth yet, so this is a gallery: the stored stage is marked "you are here" as it is stored and no stage is made up.
 public sealed class GardenPage : Page
 {
     public GardenPage(MainContext ctx)
     {
-        var stageGrid = new Grid { ColumnSpacing = 12, RowSpacing = 12 };
+        var stageGrid = new Grid { ColumnSpacing = 0, RowSpacing = 0 };
         for (var c = 0; c < 4; c++) stageGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         for (var r = 0; r < 2; r++) stageGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        var stages = new (int Stage, string Asset, string Label)[]
-        {
-            (1, "sprout-growth-1-seedling", Loc.Get("Garden_Seedling")),
-            (2, "sprout-growth-2-young", Loc.Get("Garden_Young")),
-            (3, "sprout-growth-3-bushy", Loc.Get("Garden_Bushy")),
-            (4, "sprout-growth-4-bloom", Loc.Get("Garden_Bloom")),
-        };
-        var currentStage = Math.Clamp(ctx.Hub.Settings.SproutStage, 1, 4);
+        var stages = GardenShelfLayout.Stages.Select(s => (s.Stage, s.Asset, Label: Loc.Get(s.LabelKey))).ToArray();
+        var currentStage = GardenShelfLayout.CurrentStage(ctx.Hub.Settings.SproutStage);
         var images = new List<(Image Image, string Asset)>();
-        var stageCards = new List<(int Stage, Border Card, TextBlock Badge)>();
+        var stageCards = new List<(int Stage, Grid Card, FrameworkElement Badge)>();
         for (var idx = 0; idx < stages.Length; idx++)
         {
             var (stage, asset, label) = stages[idx];
-            var image = new Image { Width = 120, Height = 120 };
+            var image = new Image { Width = 132, Height = 132, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, -6) };
+            AutomationProperties.SetAccessibilityView(image, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
             images.Add((image, asset));
-            var badge = new TextBlock
+            // "You are here": a small pill in the identity colour (the same pair as the Now chip on the day ribbon).
+            var badge = new Border
             {
-                Text = Loc.Get("Garden_CurrentStage"),
-                FontSize = 12,
-                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
-                TextWrapping = TextWrapping.Wrap,
-                TextAlignment = TextAlignment.Center,
+                CornerRadius = new CornerRadius(10),
+                Padding = new Thickness(10, 2, 10, 3),
                 HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 6, 0, 0),
+                Style = (Style)Application.Current.Resources["DpRibbonNowChipStyle"],
                 Visibility = stage == currentStage ? Visibility.Visible : Visibility.Collapsed,
+                Child = new TextBlock
+                {
+                    Text = Loc.Get("Garden_CurrentStage"),
+                    FontSize = 12,
+                    FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                    TextWrapping = TextWrapping.Wrap,
+                    TextAlignment = TextAlignment.Center,
+                    Style = (Style)Application.Current.Resources["DpRibbonNowTextStyle"],
+                },
             };
-            var card = new Border
+            var sill = new Border { Height = 3, Style = (Style)Application.Current.Resources["DpShelfSillStyle"] };
+            var soil = new Border
             {
-                Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
-                CornerRadius = Appearance.CardRadius,
-                Padding = new Thickness(12),
-                BorderThickness = new Thickness(stage == currentStage ? 2 : 1),
-                HorizontalAlignment = HorizontalAlignment.Stretch,
+                Padding = new Thickness(8, 10, 8, 12),
+                Style = (Style)Application.Current.Resources["DpShelfSoilStyle"],
                 Child = new StackPanel
                 {
-                    Spacing = 6,
+                    VerticalAlignment = VerticalAlignment.Top,
                     Children =
                     {
-                        image,
-                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center },
+                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["DpShelfTextStyle"] },
                         badge,
                     },
                 },
             };
+            var card = new Grid { HorizontalAlignment = HorizontalAlignment.Stretch };
+            card.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            card.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            card.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+            Grid.SetRow(sill, 1);
+            Grid.SetRow(soil, 2);
+            card.Children.Add(image);
+            card.Children.Add(sill);
+            card.Children.Add(soil);
             if (stage == currentStage)
             {
-                card.BorderBrush = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
                 ToolTipService.SetToolTip(card, $"{label} — {Loc.Get("Garden_CurrentStage")}");
                 AutomationProperties.SetName(card, $"{label} ({Loc.Get("Garden_CurrentStage")})");
             }
@@ -288,29 +390,48 @@ public sealed class GardenPage : Page
         goToday.Click += (_, _) => TickGuard.Run("garden-today", () => ctx.Navigate("today"));
 
         var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { stretch, goToday } };
-        var body = new StackPanel
+        var heading = new TextBlock
         {
-            Children =
-            {
-                PageKit.Title(Loc.Get("Garden_Title")),
-                PageKit.Body(Loc.Get("Garden_Intro")),
-                stageGrid,
-                actions,
-            },
+            Text = Loc.Get("Garden_Title"),
+            FontSize = 28,
+            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+            TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
+            Style = (Style)Application.Current.Resources["DpShelfTextStyle"],
         };
-        Content = PageKit.Scroll(body);
+        AutomationProperties.SetHeadingLevel(heading, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1);
+        var intro = new TextBlock { Text = Loc.Get("Garden_Intro"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["DpShelfTextStyle"] };
+        var header = new StackPanel { Spacing = 4, Margin = new Thickness(24, 22, 24, 12), Children = { heading, intro } };
+        var shelf = new Grid { MinHeight = 380 };
+        shelf.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        shelf.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        Grid.SetRow(stageGrid, 1);
+        stageGrid.VerticalAlignment = VerticalAlignment.Bottom;
+        shelf.Children.Add(header);
+        shelf.Children.Add(stageGrid);
+        var sky = new Border { Style = (Style)Application.Current.Resources["DpShelfSkyStyle"], Child = shelf };
+        AutomationProperties.SetAutomationId(sky, "GardenShelf");
+        var body = new StackPanel { Spacing = 16, MaxWidth = 1100, HorizontalAlignment = HorizontalAlignment.Stretch, Children = { sky, actions } };
+        Content = new ScrollViewer
+        {
+            Content = body,
+            IsTabStop = false,
+            HorizontalScrollMode = ScrollMode.Disabled,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+        };
 
         void UpdateLayoutForWidth()
         {
             var width = ActualWidth;
             if (width <= 0) return;
-            PageKit.ApplyResponsivePadding(body, width);
+            var layout = GardenShelfLayout.Evaluate(width);
+            body.Padding = new Thickness(layout.Padding, 2, layout.Padding, layout.Padding);
             var twoCol = width < 620;
-            var compactImg = width < 420 ? 84.0 : 120.0;
             foreach (var (img, _) in images)
             {
-                img.Width = compactImg;
-                img.Height = compactImg;
+                img.Width = layout.PotSize;
+                img.Height = layout.PotSize;
             }
             stageGrid.ColumnDefinitions[2].Width = twoCol ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
             stageGrid.ColumnDefinitions[3].Width = twoCol ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
@@ -324,24 +445,20 @@ public sealed class GardenPage : Page
         SizeChanged += (_, _) => UpdateLayoutForWidth();
         void UpdateStages()
         {
-            var active = Math.Clamp(ctx.Hub.Settings.SproutStage, 1, 4);
+            var active = GardenShelfLayout.CurrentStage(ctx.Hub.Settings.SproutStage);
             for (var idx = 0; idx < stageCards.Count; idx++)
             {
                 var (s, card, badge) = stageCards[idx];
                 var label = stages[idx].Label;
                 var isCurrent = s == active;
-                card.CornerRadius = Appearance.CardRadius;
-                card.BorderThickness = new Thickness(isCurrent ? 2 : 1);
                 badge.Visibility = isCurrent ? Visibility.Visible : Visibility.Collapsed;
                 if (isCurrent)
                 {
-                    card.BorderBrush = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
                     ToolTipService.SetToolTip(card, $"{label} — {Loc.Get("Garden_CurrentStage")}");
                     AutomationProperties.SetName(card, $"{label} ({Loc.Get("Garden_CurrentStage")})");
                 }
                 else
                 {
-                    card.ClearValue(Border.BorderBrushProperty);
                     ToolTipService.SetToolTip(card, label);
                     AutomationProperties.SetName(card, label);
                 }
