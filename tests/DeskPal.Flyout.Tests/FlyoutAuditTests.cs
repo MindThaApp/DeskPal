@@ -3,9 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Windows;
 using System.Windows.Automation;
-using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 
 namespace DeskPal.Flyout.Tests;
@@ -112,14 +110,13 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
 {
 
     [Fact]
-    public void QuickPanel_InsideClickPreserved_OutsideActivationDismisses_ZeroGhostWindows()
+    public void QuickPanel_InsideClickPreserved_DeactivationDismisses_ZeroGhostWindows()
     {
         RunIfOwnerAway(() =>
         {
             var exe = FindDeskPalExe();
             using var tempDir = new TempDataDir();
             using var proc = LaunchDeskPal(exe, "--debug-quickpanel", tempDir.Path);
-            Window? outsideWindow = null;
 
             try
             {
@@ -141,28 +138,13 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
                 Thread.Sleep(250);
                 Assert.True(IsWindowVisible(quickHwnd), "QuickPanel closed when exiting edit mode via inside click.");
 
-                // Activate another window -> QuickPanel must light-dismiss and leave zero visible top-level HWNDs.
-                outsideWindow = new Window
-                {
-                    Title = "DeskPalFlyoutOutsideActivator",
-                    Width = 200,
-                    Height = 120,
-                    Left = -3200,
-                    Top = 100,
-                    ShowActivated = true,
-                };
-                outsideWindow.Show();
-                var outsideHwnd = new WindowInteropHelper(outsideWindow).Handle;
-                Assert.NotEqual(IntPtr.Zero, outsideHwnd);
-                ForceActivate(outsideHwnd);
-                if (GetForegroundWindow() != outsideHwnd)
-                {
-                    // When the host workstation is locked (LogonUI active), Windows blocks SetForegroundWindow;
-                    // deliver the equivalent Win32 WM_ACTIVATE activation/deactivation transition directly to the HWND.
-                    PostMessageW(quickHwnd, WmActivate, new IntPtr(WaActive), IntPtr.Zero);
-                    Thread.Sleep(50);
-                    PostMessageW(quickHwnd, WmActivate, new IntPtr(WaInactive), outsideHwnd);
-                }
+                // Another window becoming active must light-dismiss the panel and leave zero visible top-level HWNDs.
+                // No window is activated and no focus moves: the deactivation notification the panel listens to
+                // (WM_ACTIVATE, WA_INACTIVE) is delivered to the panel's own HWND. This is a window-state message,
+                // not mouse or keyboard input. The real outside-click path is covered by the light-dismiss unit tests.
+                PostMessageW(quickHwnd, WmActivate, new IntPtr(WaActive), IntPtr.Zero);
+                Thread.Sleep(50);
+                PostMessageW(quickHwnd, WmActivate, new IntPtr(WaInactive), IntPtr.Zero);
 
                 var remaining = WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5));
                 Assert.Empty(remaining);
@@ -170,14 +152,13 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
             }
             finally
             {
-                outsideWindow?.Close();
                 StopProcessCleanly(proc);
             }
         });
     }
 
     [Fact]
-    public void TrayMenu_InsideExpanderPreserved_EscapeDismisses_ZeroGhostWindows()
+    public void TrayMenu_InsideExpanderPreserved_UiaCloseDismisses_ZeroGhostWindows()
     {
         RunIfOwnerAway(() =>
         {
@@ -191,8 +172,8 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
                 Assert.NotEqual(IntPtr.Zero, menuHwnd);
 
                 // Row index 2 among visible buttons is the Pause expander (keepOpen: true): invoking it must keep TrayMenu open.
-                var rootEl = AutomationElement.FromHandle(menuHwnd);
-                var buttons = rootEl.FindAll(
+                var menuRoot = AutomationElement.FromHandle(menuHwnd);
+                var buttons = menuRoot.FindAll(
                     TreeScope.Descendants,
                     new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button));
                 var visibleButtons = new List<AutomationElement>();
@@ -206,13 +187,12 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
                 Thread.Sleep(300);
                 Assert.True(IsWindowVisible(menuHwnd), "TrayMenu closed on keepOpen expander click.");
 
-                // Ensure menuHwnd has focus and send Esc -> must dismiss with zero visible top-level HWNDs.
-                ForceActivate(menuHwnd);
-                Thread.Sleep(100);
-                if (GetForegroundWindow() == menuHwnd)
-                    SendEscapeKey();
-                else
-                    PostMessageW(menuHwnd, WmKeyDown, new IntPtr(VkEscape), IntPtr.Zero);
+                // Dismiss through UI Automation's WindowPattern.Close (the window's own close path, which the menu turns into
+                // a hide). The Esc key itself is not driven here: no key is sent and no window is activated. The Esc
+                // rule is covered by the light-dismiss unit tests.
+                Assert.True(menuRoot.TryGetCurrentPattern(WindowPattern.Pattern, out var closePattern) && closePattern is WindowPattern,
+                    "TrayMenu top-level window must support the UIA WindowPattern.");
+                ((WindowPattern)closePattern!).Close();
 
                 var remaining = WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(4));
                 Assert.Empty(remaining);
@@ -865,29 +845,6 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         return list;
     }
 
-    private static void ForceActivate(IntPtr hwnd)
-    {
-        _ = AllowSetForegroundWindow(unchecked((uint)-1));
-        _ = BringWindowToTop(hwnd);
-        _ = SetForegroundWindow(hwnd);
-    }
-
-    private static void SendEscapeKey()
-    {
-        var inputs = new INPUT[2];
-        inputs[0] = new INPUT
-        {
-            type = 1, // INPUT_KEYBOARD
-            u = new InputUnion { ki = new KEYBDINPUT { wVk = 0x1B, dwFlags = 0 } },
-        };
-        inputs[1] = new INPUT
-        {
-            type = 1,
-            u = new InputUnion { ki = new KEYBDINPUT { wVk = 0x1B, dwFlags = 2 /* KEYEVENTF_KEYUP */ } },
-        };
-        _ = SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
-    }
-
     private sealed class TempDataDir : IDisposable
     {
         public string Path { get; }
@@ -1038,13 +995,8 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     private static extern int GetClassNameW(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
 
     private const uint WmActivate = 0x0006;
-    private const uint WmKeyDown = 0x0100;
     private const int WaInactive = 0;
     private const int WaActive = 1;
-    private const int VkEscape = 0x1B;
-
-    [DllImport("user32.dll")]
-    private static extern IntPtr GetForegroundWindow();
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern uint RegisterWindowMessageW(string lpString);
@@ -1052,63 +1004,4 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool PostMessageW(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetForegroundWindow(IntPtr hWnd);
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool BringWindowToTop(IntPtr hWnd);
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool AllowSetForegroundWindow(uint dwProcessId);
-
-    [DllImport("user32.dll", SetLastError = true)]
-    private static extern uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize);
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct INPUT
-    {
-        public uint type;
-        public InputUnion u;
-    }
-
-    [StructLayout(LayoutKind.Explicit)]
-    private struct InputUnion
-    {
-        [FieldOffset(0)] public MOUSEINPUT mi;
-        [FieldOffset(0)] public KEYBDINPUT ki;
-        [FieldOffset(0)] public HARDWAREINPUT hi;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct MOUSEINPUT
-    {
-        public int dx;
-        public int dy;
-        public uint mouseData;
-        public uint dwFlags;
-        public uint time;
-        public IntPtr dwExtraInfo;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct KEYBDINPUT
-    {
-        public ushort wVk;
-        public ushort wScan;
-        public uint dwFlags;
-        public uint time;
-        public IntPtr dwExtraInfo;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct HARDWAREINPUT
-    {
-        public uint uMsg;
-        public ushort wParamL;
-        public ushort wParamH;
-    }
 }
