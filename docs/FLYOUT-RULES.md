@@ -73,6 +73,7 @@ Every Portal tray app adopting `Portal.Shell.Flyouts` should include both:
    - `FlyoutInstanceRegistry` enforces a single active flyout at a time.
    - Rapid open/close, `Close` idempotency, and all system lifecycle events (`SessionLock`, `SessionUnlock`, `PowerSuspend`, `PowerResume`, `DisplayChanged`, `DpiChanged` with layout suppression, `ExplorerRestarted`) dismiss cleanly.
 2. **Automated UIA / Win32 top-level window audit test (UI Automation only, no injected input, windows parked off-screen, serialized with `Global\PortalMarathonUiSmokeLock`):**
+   - **These tests open real windows, so they are skipped unless `DESKPAL_REAL_SCREEN_TESTS=1` is set in the environment.** A real-screen run needs the owner's word in that turn and the variable; no file on disk enables them, and every such test is marked `[RealScreenFact]` (a Core test scans for it).
    - Launch the app against an isolated temp data root (`DESKPAL_DEBUG_DATA_DIR`).
    - Wait for the flyout HWND to appear via Win32 `EnumWindows` + UIA.
    - Verify clicking/invoking an inside control keeps the flyout open.

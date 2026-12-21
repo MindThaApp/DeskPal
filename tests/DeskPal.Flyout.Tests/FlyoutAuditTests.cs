@@ -8,6 +8,20 @@ using System.Windows.Media.Imaging;
 
 namespace DeskPal.Flyout.Tests;
 
+// Every test here opens a real window on the desktop, even when it is parked off-screen. It runs only when the process
+// was started with DESKPAL_REAL_SCREEN_TESTS=1, which the owner allows in that turn. No file on disk turns it on.
+[AttributeUsage(AttributeTargets.Method)]
+public sealed class RealScreenFactAttribute : FactAttribute
+{
+    public const string Variable = "DESKPAL_REAL_SCREEN_TESTS";
+
+    public RealScreenFactAttribute()
+    {
+        if (Environment.GetEnvironmentVariable(Variable) != "1")
+            Skip = "Opens real windows on the desktop. Set " + Variable + "=1 (only with the owner's word in that turn) to run it.";
+    }
+}
+
 public sealed class UiSmokeLockFixture : IDisposable
 {
     private const string UiSmokeLockName = @"Global\PortalMarathonUiSmokeLock";
@@ -93,7 +107,7 @@ public sealed class UiSmokeLockFixture : IDisposable
 public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSmokeLockFixture>
 {
 
-    [Fact]
+    [RealScreenFact]
     public void QuickPanel_InsideClickPreserved_DeactivationDismisses_ZeroGhostWindows()
     {
         RunSerialized(() =>
@@ -142,7 +156,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void TrayMenu_InsideExpanderPreserved_UiaCloseDismisses_ZeroGhostWindows()
     {
         RunSerialized(() =>
@@ -190,7 +204,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void TrayExit_ClosesMainWindowWithDialogQuickPanelAndEyePill_ZeroExitCodeAndZeroLeftoverProcs()
     {
         RunSerialized(() =>
@@ -259,7 +273,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void MainWindow_StatusAndEmptyStateActionButtons_HaveUiaNamesHelpTextAndKeyboardTabReachability()
     {
         RunSerialized(() =>
@@ -362,7 +376,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void QuickPanel_PausedStatusAction_HasUiaAndResumes()
     {
         RunSerialized(() =>
@@ -399,7 +413,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void CommandPaletteFlyout_AndSettingsLanguageInfoBar_AreNonModalLightDismissAndReversible()
     {
         RunSerialized(() =>
@@ -491,7 +505,7 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         });
     }
 
-    [Fact]
+    [RealScreenFact]
     public void VisualQa_ScreenshotMatrix_OffscreenLightAndDark_AcrossResolutions()
     {
         RunSerialized(() =>

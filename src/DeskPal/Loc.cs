@@ -48,9 +48,7 @@ internal static class Loc
         {
             _loader ??= new ResourceLoader();
             // A name written with a dot in the .resw ("Home_EyeNow.Content") is stored as a path ("Home_EyeNow/Content").
-            var value = _loader.GetString(ResourceKeys.IsPropertyKey(key) ? ResourceKeys.ToPriName(key) : key);
-            if (string.IsNullOrEmpty(value) && ResourceKeys.IsPropertyKey(key)) value = _loader.GetString(key);
-            return string.IsNullOrEmpty(value) ? key : value;
+            return ResourceKeys.Resolve(key, _loader.GetString);
         }
         catch (Exception) { return key; }
     }
