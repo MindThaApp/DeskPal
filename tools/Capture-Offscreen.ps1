@@ -27,6 +27,7 @@ if (-not $OffscreenOnly) { throw "-OffscreenOnly is required" }
 $exeSource = Join-Path $BuildDir "DeskPal.exe"
 if (-not (Test-Path $exeSource)) { throw "DeskPal.exe not found in $BuildDir" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+$OutDir = (Resolve-Path -LiteralPath $OutDir).Path
 
 if ($PSVersionTable.PSEdition -eq "Core") {
     Add-Type -AssemblyName System.Drawing.Common
