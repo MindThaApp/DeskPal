@@ -32,6 +32,42 @@
             <Style x:Key="SolidStackPanelBackgroundStyle" TargetType="StackPanel">
                 <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorBaseBrush}" />
             </Style>
+            <Style x:Key="SolidPageBackgroundStyle" TargetType="Page">
+                <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorBaseBrush}" />
+            </Style>
+            <Style x:Key="DpProBadgeStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpProBackgroundBrush}" />
+            </Style>
+            <Style x:Key="DpProTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource DpProForegroundBrush}" />
+            </Style>
+            <Style x:Key="DpProIconStyle" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource DpProForegroundBrush}" />
+            </Style>
+            <Style x:Key="DpScrimStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource SmokeFillColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="DpTourBadgeStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="DpTourBadgeIconStyle" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+            </Style>
+            <Style x:Key="DpTourDotActiveStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="DpTourDotInactiveStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource ControlStrongStrokeColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="DpTrendsBarFullStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="DpTrendsBarPartialStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorSecondaryBrush}" />
+            </Style>
+            <Style x:Key="DpTrendsBarTrackStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource ControlStrongFillColorDefaultBrush}" />
+            </Style>
             <Style x:Key="ProgressRingTrackStyle" TargetType="ProgressRing">
                 <Setter Property="Background" Value="{ThemeResource ControlFillColorSecondaryBrush}" />
             </Style>

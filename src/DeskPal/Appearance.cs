@@ -402,23 +402,16 @@ internal static class Appearance
         {
             Grid => "SolidGridBackgroundStyle",
             StackPanel => "SolidStackPanelBackgroundStyle",
+            Page => "SolidPageBackgroundStyle",
             _ => null,
         };
         if (styleKey is not null && Application.Current.Resources.TryGetValue(styleKey, out var s) && s is Style style)
         {
-            root.ClearValue(Panel.BackgroundProperty);
+            root.ClearValue(root is Control ? Control.BackgroundProperty : Panel.BackgroundProperty);
             root.Style = style;
             return;
         }
-        // The application-level brush follows Windows' theme. When this window is set to the other theme (for example Light on
-        // a dark Windows), the window's own base colour is used, so the cards drawn in its theme sit on the right ground.
-        var appDark = Application.Current.RequestedTheme == ApplicationTheme.Dark;
-        if (root.RequestedTheme is ElementTheme.Light or ElementTheme.Dark && (root.RequestedTheme == ElementTheme.Dark) != appDark)
-        {
-            SetBackground(root, new SolidColorBrush(root.RequestedTheme == ElementTheme.Dark ? Hex("202020") : Hex("F3F3F3")));
-            return;
-        }
-        SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
+        SetBackground(root, ThemeBrush.Resolve(root, "SolidBackgroundFillColorBaseBrush"));
     }
 
     private static void RestoreBackground(FrameworkElement root, Entry e)
@@ -496,6 +489,12 @@ internal static class Appearance
             dictionary["HyperlinkButtonForeground"] = link;
             dictionary["HyperlinkButtonForegroundPointerOver"] = linkHover;
             dictionary["HyperlinkButtonForegroundPressed"] = linkHover;
+            dictionary["DpProBackgroundBrush"] = theme == DpTheme.HighContrast
+                ? new SolidColorBrush(SystemColour("SystemColorHighlightColor"))
+                : ProMark.Gradient();
+            dictionary["DpProForegroundBrush"] = theme == DpTheme.HighContrast
+                ? new SolidColorBrush(SystemColour("SystemColorHighlightTextColor"))
+                : new SolidColorBrush(Microsoft.UI.Colors.White);
         }
     }
 

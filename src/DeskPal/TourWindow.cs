@@ -100,14 +100,14 @@ internal sealed class TourWindow : Window
         _show.Click += (_, _) => TickGuard.Run("tour-show", ShowMe);
         _skip.Click += (_, _) => TickGuard.Run("tour-skip", Skip);
 
-        _glyph.Foreground = (Brush)Application.Current.Resources["TextOnAccentFillColorPrimaryBrush"];
+        _glyph.Style = (Style)Application.Current.Resources["DpTourBadgeIconStyle"];
         _glyph.HorizontalAlignment = HorizontalAlignment.Center;
         _glyph.VerticalAlignment = VerticalAlignment.Center;
         var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
         head.Children.Add(new Border
         {
             Width = 48, Height = 48, CornerRadius = new CornerRadius(24),
-            Background = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"],
+            Style = (Style)Application.Current.Resources["DpTourBadgeStyle"],
             Child = _glyph,
         });
         head.Children.Add(new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { _step, _dots } });
@@ -221,7 +221,7 @@ internal sealed class TourWindow : Window
             _dots.Children.Add(new Border
             {
                 Width = 7, Height = 7, CornerRadius = new CornerRadius(4),
-                Background = (Brush)Application.Current.Resources[i == _flow.Index ? "AccentFillColorDefaultBrush" : "ControlStrongStrokeColorDefaultBrush"],
+                Style = (Style)Application.Current.Resources[i == _flow.Index ? "DpTourDotActiveStyle" : "DpTourDotInactiveStyle"],
             });
         DispatcherQueue.TryEnqueue(() => TickGuard.Run("tour-fit", Fit));
     }
