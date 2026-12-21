@@ -146,4 +146,12 @@ public static class DpPalette
         int C(int i) => (int)Math.Round(Convert.ToInt32(h.Substring(i, 2), 16) * factor);
         return $"#{C(0):X2}{C(2):X2}{C(4):X2}";
     }
+
+    // Resolves the WinUI ThemeDictionaries key for an element's requested and actual theme, giving High Contrast precedence.
+    public static string ThemeDictionaryKey(bool highContrast, bool? requestedDark, bool actualDark)
+    {
+        if (highContrast) return "HighContrast";
+        if (requestedDark.HasValue) return requestedDark.Value ? "Dark" : "Light";
+        return actualDark ? "Dark" : "Light";
+    }
 }
