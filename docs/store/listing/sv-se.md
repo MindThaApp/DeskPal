@@ -43,7 +43,6 @@ stretchpåminnelse, pauspåminnelse, vattenpåminnelse, ögonpaus, välmående v
 
 ## Release notes
 Nytt i 1.2
-• Stretcha med Bloop: Bloop visar varje stretch i live-3D och kan följa med via din webbkamera. Kameran är valfri och allt stannar på din enhet.
 • Mjukare rörelser i hela appen.
 • Nu tillgänglig på 20 språk.
 • Felrättningar och finputsning.

@@ -43,7 +43,6 @@ lembrete alongamento, lembrete de pausa, lembrete beber água, descanso para os 
 
 ## Release notes
 Novidades da 1.2
-• Alongue-se com o Bloop: o Bloop mostra cada alongamento em 3D ao vivo e pode acompanhar você pela webcam. A câmera é opcional e tudo fica no seu dispositivo.
 • Movimento mais suave em todo o app.
 • Agora disponível em 20 idiomas.
 • Correções e melhorias.

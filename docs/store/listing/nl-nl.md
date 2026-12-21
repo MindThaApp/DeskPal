@@ -43,7 +43,6 @@ rekoefeningen herinnering, pauzeherinnering, water drinken herinnering, oogpauze
 
 ## Release notes
 Nieuw in 1.2
-• Rekken met Bloop: Bloop laat elke rekoefening in live 3D zien en kan met je webcam meebewegen. De camera is optioneel en alles blijft op je apparaat.
 • Soepelere beweging in de hele app.
 • Nu beschikbaar in 20 talen.
 • Fixes en verfijningen.

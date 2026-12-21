@@ -43,7 +43,6 @@ Dehnübungen Erinnerung, Pausenerinnerung, Trinkerinnerung, Augenpause, Büro Wo
 
 ## Release notes
 Neu in 1.2
-• Mit Bloop dehnen: Bloop zeigt jede Dehnübung in Live-3D und kann mit deiner Webcam mitmachen. Die Kamera ist optional und alles bleibt auf deinem Gerät.
 • Flüssigere Bewegungen in der ganzen App.
 • Jetzt in 20 Sprachen verfügbar.
 • Fehlerbehebungen und Feinschliff.

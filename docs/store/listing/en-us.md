@@ -43,7 +43,6 @@ stretch reminder, break reminder, water reminder, eye break, desk wellbeing, des
 
 ## Release notes
 What's new in 1.2
-• Stretch with Bloop: Bloop shows each stretch in live 3D and can follow along with your webcam. The camera is optional and everything stays on your device.
 • Smoother motion across the app.
 • Now available in 20 languages.
 • Fixes and polish.

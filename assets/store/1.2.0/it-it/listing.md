@@ -49,7 +49,6 @@ promemoria stretching, promemoria pausa, promemoria bere acqua, pausa occhi, ben
 
 ## Release notes
 Novità della 1.2
-• Allungati con Bloop: Bloop mostra ogni esercizio in 3D dal vivo e può seguirti con la webcam. La fotocamera è facoltativa e tutto resta sul tuo dispositivo.
 • Movimenti più fluidi in tutta l'app.
 • Ora disponibile in 20 lingue.
 • Correzioni e rifiniture.

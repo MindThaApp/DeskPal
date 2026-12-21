@@ -49,7 +49,6 @@ nhắc giãn cơ, nhắc nghỉ giải lao, nhắc uống nước, nghỉ mắt,
 
 ## Release notes
 Có gì mới trong 1.2
-• Giãn cơ cùng Bloop: Bloop trình bày từng bài giãn cơ bằng 3D trực tiếp và có thể làm theo chuyển động của bạn qua webcam. Camera là tùy chọn và mọi thứ vẫn nằm trên thiết bị của bạn.
 • Chuyển động mượt mà hơn trong toàn bộ ứng dụng.
 • Nay có sẵn trong 20 ngôn ngữ.
 • Sửa lỗi và tinh chỉnh.

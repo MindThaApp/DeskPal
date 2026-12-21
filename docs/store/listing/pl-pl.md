@@ -43,7 +43,6 @@ przypomnienie rozciąganie, przypomnienie o przerwie, przypomnienie pić wodę, 
 
 ## Release notes
 Nowości w wersji 1.2
-• Rozciąganie z Bloopem: Bloop pokazuje każde ćwiczenie w 3D na żywo i może powtarzać Twoje ruchy przez kamerę internetową. Kamera jest opcjonalna, a wszystko zostaje na Twoim urządzeniu.
 • Płynniejszy ruch w całej aplikacji.
 • Teraz dostępna w 20 językach.
 • Poprawki i dopracowanie.

@@ -49,7 +49,6 @@ esneme hatırlatıcı, mola hatırlatıcı, su içme hatırlatıcı, göz molas�
 
 ## Release notes
 1.2'deki yenilikler
-• Bloop ile Esneme: Bloop her esnemeyi canlı 3B olarak gösterir ve web kameranla seni takip edebilir. Kamera isteğe bağlıdır ve her şey cihazında kalır.
 • Uygulamanın her yerinde daha akıcı hareket.
 • Artık 20 dilde kullanılabiliyor.
 • Düzeltmeler ve iyileştirmeler.

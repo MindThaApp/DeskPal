@@ -43,7 +43,6 @@ rappel étirements, rappel pause, rappel boire eau, pause yeux, bien-être burea
 
 ## Release notes
 Nouveautés de la 1.2
-• S'étirer avec Bloop : Bloop montre chaque étirement en 3D en direct et peut suivre vos mouvements avec votre webcam. La caméra est facultative et tout reste sur votre appareil.
 • Animations plus fluides dans toute l'application.
 • Désormais disponible en 20 langues.
 • Corrections et finitions.

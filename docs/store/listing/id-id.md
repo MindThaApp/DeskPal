@@ -43,7 +43,6 @@ pengingat peregangan, pengingat istirahat, pengingat minum, istirahat mata, kese
 
 ## Release notes
 Yang baru di 1.2
-• Meregang bersama Bloop: Bloop menampilkan setiap peregangan dalam 3D langsung dan bisa mengikuti gerakanmu lewat webcam. Kamera bersifat opsional dan semuanya tetap di perangkatmu.
 • Gerakan lebih mulus di seluruh aplikasi.
 • Kini tersedia dalam 20 bahasa.
 • Perbaikan dan penyempurnaan.
