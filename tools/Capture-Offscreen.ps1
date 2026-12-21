@@ -25,7 +25,14 @@ param(
     # Times are computed from the clock at the start of each shot; nothing here touches real data.
     [ValidateSet("none", "empty", "rich")][string]$Seed = "none",
     # Added to the file name, so several seeds can share a folder (for example "-rich").
-    [string]$Suffix = ""
+    [string]$Suffix = "",
+    # A state the app puts itself in a moment after it is up (language-sheet, remove-undo, day-bottom, tour:<step>); it calls the
+    # code a click would call and never sends input.
+    [string]$Scene = "",
+    # Capture the process's second window (the tour) instead of the main window.
+    [switch]$CaptureOther,
+    # Fail instead of falling back to the app's own render when the screen composes nothing (locked screen).
+    [switch]$WindowRouteOnly
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
@@ -163,6 +170,8 @@ function New-SeedFiles([string]$kind, [string]$dataDir) {
         $state["BreakLog"] = @($log)
         $state["HoldSpans"] = @(@{ Source = "calendar"; Reason = "Team call"; From = (At 112); Until = (At 82); Active = $false })
         $state["Streaks"] = [ordered]@{ History = @($history); Bests = @(9, 9, 9, 9); Celebrated = @(9, 9, 9, 9) }
+        # Two apps allowed to control Desk Pal, so Settings > Automation Portal has a list to remove from.
+        $settings["ApprovedControlApps"] = @("PdfPortal.Studio", "FilesPortal.Desktop")
     }
     ($settings | ConvertTo-Json -Depth 8) | Set-Content -Path (Join-Path $dataDir "settings.json") -Encoding UTF8
     ($state | ConvertTo-Json -Depth 8) | Set-Content -Path (Join-Path $dataDir "state.json") -Encoding UTF8
@@ -176,19 +185,20 @@ try {
 
     foreach ($theme in $Themes) {
         foreach ($page in $Pages) {
-            $dataDir = Join-Path $tempRoot ("data-$theme-$page")
+            $safePage = ($page -replace '[^A-Za-z0-9]+', '-').Trim('-')
+            $dataDir = Join-Path $tempRoot ("data-$theme-$safePage")
             New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
             New-SeedFiles $Seed $dataDir
             $env:DESKPAL_DEBUG_DATA_DIR = $dataDir
             $env:DESKPAL_OFFSCREEN_THEME = $theme
             $env:DESKPAL_OFFSCREEN_SIZE = $Size
-            $snapDir = Join-Path $tempRoot ("snap-$theme-$page")
+            $snapDir = Join-Path $tempRoot ("snap-$theme-$safePage")
             New-Item -ItemType Directory -Force -Path $snapDir | Out-Null
             $env:DESKPAL_QA_SNAPSHOT_DIR = $snapDir
             $before = [ShotNative]::GetForegroundWindow()
             $started = [DateTime]::UtcNow
-            $proc = Start-Process -FilePath $exe -ArgumentList "--offscreen", "--debug-main", "--debug-page=$page" -WorkingDirectory $appDir -PassThru
-            $row = [ordered]@{ Theme = $theme; Page = $page; Png = ""; Bounds = ""; ForegroundUnchanged = $false; ForegroundBefore = (Describe-Window $before); ForegroundAfter = ""; ForegroundTrail = ""; Status = ""; RawKeys = ""; Fit = "" }
+            $proc = Start-Process -FilePath $exe -ArgumentList (@("--offscreen", "--debug-main", "--debug-page=$page") + $(if ($Scene) { "--debug-scene=$Scene" } else { @() })) -WorkingDirectory $appDir -PassThru
+            $row = [ordered]@{ Theme = $theme; Page = $safePage; Png = ""; Bounds = ""; ForegroundUnchanged = $false; ForegroundBefore = (Describe-Window $before); ForegroundAfter = ""; ForegroundTrail = ""; Status = ""; RawKeys = ""; Fit = "" }
             $trail = New-Object System.Collections.Generic.List[string]
             $last = $before
             try {
@@ -210,10 +220,35 @@ try {
                     if ($now2 -ne $last) { $trail.Add(("+{0:F1}s {1}" -f ([DateTime]::UtcNow - $started).TotalSeconds, (Describe-Window $now2))); $last = $now2 }
                     Start-Sleep -Milliseconds 200
                 }
+                # The tour is its own window of the same process: found by being the visible window that is not the main one.
+                $mainHwnd = $hwnd
+                if ($CaptureOther) {
+                    $other = [IntPtr]::Zero
+                    $until = [DateTime]::UtcNow.AddSeconds(20)
+                    while ([DateTime]::UtcNow -lt $until -and $other -eq [IntPtr]::Zero) {
+                        foreach ($h in [ShotNative]::VisibleWindows($proc.Id)) { if ($h -ne $mainHwnd -and [ShotNative]::ClassName($h) -like "WinUIDesktopWin32WindowClass*") { $other = $h; break } }
+                        if ($other -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 300 }
+                    }
+                    if ($other -eq [IntPtr]::Zero) { $row.Status = "no second window"; continue }
+                    Start-Sleep -Milliseconds 1200
+                    $hwnd = $other
+                }
                 $row.Bounds = [ShotNative]::Bounds($hwnd)
-                $png = Join-Path $OutDir ("$theme-$page$Suffix.png")
-                if (Test-Path $png) { $png = Join-Path $OutDir ("$theme-$page$Suffix ($tag).png") }
-                if ([ShotNative]::Capture($hwnd, $png)) { $row.Png = $png; $row.Status = "ok" }
+                $png = Join-Path $OutDir ("$theme-$safePage$Suffix.png")
+                if (Test-Path $png) { $png = Join-Path $OutDir ("$theme-$safePage$Suffix ($tag).png") }
+                if ($CaptureOther -and [ShotNative]::Capture($hwnd, $png)) { $row.Png = $png; $row.Status = "ok" }
+                elseif ($CaptureOther -and $WindowRouteOnly) { $row.Status = "window route blank (screen locked); no fallback requested" }
+                elseif ($CaptureOther) {
+                    # A locked screen composes nothing: use the window's own render of its content (tour.png, written by the app
+                    # itself a moment after the scene opens it).
+                    $tourDone = Join-Path $snapDir "tour.png.done"
+                    $wait = [DateTime]::UtcNow.AddSeconds(15)
+                    while ([DateTime]::UtcNow -lt $wait -and -not (Test-Path $tourDone)) { Start-Sleep -Milliseconds 250 }
+                    if ((Test-Path $tourDone) -and (Get-Content $tourDone -Raw) -match "^ok") { Copy-Item (Join-Path $snapDir "tour.png") $png; $row.Png = $png; $row.Status = "ok (app snapshot: tour window content)" }
+                    else { $row.Status = "tour render failed" }
+                }
+                elseif ([ShotNative]::Capture($hwnd, $png)) { $row.Png = $png; $row.Status = "ok" }
+                elseif ($WindowRouteOnly) { $row.Status = "window route blank (screen locked); no fallback requested" }
                 else {
                     # A blank frame means the display composes nothing (screen locked): ask the app to render itself instead.
                     "shot.png" | Set-Content -Path (Join-Path $snapDir "request.txt") -Encoding ASCII
@@ -230,7 +265,7 @@ try {
                 $row.ForegroundTrail = ($trail -join " | ")
                 # The app's own window or process holding the foreground is flagged: that would be the app's doing.
                 if (-not $row.ForegroundUnchanged) { $row.ForegroundAfter += $(if ([ShotNative]::PidOf($after) -eq $proc.Id) { "  <== THE APP" } else { "  (not the app)" }) }
-                $raw = @(Get-RawKeys $hwnd)
+                $raw = @(Get-RawKeys $mainHwnd)
                 if ($raw.Count -gt 0) { $row.RawKeys = ($raw -join ", "); $row.Status = "raw resource keys on screen" }
             }
             finally {
@@ -238,9 +273,11 @@ try {
                 # The shell logs the measured fit of its switcher and title bar; a CLIPPED line fails the run.
                 $log = Join-Path $dataDir "logs\deskpal.log"
                 if (Test-Path $log) {
+                    $scenes = @(Select-String -Path $log -Pattern "scene " | ForEach-Object { ($_.Line -split "\] ", 2)[-1] })
+                    if ($scenes.Count -gt 0) { $row.Status = $row.Status + " | " + ($scenes -join "; ") }
                     $fit = @(Select-String -Path $log -Pattern "shell fit:" | ForEach-Object { ($_.Line -split "shell fit: ", 2)[1] })
                     $row.Fit = ($fit | Select-Object -Last 2) -join " | "
-                    if ($row.Status -eq "ok" -and ($fit | Select-Object -Last 2) -match "CLIPPED") { $row.Status = "clipped" }
+                    if ($row.Status -like "ok*" -and ($fit | Select-Object -Last 2) -match "CLIPPED") { $row.Status = "clipped" }
                 }
                 $results += [pscustomobject]$row
             }
@@ -254,8 +291,8 @@ finally {
     $left = @(Get-CimInstance Win32_Process -Filter "Name='DeskPal.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -and (($_.ExecutablePath -replace '/', '\') -like "*deskpal-shots-$tag*") }).Count
     Write-Host ("cleanup: leftover processes=" + $left + ", temp folder removed=" + (-not (Test-Path $tempRoot)))
 }
-$results | Format-Table Theme, Page, Status, ForegroundUnchanged, RawKeys, Bounds -AutoSize | Out-String | Write-Host
+$results | Format-Table Theme, Page, Status, ForegroundUnchanged, RawKeys, Bounds -AutoSize | Out-String -Width 600 | Write-Host
 $results | Where-Object { -not $_.ForegroundUnchanged } | ForEach-Object { Write-Host ("FOREGROUND CHANGED " + $_.Theme + "-" + $_.Page + ": before = " + $_.ForegroundBefore + " ; after = " + $_.ForegroundAfter + " ; trail = " + $_.ForegroundTrail) }
 $results | Where-Object { $_.Fit } | ForEach-Object { Write-Host ("fit " + $_.Theme + "-" + $_.Page + ": " + $_.Fit) }
-if (@($results | Where-Object { $_.Status -ne "ok" -or -not $_.ForegroundUnchanged }).Count -gt 0) { exit 1 }
+if (@($results | Where-Object { $_.Status -notmatch '^ok($| \|)' -or -not $_.ForegroundUnchanged }).Count -gt 0) { exit 1 }
 exit 0

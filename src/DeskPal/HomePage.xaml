@@ -149,7 +149,7 @@
 
             <!-- ===== The day column: next up, the three family rings, streak, recap, the week ===== -->
             <ScrollViewer x:Name="DayScroller" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" IsTabStop="False" HorizontalScrollMode="Disabled"
-                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" AutomationProperties.AutomationId="TodayDayColumn">
+                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible" AutomationProperties.AutomationId="TodayDayColumn">
                 <Grid x:Name="DayColumn" RowSpacing="12" ColumnSpacing="12">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

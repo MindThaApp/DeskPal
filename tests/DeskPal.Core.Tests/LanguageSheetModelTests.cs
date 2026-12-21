@@ -117,7 +117,8 @@ public class LanguageSheetModelTests
     {
         var code = TestRepo.ReadApp("SettingsPage.xaml.cs");
         Assert.Contains("LanguageSheetState.Evaluate", code, StringComparison.Ordinal);
-        Assert.Contains("new Flyout", code, StringComparison.Ordinal);
+        Assert.Contains("SheetHost.Children.Add(card)", code, StringComparison.Ordinal);
+        Assert.DoesNotContain("new Flyout", code, StringComparison.Ordinal);
         Assert.Contains("SettingsLanguageApplyButton", code, StringComparison.Ordinal);
         Assert.Contains("SettingsLanguageSheetLine", code, StringComparison.Ordinal);
         var line = code.IndexOf("var line = new TextBlock", StringComparison.Ordinal);

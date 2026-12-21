@@ -115,6 +115,7 @@ public sealed partial class SettingsPage : Page
     // The capture run's "Remove" click: the same call the row's Remove button makes, on the first allowed app.
     internal bool DebugRemoveFirstApp()
     {
+        ScrollToSection(Loc.Get("Settings_Section_Portal"));
         var first = _hub.AllowedApps().FirstOrDefault();
         return first is not null && _hub.Removals.Remove(first, DateTimeOffset.Now) is not null;
     }
@@ -646,7 +647,8 @@ public sealed partial class SettingsPage : Page
 
     private string CurrentLanguage() => string.IsNullOrEmpty(_s.Language) ? Loc.ResolveWindowsLanguage() : _s.Language;
 
-    private Flyout? _languageSheet;
+    private Action? _openLanguageSheet;
+    private Action? _closeLanguageSheet;
 
     // The language card shows the language in use by its own name; "Change language" opens the sheet: every shipped language by its
     // own name, the user's first. Picking one shows the one line that says what happens (Desk Pal restarts, with 30 seconds to go
@@ -690,13 +692,50 @@ public sealed partial class SettingsPage : Page
         var apply = new Button { Content = new TextBlock { Text = Loc.Get("Language_ApplyButton"), TextWrapping = TextWrapping.Wrap }, Style = DpStyles.Primary };
         AutomationProperties.SetName(apply, Loc.Get("Language_ApplyButton"));
         AutomationProperties.SetAutomationId(apply, "SettingsLanguageApplyButton");
-        var sheet = new StackPanel { Spacing = 10, Width = 380, Children = { sheetTitle, picker, line, apply } };
-        AutomationProperties.SetAutomationId(sheet, "SettingsLanguageSheet");
-        AutomationProperties.SetName(sheet, Loc.Get("Language_Sheet_Title"));
-        sheet.FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        var flyout = new Flyout { Content = sheet, Placement = Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode.BottomEdgeAlignedRight, ShouldConstrainToRootBounds = true };
-        _languageSheet = flyout;
-        change.Flyout = flyout;
+        var close = IconButton("\uE711", Loc.Get("Panel_Close"), Loc.Get("Panel_Close_Tip"));
+        AutomationProperties.SetAutomationId(close, "SettingsLanguageCloseButton");
+        close.HorizontalAlignment = HorizontalAlignment.Right;
+        var sheetHead = new Grid { ColumnSpacing = 12 };
+        sheetHead.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        sheetHead.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        sheetHead.Children.Add(sheetTitle);
+        Grid.SetColumn(close, 1);
+        sheetHead.Children.Add(close);
+        var sheet = new StackPanel { Spacing = 10, Children = { sheetHead, picker, line, apply } };
+        // The sheet is part of the page (not a pop-up window): a card over a dimmed page, closed by Close, Esc or a click outside.
+        var card = new Border
+        {
+            Style = (Style)Application.Current.Resources["DpSheetCardStyle"], Padding = new Thickness(18), MaxWidth = 440, Margin = new Thickness(24),
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            Child = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = sheet },
+        };
+        AutomationProperties.SetAutomationId(card, "SettingsLanguageSheet");
+        AutomationProperties.SetName(card, Loc.Get("Language_Sheet_Title"));
+        card.FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        var scrim = new Border { Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SmokeFillColorDefaultBrush"] };
+        AutomationProperties.SetAccessibilityView(scrim, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+        SheetHost.Children.Add(scrim);
+        SheetHost.Children.Add(card);
+        void CloseSheet()
+        {
+            if (SheetHost.Visibility == Visibility.Collapsed) return;
+            SheetHost.Visibility = Visibility.Collapsed;
+            chosenTag = null;
+            Render();
+            change.Focus(FocusState.Programmatic);
+        }
+        void OpenSheet()
+        {
+            chosenTag = null;
+            Render();
+            SheetHost.Visibility = Visibility.Visible;
+            picker.Focus(FocusState.Programmatic);
+        }
+        _openLanguageSheet = OpenSheet;
+        _closeLanguageSheet = CloseSheet;
+        change.Click += (_, _) => TickGuard.Run("settings-language-open", OpenSheet);
+        close.Click += (_, _) => TickGuard.Run("settings-language-close", CloseSheet);
+        scrim.Tapped += (_, _) => TickGuard.Run("settings-language-dismiss", CloseSheet);
 
         void Render()
         {
@@ -719,7 +758,6 @@ public sealed partial class SettingsPage : Page
 
         picker.Chosen += language => TickGuard.Run("settings-language-choose", () => { chosenTag = language.Tag; Render(); });
         picker.CurrentSelected += () => TickGuard.Run("settings-language-revert", () => { chosenTag = null; Render(); });
-        flyout.Closed += (_, _) => TickGuard.Run("settings-language-dismiss", () => { chosenTag = null; Render(); });
         apply.Click += (_, _) => TickGuard.Run("settings-language-apply", () =>
         {
             if (Evaluate() is not { ApplyEnabled: true, Chosen: { } language }) return;
@@ -737,20 +775,21 @@ public sealed partial class SettingsPage : Page
         Render();
     }
 
-    // Opens the language sheet (the capture run and the tour use it); false when the card is not on screen yet.
+    // Opens the language sheet (the capture run uses it); false when Settings is not on screen yet.
     public bool OpenLanguageSheet()
     {
-        if (_languageSheet is null || !IsLoaded) return false;
-        ScrollToSection(Loc.Get("Settings_Section_Language"));
-        var anchor = LanguageAnchor();
-        if (anchor is null) return false;
-        _languageSheet.ShowAt(anchor);
+        if (_openLanguageSheet is null || !IsLoaded) return false;
+        _openLanguageSheet();
         return true;
     }
 
-    private FrameworkElement? LanguageAnchor() =>
-        Root.Children.OfType<Border>().Select(b => b.Child as Grid).Where(g => g is not null)
-            .SelectMany(g => g!.Children.OfType<Button>()).FirstOrDefault(b => AutomationProperties.GetAutomationId(b) == "SettingsLanguageChangeButton");
+    // Esc closes the sheet first; the shell's Esc (back out of Settings) only gets it when no sheet is open.
+    internal bool CloseLanguageSheetIfOpen()
+    {
+        if (SheetHost.Visibility != Visibility.Visible) return false;
+        _closeLanguageSheet?.Invoke();
+        return true;
+    }
 
     private Button IconButton(string glyph, string label, string tip)
     {

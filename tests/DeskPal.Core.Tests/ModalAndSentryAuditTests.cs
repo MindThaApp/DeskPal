@@ -46,14 +46,15 @@ public class ModalAndSentryAuditTests
         var settingsCs = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "SettingsPage.xaml.cs"));
         var pickerCs = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "LanguagePicker.cs"));
 
-        // Batch 5: the inline bar became the language sheet (a flyout beside the card); it is still reversible (the sheet closing or
-        // the current language being picked again drops the choice, and the switch keeps its 30 second way back) and never a dialog.
+        // Batch 5: the inline bar became the language sheet (a card over the dimmed page, no pop-up window); it is still reversible
+        // (closing it, or picking the current language again, drops the choice, and the switch keeps its 30 second way back) and never a dialog.
         Assert.Contains("SettingsLanguageSheet", settingsCs, StringComparison.Ordinal);
         Assert.Contains("SettingsLanguageApplyButton", settingsCs, StringComparison.Ordinal);
         Assert.Contains("Language_Sheet_Choice", File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal.Core", "LanguageSheetModel.cs")), StringComparison.Ordinal);
         Assert.Contains("Language_ApplyButton", settingsCs, StringComparison.Ordinal);
         Assert.Contains("picker.CurrentSelected", settingsCs, StringComparison.Ordinal);
-        Assert.Contains("flyout.Closed", settingsCs, StringComparison.Ordinal);
+        Assert.Contains("scrim.Tapped", settingsCs, StringComparison.Ordinal);
+        Assert.Contains("CloseLanguageSheetIfOpen", File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "MainWindow.cs")), StringComparison.Ordinal);
         Assert.Contains("switchTo(language.Tag, true)", settingsCs, StringComparison.Ordinal);
         Assert.DoesNotContain("ContentDialog", settingsCs, StringComparison.Ordinal);
         Assert.DoesNotContain("async void", settingsCs, StringComparison.Ordinal);

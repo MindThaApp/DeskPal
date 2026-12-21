@@ -47,6 +47,8 @@
                       VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
             <StackPanel x:Name="Root" Padding="28,20,28,28" Spacing="8" MaxWidth="720" HorizontalAlignment="Stretch" />
         </ScrollViewer>
+        <!-- The language sheet: a card over a dimmed page, built by the Language section. -->
+        <Grid x:Name="SheetHost" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="2" Visibility="Collapsed" />
         <!-- The Undo toast: "Removed {name}" with Undo; it commits when it runs out or when you leave Settings. -->
         <Border x:Name="UndoToast" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource DpToastStyle}" Visibility="Collapsed"
                 HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="16,0,16,24" Padding="16,6,8,6" MaxWidth="560"

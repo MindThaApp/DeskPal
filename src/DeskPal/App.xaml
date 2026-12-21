@@ -374,6 +374,13 @@
             <Style x:Key="DpShelfTextStyle" TargetType="TextBlock">
                 <Setter Property="Foreground" Value="{ThemeResource DpShelfTextBrush}" />
             </Style>
+            <!-- The language sheet card: solid, so the dimmed page never shows through its text. -->
+            <Style x:Key="DpSheetCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorSecondaryBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+            </Style>
             <!-- The Undo toast. -->
             <Style x:Key="DpToastStyle" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource DpToastBrush}" />

@@ -83,6 +83,21 @@ public class ProChipStateTests
         Assert.DoesNotContain("ChipText()", TestRepo.ReadApp("Pro.cs"), StringComparison.Ordinal);
     }
 
+    // Fails on the batch 4 tree: the day column's scroll bar was "Auto" (hidden until hovered), so the Streaks card at the bottom
+    // of the Dark-today capture looked cut off instead of scrollable.
+    [Fact]
+    public void TheDayColumn_Scrolls_WithABarThatIsAlwaysShown()
+    {
+        var xaml = TestRepo.ReadApp("HomePage.xaml");
+        var at = xaml.IndexOf("x:Name=\"DayScroller\"", StringComparison.Ordinal);
+        var tag = xaml[at..xaml.IndexOf('>', at)];
+        Assert.Contains("VerticalScrollBarVisibility=\"Visible\"", tag, StringComparison.Ordinal);
+        var code = TestRepo.ReadApp("HomePage.xaml.cs");
+        Assert.Contains("DayScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Visible;", code, StringComparison.Ordinal);
+        Assert.Contains("DayScroller.VerticalScrollMode = ScrollMode.Auto;", code, StringComparison.Ordinal);
+        Assert.Contains("ChangeView(null, target.ScrollableHeight", code, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void EveryChipKey_ExistsInEveryLocale()
     {

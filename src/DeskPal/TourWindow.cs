@@ -45,6 +45,19 @@ internal sealed class TourWindow : Window
         _open = new TourWindow(new TourFlow(start: start));
         _open.Closed += (_, _) => _open = null;
         _open.AppWindow.Show(false);
+        // A locked screen composes nothing, so the capture run asks for the window's own render: tour.png in the snapshot folder.
+        var dir = Environment.GetEnvironmentVariable("DESKPAL_QA_SNAPSHOT_DIR");
+        if (!string.IsNullOrWhiteSpace(dir))
+        {
+            var window = _open;
+            var timer = new Microsoft.UI.Xaml.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+            timer.Tick += (_, _) =>
+            {
+                timer.Stop();
+                _ = QaSnapshot.SaveAsync(window._root, Path.Combine(Path.GetFullPath(dir), "tour.png"));
+            };
+            timer.Start();
+        }
     }
 
     public static void CloseOpen()

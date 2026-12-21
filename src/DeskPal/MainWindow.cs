@@ -315,7 +315,8 @@ public sealed class MainWindow : Window
             if (e.OriginalSource is ComboBox { IsDropDownOpen: true }) return;
             e.Handled = true;
             // A panel sits on top, so Esc closes it first; Settings (never open together with a panel) goes back.
-            TickGuard.Run("surface-escape", () => { if (_panelKind != ShellPanel.None) ClosePanel(); else CloseSurface(); });
+            // The language sheet (a card inside Settings) closes before Settings does.
+            TickGuard.Run("surface-escape", () => { if (_settingsPage?.CloseLanguageSheetIfOpen() == true) return; if (_panelKind != ShellPanel.None) ClosePanel(); else CloseSurface(); });
         };
     }
 
@@ -600,7 +601,7 @@ public sealed class MainWindow : Window
                         Logger.Log("scene remove-undo: " + (_settingsPage?.DebugRemoveFirstApp() == true ? "removed one app, toast up" : "no app to remove"));
                         break;
                     case "day-bottom":
-                        Logger.Log("scene day-bottom: " + _home.ScrollDayColumnToEnd());
+                        Logger.Log("scene day-bottom: " + _home.ScrollDayColumnToEnd() + "; " + _home.RingValues());
                         break;
                 }
             });
@@ -662,39 +663,7 @@ public sealed class MainWindow : Window
             outPath = candidate;
             Directory.CreateDirectory(fullDir);
 
-            var rtb = new RenderTargetBitmap();
-            await rtb.RenderAsync(_root);
-            var w = rtb.PixelWidth;
-            var h = rtb.PixelHeight;
-            var pixels = (await rtb.GetPixelsAsync()).ToArray();
-            if (w <= 0 || h <= 0 || pixels.Length < w * h * 4) return;
-
-            var dark = _root.ActualTheme == ElementTheme.Dark;
-            byte bg = dark ? (byte)0x20 : (byte)0xF3;
-            for (var i = 0; i + 3 < pixels.Length; i += 4)
-            {
-                var a = pixels[i + 3];
-                if (a < 255)
-                {
-                    var inv = 255 - a;
-                    pixels[i] = (byte)Math.Min(255, pixels[i] + (bg * inv) / 255);
-                    pixels[i + 1] = (byte)Math.Min(255, pixels[i + 1] + (bg * inv) / 255);
-                    pixels[i + 2] = (byte)Math.Min(255, pixels[i + 2] + (bg * inv) / 255);
-                    pixels[i + 3] = 255;
-                }
-            }
-
-            using (var ms = new InMemoryRandomAccessStream())
-            {
-                var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, ms);
-                encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, (uint)w, (uint)h, 96, 96, pixels);
-                await encoder.FlushAsync();
-                ms.Seek(0);
-                using var outStream = File.Create(outPath);
-                await ms.AsStreamForRead().CopyToAsync(outStream);
-            }
-
-            File.WriteAllText(outPath + ".done", "ok");
+            await QaSnapshot.SaveAsync(_root, outPath);
         }
         catch (Exception ex)
         {

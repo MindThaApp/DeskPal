@@ -411,7 +411,7 @@ public sealed class GardenPage : Page
         shelf.Children.Add(stageGrid);
         var sky = new Border { Style = (Style)Application.Current.Resources["DpShelfSkyStyle"], Child = shelf };
         AutomationProperties.SetAutomationId(sky, "GardenShelf");
-        var body = new StackPanel { Spacing = 16, MaxWidth = 1100, HorizontalAlignment = HorizontalAlignment.Stretch, Children = { sky, actions } };
+        var body = new StackPanel { Spacing = 16, HorizontalAlignment = HorizontalAlignment.Stretch, Children = { sky, actions } };
         Content = new ScrollViewer
         {
             Content = body,

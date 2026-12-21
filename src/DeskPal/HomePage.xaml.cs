@@ -178,7 +178,11 @@ public sealed partial class HomePage : Page, IDisposable
             Place(DayScroller, 0, 1, 1, 2);
             Place(RibbonCard, 1, 0, 1, 1);
             DayScroller.VerticalScrollMode = ScrollMode.Auto;
-            DayScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+            // Always shown when the column scrolls, so a card cut at the bottom of the window reads as "more below", not as cut off.
+            DayScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Visible;
+            DayScroller.Loaded -= ShowDayBar;
+            DayScroller.Loaded += ShowDayBar;
+            ShowDayBar(null, null);
             Grid.SetColumnSpan(SceneCard, 1);
             Place(NextCard, 1, 0, 2, 1);
             Place(RingsCard, 2, 0, 2, 1);
@@ -293,6 +297,21 @@ public sealed partial class HomePage : Page, IDisposable
         }
     }
 
+    // The scroll bar of the day column in its full (not auto-hiding thin) state, so "more below" shows without hovering.
+    private void ShowDayBar(object? sender, RoutedEventArgs? e)
+    {
+        static void Walk(DependencyObject parent)
+        {
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+                if (child is Microsoft.UI.Xaml.Controls.Primitives.ScrollBar { Orientation: Orientation.Vertical } bar) VisualStateManager.GoToState(bar, "MouseIndicatorFull", false);
+                else Walk(child);
+            }
+        }
+        Walk(DayScroller);
+    }
+
     // Scrolls the day column (the whole room when narrow) to its end, through the scroll viewer's own call, and says where it ended:
     // the capture run uses it to show the bottom cards, and logs that the column really scrolls.
     public string ScrollDayColumnToEnd()
@@ -300,8 +319,13 @@ public sealed partial class HomePage : Page, IDisposable
         var target = _narrow ? Scroller : DayScroller;
         target.UpdateLayout();
         target.ChangeView(null, target.ScrollableHeight, null, disableAnimation: true);
+        if (!_narrow) ShowDayBar(null, null);
         return $"{(_narrow ? "room" : "day column")} scrolls {target.ScrollableHeight:F0} px, viewport {target.ViewportHeight:F0}, bar {target.ComputedVerticalScrollBarVisibility}";
     }
+
+    // The three rings' values, for the capture log: a ring that is not full has a partial arc in a real window, even when the
+    // locked-screen fallback render (which cannot draw a ProgressRing) shows it as a circle.
+    public string RingValues() => $"rings (value of goal) move {MoveRing.Value:0.##}/{MoveRing.Maximum:0.##} eyes {EyesRing.Value:0.##}/{EyesRing.Maximum:0.##} water {WaterRing.Value:0.##}/{WaterRing.Maximum:0.##}";
 
     // ---- fit (capture and test runs): a piece of the room that needs more room than it got is reported as CLIPPED ----
 
