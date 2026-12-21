@@ -155,7 +155,7 @@
     <value>Bermain</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>Di halaman Beranda, ketuk perut, kepala, pipi, tangan, atau kaki Bloop, ketuk beberapa kali berturut-turut, tahan, elus bolak-balik, atau gesek di atasnya. Setiap gerakan punya reaksi sendiri, dan matanya mengikuti penunjukmu.</value>
+    <value>Di Hari ini, ketuk perut, kepala, pipi, tangan, atau kaki Bloop, ketuk beberapa kali berturut-turut, tahan, elus bolak-balik, atau usap di atasnya. Setiap gerakan punya reaksinya sendiri, dan matanya mengikuti penunjuk Anda.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1916,7 +1916,7 @@
     <value>Baru di Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Tekan Ctrl+K atau pilih Cari di bilah samping untuk menemukan tindakan apa pun. Sekarang Anda juga bisa mencatat air minum dan menjeda lebih lama langsung di sini.</value>
+    <value>Tekan Ctrl+K atau gunakan "Cari atau lakukan apa saja" di bagian atas untuk menemukan tindakan apa pun. Kini Anda juga dapat mencatat air dan menjeda lebih lama langsung di sini.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>Cari</value>

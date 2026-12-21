@@ -71,7 +71,11 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
     {
         var full = System.IO.Path.GetFullPath(path);
         var dir = System.IO.Path.GetDirectoryName(full)!;
-        var stem = $"{System.IO.Path.GetFileNameWithoutExtension(full)}.v{version}-{time.GetLocalNow():yyyyMMdd-HHmmss}";
+        var name = System.IO.Path.GetFileNameWithoutExtension(full);
+        // A copy of these exact bytes made on an earlier run is the copy: starting the app again does not add another.
+        foreach (var earlier in Directory.EnumerateFiles(dir, $"{name}.v{version}-*.json"))
+            if (SameBytes(earlier, full)) return earlier;
+        var stem = $"{name}.v{version}-{time.GetLocalNow():yyyyMMdd-HHmmss}";
         for (var i = 1; i <= 999; i++)
         {
             var target = System.IO.Path.Combine(dir, i == 1 ? stem + ".json" : $"{stem} ({i}).json");
@@ -84,6 +88,13 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
             catch (IOException) when (File.Exists(target)) { /* taken between the check and the copy: try the next name */ }
         }
         throw new IOException("No free name for a copy of " + System.IO.Path.GetFileName(full));
+    }
+
+    private static bool SameBytes(string a, string b)
+    {
+        var x = new FileInfo(a);
+        var y = new FileInfo(b);
+        return x.Length == y.Length && File.ReadAllBytes(a).AsSpan().SequenceEqual(File.ReadAllBytes(b));
     }
 
     // Reads the settings for this run. A newer file is not parsed into this build's class at all (the store would

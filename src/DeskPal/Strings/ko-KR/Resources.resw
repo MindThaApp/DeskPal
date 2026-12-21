@@ -155,7 +155,7 @@
     <value>놀기</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>홈 화면에서 Bloop의 배, 머리, 볼, 손, 발을 탭하거나, 여러 번 연달아 탭하거나, 길게 누르거나, 앞뒤로 쓰다듬거나, 쓱 밀어 보세요. 반응이 모두 달라요. 눈은 포인터를 따라다녀요.</value>
+    <value>오늘에서 Bloop의 배, 머리, 볼, 손 또는 발을 탭하거나, 여러 번 연속으로 탭하거나, 길게 누르거나, 앞뒤로 쓰다듬거나, 살짝 밀어 보세요. 동작마다 다른 반응을 보이고, 눈은 포인터를 따라갑니다.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1920,7 +1920,7 @@
     <value>Desk Pal 새 기능</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Ctrl+K를 누르거나 사이드바에서 검색을 선택하면 모든 동작을 찾을 수 있습니다. 이제 여기에서 물 섭취를 기록하고 더 오래 일시 중지할 수도 있습니다.</value>
+    <value>Ctrl+K를 누르거나 위쪽의 '무엇이든 찾거나 실행'을 사용해 원하는 작업을 찾으세요. 이제 여기에서 바로 물 섭취를 기록하고 더 오래 일시 중지할 수 있습니다.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>검색</value>

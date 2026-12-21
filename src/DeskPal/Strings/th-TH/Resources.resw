@@ -155,7 +155,7 @@
     <value>เล่น</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>ในหน้าแรก ลองแตะที่พุง หัว แก้ม มือ หรือเท้าของ Bloop แตะรัว ๆ หลายครั้ง กดค้างไว้ ลูบไปมา หรือปัดผ่านตัวมัน แต่ละแบบจะมีปฏิกิริยาต่างกัน และดวงตาของมันจะมองตามตัวชี้ของคุณ</value>
+    <value>ในหน้าวันนี้ แตะพุง หัว แก้ม มือ หรือเท้าของ Bloop แตะหลายครั้งติดกัน กดค้าง ลูบไปมา หรือปัดผ่าน แต่ละท่าทางมีปฏิกิริยาของตัวเอง และดวงตาของ Bloop จะมองตามตัวชี้ของคุณ</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1916,7 +1916,7 @@
     <value>ใหม่ใน Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>กด Ctrl+K หรือเลือกค้นหาในแถบด้านข้างเพื่อค้นหาการทำงานใดก็ได้ ตอนนี้คุณบันทึกการดื่มน้ำและพักนานขึ้นได้ที่นี่เลย</value>
+    <value>กด Ctrl+K หรือใช้ "ค้นหาหรือทำอะไรก็ได้" ที่ด้านบนเพื่อค้นหาการทำงานใดก็ได้ ตอนนี้คุณยังบันทึกการดื่มน้ำและหยุดพักนานขึ้นได้ที่นี่เลย</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>ค้นหา</value>

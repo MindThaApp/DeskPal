@@ -477,13 +477,15 @@ public sealed class MainWindow : Window
         var clipped = false;
         var rooms = string.Join(", ", _switcher.Fit().Select(f =>
         {
-            var bad = f.Needed > f.Given + 0.5;
+            // Text measures up to a pixel wider than it lays out (layout rounding); more than that is a cut label.
+            var bad = f.Needed > f.Given + 1.5;
             clipped |= bad;
             return $"{f.Room} {f.Needed:F0}/{f.Given:F0}";
         }));
         var pill = _titleBar.PaletteWidth;
-        clipped |= _titleBar.IsClipped();
-        Logger.Log($"shell fit: width {_root.ActualWidth:F0} narrow {_state.Narrow} rooms [{rooms}] pill {pill:F0} {(clipped ? "CLIPPED" : "ok")}");
+        var bar = _titleBar.IsClipped();
+        clipped |= bar;
+        Logger.Log($"shell fit: width {_root.ActualWidth:F0} narrow {_state.Narrow} rooms [{rooms}] pill {pill:F0} title bar {(bar ? "overlaps" : "fits")} {(clipped ? "CLIPPED" : "ok")}");
     }
 
     // ---- visibility and lifetime ----

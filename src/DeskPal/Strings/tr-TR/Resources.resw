@@ -155,7 +155,7 @@
     <value>Oyun</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>Ana sayfada Bloop'un karnına, kafasına, yanaklarına, ellerine veya ayaklarına dokun, arka arkaya birkaç kez dokun, basılı tut, ileri geri sev ya da üzerinden kaydır. Her biri ayrı bir tepki verir ve gözleri imlecini takip eder.</value>
+    <value>Bugün bölümünde Bloop'un karnına, başına, yanaklarına, ellerine veya ayaklarına dokunun, art arda birkaç kez dokunun, basılı tutun, ileri geri okşayın ya da üzerinden kaydırın. Her hareketin kendi tepkisi vardır ve gözleri işaretçinizi izler.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1920,7 +1920,7 @@
     <value>Desk Pal'da yeni</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Herhangi bir eylemi bulmak için Ctrl+K tuşlarına basın veya kenar çubuğunda Ara'yı seçin. Artık burada su kaydedebilir ve daha uzun süre duraklatabilirsiniz.</value>
+    <value>Herhangi bir işlemi bulmak için Ctrl+K tuşlarına basın veya üstteki "Her şeyi bul veya yap" kutusunu kullanın. Artık su kaydını ve daha uzun duraklatmayı da buradan yapabilirsiniz.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>Ara</value>

@@ -155,7 +155,7 @@
     <value>玩耍</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>在首頁，你可以點 Bloop 的肚子、頭、臉頰、手或腳，連續點幾下、按住不放、來回撫摸，或在牠身上滑動。每種動作都有不同的反應，而且牠的眼睛會跟著你的指標移動。</value>
+    <value>在「今天」中，點按 Bloop 的肚子、頭、臉頰、手或腳，連續點按幾次，按住，來回撫摸，或從它身上滑過。每個動作都有不同的反應，它的眼睛還會跟著你的指標轉。</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1916,7 +1916,7 @@
     <value>Desk Pal 新功能</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>按 Ctrl+K 或在側邊欄選擇搜尋，即可找到任何動作。現在還可以在這裡記錄飲水並暫停更長時間。</value>
+    <value>按 Ctrl+K 或使用頂端的「尋找或執行任何操作」來找到任何操作。現在你也可以直接在這裡記錄飲水並暫停更久。</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>搜尋</value>

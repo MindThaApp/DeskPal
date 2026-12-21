@@ -155,7 +155,7 @@
     <value>खेलें</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>होम पेज पर Bloop के पेट, सिर, गालों, हाथों या पैरों पर टैप करें, लगातार कई बार टैप करें, दबाकर रखें, आगे-पीछे सहलाएँ या उस पर स्वाइप करें। हर एक की अपनी अलग प्रतिक्रिया होती है, और उसकी आँखें आपके पॉइंटर का पीछा करती हैं।</value>
+    <value>आज में Bloop के पेट, सिर, गालों, हाथों या पैरों पर टैप करें, लगातार कई बार टैप करें, दबाए रखें, आगे-पीछे सहलाएं या उस पर स्वाइप करें। हर क्रिया की अपनी प्रतिक्रिया होती है, और उसकी आंखें आपके पॉइंटर का पीछा करती हैं।</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1916,7 +1916,7 @@
     <value>Desk Pal में नया</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>किसी भी क्रिया को खोजने के लिए Ctrl+K दबाएँ या साइडबार में खोजें चुनें। अब आप यहीं पानी दर्ज कर सकते हैं और लंबे समय के लिए विराम भी ले सकते हैं।</value>
+    <value>कोई भी क्रिया खोजने के लिए Ctrl+K दबाएं या ऊपर "कुछ भी खोजें या करें" का उपयोग करें। अब आप यहीं पानी दर्ज कर सकते हैं और लंबे समय तक रोक सकते हैं।</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>खोजें</value>

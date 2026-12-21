@@ -155,7 +155,7 @@
     <value>Play</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>On the Home page, tap Bloop's belly, head, cheeks, hands or feet, tap a few times in a row, hold, pet it back and forth, or swipe across it. Each one gets its own reaction, and its eyes follow your pointer.</value>
+    <value>In Today, tap Bloop's belly, head, cheeks, hands or feet, tap a few times in a row, hold, pet it back and forth, or swipe across it. Each one gets its own reaction, and its eyes follow your pointer.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1923,7 +1923,7 @@
     <value>New in Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Press Ctrl+K or choose Search in the sidebar to find any action. You can now log water and pause for longer right here.</value>
+    <value>Press Ctrl+K or use Find or do anything at the top to find any action. You can now log water and pause for longer right here.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>Search</value>

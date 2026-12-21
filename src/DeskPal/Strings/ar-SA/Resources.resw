@@ -155,7 +155,7 @@
     <value>اللعب</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>في الصفحة الرئيسية، انقر على بطن Bloop أو رأسه أو خديه أو يديه أو قدميه، أو انقر عدة مرات متتالية، أو اضغط مطولًا، أو داعبه ذهابًا وإيابًا، أو اسحب فوقه. لكل حركة ردة فعل خاصة، وتتبع عيناه مؤشر الماوس.</value>
+    <value>في "اليوم"، انقر على بطن Bloop أو رأسه أو خديه أو يديه أو قدميه، أو انقر عدة مرات متتالية، أو اضغط مطولًا، أو داعبه ذهابًا وإيابًا، أو اسحب فوقه. لكل حركة رد فعل خاص، وعيناه تتبعان المؤشر.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1916,7 +1916,7 @@
     <value>جديد في Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>اضغط Ctrl+K أو اختر البحث في الشريط الجانبي للعثور على أي إجراء. يمكنك الآن أيضاً تسجيل الماء والإيقاف المؤقت لفترة أطول من هنا.</value>
+    <value>اضغط Ctrl+K أو استخدم "ابحث عن أي شيء أو نفّذه" في الأعلى للعثور على أي إجراء. يمكنك الآن أيضًا تسجيل الماء والإيقاف المؤقت لمدة أطول من هنا مباشرةً.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>بحث</value>

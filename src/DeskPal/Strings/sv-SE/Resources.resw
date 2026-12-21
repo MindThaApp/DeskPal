@@ -155,7 +155,7 @@
     <value>Lek</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>På startsidan kan du trycka på Bloops mage, huvud, kinder, händer eller fötter, trycka flera gånger i rad, hålla in, klappa fram och tillbaka eller svepa över den. Varje sätt får sin egen reaktion, och ögonen följer pekaren.</value>
+    <value>I Idag kan du trycka på Bloops mage, huvud, kinder, händer eller fötter, trycka flera gånger i rad, hålla in, klappa fram och tillbaka eller svepa över. Varje gest får sin egen reaktion, och ögonen följer pekaren.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1916,7 +1916,7 @@
     <value>Nytt i Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Tryck på Ctrl+K eller välj Sök i sidofältet för att hitta valfri åtgärd. Nu kan du också logga vatten och pausa längre direkt här.</value>
+    <value>Tryck på Ctrl+K eller använd ”Hitta eller gör vad som helst” högst upp för att hitta alla åtgärder. Nu kan du också logga vatten och pausa längre direkt här.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>Sök</value>

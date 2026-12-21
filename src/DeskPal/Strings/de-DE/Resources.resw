@@ -155,7 +155,7 @@
     <value>Spielen</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>Tippe auf der Startseite auf Bloops Bauch, Kopf, Wangen, Hände oder Füße, tippe mehrmals hintereinander, halte gedrückt, streichle hin und her oder wische darüber. Jede Berührung löst eine eigene Reaktion aus, und die Augen folgen deinem Mauszeiger.</value>
+    <value>Tippe unter „Heute“ auf Bloops Bauch, Kopf, Wangen, Hände oder Füße, tippe mehrmals hintereinander, halte gedrückt, streichle hin und her oder wische darüber. Jede Geste hat ihre eigene Reaktion, und Bloops Augen folgen deinem Zeiger.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1920,7 +1920,7 @@
     <value>Neu in Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Drücke Ctrl+K oder wähle Suche in der Seitenleiste, um jede Aktion zu finden. Du kannst hier jetzt auch Wasser eintragen und länger pausieren.</value>
+    <value>Drücke Strg+K oder nutze oben „Alles finden oder erledigen“, um jede Aktion zu finden. Du kannst jetzt auch direkt hier Wasser eintragen und länger pausieren.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>Suche</value>

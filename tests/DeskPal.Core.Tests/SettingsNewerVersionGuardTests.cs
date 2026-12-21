@@ -113,11 +113,27 @@ public sealed class SettingsNewerVersionGuardTests : IDisposable
     }
 
     [Fact]
+    public void StartingAgain_WithTheSameNewerFile_KeepsTheOneCopy()
+    {
+        var before = WriteNewer();
+        var first = new SettingsFile(SettingsPath, Time);
+        FullCycle(first);
+        var later = new SettingsFile(SettingsPath, new FixedTime(new DateTimeOffset(2026, 12, 22, 8, 0, 0, TimeSpan.Zero)));
+        FullCycle(later);
+        Assert.Equal(first.BackupPath, later.BackupPath);
+        Assert.Single(Directory.GetFiles(_dir, "settings.v99-*"));
+        Assert.Equal(before, File.ReadAllBytes(SettingsPath));
+    }
+
+    [Fact]
     public void BackupNames_CountUp_FromTwo()
     {
-        WriteNewer();
+        // Three different newer files at the same second (another copy of Desk Pal kept changing it).
+        File.WriteAllText(SettingsPath, NewerJson);
         var first = SettingsFile.BackupCopy(SettingsPath, 99, Time);
+        File.WriteAllText(SettingsPath, NewerJson + " ");
         var second = SettingsFile.BackupCopy(SettingsPath, 99, Time);
+        File.WriteAllText(SettingsPath, NewerJson + "  ");
         var third = SettingsFile.BackupCopy(SettingsPath, 99, Time);
         Assert.EndsWith("settings.v99-20261221-093015.json", first, StringComparison.Ordinal);
         Assert.EndsWith("settings.v99-20261221-093015 (2).json", second, StringComparison.Ordinal);

@@ -155,7 +155,7 @@
     <value>Spelen</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>Tik op de startpagina op Bloops buik, hoofd, wangen, handen of voeten, tik een paar keer achter elkaar, houd vast, aai heen en weer of veeg eroverheen. Elke aanraking krijgt een eigen reactie, en zijn ogen volgen je aanwijzer.</value>
+    <value>Tik in Vandaag op Bloops buik, hoofd, wangen, handen of voeten, tik een paar keer achter elkaar, houd vast, aai heen en weer of veeg eroverheen. Elk gebaar krijgt een eigen reactie en Bloops ogen volgen je aanwijzer.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1920,7 +1920,7 @@
     <value>Nieuw in Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Druk op Ctrl+K of kies Zoeken in de zijbalk om elke actie te vinden. Je kunt hier nu ook water bijhouden en langer pauzeren.</value>
+    <value>Druk op Ctrl+K of gebruik bovenaan ‘Alles vinden of doen’ om elke actie te vinden. Je kunt nu ook hier water bijhouden en langer pauzeren.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>Zoeken</value>

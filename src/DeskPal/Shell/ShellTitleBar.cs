@@ -53,7 +53,8 @@ internal sealed class ShellTitleBar : Grid
         {
             Width = 24,
             Height = 24,
-            Source = new BitmapImage(new Uri(Path.Combine(AppContext.BaseDirectory, "Assets", "Store", "Square44x44Logo.targetsize-24_altform-unplated.png"))),
+            // The app's own icon file (the Store tile images exist only inside the package).
+            Source = new BitmapImage(new Uri(Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico"))) { DecodePixelWidth = 48 },
         };
         AutomationProperties.SetAccessibilityView(icon, AccessibilityView.Raw);
         var chevron = new FontIcon { Glyph = "\uE70D", FontSize = 10, Style = DpStyles.SecondaryIcon };

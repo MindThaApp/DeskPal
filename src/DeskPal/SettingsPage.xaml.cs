@@ -294,14 +294,17 @@ public sealed partial class SettingsPage : Page
         var controlWidth = Math.Min(
             ControlColumnWidth + 36 * Math.Max(0, Appearance.TextStep),
             Math.Max(200, (width - (narrow ? 0 : SidePane.Width) - 100) * 0.48));
+        // A control column squeezed below its full width would clip the longer choices ("With movement breaks * Recommended");
+        // the controls go under their labels instead, at full card width.
+        var stack = narrow || controlWidth < ControlColumnWidth + 36 * Math.Max(0, Appearance.TextStep) - 0.5;
         foreach (var (grid, right, alignToggle) in _cardGrids)
         {
-            grid.ColumnDefinitions[1].Width = narrow ? new GridLength(0) : new GridLength(controlWidth);
-            Grid.SetColumn(right, narrow ? 0 : 1);
-            Grid.SetRow(right, narrow ? 1 : 0);
-            grid.RowSpacing = narrow ? 8 : 0;
+            grid.ColumnDefinitions[1].Width = stack ? new GridLength(0) : new GridLength(controlWidth);
+            Grid.SetColumn(right, stack ? 0 : 1);
+            Grid.SetRow(right, stack ? 1 : 0);
+            grid.RowSpacing = stack ? 8 : 0;
             if (alignToggle)
-                right.HorizontalAlignment = narrow ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+                right.HorizontalAlignment = stack ? HorizontalAlignment.Left : HorizontalAlignment.Right;
         }
 
         foreach (var (radios, cols) in _choiceGroups)

@@ -155,7 +155,7 @@
     <value>あそぶ</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>ホーム画面で、Bloopのおなか、頭、ほっぺ、手、足をタップしたり、連続でタップしたり、長押ししたり、なでたり、さっとなぞったりしてみましょう。それぞれ違う反応をして、目はポインターを追いかけます。</value>
+    <value>「今日」で Bloop のおなか、頭、ほっぺ、手、足をタップしたり、続けて何度かタップしたり、長押ししたり、左右になでたり、スワイプしたりしてみましょう。それぞれに反応があり、目はポインターを追いかけます。</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1920,7 +1920,7 @@
     <value>Desk Pal の新機能</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Ctrl+K を押すか、サイドバーの検索を選ぶと、あらゆる操作を探せます。ここで水分の記録や長めの一時停止もできるようになりました。</value>
+    <value>Ctrl+K を押すか、上部の「検索、または操作を実行」を使うと、あらゆる操作を見つけられます。ここで水分の記録や長めの一時停止もできるようになりました。</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>検索</value>

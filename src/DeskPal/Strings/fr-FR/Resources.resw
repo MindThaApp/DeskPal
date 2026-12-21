@@ -155,7 +155,7 @@
     <value>Jouer</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>Sur la page d'accueil, touchez le ventre, la tête, les joues, les mains ou les pieds de Bloop, touchez plusieurs fois de suite, maintenez, caressez-le d'avant en arrière ou balayez-le du doigt. Chaque geste a sa propre réaction, et ses yeux suivent votre pointeur.</value>
+    <value>Dans Aujourd'hui, touchez le ventre, la tête, les joues, les mains ou les pieds de Bloop, touchez plusieurs fois de suite, maintenez, caressez-le d'avant en arrière ou balayez-le. Chaque geste a sa propre réaction, et ses yeux suivent votre pointeur.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1920,7 +1920,7 @@
     <value>Nouveau dans Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Appuyez sur Ctrl+K ou choisissez Rechercher dans la barre latérale pour trouver n'importe quelle action. Vous pouvez désormais aussi noter votre eau et faire des pauses plus longues ici.</value>
+    <value>Appuyez sur Ctrl+K ou utilisez « Tout trouver ou tout faire » en haut pour trouver n'importe quelle action. Vous pouvez aussi noter l'eau bue et faire une pause plus longue ici même.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>Rechercher</value>

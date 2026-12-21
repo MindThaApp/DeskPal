@@ -155,7 +155,7 @@
     <value>Chơi</value>
   </data>
   <data name="Bloop_PlayText" xml:space="preserve">
-    <value>Ở trang Trang chủ, hãy chạm vào bụng, đầu, má, tay hoặc chân của Bloop, chạm liên tiếp vài lần, giữ lại, vuốt ve qua lại hoặc lướt ngang qua. Mỗi cách đều có phản ứng riêng, và đôi mắt của Bloop dõi theo con trỏ của bạn.</value>
+    <value>Trong Hôm nay, chạm vào bụng, đầu, má, tay hoặc chân của Bloop, chạm vài lần liên tiếp, nhấn giữ, vuốt qua lại hoặc lướt qua. Mỗi cử chỉ có phản ứng riêng, và mắt Bloop dõi theo con trỏ của bạn.</value>
     <comment>Bloop is the name of the mascot; do not translate</comment>
   </data>
   <data name="Bloop_Bond" xml:space="preserve">
@@ -1916,7 +1916,7 @@
     <value>Mới trong Desk Pal</value>
   </data>
   <data name="Home_TipBar.Message" xml:space="preserve">
-    <value>Nhấn Ctrl+K hoặc chọn Tìm kiếm ở thanh bên để tìm mọi thao tác. Giờ bạn cũng có thể ghi lượng nước và tạm dừng lâu hơn ngay tại đây.</value>
+    <value>Nhấn Ctrl+K hoặc dùng "Tìm hoặc làm bất cứ điều gì" ở phía trên để tìm mọi thao tác. Giờ bạn cũng có thể ghi lại lượng nước và tạm dừng lâu hơn ngay tại đây.</value>
   </data>
   <data name="Nav_Search" xml:space="preserve">
     <value>Tìm kiếm</value>
