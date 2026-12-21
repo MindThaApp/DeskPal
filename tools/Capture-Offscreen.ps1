@@ -117,7 +117,7 @@ try {
             $env:DESKPAL_OFFSCREEN_SIZE = $Size
             $before = [ShotNative]::GetForegroundWindow()
             $proc = Start-Process -FilePath $exe -ArgumentList "--offscreen", "--debug-main", "--debug-page=$page" -WorkingDirectory $appDir -PassThru
-            $row = [ordered]@{ Theme = $theme; Page = $page; Png = ""; Bounds = ""; ForegroundUnchanged = $false; Status = ""; RawKeys = "" }
+            $row = [ordered]@{ Theme = $theme; Page = $page; Png = ""; Bounds = ""; ForegroundUnchanged = $false; Status = ""; RawKeys = ""; Fit = "" }
             try {
                 $hwnd = [IntPtr]::Zero
                 $deadline = [DateTime]::UtcNow.AddSeconds(30)
@@ -139,6 +139,13 @@ try {
             }
             finally {
                 if (-not $proc.HasExited) { try { Stop-Process -Id $proc.Id -Force } catch { } }
+                # The shell logs the measured fit of its switcher and title bar; a CLIPPED line fails the run.
+                $log = Join-Path $dataDir "logs\deskpal.log"
+                if (Test-Path $log) {
+                    $fit = @(Select-String -Path $log -Pattern "shell fit:" | ForEach-Object { ($_.Line -split "shell fit: ", 2)[1] })
+                    $row.Fit = ($fit | Select-Object -Last 2) -join " | "
+                    if ($row.Status -eq "ok" -and ($fit | Select-Object -Last 2) -match "CLIPPED") { $row.Status = "clipped" }
+                }
                 $results += [pscustomobject]$row
             }
         }
@@ -152,5 +159,6 @@ finally {
     Write-Host ("cleanup: leftover processes=" + $left + ", temp folder removed=" + (-not (Test-Path $tempRoot)))
 }
 $results | Format-Table Theme, Page, Status, ForegroundUnchanged, RawKeys, Bounds -AutoSize | Out-String | Write-Host
+$results | Where-Object { $_.Fit } | ForEach-Object { Write-Host ("fit " + $_.Theme + "-" + $_.Page + ": " + $_.Fit) }
 if (@($results | Where-Object { $_.Status -ne "ok" -or -not $_.ForegroundUnchanged }).Count -gt 0) { exit 1 }
 exit 0

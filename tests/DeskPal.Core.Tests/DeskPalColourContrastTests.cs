@@ -212,6 +212,8 @@ public class DeskPalColourContrastTests
             "SystemColorHighlightTextColor" => hc![3],
             "SystemColorHotlightColor" => hc![4],
             "SystemColorButtonTextColor" => hc![6],
+            "SystemColorWindowColor" => hc![0],
+            "SystemColorButtonFaceColor" => hc![5],
             _ => hc![1],
         };
     }
@@ -237,6 +239,11 @@ public class DeskPalColourContrastTests
                 Assert.True(Ratio(C(family), page) >= 3.0, theme + ": " + family + " glyph on the page");
                 Assert.True(Ratio(C(family), card) >= 4.5, theme + ": " + family + " word on the card");
             }
+            // The room switcher: labels on the track, the selected label on its card, the identity underline against the card.
+            Assert.True(Ratio(C(DpPalette.SwitcherText), C(DpPalette.SwitcherTrack)) >= 4.5, theme + ": room label on the track");
+            Assert.True(Ratio(C(DpPalette.SwitcherIndicatorText), C(DpPalette.SwitcherIndicator)) >= 4.5, theme + ": selected room label on its card");
+            Assert.True(Ratio(C(DpPalette.SwitcherUnderline), C(DpPalette.SwitcherIndicator)) >= 3.0, theme + ": selected room underline against its card");
+            Assert.True(Ratio(C(DpPalette.SwitcherText), page) >= 4.5, theme + ": room label on the page");
         }
         foreach (var (name, hc) in HighContrast)
         {
@@ -248,6 +255,11 @@ public class DeskPalColourContrastTests
             Assert.True(Ratio(C(DpPalette.IdentityBorder), hc[0]) >= 3.0, name + ": ButtonText border against the window");
             foreach (var family in new[] { DpPalette.FamilyMove, DpPalette.FamilyEyes, DpPalette.FamilyWater })
                 Assert.True(Ratio(C(family), hc[0]) >= 4.5, name + ": " + family + " on the window");
+            Assert.True(Ratio(C(DpPalette.SwitcherText), C(DpPalette.SwitcherTrack)) >= 4.5, name + ": room label (WindowText) on the track (Window)");
+            Assert.True(Ratio(C(DpPalette.SwitcherIndicatorText), C(DpPalette.SwitcherIndicator)) >= 4.5, name + ": selected room (HighlightText on Highlight)");
+            Assert.True(Ratio(C(DpPalette.SwitcherUnderline), C(DpPalette.SwitcherIndicator)) >= 3.0, name + ": selected underline against Highlight");
+            Assert.True(Ratio(C(DpPalette.SwitcherTrackBorder), hc[0]) >= 3.0, name + ": track edge (ButtonText) against the window");
+            Assert.True(Ratio(C(DpPalette.SwitcherIndicator), hc[0]) >= 3.0, name + ": selected card (Highlight) against the window");
         }
     }
 
@@ -267,6 +279,7 @@ public class DeskPalColourContrastTests
             Assert.True(Ratio(b[DpPalette.IdentityOn], fill) >= 4.5, theme + " label on " + fill);
             Assert.True(Ratio(fill, page) >= 3.0, theme + " fill against the page " + fill);
             Assert.True(Ratio(b[DpPalette.IdentityLink], page) >= 4.5, theme + " link " + fill);
+            Assert.True(Ratio(b[DpPalette.SwitcherUnderline], b[DpPalette.SwitcherIndicator]) >= 3.0, theme + " room underline " + fill);
         }
     }
 }
