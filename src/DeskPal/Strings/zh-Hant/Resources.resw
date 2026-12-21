@@ -174,7 +174,7 @@
     <value>花園</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>你照顧自己，花園就會跟著成長。</value>
+    <value>你的植物，每個階段一株。</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>幼苗</value>

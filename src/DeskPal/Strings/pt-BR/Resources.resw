@@ -174,7 +174,7 @@
     <value>Jardim</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>Seu jardim cresce conforme você cuida de si.</value>
+    <value>Suas plantas, uma para cada estágio.</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>Broto</value>

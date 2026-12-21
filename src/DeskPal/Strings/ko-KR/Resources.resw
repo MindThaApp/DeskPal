@@ -174,7 +174,7 @@
     <value>정원</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>나를 챙길수록 정원이 자라요.</value>
+    <value>나의 식물들, 단계마다 하나씩.</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>새싹</value>

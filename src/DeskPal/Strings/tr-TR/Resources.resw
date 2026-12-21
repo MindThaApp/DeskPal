@@ -174,7 +174,7 @@
     <value>Bahçe</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>Kendine iyi baktıkça bahçen büyür.</value>
+    <value>Bitkilerin, her aşama için bir tane.</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>Fide</value>

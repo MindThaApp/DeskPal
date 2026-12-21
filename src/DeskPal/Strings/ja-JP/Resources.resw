@@ -174,7 +174,7 @@
     <value>ガーデン</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>自分をいたわるほど、ガーデンが育ちます。</value>
+    <value>あなたの植物。各ステージにひとつずつ。</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>苗</value>

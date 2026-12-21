@@ -65,3 +65,7 @@ Scene log, 860: `room scrolls 1256 px, viewport 699, bar Visible`, same ring val
 
 The sheet is part of the page (a card over a dimmed page), not a pop-up; Close, Esc or a click outside closes it. Apply stays hidden until a different language is picked, so the captures show the sheet with
 nothing chosen.
+
+## Garden_Intro reworded 21/12: translations unreviewed
+
+`Garden_Intro` no longer says the garden grows (no growth feature is decided). en-US now reads "Your plants, one for each stage.", which matches the gallery (Seedling, Young, Bushy, Bloom, with the current stage marked). The other 19 locales (ar-SA, de-DE, es-ES, fr-FR, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, sv-SE, th-TH, tr-TR, vi-VN, zh-Hans, zh-Hant) are machine translations, unreviewed.

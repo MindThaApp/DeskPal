@@ -174,7 +174,7 @@
     <value>Jardin</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>Votre jardin pousse quand vous prenez soin de vous.</value>
+    <value>Vos plantes, une pour chaque étape.</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>Pousse</value>

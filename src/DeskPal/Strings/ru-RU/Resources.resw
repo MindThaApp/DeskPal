@@ -174,7 +174,7 @@
     <value>Сад</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>Твой сад растёт, пока ты заботишься о себе.</value>
+    <value>Твои растения, по одному на каждый этап.</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>Росток</value>

@@ -174,7 +174,7 @@
     <value>Ogród</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>Twój ogród rośnie, gdy dbasz o siebie.</value>
+    <value>Twoje rośliny, po jednej na każdy etap.</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>Sadzonka</value>

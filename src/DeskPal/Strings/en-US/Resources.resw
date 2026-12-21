@@ -174,7 +174,7 @@
     <value>Garden</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>Your garden grows as you look after yourself.</value>
+    <value>Your plants, one for each stage.</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>Seedling</value>

@@ -174,7 +174,7 @@
     <value>Khu vườn</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>Khu vườn lớn lên khi bạn chăm sóc bản thân.</value>
+    <value>Các cây của bạn, mỗi giai đoạn một cây.</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>Mầm non</value>

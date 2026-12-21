@@ -174,7 +174,7 @@
     <value>สวน</value>
   </data>
   <data name="Garden_Intro" xml:space="preserve">
-    <value>สวนของคุณจะเติบโตตามที่คุณดูแลตัวเอง</value>
+    <value>ต้นไม้ของคุณ หนึ่งต้นสำหรับแต่ละระยะ</value>
   </data>
   <data name="Garden_Seedling" xml:space="preserve">
     <value>ต้นกล้า</value>
