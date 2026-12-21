@@ -1,4 +1,5 @@
 using System.Globalization;
+using DeskPal.Core;
 using Microsoft.Windows.ApplicationModel.Resources;
 
 namespace DeskPal;
@@ -46,8 +47,8 @@ internal static class Loc
         try
         {
             _loader ??= new ResourceLoader();
-            var value = _loader.GetString(key);
-            return string.IsNullOrEmpty(value) ? key : value;
+            // A name written with a dot in the .resw ("Home_EyeNow.Content") is stored as a path ("Home_EyeNow/Content").
+            return ResourceKeys.Resolve(key, _loader.GetString);
         }
         catch (Exception) { return key; }
     }
