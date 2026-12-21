@@ -142,9 +142,10 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
                 // No window is activated and no focus moves: the deactivation notification the panel listens to
                 // (WM_ACTIVATE, WA_INACTIVE) is delivered to the panel's own HWND. This is a window-state message,
                 // not mouse or keyboard input. The real outside-click path is covered by the light-dismiss unit tests.
+                // The window "being activated instead" is the desktop window: a real, unrelated, non-owned window.
                 PostMessageW(quickHwnd, WmActivate, new IntPtr(WaActive), IntPtr.Zero);
                 Thread.Sleep(50);
-                PostMessageW(quickHwnd, WmActivate, new IntPtr(WaInactive), IntPtr.Zero);
+                PostMessageW(quickHwnd, WmActivate, new IntPtr(WaInactive), GetDesktopWindow());
 
                 var remaining = WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5));
                 Assert.Empty(remaining);
@@ -997,6 +998,9 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
     private const uint WmActivate = 0x0006;
     private const int WaInactive = 0;
     private const int WaActive = 1;
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetDesktopWindow();
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern uint RegisterWindowMessageW(string lpString);

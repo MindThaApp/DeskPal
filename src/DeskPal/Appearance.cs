@@ -368,6 +368,14 @@ internal static class Appearance
             root.Style = style;
             return;
         }
+        // The application-level brush follows Windows' theme. When this window is set to the other theme (for example Light on
+        // a dark Windows), the window's own base colour is used, so the cards drawn in its theme sit on the right ground.
+        var appDark = Application.Current.RequestedTheme == ApplicationTheme.Dark;
+        if (root.RequestedTheme is ElementTheme.Light or ElementTheme.Dark && (root.RequestedTheme == ElementTheme.Dark) != appDark)
+        {
+            SetBackground(root, new SolidColorBrush(root.RequestedTheme == ElementTheme.Dark ? Hex("202020") : Hex("F3F3F3")));
+            return;
+        }
         SetBackground(root, (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]);
     }
 

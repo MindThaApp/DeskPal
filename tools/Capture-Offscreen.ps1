@@ -28,7 +28,13 @@ $exeSource = Join-Path $BuildDir "DeskPal.exe"
 if (-not (Test-Path $exeSource)) { throw "DeskPal.exe not found in $BuildDir" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
-Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
+if ($PSVersionTable.PSEdition -eq "Core") {
+    Add-Type -AssemblyName System.Drawing.Common
+    $drawingDir = Split-Path ([System.Drawing.Bitmap].Assembly.Location)
+    $refs = @("System.Drawing.Common", "System.Drawing.Primitives", "System.Collections", "System.Runtime", "System.Runtime.InteropServices", "System.Text.Encoding.Extensions",
+        (Join-Path $drawingDir "System.Private.Windows.GdiPlus.dll"), (Join-Path $drawingDir "System.Private.Windows.Core.dll"))
+} else { $refs = @("System.Drawing") }
+Add-Type -ReferencedAssemblies $refs -TypeDefinition @"
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -133,3 +139,4 @@ finally {
 }
 $results | Format-Table Theme, Page, Status, ForegroundUnchanged, Bounds -AutoSize | Out-String | Write-Host
 if (@($results | Where-Object { $_.Status -ne "ok" -or -not $_.ForegroundUnchanged }).Count -gt 0) { exit 1 }
+exit 0
