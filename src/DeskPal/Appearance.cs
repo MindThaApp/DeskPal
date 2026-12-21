@@ -485,6 +485,7 @@ internal static class Appearance
             }
             var map = Colours(a, theme);
             foreach (var (name, value) in map) dictionary[name] = new SolidColorBrush(Resolve(value));
+            OverrideFrameworkAccent(dictionary, a, theme);
             // The framework's link template reads these three; they follow the identity link colour.
             var link = new SolidColorBrush(Resolve(map[DpPalette.IdentityLink]));
             var linkHover = new SolidColorBrush(Resolve(map[DpPalette.IdentityLinkHover]));
@@ -492,6 +493,26 @@ internal static class Appearance
             dictionary["HyperlinkButtonForegroundPointerOver"] = linkHover;
             dictionary["HyperlinkButtonForegroundPressed"] = linkHover;
         }
+    }
+
+    // The framework's own Light and Dark theme dictionaries define the accent colours and brushes per theme, and a theme
+    // dictionary is read before a plain application resource, so the chosen accent has to be set inside each theme's
+    // dictionary too. Otherwise switches, selected tiles and the navigation indicator keep the Windows blue in dark mode.
+    private static void OverrideFrameworkAccent(ResourceDictionary dictionary, AppearanceSettings a, DpTheme theme)
+    {
+        foreach (var k in AccentKeys) dictionary.Remove(k);
+        if (theme == DpTheme.HighContrast || a.Accent == AccentChoice.Windows || !Palette.TryGetValue(a.Accent, out var p)) return;
+        var dark = theme == DpTheme.Dark;
+        var fill = Hex(dark ? p.Dark : p.Light);
+        dictionary["SystemAccentColor"] = fill;
+        dictionary["SystemAccentColorLight1"] = dictionary["SystemAccentColorLight2"] = dictionary["SystemAccentColorLight3"] = Hex(p.Dark);
+        dictionary["SystemAccentColorDark1"] = dictionary["SystemAccentColorDark2"] = dictionary["SystemAccentColorDark3"] = Hex(p.Light);
+        dictionary["AccentFillColorDefaultBrush"] = new SolidColorBrush(fill);
+        dictionary["AccentFillColorSecondaryBrush"] = new SolidColorBrush(Hex(dark ? p.Dark : p.Light, 230));
+        dictionary["AccentFillColorTertiaryBrush"] = new SolidColorBrush(Hex(dark ? p.Dark : p.Light, 204));
+        dictionary["AccentTextFillColorPrimaryBrush"] = new SolidColorBrush(Hex(dark ? p.Dark : p.Light));
+        dictionary["AccentTextFillColorSecondaryBrush"] = new SolidColorBrush(Hex(dark ? p.Dark : p.Light));
+        dictionary["AccentTextFillColorTertiaryBrush"] = new SolidColorBrush(Hex(dark ? p.Dark : p.Light, 204));
     }
 
     private static IReadOnlyDictionary<string, string> Colours(AppearanceSettings a, DpTheme theme)

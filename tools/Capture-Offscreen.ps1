@@ -89,6 +89,17 @@ function Stop-Mine {
     return $n
 }
 
+# Reads the window's UI Automation tree (names only; nothing is clicked or typed) and returns every name that looks like a raw
+# resource key such as "Home_EyeNow.Content" or "Tray_Open". Those are strings the app asked for and did not get.
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$rawKey = '^[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)+(\.[A-Za-z][A-Za-z.]*)?$'
+function Get-RawKeys([IntPtr]$hwnd) {
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+    $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+    $names = foreach ($e in $all) { try { $e.Current.Name } catch { } }
+    @($names | Where-Object { $_ -and $_ -match $rawKey } | Sort-Object -Unique)
+}
+
 $results = @()
 try {
     New-Item -ItemType Directory -Force -Path $appDir | Out-Null
@@ -106,7 +117,7 @@ try {
             $env:DESKPAL_OFFSCREEN_SIZE = $Size
             $before = [ShotNative]::GetForegroundWindow()
             $proc = Start-Process -FilePath $exe -ArgumentList "--offscreen", "--debug-main", "--debug-page=$page" -WorkingDirectory $appDir -PassThru
-            $row = [ordered]@{ Theme = $theme; Page = $page; Png = ""; Bounds = ""; ForegroundUnchanged = $false; Status = "" }
+            $row = [ordered]@{ Theme = $theme; Page = $page; Png = ""; Bounds = ""; ForegroundUnchanged = $false; Status = ""; RawKeys = "" }
             try {
                 $hwnd = [IntPtr]::Zero
                 $deadline = [DateTime]::UtcNow.AddSeconds(30)
@@ -123,6 +134,8 @@ try {
                 if (Test-Path $png) { $png = Join-Path $OutDir ("$theme-$page ($tag).png") }
                 if ([ShotNative]::Capture($hwnd, $png)) { $row.Png = $png; $row.Status = "ok" } else { $row.Status = "capture failed" }
                 $row.ForegroundUnchanged = ([ShotNative]::GetForegroundWindow() -eq $before)
+                $raw = @(Get-RawKeys $hwnd)
+                if ($raw.Count -gt 0) { $row.RawKeys = ($raw -join ", "); $row.Status = "raw resource keys on screen" }
             }
             finally {
                 if (-not $proc.HasExited) { try { Stop-Process -Id $proc.Id -Force } catch { } }
@@ -138,6 +151,6 @@ finally {
     $left = @(Get-CimInstance Win32_Process -Filter "Name='DeskPal.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -and (($_.ExecutablePath -replace '/', '\') -like "*deskpal-shots-$tag*") }).Count
     Write-Host ("cleanup: leftover processes=" + $left + ", temp folder removed=" + (-not (Test-Path $tempRoot)))
 }
-$results | Format-Table Theme, Page, Status, ForegroundUnchanged, Bounds -AutoSize | Out-String | Write-Host
+$results | Format-Table Theme, Page, Status, ForegroundUnchanged, RawKeys, Bounds -AutoSize | Out-String | Write-Host
 if (@($results | Where-Object { $_.Status -ne "ok" -or -not $_.ForegroundUnchanged }).Count -gt 0) { exit 1 }
 exit 0

@@ -116,3 +116,23 @@ public sealed class ResourceKeyAndSelectableTextTests
         Assert.True(new DeskPalSettings().Appearance.IsDefault);
     }
 }
+
+// The capture harness reads the window's UI Automation tree and fails the run on any name that is a raw resource key.
+public sealed class CaptureHarnessRawKeyScanTests
+{
+    [Fact]
+    public void CaptureScript_FailsARunWithRawResourceKeysOnScreen()
+    {
+        var script = File.ReadAllText(Path.Combine(TestRepo.Root(), "tools", "Capture-Offscreen.ps1"));
+        Assert.Contains("Get-RawKeys", script, StringComparison.Ordinal);
+        Assert.Contains("raw resource keys on screen", script, StringComparison.Ordinal);
+        // The pattern flags the two keys seen on Today and ignores ordinary text.
+        var rx = new Regex(@"^[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)+(\.[A-Za-z][A-Za-z.]*)?$");
+        Assert.Matches(rx, "Home_EyeNow.Content");
+        Assert.Matches(rx, "Home_WaterAdd.Text");
+        Assert.Matches(rx, "Tray_Open");
+        Assert.DoesNotMatch(rx, "Eye break now");
+        Assert.DoesNotMatch(rx, "Desk Pal");
+        Assert.DoesNotMatch(rx, "TrendsEmptyEyeButton");
+    }
+}
