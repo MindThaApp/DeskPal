@@ -42,7 +42,5 @@ Desk Pal propose des conseils et rappels généraux de bien-être. Ce n'est pas 
 rappel étirements, rappel pause, rappel boire eau, pause yeux, bien-être bureau, pause active, posture
 
 ## Release notes
-Nouveautés de la 1.2
-• Animations plus fluides dans toute l'application.
-• Désormais disponible en 20 langues.
-• Corrections et finitions.
+Nouveautés de la 1.3.6
+• Correction des libellés de boutons de la page Aujourd’hui qui affichaient des noms internes au lieu de texte, ainsi que de plusieurs libellés similaires.

@@ -42,7 +42,5 @@ O Desk Pal oferece dicas e lembretes gerais de bem-estar. Não é um dispositivo
 lembrete alongamento, lembrete de pausa, lembrete beber água, descanso para os olhos, bem-estar no trabalho, pausa ativa, postura
 
 ## Release notes
-Novidades da 1.2
-• Movimento mais suave em todo o app.
-• Agora disponível em 20 idiomas.
-• Correções e melhorias.
+Novidades da 1.3.6
+• Corrigidos os rótulos de botões da página Hoje que mostravam nomes internos em vez de texto, e vários rótulos semelhantes.

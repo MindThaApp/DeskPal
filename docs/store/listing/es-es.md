@@ -42,7 +42,5 @@ Desk Pal ofrece consejos y recordatorios generales de bienestar. No es un produc
 recordatorio estiramientos, recordatorio descanso, recordatorio beber agua, descanso visual, bienestar oficina, pausas activas, postura
 
 ## Release notes
-Novedades de la 1.2
-• Movimiento más fluido en toda la aplicación.
-• Ahora disponible en 20 idiomas.
-• Correcciones y mejoras.
+Novedades de la 1.3.6
+• Se corrigieron las etiquetas de los botones de la página Hoy que mostraban nombres internos en lugar de texto, y varias etiquetas similares.

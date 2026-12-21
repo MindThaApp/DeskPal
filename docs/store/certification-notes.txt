@@ -1,4 +1,4 @@
-Desk Pal 1.3.5.0 is a Windows desktop wellbeing companion that runs in the system tray (notification area) and nudges you to stretch, rest your eyes, drink water, and walk during working hours. No account or sign-in is required; all reminders, progress, and settings are stored locally on the PC.
+Desk Pal 1.3.6.0 is a Windows desktop wellbeing companion that runs in the system tray (notification area) and nudges you to stretch, rest your eyes, drink water, and walk during working hours. No account or sign-in is required; all reminders, progress, and settings are stored locally on the PC.
 
 How to test:
 1. Launch Desk Pal. On first run a brief welcome wizard appears; afterwards it lives in the Windows notification area.
@@ -11,10 +11,5 @@ Required for the desktop notification-area icon and non-focus-stealing corner re
 Privacy and Pro add-on:
 Desk Pal collects no accounts or personal analytics. Anonymous, path-redacted crash reporting can be turned off in Settings at any time. Desk Pal Evolution (Pro) is an optional Store add-on with a 7-day free trial for custom Bloop and Sprout styles; core reminders, hydration tracking, streaks, and Weekly Trends are free.
 
-What changed in 1.3.5.0:
-- Every control now works in the state it is shown in: each screen shows one clear status line with the real cause and one action that fixes it, and hides or explains controls that cannot work right now.
-- Buttons are icon-first with their explanations in tooltips.
-- The Desk Pal logo now appears in the taskbar hover preview.
-- The Store listing is available in 20 languages.
-- Fewer pop-up dialogs: confirmations and errors appear inline.
-- Improved the Automation Portal integration status and link.
+What changed in 1.3.6.0:
+- Fixed button labels on the Today page that showed internal names instead of text, and several similar labels.

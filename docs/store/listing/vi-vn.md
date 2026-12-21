@@ -42,7 +42,5 @@ Desk Pal đưa ra các mẹo và lời nhắc chăm sóc sức khỏe chung. Đ�
 nhắc giãn cơ, nhắc nghỉ giải lao, nhắc uống nước, nghỉ mắt, sức khỏe dân văn phòng, bạn đồng hành bàn làm việc, tư thế ngồi
 
 ## Release notes
-Có gì mới trong 1.2
-• Chuyển động mượt mà hơn trong toàn bộ ứng dụng.
-• Nay có sẵn trong 20 ngôn ngữ.
-• Sửa lỗi và tinh chỉnh.
+Có gì mới trong 1.3.6
+• Đã sửa nhãn nút trên trang Hôm nay hiển thị tên nội bộ thay vì văn bản, cùng một số nhãn tương tự.

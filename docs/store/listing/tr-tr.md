@@ -42,7 +42,5 @@ Desk Pal genel iyi oluş ipuçları ve hatırlatmalar sunar. Tıbbi bir cihaz de
 esneme hatırlatıcı, mola hatırlatıcı, su içme hatırlatıcı, göz molası, masa başı sağlık, ofis egzersizi, duruş
 
 ## Release notes
-1.2'deki yenilikler
-• Uygulamanın her yerinde daha akıcı hareket.
-• Artık 20 dilde kullanılabiliyor.
-• Düzeltmeler ve iyileştirmeler.
+1.3.6 sürümündeki yenilikler
+• Bugün sayfasında metin yerine iç adları gösteren düğme etiketleri ve benzer birkaç etiket düzeltildi.

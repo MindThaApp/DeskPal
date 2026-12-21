@@ -4,91 +4,10 @@ using DeskPal.Core;
 
 namespace DeskPal.Core.Tests;
 
-// Raw resource keys on screen ("Home_EyeNow.Content" as a button label) and selectable text.
+// Selectable text, the default accent migration and the capture harness's raw-key scan.
 public sealed class ResourceKeyAndSelectableTextTests
 {
-    [Theory]
-    [InlineData("Home_EyeNow.Content", "Home_EyeNow/Content")]
-    [InlineData("Home_WaterAdd.Text", "Home_WaterAdd/Text")]
-    [InlineData("Palette_Stretch", "Palette_Stretch")]
-    public void PropertyKeys_AreAskedForAsPaths(string key, string asked)
-    {
-        Assert.Equal(asked, ResourceKeys.ToPriName(key));
-        Assert.Equal(key.Contains('.'), ResourceKeys.IsPropertyKey(key));
-    }
-
-    // What ResourceLoader really does: a name written with a dot in the .resw is stored as a path, and asking for the dotted
-    // text returns an empty string. Loc.Get goes through ResourceKeys.Resolve with the loader's call as the lookup.
-    private static Func<string, string?> Loader(params (string Path, string Text)[] stored)
-    {
-        var map = stored.ToDictionary(s => s.Path, s => s.Text, StringComparer.Ordinal);
-        return name => map.TryGetValue(name, out var text) ? text : "";
-    }
-
-    [Fact]
-    public void Loc_ResolvesDottedKeys_FromAStoreThatKeepsPaths()
-    {
-        var lookup = Loader(("Home_EyeNow/Content", "Eye break now"), ("Home_WaterAdd/Text", "Add a glass"), ("Palette_Stretch", "Stretch now"));
-        Assert.Equal("Eye break now", ResourceKeys.Resolve("Home_EyeNow.Content", lookup));
-        Assert.Equal("Add a glass", ResourceKeys.Resolve("Home_WaterAdd.Text", lookup));
-        Assert.Equal("Stretch now", ResourceKeys.Resolve("Palette_Stretch", lookup));
-        // A missing key is still shown as itself (and the capture scan then flags it).
-        Assert.Equal("Nope_Missing.Content", ResourceKeys.Resolve("Nope_Missing.Content", lookup));
-    }
-
-    // The batch 1 behaviour passed the key to the loader unchanged. Against the same store it returns the raw key,
-    // which is what was drawn on the Today page.
-    [Fact]
-    public void TheOldPassThrough_ReturnsTheRawKey_ForTheSameStore()
-    {
-        var lookup = Loader(("Home_EyeNow/Content", "Eye break now"));
-        static string Old(string key, Func<string, string?> find) { var v = find(key); return string.IsNullOrEmpty(v) ? key : v; }
-        Assert.Equal("Home_EyeNow.Content", Old("Home_EyeNow.Content", lookup));
-        Assert.NotEqual(Old("Home_EyeNow.Content", lookup), ResourceKeys.Resolve("Home_EyeNow.Content", lookup));
-    }
-
-    [Fact]
-    public void Loc_Get_GoesThroughResolve()
-    {
-        var loc = TestRepo.ReadApp("Loc.cs");
-        Assert.Contains("ResourceKeys.Resolve(key, _loader.GetString)", loc, StringComparison.Ordinal);
-        Assert.DoesNotContain("_loader.GetString(key)", loc, StringComparison.Ordinal);
-    }
-
-    private static IEnumerable<string> Locales() =>
-        Directory.EnumerateDirectories(TestRepo.App("Strings")).Select(d => Path.Combine(d, "Resources.resw"));
-
-    private static HashSet<string> Names(string resw) =>
-        XDocument.Load(resw).Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToHashSet(StringComparer.Ordinal);
-
-    // Every key the code asks for by a literal, and every x:Uid in XAML, exists in every shipped locale.
-    [Fact]
-    public void EveryLiteralKeyAndXUid_ExistsInEveryShippedLocale()
-    {
-        var keys = new SortedSet<string>(StringComparer.Ordinal);
-        var uids = new SortedSet<string>(StringComparer.Ordinal);
-        var code = new Regex(@"Loc\.(?:Get|Format)\(\s*""([A-Za-z][A-Za-z0-9_.]*)""", RegexOptions.Compiled);
-        var uid = new Regex(@"x:Uid=""([A-Za-z][A-Za-z0-9_.]*)""", RegexOptions.Compiled);
-        foreach (var file in TestRepo.AppSourceFiles())
-        {
-            var text = File.ReadAllText(file);
-            // A literal that ends in "_" is the front half of a key built at run time ("Custom_Colour_" + id).
-            foreach (Match m in code.Matches(text)) if (!m.Groups[1].Value.EndsWith('_')) keys.Add(m.Groups[1].Value);
-            foreach (Match m in uid.Matches(text)) uids.Add(m.Groups[1].Value);
-        }
-        Assert.True(keys.Count > 100 && uids.Count > 20, $"The scan found {keys.Count} keys and {uids.Count} x:Uid values.");
-        var locales = Locales().ToList();
-        Assert.True(locales.Count >= 20);
-        var problems = new List<string>();
-        foreach (var resw in locales)
-        {
-            var names = Names(resw);
-            var locale = Path.GetFileName(Path.GetDirectoryName(resw))!;
-            foreach (var k in keys.Where(k => !names.Contains(k))) problems.Add($"{locale}: key {k}");
-            foreach (var u in uids.Where(u => !names.Contains(u) && !names.Any(n => n.StartsWith(u + ".", StringComparison.Ordinal)))) problems.Add($"{locale}: x:Uid {u}");
-        }
-        Assert.True(problems.Count == 0, string.Join("; ", problems.Take(12)) + $" ({problems.Count} problems)");
-    }
+    // Key lookup and the per-locale key scan are covered by ResourceKeyTests.
 
     // ---- selectable text ----
 

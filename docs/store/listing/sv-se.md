@@ -42,7 +42,5 @@ Desk Pal ger allmänna tips och påminnelser om välbefinnande. Det är inte en 
 stretchpåminnelse, pauspåminnelse, vattenpåminnelse, ögonpaus, välmående vid skrivbordet, skrivbordskompis, hållning
 
 ## Release notes
-Nytt i 1.2
-• Mjukare rörelser i hela appen.
-• Nu tillgänglig på 20 språk.
-• Felrättningar och finputsning.
+Nytt i 1.3.6
+• Åtgärdade knappetiketter på sidan Idag som visade interna namn i stället för text, samt flera liknande etiketter.

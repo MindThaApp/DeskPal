@@ -22,7 +22,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "What's new in 1.2\n• Smoother motion across the app.\n• Now available in 20 languages.\n• Fixes and polish."
+    "releaseNotes": "What's new in 1.3.6\n• Fixed button labels on the Today page that showed internal names instead of text, and several similar labels."
   },
   "de-de": {
     "title": "Desk Pal",
@@ -47,7 +47,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Neu in 1.2\n• Flüssigere Bewegungen in der ganzen App.\n• Jetzt in 20 Sprachen verfügbar.\n• Fehlerbehebungen und Feinschliff."
+    "releaseNotes": "Neu in 1.3.6\n• Schaltflächenbeschriftungen auf der Seite „Heute“ korrigiert, die interne Namen statt Text anzeigten, sowie mehrere ähnliche Beschriftungen."
   },
   "fr-fr": {
     "title": "Desk Pal",
@@ -72,7 +72,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Nouveautés de la 1.2\n• Animations plus fluides dans toute l'application.\n• Désormais disponible en 20 langues.\n• Corrections et finitions."
+    "releaseNotes": "Nouveautés de la 1.3.6\n• Correction des libellés de boutons de la page Aujourd’hui qui affichaient des noms internes au lieu de texte, ainsi que de plusieurs libellés similaires."
   },
   "es-es": {
     "title": "Desk Pal",
@@ -97,7 +97,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Novedades de la 1.2\n• Movimiento más fluido en toda la aplicación.\n• Ahora disponible en 20 idiomas.\n• Correcciones y mejoras."
+    "releaseNotes": "Novedades de la 1.3.6\n• Se corrigieron las etiquetas de los botones de la página Hoy que mostraban nombres internos en lugar de texto, y varias etiquetas similares."
   },
   "it-it": {
     "title": "Desk Pal",
@@ -122,7 +122,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Novità della 1.2\n• Movimenti più fluidi in tutta l'app.\n• Ora disponibile in 20 lingue.\n• Correzioni e rifiniture."
+    "releaseNotes": "Novità della 1.3.6\n• Corrette le etichette dei pulsanti nella pagina Oggi che mostravano nomi interni invece del testo, e diverse etichette simili."
   },
   "pt-br": {
     "title": "Desk Pal",
@@ -147,7 +147,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Novidades da 1.2\n• Movimento mais suave em todo o app.\n• Agora disponível em 20 idiomas.\n• Correções e melhorias."
+    "releaseNotes": "Novidades da 1.3.6\n• Corrigidos os rótulos de botões da página Hoje que mostravam nomes internos em vez de texto, e vários rótulos semelhantes."
   },
   "ja-jp": {
     "title": "Desk Pal",
@@ -172,7 +172,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "1.2の新機能\n• アプリ全体の動きがよりなめらかになりました。\n• 20言語に対応しました。\n• 不具合の修正と細かな改善。"
+    "releaseNotes": "1.3.6の新機能\n• 「今日」ページで、テキストの代わりに内部名が表示されていたボタンのラベルと、同様のラベルをいくつか修正しました。"
   },
   "zh-cn": {
     "title": "Desk Pal",
@@ -197,7 +197,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "1.2 新增内容\n• 整个应用的动画更流畅。\n• 现已支持 20 种语言。\n• 问题修复与细节优化。"
+    "releaseNotes": "1.3.6 新增内容\n• 修复了“今天”页面上显示内部名称而非文字的按钮标签，以及几处类似的标签。"
   },
   "zh-hant": {
     "title": "Desk Pal",
@@ -222,7 +222,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "1.2 新增內容\n• 整個應用程式的動畫更流暢。\n• 現已支援 20 種語言。\n• 問題修正與細節最佳化。"
+    "releaseNotes": "1.3.6 新增內容\n• 修正「今天」頁面上顯示內部名稱而非文字的按鈕標籤，以及幾個類似的標籤。"
   },
   "ko-kr": {
     "title": "Desk Pal",
@@ -247,7 +247,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "1.2 새로운 기능\n• 앱 전체의 움직임이 더 부드러워졌어요.\n• 이제 20개 언어를 지원해요.\n• 오류 수정 및 다듬기."
+    "releaseNotes": "1.3.6의 새로운 기능\n• 오늘 페이지에서 텍스트 대신 내부 이름이 표시되던 버튼 레이블과 비슷한 여러 레이블을 수정했습니다."
   },
   "ru-ru": {
     "title": "Desk Pal",
@@ -272,7 +272,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Что нового в 1.2\n• Более плавное движение во всём приложении.\n• Теперь доступно на 20 языках.\n• Исправления и доработки."
+    "releaseNotes": "Что нового в 1.3.6\n• Исправлены подписи кнопок на странице «Сегодня», которые показывали внутренние имена вместо текста, а также несколько похожих подписей."
   },
   "pl-pl": {
     "title": "Desk Pal",
@@ -297,7 +297,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Nowości w wersji 1.2\n• Płynniejszy ruch w całej aplikacji.\n• Teraz dostępna w 20 językach.\n• Poprawki i dopracowanie."
+    "releaseNotes": "Co nowego w 1.3.6\n• Naprawiono etykiety przycisków na stronie Dzisiaj, które pokazywały nazwy wewnętrzne zamiast tekstu, oraz kilka podobnych etykiet."
   },
   "nl-nl": {
     "title": "Desk Pal",
@@ -322,7 +322,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Nieuw in 1.2\n• Soepelere beweging in de hele app.\n• Nu beschikbaar in 20 talen.\n• Fixes en verfijningen."
+    "releaseNotes": "Nieuw in 1.3.6\n• Knoplabels op de pagina Vandaag hersteld die interne namen in plaats van tekst toonden, en een aantal vergelijkbare labels."
   },
   "tr-tr": {
     "title": "Desk Pal",
@@ -347,7 +347,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "1.2'deki yenilikler\n• Uygulamanın her yerinde daha akıcı hareket.\n• Artık 20 dilde kullanılabiliyor.\n• Düzeltmeler ve iyileştirmeler."
+    "releaseNotes": "1.3.6 sürümündeki yenilikler\n• Bugün sayfasında metin yerine iç adları gösteren düğme etiketleri ve benzer birkaç etiket düzeltildi."
   },
   "ar-sa": {
     "title": "Desk Pal",
@@ -372,7 +372,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "الجديد في 1.2\n• حركة أكثر سلاسة في التطبيق بأكمله.\n• متوفر الآن بـ 20 لغة.\n• إصلاحات وتحسينات."
+    "releaseNotes": "الجديد في 1.3.6\n• تم إصلاح تسميات الأزرار في صفحة «اليوم» التي كانت تعرض أسماء داخلية بدلًا من النص، إضافة إلى عدة تسميات مشابهة."
   },
   "hi-in": {
     "title": "Desk Pal",
@@ -397,7 +397,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "1.2 में नया\n• पूरे ऐप में ज़्यादा सहज मोशन।\n• अब 20 भाषाओं में उपलब्ध।\n• बग फ़िक्स और सुधार।"
+    "releaseNotes": "1.3.6 में नया क्या है\n• आज पेज पर बटन लेबल ठीक किए गए, जो टेक्स्ट के बजाय आंतरिक नाम दिखा रहे थे, साथ ही कई समान लेबल भी।"
   },
   "id-id": {
     "title": "Desk Pal",
@@ -422,7 +422,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Yang baru di 1.2\n• Gerakan lebih mulus di seluruh aplikasi.\n• Kini tersedia dalam 20 bahasa.\n• Perbaikan dan penyempurnaan."
+    "releaseNotes": "Yang baru di 1.3.6\n• Memperbaiki label tombol di halaman Hari Ini yang menampilkan nama internal alih-alih teks, serta beberapa label serupa."
   },
   "vi-vn": {
     "title": "Desk Pal",
@@ -447,7 +447,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Có gì mới trong 1.2\n• Chuyển động mượt mà hơn trong toàn bộ ứng dụng.\n• Nay có sẵn trong 20 ngôn ngữ.\n• Sửa lỗi và tinh chỉnh."
+    "releaseNotes": "Có gì mới trong 1.3.6\n• Đã sửa nhãn nút trên trang Hôm nay hiển thị tên nội bộ thay vì văn bản, cùng một số nhãn tương tự."
   },
   "th-th": {
     "title": "Desk Pal",
@@ -472,7 +472,7 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "มีอะไรใหม่ใน 1.2\n• การเคลื่อนไหวลื่นไหลขึ้นทั่วทั้งแอป\n• รองรับ 20 ภาษาแล้ว\n• แก้ไขข้อบกพร่องและปรับปรุงรายละเอียด"
+    "releaseNotes": "มีอะไรใหม่ใน 1.3.6\n• แก้ไขป้ายกำกับปุ่มในหน้าวันนี้ที่แสดงชื่อภายในแทนข้อความ รวมถึงป้ายกำกับที่คล้ายกันอีกหลายรายการ"
   },
   "sv-se": {
     "title": "Desk Pal",
@@ -497,6 +497,6 @@
     ],
     "trademark": "© 2026 MindtheApp",
     "devStudio": "MindtheApp",
-    "releaseNotes": "Nytt i 1.2\n• Mjukare rörelser i hela appen.\n• Nu tillgänglig på 20 språk.\n• Felrättningar och finputsning."
+    "releaseNotes": "Nytt i 1.3.6\n• Åtgärdade knappetiketter på sidan Idag som visade interna namn i stället för text, samt flera liknande etiketter."
   }
 }

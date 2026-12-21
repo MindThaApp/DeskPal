@@ -42,7 +42,5 @@ Desk Pal offre consigli e promemoria generali per il benessere. Non è un dispos
 promemoria stretching, promemoria pausa, promemoria bere acqua, pausa occhi, benessere scrivania, pausa attiva, postura
 
 ## Release notes
-Novità della 1.2
-• Movimenti più fluidi in tutta l'app.
-• Ora disponibile in 20 lingue.
-• Correzioni e rifiniture.
+Novità della 1.3.6
+• Corrette le etichette dei pulsanti nella pagina Oggi che mostravano nomi interni invece del testo, e diverse etichette simili.
