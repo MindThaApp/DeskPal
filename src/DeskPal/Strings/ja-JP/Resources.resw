@@ -2196,4 +2196,136 @@
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>詳細をすべてクリップボードにコピー</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>このパネルを閉じる</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>今日の流れ</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>今日の流れ: 休憩と一時停止</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>通知がすべてオフなので、表示する休憩はありません。</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>今日は休みです。勤務時間は{0}に再開します。</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>勤務時間は終了しました: {1}回中{0}回の休憩を取りました。</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>勤務時間は終了しました。今日は休憩の記録がありません。</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>一時停止中: {0}から{1}まで。</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>最初の休憩は{0}です。</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>{0}回の休憩をすべて取りました。いい一日でした。</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>{0}回完了、{1}回スキップ。今日はこれ以上休憩はありません。</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>今日はこれ以上の休憩は予定されていません。</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>{0}回完了 · 次: {1} {2}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>{0}回完了、{1}回スキップ · 次: {2} {3}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>現在 {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>動く</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>目</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>水</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>一時停止中</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}、{1}、{2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>一時停止中: {0}、{1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>{0}～{1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>時刻: {0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>結果: {0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>これから</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>通知は待機中です</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>通知は待機しました</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>Bloopの机</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>クイック操作</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>コップ {0} ml</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>次は {1} に{0}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>今すぐ始める</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>次の休憩を今すぐ始めます</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{1}中{0}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{1} ml中{0} ml</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>水の通知はオフです</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>オンにする</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>休憩と一緒に水の通知をオンにします</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>この設定は新しいバージョンのDesk Palのものなので、ここでは変更できません。</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>直前の1杯を取り消す</value>
+  </data>
 </root>

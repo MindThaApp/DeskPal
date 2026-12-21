@@ -2192,4 +2192,136 @@ Các thay đổi bây giờ sẽ không được lưu.</value>
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>Sao chép toàn bộ chi tiết vào bộ nhớ tạm</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>Đóng bảng này</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>Ngày của bạn</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>Ngày của bạn: giờ nghỉ và tạm dừng</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>Mọi lời nhắc đều đang tắt nên không có giờ nghỉ nào để hiển thị.</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>Hôm nay nghỉ. Giờ làm việc bắt đầu lại {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>Giờ làm việc đã hết: đã nghỉ {0} trên {1} lần.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>Giờ làm việc đã hết. Hôm nay không có lần nghỉ nào được ghi lại.</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>Đang tạm dừng: {0} đến {1}.</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>Lần nghỉ đầu tiên của bạn lúc {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>Đã nghỉ đủ {0} lần. Một ngày tốt lành.</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>Đã nghỉ {0}, bỏ qua {1}. Hôm nay không còn lần nghỉ nào.</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>Hôm nay không còn lần nghỉ nào được lên kế hoạch.</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>Đã nghỉ {0} · tiếp theo: {1} lúc {2}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>Đã nghỉ {0}, bỏ qua {1} · tiếp theo: {2} lúc {3}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>Bây giờ {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>Vận động</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>Mắt</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>Nước</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>Đã bỏ qua</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>Tạm dừng</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}, {1}, {2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>Tạm dừng: {0}, {1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>{0} đến {1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>Khi nào: {0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>Kết quả: {0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>Đã xong</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>Đã bỏ qua</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>Sắp tới</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>Lời nhắc đang chờ</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>Lời nhắc đã chờ</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>Bàn của Bloop</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>Thao tác nhanh</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>Ly {0} ml</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>Sau đó {0} lúc {1}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>Bắt đầu ngay</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>Bắt đầu lần nghỉ tiếp theo ngay</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{0} / {1} ml</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>Lời nhắc uống nước đang tắt</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>Bật lời nhắc uống nước cùng giờ nghỉ</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>Các cài đặt này đến từ Desk Pal mới hơn và không thể thay đổi ở đây.</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>Hoàn tác ly cuối</value>
+  </data>
 </root>

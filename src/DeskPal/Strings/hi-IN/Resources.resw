@@ -2192,4 +2192,136 @@
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>पूरा विवरण क्लिपबोर्ड पर कॉपी करें</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>इस पैनल को बंद करें</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>आपका दिन</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>आपका दिन: ब्रेक और रोक</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>सभी रिमाइंडर बंद हैं, इसलिए दिखाने के लिए कोई ब्रेक नहीं है।</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>आज छुट्टी है। काम का समय {0} फिर शुरू होगा।</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>काम का समय खत्म हो गया: {1} में से {0} ब्रेक हुए।</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>काम का समय खत्म हो गया। आज कोई ब्रेक दर्ज नहीं हुआ।</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>रुका हुआ: {0} से {1} तक।</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>आपका पहला ब्रेक {0} बजे है।</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>सभी {0} ब्रेक हो गए। अच्छा दिन रहा।</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>{0} हुए, {1} छोड़े गए। आज और ब्रेक नहीं हैं।</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>आज और कोई ब्रेक तय नहीं है।</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>{0} हुए · अगला: {2} बजे {1}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>{0} हुए, {1} छोड़े गए · अगला: {3} बजे {2}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>अभी {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>हलचल</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>आँखें</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>पानी</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>छोड़ा गया</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>रुका हुआ</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}, {1}, {2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>रुका हुआ: {0}, {1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>{0} से {1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>कब: {0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>नतीजा: {0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>छोड़ा गया</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>आने वाला</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>रिमाइंडर इंतज़ार कर रहे हैं</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>रिमाइंडर ने इंतज़ार किया</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>Bloop की मेज़</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>त्वरित क्रियाएँ</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>गिलास {0} मि.ली.</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>फिर {1} बजे {0}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>अभी शुरू करें</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>अगला ब्रेक अभी शुरू करें</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{1} में से {0}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{1} मि.ली. में से {0} मि.ली.</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>पानी के रिमाइंडर बंद हैं</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>चालू करें</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>ब्रेक के साथ पानी के रिमाइंडर चालू करें</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>ये सेटिंग Desk Pal के नए संस्करण से आई हैं और यहाँ बदली नहीं जा सकतीं।</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>आखिरी गिलास वापस लें</value>
+  </data>
 </root>

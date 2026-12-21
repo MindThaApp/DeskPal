@@ -2196,4 +2196,136 @@
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>Скопировать все подробности в буфер обмена</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>Закрыть эту панель</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>Ваш день</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>Ваш день: перерывы и паузы</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>Все напоминания выключены, поэтому показывать нечего.</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>Сегодня выходной. Рабочие часы снова начнутся {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>Рабочие часы закончились: сделано {0} из {1} перерывов.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>Рабочие часы закончились. Сегодня перерывы не записаны.</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>Пауза: {0} до {1}.</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>Ваш первый перерыв в {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>Все {0} перерывов сделаны. Хорошего дня.</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>Сделано {0}, пропущено {1}. Сегодня перерывов больше нет.</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>На сегодня больше перерывов не запланировано.</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>Сделано {0} · далее: {1} в {2}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>Сделано {0}, пропущено {1} · далее: {2} в {3}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>Сейчас {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>Движение</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>Глаза</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>Вода</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}, {1}, {2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>Пауза: {0}, {1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>С {0} до {1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>Когда: {0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>Итог: {0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>Сделано</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>Впереди</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>Напоминания ждут</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>Напоминания ждали</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>Стол Блупа</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>Быстрые действия</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>Стакан {0} мл</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>Затем {0} в {1}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>Начать сейчас</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>Начать следующий перерыв сейчас</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{0} из {1} мл</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>Напоминания о воде выключены</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>Включить напоминания о воде вместе с перерывами</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>Эти настройки созданы более новой версией Desk Pal, их нельзя менять здесь.</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>Отменить последний стакан</value>
+  </data>
 </root>

@@ -314,3 +314,26 @@ public class DayLogTests
         Assert.Empty(s.BreakLog);
     }
 }
+
+public class DeskSceneTests
+{
+    [Theory]
+    [InlineData(0, SkyPhase.Night)]
+    [InlineData(5, SkyPhase.Night)]
+    [InlineData(6, SkyPhase.Day)]
+    [InlineData(14, SkyPhase.Day)]
+    [InlineData(16, SkyPhase.Day)]
+    [InlineData(17, SkyPhase.Evening)]
+    [InlineData(19, SkyPhase.Evening)]
+    [InlineData(20, SkyPhase.Night)]
+    [InlineData(23, SkyPhase.Night)]
+    public void TheWindow_ShowsTheSunOrTheMoonByTheHour(int hour, SkyPhase expected) => Assert.Equal(expected, DeskScene.Phase(hour));
+
+    [Fact]
+    public void TheClockHands_PointAtTheTime()
+    {
+        Assert.Equal((90.0, 0.0), DeskScene.ClockAngles(new TimeOnly(3, 0)));
+        Assert.Equal((15.0, 180.0), DeskScene.ClockAngles(new TimeOnly(12, 30)));
+        Assert.Equal((60.0, 0.0), DeskScene.ClockAngles(new TimeOnly(14, 0)));
+    }
+}

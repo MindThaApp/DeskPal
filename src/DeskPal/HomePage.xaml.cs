@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 
 namespace DeskPal;
 
@@ -31,6 +32,14 @@ public sealed partial class HomePage : Page, IDisposable
     private readonly Bloop2D _flat;
     private readonly BloopTouch _touch;
     private bool _debugGesturesStarted;
+    private readonly DayRibbonView _ribbon = new();
+    private readonly WeeklyTrendsView _trends;
+    private readonly RotateTransform _hourHand = new() { CenterX = 46, CenterY = 46 };
+    private readonly RotateTransform _minuteHand = new() { CenterX = 46, CenterY = 46 };
+    private bool _narrow;
+    private int _dockColumns;
+    private (NudgeKind Kind, DateTimeOffset At)? _startNow;
+    private double _lastRibbonWidth;
 
     public HomePage(MainContext ctx)
     {
@@ -38,6 +47,23 @@ public sealed partial class HomePage : Page, IDisposable
         InitializeComponent();
         _flat = new Bloop2D(Avatar, Stage, () => _style, 640);
         _touch = new BloopTouch(Stage, CurrentReactor);
+        _trends = new WeeklyTrendsView(ctx, accentCta: false);
+        TrendsHost.Content = _trends;
+        HourHand.RenderTransform = _hourHand;
+        MinuteHand.RenderTransform = _minuteHand;
+        RibbonHost.Content = _ribbon;
+        LegendHost.Content = DayRibbonView.BuildLegend();
+        RibbonTitle.Text = Loc.Get("Ribbon_Title");
+        DeskLabel.Text = Loc.Get("Today_DeskLabel");
+        MoveWord.Text = Loc.Get("Ribbon_Family_Move");
+        EyesWord.Text = Loc.Get("Ribbon_Family_Eyes");
+        WaterWord.Text = Loc.Get("Ribbon_Family_Water");
+        AutomationProperties.SetName(Dock, Loc.Get("Today_Dock_Name"));
+        AutomationProperties.SetName(RingsGrid, Loc.Get("Home_TodayHeader.Text"));
+
+        SetDock(StretchButton, "\uE945", Loc.Get("Home_StretchNow.Content"));
+        SetDock(EyeButton, "\uE7B3", Loc.Get("Home_EyeNow.Content"));
+        SetDock(GlassButton, "\uE710", Loc.Format("Today_DockGlass", WaterTracking.GlassMl));
         UpdateSoundButton();
         ToolTipService.SetToolTip(StretchButton, Loc.Get("Quick_Tile_Stretch_Tip"));
         AutomationProperties.SetName(StretchButton, Loc.Get("Home_StretchNow.Content"));
@@ -45,30 +71,33 @@ public sealed partial class HomePage : Page, IDisposable
         ToolTipService.SetToolTip(EyeButton, Loc.Get("Quick_Tile_Eye_Tip"));
         AutomationProperties.SetName(EyeButton, Loc.Get("Home_EyeNow.Content"));
         AutomationProperties.SetHelpText(EyeButton, Loc.Get("Quick_Tile_Eye_Tip"));
-        ToolTipService.SetToolTip(SettingsButton, Loc.Get("Home_OpenSettingsTip"));
-        AutomationProperties.SetName(SettingsButton, Loc.Get("Home_OpenSettings.Content"));
-        AutomationProperties.SetHelpText(SettingsButton, Loc.Get("Home_OpenSettingsTip"));
-        AutomationProperties.SetAcceleratorKey(SettingsButton, "Ctrl+,");
-        ToolTipService.SetToolTip(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink_Tip"));
-        AutomationProperties.SetName(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink.Content"));
-        AutomationProperties.SetHelpText(WeeklyTrendsLink, Loc.Get("Home_WeeklyTrendsLink_Tip"));
+        var glassTip = Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl);
+        ToolTipService.SetToolTip(GlassButton, glassTip);
+        AutomationProperties.SetName(GlassButton, Loc.Format("Today_DockGlass", WaterTracking.GlassMl));
+        AutomationProperties.SetHelpText(GlassButton, glassTip);
+        ToolTipService.SetToolTip(WaterAdd, glassTip);
+        AutomationProperties.SetName(WaterAdd, glassTip);
+        AutomationProperties.SetHelpText(WaterAdd, glassTip);
         ToolTipService.SetToolTip(LastWeekLink, Loc.Get("Home_LastWeekLink_Tip"));
         AutomationProperties.SetName(LastWeekLink, Loc.Get("Home_LastWeekLink.Content"));
         AutomationProperties.SetHelpText(LastWeekLink, Loc.Get("Home_LastWeekLink_Tip"));
         ToolTipService.SetToolTip(RecapDismiss, Loc.Get("Home_RecapDismiss_Tip"));
         AutomationProperties.SetName(RecapDismiss, Loc.Get("Home_RecapDismiss.Content"));
         AutomationProperties.SetHelpText(RecapDismiss, Loc.Get("Home_RecapDismiss_Tip"));
-        WaterUndo.Content = Loc.Get("Quick_WaterUndo");
+        WaterUndo.Content = Loc.Get("Today_WaterUndo");
         ToolTipService.SetToolTip(WaterUndo, Loc.Get("Quick_WaterUndo_Tip"));
-        AutomationProperties.SetName(WaterUndo, Loc.Get("Quick_WaterUndo"));
+        AutomationProperties.SetName(WaterUndo, Loc.Get("Today_WaterUndo"));
         AutomationProperties.SetHelpText(WaterUndo, Loc.Get("Quick_WaterUndo_Tip"));
+        WaterOffText.Text = Loc.Get("Today_WaterOff");
+        WaterOnLink.Content = Loc.Get("Today_WaterOn");
+        AutomationProperties.SetName(WaterOnLink, Loc.Get("Today_WaterOn"));
+        StartNowButton.Content = Loc.Get("Today_StartNow");
+        AutomationProperties.SetName(StartNowButton, Loc.Get("Today_StartNow"));
         ConfigureStatusBars();
         ShowCrashNotice();
         ShowDiscoverTip();
-        WrapButtonLabel(StretchButton);
-        WrapButtonLabel(EyeButton);
-        WrapButtonLabel(SettingsButton);
         WrapButtonLabel(RecapDismiss);
+        WrapButtonLabel(StartNowButton);
         WrapButtonLabel(NextUpResumeButton);
         WrapButtonLabel(NextUpSettingsButton);
         _timer.Tick += (_, _) => TickGuard.Run("home-refresh", Refresh);
@@ -76,11 +105,37 @@ public sealed partial class HomePage : Page, IDisposable
         {
             _ctx.Hub.Changed -= OnHubChanged;
             _ctx.Hub.Changed += OnHubChanged;
+            _ctx.Scheduler.Event -= OnSchedulerEvent;
+            _ctx.Scheduler.Event += OnSchedulerEvent;
             UpdateSoundButton();
             UpdateResponsiveLayout();
         };
-        Unloaded += (_, _) => _ctx.Hub.Changed -= OnHubChanged;
+        Unloaded += (_, _) =>
+        {
+            _ctx.Hub.Changed -= OnHubChanged;
+            _ctx.Scheduler.Event -= OnSchedulerEvent;
+        };
         SizeChanged += (_, _) => UpdateResponsiveLayout();
+        Scroller.SizeChanged += (_, _) => UpdateResponsiveLayout();
+        SceneCard.SizeChanged += (_, _) => LayoutScene();
+        RibbonScroller.SizeChanged += (_, _) => TickGuard.Run("ribbon-size", () => RefreshRibbon(force: true));
+        RibbonCard.SizeChanged += (_, _) => TickGuard.Run("ribbon-card", UpdateRootMinHeight);
+    }
+
+    // A dock button: an icon and a short label; the explanation is the tooltip and the automation help text.
+    private static void SetDock(Button button, string glyph, string text)
+    {
+        var icon = new FontIcon { Glyph = glyph, FontSize = 14 };
+        AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+        var label = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, HorizontalAlignment = HorizontalAlignment.Center, Children = { icon, label } };
+        button.MinHeight = 36;
+    }
+
+    private void OnSchedulerEvent(SchedulerEvent e)
+    {
+        // A break was answered, a hold began or ended: the ribbon and the rings follow at once.
+        if (_active) DispatcherQueue.TryEnqueue(() => TickGuard.Run("home-scheduler", Refresh));
     }
 
     private static void WrapButtonLabel(Button button)
@@ -89,59 +144,195 @@ public sealed partial class HomePage : Page, IDisposable
             button.Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
     }
 
+    // Wide: stage and ribbon on the left, the 340 px day column on the right. Below 900 px the day column drops under the stage,
+    // the ribbon scrolls sideways with Now kept in view, and the dock is a 2 x 2 block.
     private void UpdateResponsiveLayout()
     {
         var width = ActualWidth;
         if (width <= 0) return;
-
-        var stacked = width < 720;
-        var compactStage = width < 400;
-        var stageSize = compactStage ? 220.0 : 320.0;
-        Stage.Width = stageSize;
-        Stage.Height = stageSize;
-        SproutImage.Width = compactStage ? 68 : 96;
-        SproutImage.Height = compactStage ? 68 : 96;
-        SproutImage.Margin = compactStage ? new Thickness(0, 0, -20, 0) : new Thickness(0, 0, -40, 0);
-
-        if (stacked)
+        _narrow = width < RoomSwitcherState.NarrowBelow;
+        Root.Padding = _narrow ? new Thickness(14, 2, 14, 12) : new Thickness(16, 2, 16, 14);
+        Root.ColumnSpacing = _narrow ? 0 : 16;
+        DayColumnDef.Width = _narrow ? new GridLength(0) : new GridLength(340);
+        StageRowDef.Height = _narrow ? GridLength.Auto : new GridLength(1, GridUnitType.Star);
+        DayColumn.ColumnSpacing = _narrow ? 12 : 0;
+        DayColumn2Def.Width = _narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        if (_narrow)
         {
-            Root.Padding = width < 460 ? new Thickness(16, 12, 16, 20) : new Thickness(20, 16, 20, 24);
-            Root.ColumnSpacing = 0;
-            AvatarColumnDef.Width = new GridLength(1, GridUnitType.Star);
-            InfoColumnDef.Width = new GridLength(0);
-            Grid.SetRow(AvatarColumn, 0);
-            Grid.SetColumn(AvatarColumn, 0);
-            Grid.SetColumnSpan(AvatarColumn, 2);
-            AvatarColumn.HorizontalAlignment = HorizontalAlignment.Center;
-            Grid.SetRow(InfoColumn, 1);
-            Grid.SetColumn(InfoColumn, 0);
-            Grid.SetColumnSpan(InfoColumn, 2);
-            InfoColumn.Padding = new Thickness(0, 8, 0, 0);
-            InfoColumn.MaxWidth = double.PositiveInfinity;
+            Root.Height = double.NaN;
+            Place(DayScroller, 1, 0, 2, 1);
+            Place(RibbonCard, 2, 0, 2, 1);
+            DayScroller.VerticalScrollMode = ScrollMode.Disabled;
+            DayScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
+            Grid.SetColumnSpan(SceneCard, 2);
+            Place(NextCard, 1, 0, 1, 1);
+            Place(RingsCard, 1, 1, 1, 1);
+            Place(StreakCard, 2, 0, 2, 1);
+            Place(RecapCard, 3, 0, 2, 1);
+            Place(TrendsHost, 4, 0, 2, 1);
         }
         else
         {
-            Root.Padding = new Thickness(28, 20, 28, 28);
-            Root.ColumnSpacing = 28;
-            AvatarColumnDef.Width = GridLength.Auto;
-            InfoColumnDef.Width = new GridLength(1, GridUnitType.Star);
-            Grid.SetRow(AvatarColumn, 0);
-            Grid.SetColumn(AvatarColumn, 0);
-            Grid.SetColumnSpan(AvatarColumn, 1);
-            AvatarColumn.HorizontalAlignment = HorizontalAlignment.Left;
-            Grid.SetRow(InfoColumn, 0);
-            Grid.SetColumn(InfoColumn, 1);
-            Grid.SetColumnSpan(InfoColumn, 1);
-            InfoColumn.Padding = new Thickness(24, 0, 0, 0);
-            InfoColumn.MaxWidth = 560;
+            var viewport = Scroller.ViewportHeight > 0 ? Scroller.ViewportHeight : ActualHeight;
+            Root.Height = viewport > 0 ? viewport : double.NaN;
+            Place(DayScroller, 0, 1, 1, 2);
+            Place(RibbonCard, 1, 0, 1, 1);
+            DayScroller.VerticalScrollMode = ScrollMode.Auto;
+            DayScroller.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+            Grid.SetColumnSpan(SceneCard, 1);
+            Place(NextCard, 1, 0, 2, 1);
+            Place(RingsCard, 2, 0, 2, 1);
+            Place(StreakCard, 3, 0, 2, 1);
+            Place(RecapCard, 4, 0, 2, 1);
+            Place(TrendsHost, 5, 0, 2, 1);
         }
+        RefreshRibbon(force: true);
+    }
 
-        var narrowActions = width < 480;
-        QuickActionsRow1.Orientation = width < 400 ? Orientation.Vertical : Orientation.Horizontal;
-        QuickActionsRow2.Orientation = narrowActions ? Orientation.Vertical : Orientation.Horizontal;
-        NextUpActionsRow.Orientation = narrowActions ? Orientation.Vertical : Orientation.Horizontal;
-        WaterActionsRow.Orientation = width < 400 ? Orientation.Vertical : Orientation.Horizontal;
-        StreakLinksRow.Orientation = width < 420 ? Orientation.Vertical : Orientation.Horizontal;
+    private static void Place(FrameworkElement e, int row, int column, int columnSpan, int rowSpan)
+    {
+        Grid.SetRow(e, row);
+        Grid.SetColumn(e, column);
+        Grid.SetColumnSpan(e, columnSpan);
+        Grid.SetRowSpan(e, rowSpan);
+    }
+
+    // The scene adapts to the room it has. Bloop stays at 320 px (the 3D stage is built for it) at the bottom centre, standing
+    // on the desk. The greeting, the one status line and the dock sit above the wall art at the top left: the dock is a row of
+    // four equal buttons when every label fits whole, and a 2 x 2 block when it does not or the window is narrow. The window,
+    // shelf, clock and lamp appear as width allows (none in high contrast). The scene is never shorter than its text plus Bloop.
+    private void LayoutScene()
+    {
+        var w = SceneCard.ActualWidth;
+        if (w <= 0) return;
+        var art = !HighContrastOn();
+        Art.Visibility = art ? Visibility.Visible : Visibility.Collapsed;
+        var rich = w >= 860;
+        WindowArt.Visibility = rich ? Visibility.Visible : Visibility.Collapsed;
+        ShelfArt.Visibility = rich ? Visibility.Visible : Visibility.Collapsed;
+        ClockArt.Visibility = rich ? Visibility.Visible : Visibility.Collapsed;
+        LampArt.Visibility = w >= 700 ? Visibility.Visible : Visibility.Collapsed;
+        MugArt.Visibility = w >= 520 ? Visibility.Visible : Visibility.Collapsed;
+        MugArt.Margin = new Thickness(40, 0, 0, Desk.Height - 10);
+        LampArt.Margin = new Thickness(0, 0, 34, Desk.Height - 10);
+        DeskLabel.Visibility = w >= 560 ? Visibility.Visible : Visibility.Collapsed;
+        StageCanvas.Margin = new Thickness(0, 0, 0, Desk.Height - 54);
+        SceneText.MaxWidth = Math.Max(240, Math.Min(w - 56 - (art && rich ? 200 : 0), 620));
+        LayoutDock(DockLayout.Columns(_narrow, SceneText.MaxWidth, DockNaturalWidths()));
+        SceneText.Measure(new Windows.Foundation.Size(SceneText.MaxWidth, double.PositiveInfinity));
+        var need = Math.Ceiling(SceneText.DesiredSize.Height) + 22 + 12 + 320 + (Desk.Height - 54);
+        if (Math.Abs(StageRowDef.MinHeight - need) > 0.5 || Math.Abs(SceneCard.MinHeight - need) > 0.5)
+        {
+            StageRowDef.MinHeight = need;
+            SceneCard.MinHeight = need;
+        }
+        UpdateRootMinHeight();
+    }
+
+    private IReadOnlyList<double> DockNaturalWidths()
+    {
+        var widths = new List<double>();
+        foreach (var b in new[] { StretchButton, EyeButton, GlassButton, SoundButton })
+        {
+            if (b.Content is not FrameworkElement content) continue;
+            content.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+            widths.Add(content.DesiredSize.Width + b.Padding.Left + b.Padding.Right + 2);
+        }
+        return widths;
+    }
+
+    // The room is never shorter than the scene plus the ribbon (the page scrolls instead); a tall window gives the scene the rest.
+    private void UpdateRootMinHeight()
+    {
+        if (_narrow) { Root.MinHeight = 0; return; }
+        var min = StageRowDef.MinHeight + RibbonCard.ActualHeight + Root.RowSpacing + Root.Padding.Top + Root.Padding.Bottom;
+        if (Math.Abs(Root.MinHeight - min) > 0.5) Root.MinHeight = min;
+    }
+
+    // ---- sections (Ctrl+1 the stage, Ctrl+2 the day column) ----
+
+    public void ShowSection(string? section)
+    {
+        if (section == "day-column" || section == "ribbon")
+        {
+            if (_narrow)
+            {
+                var target = section == "ribbon" ? (FrameworkElement)RibbonCard : DayScroller;
+                var y = target.TransformToVisual(Root).TransformPoint(new Windows.Foundation.Point(0, 0)).Y;
+                Scroller.ChangeView(null, Math.Max(0, y - 8), null, disableAnimation: !Motion.Enabled);
+            }
+            else DayScroller.ChangeView(null, 0, null, disableAnimation: !Motion.Enabled);
+            if (!AppData.OffScreen) (StartNowButton.Visibility == Visibility.Visible && StartNowButton.IsEnabled ? StartNowButton : (Control)WaterAdd).Focus(FocusState.Programmatic);
+        }
+        else
+        {
+            Scroller.ChangeView(null, 0, null, disableAnimation: !Motion.Enabled);
+            DayScroller.ChangeView(null, 0, null, disableAnimation: !Motion.Enabled);
+        }
+    }
+
+    // ---- fit (capture and test runs): a piece of the room that needs more room than it got is reported as CLIPPED ----
+
+    public sealed record FitRow(string Name, bool Clipped, string Detail);
+
+    public IReadOnlyList<FitRow> Fit()
+    {
+        var rows = new List<FitRow>();
+        void Check(string name, FrameworkElement? e, FrameworkElement container)
+        {
+            if (e is null || e.ActualWidth <= 0 || e.ActualHeight <= 0 || container.ActualWidth <= 0) return;
+            for (DependencyObject? o = e; o is not null; o = VisualTreeHelper.GetParent(o))
+                if (o is UIElement { Visibility: Visibility.Collapsed }) return;
+            var r = e.TransformToVisual(container).TransformBounds(new Windows.Foundation.Rect(0, 0, e.ActualWidth, e.ActualHeight));
+            var bad = r.Left < -1.5 || r.Right > container.ActualWidth + 1.5;
+            rows.Add(new FitRow(name, bad, $"{r.Left:F0}..{r.Right:F0}/{container.ActualWidth:F0}"));
+        }
+        Check("greeting", GreetingText, SceneCard);
+        Check("status", StatusPill, SceneCard);
+        foreach (var (n, b) in new[] { ("dock-stretch", StretchButton), ("dock-eye", EyeButton), ("dock-glass", GlassButton), ("dock-sound", SoundButton) })
+        {
+            Check(n, b, SceneCard);
+            if (b.Content is FrameworkElement inner) Check(n + "-label", inner, b);
+        }
+        // The text block must stay clear of the desk and of Bloop's head.
+        if (SceneText.ActualHeight > 0 && SceneCard.ActualHeight > 0)
+        {
+            var t = SceneText.TransformToVisual(SceneCard).TransformBounds(new Windows.Foundation.Rect(0, 0, SceneText.ActualWidth, SceneText.ActualHeight));
+            var bad = t.Bottom > SceneCard.ActualHeight - Desk.ActualHeight + 1.5;
+            var s = StageCanvas.TransformToVisual(SceneCard).TransformBounds(new Windows.Foundation.Rect(0, 0, 320, 320));
+            bad |= t.Bottom > s.Top + 30;
+            rows.Add(new FitRow("scene-text", bad, $"bottom {t.Bottom:F0} stage top {s.Top:F0}"));
+        }
+        foreach (var (n, e) in new (string, FrameworkElement)[] { ("next-title", NextTitle), ("next-then", HoldsText), ("ring-move", MoveTile), ("ring-eyes", EyesTile), ("ring-water", WaterCard),
+                     ("ring-score", DailyScoreText), ("streak", StreakOverall), ("streak-goals", StreakGoals), ("water-note", WaterNoteRow), ("start-now", StartNowButton), ("resume", NextUpResumeButton) })
+            Check(n, e, DayColumn);
+        foreach (var (n, e) in new (string, FrameworkElement)[] { ("ribbon-line", RibbonLine), ("ribbon-title", RibbonTitle), ("ribbon-legend", LegendHost) })
+            Check(n, e, RibbonCard);
+        // The ribbon's own labels: each has the room it asked for.
+        rows.Add(new FitRow("ribbon", _ribbon.Fit().Any(f => f.Needed > f.Given + 1.5), $"beads {_ribbon.ItemCount}"));
+        return rows;
+    }
+
+    private static bool HighContrastOn()
+    {
+        try { return new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast; }
+        catch { return false; }
+    }
+
+    private void LayoutDock(int columns)
+    {
+        if (columns == _dockColumns) return;
+        _dockColumns = columns;
+        Dock.ColumnDefinitions.Clear();
+        Dock.RowDefinitions.Clear();
+        for (var c = 0; c < columns; c++) Dock.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        for (var r = 0; r < 4 / columns; r++) Dock.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        var buttons = new Button[] { StretchButton, EyeButton, GlassButton, SoundButton };
+        for (var i = 0; i < buttons.Length; i++)
+        {
+            Grid.SetRow(buttons[i], i / columns);
+            Grid.SetColumn(buttons[i], i % columns);
+        }
     }
 
     private void OnHubChanged()
@@ -180,10 +371,10 @@ public sealed partial class HomePage : Page, IDisposable
         {
             s.CrashNoticePending = false;
             _ctx.Hub.Commit(false);
-            InfoColumn.Children.Remove(card);
+            DayBars.Children.Remove(card);
         };
         panel.Children.Add(done);
-        InfoColumn.Children.Insert(1, card);
+        DayBars.Children.Insert(Math.Min(1, DayBars.Children.Count), card);
     }
 
     // Called when the page is on screen and the window is showing; false lets the 3D surface go to sleep.
@@ -208,26 +399,17 @@ public sealed partial class HomePage : Page, IDisposable
 
     private void Refresh()
     {
-        GreetingText.Text = HomeInfo.Greeting(DateTime.Now.Hour);
         var s = _ctx.Scheduler;
         var now = TimeProvider.System.GetLocalNow();
+        GreetingText.Text = HomeInfo.Greeting(DateTime.Now.Hour);
         var day = HomeInfo.Day(s, _ctx.Hub.Settings, now);
         NextText.Text = HomeInfo.StatusLine(day, now);
         ToolTipService.SetToolTip(NextText, day.MoreHolds > 0 ? HomeInfo.MoreHoldsTooltip(day) : null);
-        HoldsText.Text = HomeInfo.NextUp(s);
-        HoldsText.Visibility = day.ShowNextUpLine ? Visibility.Visible : Visibility.Collapsed;
-        CountsText.Text = HomeInfo.CountsLine(s);
         DailyScoreText.Text = Loc.Format("Home_DailyScoreValue", s.DailyComplianceScore);
         ApplyBreakButton(StretchButton, day.StretchNow, "Quick_Tile_Stretch_Tip");
         ApplyBreakButton(EyeButton, day.EyeBreakNow, "Quick_Tile_Eye_Tip");
-        PauseButton.Visibility = day.PauseResume.Visible ? Visibility.Visible : Visibility.Collapsed;
-        var pauseLabel = Loc.Get(day.PauseResume.LabelKey ?? "Common_Pause30");
-        PauseButton.Content = pauseLabel;
-        WrapButtonLabel(PauseButton);
-        ToolTipService.SetToolTip(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
-        AutomationProperties.SetName(PauseButton, pauseLabel);
-        AutomationProperties.SetHelpText(PauseButton, Loc.Get("Quick_Tile_Pause_Tip"));
-        PauseMore.Visibility = day.PauseResume.Visible && !day.Resume.Visible && !day.EndFocus.Visible ? Visibility.Visible : Visibility.Collapsed;
+        RefreshScene(now);
+        RefreshNextUp(s, day, now);
         // One action under the status line: Resume, End focus, Open settings or Change hours.
         var action = day.Resume.Visible ? day.Resume : day.EndFocus.Visible ? day.EndFocus : day.SettingsAction;
         _nextUpEndsFocus = day.EndFocus.Visible && !day.Resume.Visible;
@@ -237,6 +419,7 @@ public sealed partial class HomePage : Page, IDisposable
         {
             var label = Loc.Get(action.LabelKey ?? "Common_Resume");
             NextUpResumeButton.Content = label;
+            WrapButtonLabel(NextUpResumeButton);
             AutomationProperties.SetName(NextUpResumeButton, label);
         }
         NextUpSettingsButton.Visibility = day.SettingsAction.Visible ? Visibility.Visible : Visibility.Collapsed;
@@ -245,13 +428,136 @@ public sealed partial class HomePage : Page, IDisposable
             _settingsTarget = day.Kind == DayKind.OutsideHours ? "settings#" + Loc.Get("Settings_Section_WorkingHours") : "settings";
             var label = Loc.Get(day.SettingsAction.LabelKey ?? "Home_OpenSettings.Content");
             NextUpSettingsButton.Content = label;
+            WrapButtonLabel(NextUpSettingsButton);
             AutomationProperties.SetName(NextUpSettingsButton, label);
         }
-        NextUpActionsRow.Visibility = NextUpResumeButton.Visibility == Visibility.Visible || NextUpSettingsButton.Visibility == Visibility.Visible
-            ? Visibility.Visible : Visibility.Collapsed;
+        LayoutNextUpActions();
         RefreshStatusBars();
+        RefreshRings(s);
         RefreshWater();
         RefreshStreaks(s);
+        RefreshRibbon(force: false);
+        _trends.Refresh(s.WeeklyTrends());
+    }
+
+    // The window, the clock and the lamp follow the time of day. Art colours: the sky is the mascot's, never the theme's.
+    private void RefreshScene(DateTimeOffset now)
+    {
+        var phase = DeskScene.Phase(now.Hour);
+        var (left, right, body, cloud) = phase switch
+        {
+            SkyPhase.Day => ("#A9CDF3", "#BBD8F7", "#FFD66B", "#CCFFFFFF"),
+            SkyPhase.Evening => ("#F0B49A", "#F7C9A6", "#FFB45E", "#99FFFFFF"),
+            _ => ("#2D3F63", "#33476E", "#F2F0FF", "#33FFFFFF"),
+        };
+        SkyLeft.Fill = Brush(left);
+        SkyRight.Fill = Brush(right);
+        SunMoon.Fill = Brush(body);
+        SunMoon.VerticalAlignment = phase == SkyPhase.Evening ? VerticalAlignment.Bottom : VerticalAlignment.Top;
+        SunMoon.Margin = phase == SkyPhase.Evening ? new Thickness(0, 0, 18, 22) : new Thickness(0, 16, 14, 0);
+        CloudA.Background = Brush(cloud);
+        CloudB.Background = Brush(cloud);
+        var (hour, minute) = DeskScene.ClockAngles(TimeOnly.FromDateTime(now.LocalDateTime));
+        _hourHand.Angle = hour;
+        _minuteHand.Angle = minute;
+    }
+
+    private static Microsoft.UI.Xaml.Media.SolidColorBrush Brush(string hex)
+    {
+        var h = hex.TrimStart('#');
+        var a = h.Length == 8 ? Convert.ToByte(h[..2], 16) : (byte)255;
+        var o = h.Length == 8 ? 2 : 0;
+        return new(Windows.UI.Color.FromArgb(a, Convert.ToByte(h.Substring(o, 2), 16), Convert.ToByte(h.Substring(o + 2, 2), 16), Convert.ToByte(h.Substring(o + 4, 2), 16)));
+    }
+
+    // Next up: the scheduler's next break (what and when), the one after it, and Start now for it.
+    private void RefreshNextUp(NudgeScheduler s, DayState day, DateTimeOffset now)
+    {
+        var next = s.NextDue;
+        _startNow = next;
+        if (next is { } nd)
+        {
+            NextTitle.Text = Loc.Format("Home_NextAt", KindLabel(nd.Kind), RegionTime.DayAndTime(nd.At, now));
+            var eyes = nd.Kind == NudgeKind.Eyes;
+            NextGlyph.Glyph = eyes ? "\uE7B3" : "\uE945";
+            NextGlyph.Style = (Style)Application.Current.Resources[eyes ? "DpFamilyEyesIconStyle" : "DpFamilyMoveIconStyle"];
+            var then = _lastRibbon?.Beads.Where(b => b.State == BeadState.Upcoming && b.At > nd.At && b.Family != RibbonFamily.Water).OrderBy(b => b.At).FirstOrDefault();
+            HoldsText.Text = then is null ? "" : Loc.Format("Today_ThenAt", HomeInfo.KindName(then.Kind), RegionTime.DayAndTime(then.At, now));
+            HoldsText.Visibility = then is null ? Visibility.Collapsed : Visibility.Visible;
+            StartNowButton.Visibility = Visibility.Visible;
+            ApplyBreakButton(StartNowButton, eyes ? day.EyeBreakNow : day.StretchNow, "Today_StartNow_Tip");
+            AutomationProperties.SetName(StartNowButton, Loc.Get("Today_StartNow") + ", " + KindLabel(nd.Kind));
+        }
+        else
+        {
+            NextTitle.Text = Loc.Get("Home_NextNothing");
+            NextGlyph.Glyph = "\uE823";
+            NextGlyph.Style = DpStyles.SecondaryIcon;
+            HoldsText.Visibility = Visibility.Collapsed;
+            StartNowButton.Visibility = Visibility.Collapsed;
+        }
+        NextUpActionsRow.Visibility = StartNowButton.Visibility == Visibility.Visible || day.Resume.Visible || day.EndFocus.Visible || day.SettingsAction.Visible
+            ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    // The actions of the Next up card fill two equal columns, row by row, whichever of them are shown.
+    private void LayoutNextUpActions()
+    {
+        var i = 0;
+        foreach (var b in new[] { StartNowButton, NextUpResumeButton, NextUpSettingsButton })
+        {
+            if (b.Visibility != Visibility.Visible) continue;
+            Grid.SetRow(b, i / 2);
+            Grid.SetColumn(b, i % 2);
+            i++;
+        }
+    }
+
+    private static string KindLabel(NudgeKind kind) => Loc.Get(kind switch { NudgeKind.Eyes => "Home_Kind_Eyes", NudgeKind.Walk => "Home_Kind_Walk", _ => "Home_Kind_Stretch" });
+
+    private DayRibbon? _lastRibbon;
+
+    // The day ribbon: the model from the scheduler's log, drawn across the card; Now kept in view when it scrolls.
+    private void RefreshRibbon(bool force)
+    {
+        var s = _ctx.Scheduler;
+        var settings = _ctx.Hub.Settings;
+        var now = TimeProvider.System.GetLocalNow();
+        var hours = settings.WorkingHours;
+        TimeSpan? Every(NudgeKind k) => settings.IsScheduled(k) ? settings.IntervalFor(k) : null;
+        var input = new DayRibbonInput(
+            now,
+            Array.IndexOf(hours.Days, now.DayOfWeek) >= 0,
+            hours.Start, hours.End,
+            s.BreakLog, s.HoldSpansToday,
+            Every(NudgeKind.Stretch), Every(NudgeKind.Eyes),
+            settings.Water == WaterMode.Hourly ? TimeSpan.FromMinutes(DeskPalSettings.HourlyWaterMinutes) : null,
+            s.NextDue, s.NextWorkStart(now),
+            Enum.GetValues<NudgeKind>().Any(settings.IsScheduled));
+        var model = DayRibbon.Evaluate(input, t => RegionTime.Short(t), k => HomeInfo.KindName(k));
+        _lastRibbon = model;
+        RibbonLine.Text = Loc.Format(model.LineKey, model.LineArgs.Cast<object>().ToArray());
+        var available = RibbonScroller.ActualWidth;
+        if (available <= 0) return;
+        var hoursSpan = Math.Max(1, (model.DayEnd - model.DayStart).TotalHours);
+        var track = Math.Max(available - DayRibbonView.PadX * 2 - 4, hoursSpan * (_narrow ? 110 : 60));
+        var width = track + DayRibbonView.PadX * 2;
+        var widthChanged = Math.Abs(width - _lastRibbonWidth) > 1;
+        _lastRibbonWidth = width;
+        _ribbon.Apply(model, track, k => HomeInfo.KindName(k));
+        LegendHost.Visibility = RibbonCard.ActualWidth >= 660 ? Visibility.Visible : Visibility.Collapsed;
+        RibbonScroller.HorizontalScrollMode = width > available + 1 ? ScrollMode.Auto : ScrollMode.Disabled;
+        if (width > available + 1 && (force || widthChanged)) KeepNowInView();
+    }
+
+    // The ribbon scrolls sideways when it is wider than its card; Now stays visible (centred when it is off screen).
+    private void KeepNowInView()
+    {
+        var viewport = RibbonScroller.ViewportWidth > 0 ? RibbonScroller.ViewportWidth : RibbonScroller.ActualWidth;
+        var x = _ribbon.NowX;
+        var offset = RibbonScroller.HorizontalOffset;
+        if (x >= offset + 48 && x <= offset + viewport - 48) return;
+        RibbonScroller.ChangeView(Math.Max(0, x - viewport / 2), null, null, disableAnimation: !Motion.Enabled);
     }
 
     private bool _nextUpEndsFocus;
@@ -311,8 +617,6 @@ public sealed partial class HomePage : Page, IDisposable
     }
 
     private void OnLastWeek(object sender, RoutedEventArgs e) => ShowRecap();
-
-    private void OnWeeklyTrends(object sender, RoutedEventArgs e) => _ctx.Navigate("today");
 
     private void OnRecapDismiss(object sender, RoutedEventArgs e)
     {
@@ -456,42 +760,73 @@ public sealed partial class HomePage : Page, IDisposable
 
     private void OnEyeNow(object sender, RoutedEventArgs e) => _ctx.ShowEyeCue();
 
-    private void OnPause(object sender, RoutedEventArgs e)
+    // Start now: the next break on the ribbon, a stretch or walk as the scheduler would have shown it, or the eye cue.
+    private void OnStartNow(object sender, RoutedEventArgs e) => TickGuard.Run("home-start-now", () =>
     {
-        _ctx.Scheduler.Execute(_ctx.Scheduler.ManualHold is null ? new PauseCommand(Minutes: 30) : new ResumeCommand());
+        if (_startNow is not { } next) return;
+        if (next.Kind == NudgeKind.Eyes) _ctx.ShowEyeCue();
+        else _ctx.Scheduler.Execute(new BreakNowCommand(next.Kind == NudgeKind.Walk ? NudgeKind.Walk : NudgeKind.Stretch));
         Refresh();
-    }
-
-    private void OnPause30(object sender, RoutedEventArgs e) { _ctx.Scheduler.Execute(new PauseCommand(Minutes: 30)); Refresh(); }
-
-    private void OnPause1h(object sender, RoutedEventArgs e) { _ctx.Scheduler.Execute(new PauseCommand(Minutes: 60)); Refresh(); }
-
-    private void OnPauseTomorrow(object sender, RoutedEventArgs e) { _ctx.Scheduler.Execute(new PauseCommand(UntilTomorrow: true)); Refresh(); }
+    });
 
     private void OnWaterAdd(object sender, RoutedEventArgs e) => TickGuard.Run("home-water-add", () =>
     {
         _ctx.Scheduler.LogWater(WaterTracking.GlassMl);
         _ctx.SaveState();
-        WaterUndo.Visibility = Visibility.Visible;
         RefreshWater();
     });
 
+    // Undo takes back only the app's own counter (the last glass logged since the app started).
     private void OnWaterUndo(object sender, RoutedEventArgs e) => TickGuard.Run("home-water-undo", () =>
     {
         _ctx.Scheduler.UndoWater();
         _ctx.SaveState();
-        WaterUndo.Visibility = Visibility.Collapsed;
         RefreshWater();
     });
 
+    // Water reminders were off: turn them on the way Settings does (with breaks), the glass log never needed them.
+    private void OnWaterTurnOn(object sender, RoutedEventArgs e) => TickGuard.Run("home-water-on", () =>
+    {
+        if (_ctx.Hub.File.IsNewerVersion) return;
+        _ctx.Hub.Settings.Water = WaterMode.WithBreaks;
+        _ctx.Hub.Commit(true);
+    });
+
+    private void RefreshRings(NudgeScheduler s)
+    {
+        var goals = DailyGoals.For(_ctx.Hub.Settings);
+        SetRing(MoveRing, MoveCount, MoveTile, Loc.Get("Ribbon_Family_Move"), s.StretchesToday, goals.Stretches);
+        SetRing(EyesRing, EyesCount, EyesTile, Loc.Get("Ribbon_Family_Eyes"), s.EyeBreaksToday, goals.EyeBreaks);
+    }
+
+    private static void SetRing(ProgressRing ring, TextBlock count, FrameworkElement tile, string word, int done, int goal)
+    {
+        ring.Maximum = Math.Max(1, goal);
+        ring.Value = Math.Min(done, Math.Max(1, goal));
+        count.Text = goal > 0 ? Loc.Format("Today_RingCount", done, goal) : done.ToString();
+        var name = goal > 0 ? Loc.Format("Quick_StatAccessible", word, done, goal) : Loc.Format("Quick_StatAccessibleNoGoal", word, done);
+        AutomationProperties.SetName(tile, name);
+        ToolTipService.SetToolTip(tile, name);
+    }
+
     private void RefreshWater()
     {
-        // The card is always reachable; with water reminders off it still logs by hand.
-        WaterText.Text = Loc.Format("Home_WaterLine", _ctx.Scheduler.WaterMlToday, _ctx.Hub.Settings.WaterGoalMl);
-        var waterTip = Loc.Format("Quick_WaterAdd_Tip", WaterTracking.GlassMl);
-        ToolTipService.SetToolTip(WaterAdd, waterTip);
-        AutomationProperties.SetName(WaterAdd, waterTip);
-        AutomationProperties.SetHelpText(WaterAdd, waterTip);
+        var s = _ctx.Scheduler;
+        var ml = s.WaterMlToday;
+        var goal = _ctx.Hub.Settings.WaterGoalMl;
+        WaterRing.Maximum = Math.Max(1, goal);
+        WaterRing.Value = Math.Min(ml, goal);
+        WaterText.Text = Loc.Format("Today_RingWater", ml, goal);
+        var name = Loc.Format("Quick_WaterAccessible", WaterTracking.GlassMl, ml, goal);
+        AutomationProperties.SetName(WaterCard, name);
+        // Logging a glass works whether or not water reminders are on; with them off the card says so and offers to turn them on.
+        var off = _ctx.Hub.Settings.Water == WaterMode.Off;
+        WaterNoteRow.Visibility = off ? Visibility.Visible : Visibility.Collapsed;
+        WaterOnLink.IsEnabled = !_ctx.Hub.File.IsNewerVersion;
+        var onTip = Loc.Get(WaterOnLink.IsEnabled ? "Today_WaterOn_Tip" : "Today_WaterOn_Locked");
+        ToolTipService.SetToolTip(WaterOnLink, onTip);
+        AutomationProperties.SetHelpText(WaterOnLink, onTip);
+        WaterUndo.Visibility = s.CanUndoWater ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private bool _trayBarDismissed;
@@ -607,8 +942,6 @@ public sealed partial class HomePage : Page, IDisposable
         _ctx.Ui.DiscoverTipSeen = true;
         _ctx.SaveState();
     });
-
-    private void OnSettings(object sender, RoutedEventArgs e) => _ctx.Navigate("settings");
 
     private void OnNextUpSettings(object sender, RoutedEventArgs e) => _ctx.Navigate(_settingsTarget);
 }

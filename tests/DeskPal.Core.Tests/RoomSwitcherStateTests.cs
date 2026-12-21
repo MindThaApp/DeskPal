@@ -9,8 +9,8 @@ namespace DeskPal.Core.Tests;
 public sealed class RoomSwitcherStateTests
 {
     private static RoomSwitcherState Eval(ShellRoom room = ShellRoom.Today, ShellSurface surface = ShellSurface.None, double width = 1280,
-        IReadOnlyDictionary<ShellRoom, string>? locked = null, bool readOnly = false) =>
-        RoomSwitcherState.Evaluate(new RoomSwitcherInput(room, surface, width, locked, readOnly));
+        IReadOnlyDictionary<ShellRoom, string>? locked = null, bool readOnly = false, ShellPanel panel = ShellPanel.None) =>
+        RoomSwitcherState.Evaluate(new RoomSwitcherInput(room, surface, width, locked, readOnly, panel));
 
     [Theory]
     [InlineData(ShellRoom.Today)]
@@ -31,8 +31,6 @@ public sealed class RoomSwitcherStateTests
     [Theory]
     [InlineData(ShellSurface.Settings, false, ShellStateKind.Settings, "Shell_Status_Settings")]
     [InlineData(ShellSurface.Settings, true, ShellStateKind.SettingsReadOnly, "Shell_Status_SettingsReadOnly")]
-    [InlineData(ShellSurface.Pro, false, ShellStateKind.Pro, "Shell_Status_Pro")]
-    [InlineData(ShellSurface.About, false, ShellStateKind.About, "Shell_Status_About")]
     public void ASurface_HasBack_NoSelectedRoom_AndItsOwnStatus(ShellSurface surface, bool readOnly, ShellStateKind kind, string status)
     {
         var s = Eval(ShellRoom.Garden, surface, readOnly: readOnly);
@@ -46,6 +44,32 @@ public sealed class RoomSwitcherStateTests
         Assert.All(s.Segments, g => Assert.True(g.Enabled));
     }
 
+    // Pro and About are right-side panels: the room stays on screen and selected, there is no Back bar (the panel closes itself).
+    [Theory]
+    [InlineData(ShellPanel.Pro, ShellStateKind.Pro, "Shell_Status_Pro")]
+    [InlineData(ShellPanel.About, ShellStateKind.About, "Shell_Status_About")]
+    public void APanel_LeavesTheRoomSelected_HasNoBack_AndItsOwnStatus(ShellPanel panel, ShellStateKind kind, string status)
+    {
+        var s = Eval(ShellRoom.Garden, panel: panel);
+        Assert.Equal(kind, s.Kind);
+        Assert.Equal(panel, s.Panel);
+        Assert.Equal(ShellSurface.None, s.Surface);
+        Assert.Equal(ShellRoom.Garden, s.Selected);
+        Assert.Single(s.Segments, g => g.Selected);
+        Assert.False(s.BackVisible);
+        Assert.Equal(status, s.StatusKey);
+        Assert.All(s.Segments, g => Assert.True(g.Enabled));
+    }
+
+    [Fact]
+    public void SettingsCoversTheRoom_SoItWinsOverAPanel()
+    {
+        var s = Eval(surface: ShellSurface.Settings, panel: ShellPanel.Pro);
+        Assert.Equal(ShellStateKind.Settings, s.Kind);
+        Assert.Equal(ShellPanel.None, s.Panel);
+        Assert.True(s.BackVisible);
+    }
+
     [Fact]
     public void EveryState_HasItsOwnStatusLine()
     {
@@ -54,8 +78,8 @@ public sealed class RoomSwitcherStateTests
             Eval().StatusKey,
             Eval(surface: ShellSurface.Settings).StatusKey,
             Eval(surface: ShellSurface.Settings, readOnly: true).StatusKey,
-            Eval(surface: ShellSurface.Pro).StatusKey,
-            Eval(surface: ShellSurface.About).StatusKey,
+            Eval(panel: ShellPanel.Pro).StatusKey,
+            Eval(panel: ShellPanel.About).StatusKey,
         };
         Assert.Equal(keys.Length, keys.Distinct().Count());
         Assert.Equal(Enum.GetValues<ShellStateKind>().Length, keys.Length);
@@ -117,6 +141,8 @@ public sealed class RoomSwitcherStateTests
         foreach (var info in RoomSwitcherState.RoomInfo.Values) { keys.Add(info.LabelKey); keys.Add(info.TipKey); }
         foreach (var kind in Enum.GetValues<ShellSurface>())
             keys.Add(Eval(surface: kind, readOnly: false).StatusKey);
+        foreach (var panel in Enum.GetValues<ShellPanel>())
+            keys.Add(Eval(panel: panel).StatusKey);
         keys.Add(Eval(surface: ShellSurface.Settings, readOnly: true).StatusKey);
         foreach (var m in ShellRoutes.AppMenu) keys.Add(m.LabelKey);
         foreach (var (_, label) in ShellRoutes.Shortcuts) keys.Add(label);

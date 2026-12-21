@@ -18,7 +18,9 @@ public class PageLifecycleAuditTests
         var path = Path.Combine(RepoRoot(), "src", "DeskPal", "MainWindow.cs");
         var text = File.ReadAllText(path);
 
-        Assert.Contains("_todayPage ??= new TodayPage(_ctx)", text, StringComparison.Ordinal);
+        // The Today room is built once with the window; Pro and About are cached panels.
+        Assert.Contains("_home = new HomePage(ctx)", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("TodayPage", text, StringComparison.Ordinal);
         Assert.Contains("_bloopPage ??= new BloopPage(_ctx)", text, StringComparison.Ordinal);
         Assert.Contains("_gardenPage ??= new GardenPage(_ctx)", text, StringComparison.Ordinal);
         Assert.Contains("_aboutPage ??= new AboutPage(_ctx)", text, StringComparison.Ordinal);

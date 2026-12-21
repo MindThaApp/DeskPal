@@ -2192,4 +2192,136 @@ Perubahan yang dibuat sekarang tidak disimpan.</value>
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>Salin semua detail ke papan klip</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>Tutup panel ini</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>Hari Anda</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>Hari Anda: istirahat dan jeda</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>Semua pengingat mati, jadi tidak ada istirahat untuk ditampilkan.</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>Libur hari ini. Jam kerja dimulai lagi {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>Jam kerja sudah selesai: {0} dari {1} istirahat selesai.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>Jam kerja sudah selesai. Tidak ada istirahat yang dicatat hari ini.</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>Ditahan: {0} sampai {1}.</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>Istirahat pertama Anda pukul {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>Semua {0} istirahat selesai. Hari yang baik.</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>{0} selesai, {1} dilewati. Tidak ada istirahat lagi hari ini.</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>Tidak ada istirahat lagi yang direncanakan hari ini.</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>{0} selesai · berikutnya: {1} pukul {2}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>{0} selesai, {1} dilewati · berikutnya: {2} pukul {3}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>Sekarang {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>Gerak</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>Mata</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>Air</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>Dilewati</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>Ditahan</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}, {1}, {2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>Ditahan: {0}, {1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>{0} sampai {1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>Kapan: {0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>Hasil: {0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>Dilewati</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>Akan datang</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>Pengingat menunggu</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>Pengingat sudah menunggu</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>Meja Bloop</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>Tindakan cepat</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>Gelas {0} ml</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>Lalu {0} pukul {1}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>Mulai sekarang</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>Mulai istirahat berikutnya sekarang</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{0} dari {1}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{0} dari {1} ml</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>Pengingat air mati</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>Nyalakan</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>Nyalakan pengingat air bersama istirahat</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>Pengaturan ini berasal dari Desk Pal yang lebih baru dan tidak dapat diubah di sini.</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>Urungkan gelas terakhir</value>
+  </data>
 </root>

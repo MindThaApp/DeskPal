@@ -2192,4 +2192,136 @@
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>نسخ جميع التفاصيل إلى الحافظة</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>إغلاق هذه اللوحة</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>يومك</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>يومك: الاستراحات والإيقافات</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>جميع التذكيرات متوقفة، لذلك لا توجد استراحات لعرضها.</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>إجازة اليوم. يبدأ وقت العمل من جديد {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>انتهى وقت العمل: تمت {0} من {1} استراحات.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>انتهى وقت العمل. لم تُسجَّل أي استراحة اليوم.</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>متوقف مؤقتًا: {0} حتى {1}.</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>استراحتك الأولى في {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>تمت جميع الاستراحات ({0}). يوم جميل.</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>تمت {0}، وتم تخطي {1}. لا مزيد من الاستراحات اليوم.</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>لا توجد استراحات مخططة أخرى اليوم.</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>تمت {0} · التالية: {1} في {2}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>تمت {0}، وتم تخطي {1} · التالية: {2} في {3}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>الآن {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>الحركة</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>العينان</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>الماء</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>تم التخطي</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>متوقف مؤقتًا</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}، {1}، {2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>متوقف مؤقتًا: {0}، {1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>من {0} إلى {1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>الوقت: {0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>النتيجة: {0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>تمت</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>تم التخطي</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>قادمة</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>التذكيرات في الانتظار</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>انتظرت التذكيرات</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>مكتب Bloop</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>إجراءات سريعة</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>كوب {0} مل</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>ثم {0} في {1}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>ابدأ الآن</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>ابدأ الاستراحة التالية الآن</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{0} من {1} مل</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>تذكيرات الماء متوقفة</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>تشغيل تذكيرات الماء مع الاستراحات</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>هذه الإعدادات من إصدار أحدث من Desk Pal ولا يمكن تغييرها هنا.</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>تراجع عن آخر كوب</value>
+  </data>
 </root>

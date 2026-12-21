@@ -119,6 +119,12 @@ public sealed class NudgeScheduler : ICommandRouter
         }
     }
 
+    // True while there is a drink logged since the app started that Undo can take back (only the app's own counter).
+    public bool CanUndoWater
+    {
+        get { lock (_gate) { RollDay(Now); return _waterLog.Count > 0; } }
+    }
+
     // Takes back the last drink logged since the app started. Returns the new total (unchanged when there is nothing to undo).
     public int UndoWater()
     {

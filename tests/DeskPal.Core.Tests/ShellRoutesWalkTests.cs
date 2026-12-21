@@ -4,7 +4,7 @@ using DeskPal.Core;
 namespace DeskPal.Core.Tests;
 
 // The walk in the new shell: every row of the route table lands somewhere the main window's shell can show (a room, a
-// surface with Back, a title-bar control, the palette pill, the shortcut sheet) or is someone else's job (a pop-up, a
+// surface with Back, a side panel, a title-bar control, the palette pill, the shortcut sheet) or is someone else's job (a pop-up, a
 // toast, an action, the system). Only the pane toggle is gone. The shell's source must declare every element the walk
 // names, and must not contain a NavigationView: on the old shell (the pane) these tests fail.
 public sealed class ShellRoutesWalkTests
@@ -27,10 +27,11 @@ public sealed class ShellRoutesWalkTests
         Assert.NotNull(target);
         if (id == "NavTarget:pane-toggle") { Assert.Equal(ShellPlace.Removed, target!.Place); return; }
         Assert.NotEqual(ShellPlace.Removed, target!.Place);
-        if (target.Place is ShellPlace.Room or ShellPlace.Surface)
+        if (target.Place is ShellPlace.Room or ShellPlace.Surface or ShellPlace.Panel)
         {
             Assert.False(string.IsNullOrEmpty(target.View), $"{id}: no view for {target}");
-            Assert.Contains(target.View!, new[] { "home", "today", "bloop", "garden", "settings", "pro", "about" });
+            // Home and the old Today page are one room now: there is no separate "home" view any more.
+            Assert.Contains(target.View!, new[] { "today", "bloop", "garden", "settings", "pro", "about" });
         }
         if (target.Place != ShellPlace.Outside)
             Assert.True(ShellRoutes.ShellElementIds.Contains(target.AutomationId), $"{id}: {target.AutomationId} is not a shell element");
@@ -45,7 +46,8 @@ public sealed class ShellRoutesWalkTests
         // Element ids are built from ShellRoutes in the shell; each id builder or constant must be used there.
         Assert.Contains("ShellRoutes.RoomAutomationId(room)", shell, StringComparison.Ordinal);
         Assert.Contains("ShellRoutes.SurfaceAutomationId(_state.Surface)", shell, StringComparison.Ordinal);
-        foreach (var constant in new[] { "AppMenuId", "PaletteId", "ProChipId", "PauseId", "GearId", "SwitcherId", "BackId", "ShortcutSheetId", "ContentId" })
+        Assert.Contains("ShellRoutes.PanelAutomationId(", shell, StringComparison.Ordinal);
+        foreach (var constant in new[] { "AppMenuId", "PaletteId", "ProChipId", "PauseId", "GearId", "SwitcherId", "BackId", "ShortcutSheetId", "ContentId", "PanelCloseId" })
             Assert.Contains("ShellRoutes." + constant, shell, StringComparison.Ordinal);
         // Navigation goes through the route table, not a local list of tags.
         Assert.Contains("ShellRoutes.ForNavTag(tag)", shell, StringComparison.Ordinal);
@@ -66,9 +68,20 @@ public sealed class ShellRoutesWalkTests
         Assert.Equal(ShellPlace.Surface, section.Place);
         Assert.Equal("Working hours", section.Section);
         // Unknown tags (and the palette-only search item) land on the Today room's stage, as Home did.
-        Assert.Equal("home", ShellRoutes.ForNavTag("nonsense").View);
-        Assert.Equal("home", ShellRoutes.ForNavTag("search").View);
-        Assert.Equal("home", ShellRoutes.ForNavTag(null).View);
+        foreach (var tag in new[] { "nonsense", "search", null })
+        {
+            var t = ShellRoutes.ForNavTag(tag);
+            Assert.Equal(ShellPlace.Room, t.Place);
+            Assert.Equal("today", t.View);
+            Assert.Equal("stage", t.Section);
+        }
+        // Pro and About are panels over the room, with their own element ids.
+        var pro = ShellRoutes.ForNavTag("pro");
+        Assert.Equal(ShellPlace.Panel, pro.Place);
+        Assert.Equal(ShellPanel.Pro, ShellRoutes.PanelOf(pro));
+        Assert.Equal("ShellPanelPro", pro.AutomationId);
+        Assert.Equal(ShellPanel.About, ShellRoutes.PanelOf(ShellRoutes.ForNavTag("about")));
+        Assert.Equal(ShellSurface.None, ShellRoutes.SurfaceOf(pro));
     }
 
     [Fact]
@@ -81,12 +94,18 @@ public sealed class ShellRoutesWalkTests
             var viaKey = ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[n - 1]);
             Assert.Equal(ShellRoutes.ForDestination(hotkey.Resolved), viaKey);
         }
-        // Ctrl+5 and Ctrl+6 keep the Pro and About pages (as surfaces with Back) until they become side panels.
+        // Ctrl+5 and Ctrl+6 open the Pro and About panels beside the room.
+        Assert.Equal(ShellPlace.Panel, ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[4]).Place);
         Assert.Equal("pro", ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[4]).View);
+        Assert.Equal(ShellPlace.Panel, ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[5]).Place);
         Assert.Equal("about", ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[5]).View);
-        // Ctrl+1 shows the Today room's stage (old Home), Ctrl+2 its day column (old Today page).
-        Assert.Equal("home", ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[0]).View);
-        Assert.Equal("today", ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[1]).View);
+        // Ctrl+1 shows the Today room's stage (old Home), Ctrl+2 its day column (old Today page): one room, two sections.
+        var stage = ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[0]);
+        var day = ShellRoutes.ForNavTag(ShellRoutes.NumberKeyTags[1]);
+        Assert.Equal("today", stage.View);
+        Assert.Equal("today", day.View);
+        Assert.Equal("stage", stage.Section);
+        Assert.Equal("day-column", day.Section);
     }
 
     [Fact]

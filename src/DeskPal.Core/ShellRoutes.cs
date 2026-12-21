@@ -3,16 +3,21 @@ namespace DeskPal.Core;
 // The three rooms of the main window, in switcher order.
 public enum ShellRoom { Today, Bloop, Garden }
 
-// What can open over the rooms. Settings is its own surface; Pro and About keep their pages until they become side panels.
-public enum ShellSurface { None, Settings, Pro, About }
+// What can open over the rooms with a Back button: Settings.
+public enum ShellSurface { None, Settings }
+
+// Pro and About are right-side panels over the room (Esc or the panel's Close button closes them; the room stays selected).
+public enum ShellPanel { None, Pro, About }
 
 // Where the main window's shell puts a destination from the route table.
 public enum ShellPlace
 {
     // A room in the switcher (Today, Bloop, Garden).
     Room,
-    // Opens over the rooms with a Back button (Settings, Pro, About).
+    // Opens over the rooms with a Back button (Settings).
     Surface,
+    // A right-side panel over the room, closed with Esc or its Close button (Pro, About).
+    Panel,
     // A control in the title bar (Pause, the Pro trial chip).
     TitleBar,
     // The "Find or do anything" pill and its flyout.
@@ -35,6 +40,7 @@ public static class ShellRoutes
 
     public static string RoomAutomationId(ShellRoom room) => "ShellRoom" + room;
     public static string SurfaceAutomationId(ShellSurface surface) => "ShellSurface" + surface;
+    public static string PanelAutomationId(ShellPanel panel) => "ShellPanel" + panel;
 
     public const string AppMenuId = "ShellAppMenu";
     public const string PaletteId = "ShellTitleBarPalette";
@@ -45,12 +51,13 @@ public static class ShellRoutes
     public const string BackId = "ShellSurfaceBack";
     public const string ShortcutSheetId = "ShellShortcutSheet";
     public const string ContentId = "ShellContent";
+    public const string PanelCloseId = "ShellPanelClose";
 
     // Every element id the shell must declare. The walk test reads the shell's source for each one.
     public static IReadOnlyList<string> ShellElementIds { get; } =
     [
         .. Rooms.Select(RoomAutomationId),
-        SurfaceAutomationId(ShellSurface.Settings), SurfaceAutomationId(ShellSurface.Pro), SurfaceAutomationId(ShellSurface.About),
+        SurfaceAutomationId(ShellSurface.Settings), PanelAutomationId(ShellPanel.Pro), PanelAutomationId(ShellPanel.About), PanelCloseId,
         AppMenuId, PaletteId, ProChipId, PauseId, GearId, SwitcherId, BackId, ShortcutSheetId, ContentId,
     ];
 
@@ -69,9 +76,15 @@ public static class ShellRoutes
         target.Place != ShellPlace.Surface ? ShellSurface.None : target.Name switch
         {
             "settings" => ShellSurface.Settings,
-            "pro" => ShellSurface.Pro,
-            "about" => ShellSurface.About,
             _ => ShellSurface.None,
+        };
+
+    public static ShellPanel PanelOf(ShellTarget target) =>
+        target.Place != ShellPlace.Panel ? ShellPanel.None : target.Name switch
+        {
+            "pro" => ShellPanel.Pro,
+            "about" => ShellPanel.About,
+            _ => ShellPanel.None,
         };
 
     // Where the shell puts a destination of the route table; null when the shell has no idea (a typo or a new surface).
@@ -81,16 +94,15 @@ public static class ShellRoutes
         switch (d.Surface)
         {
             case "room" when TryRoom(d.Name, out var room):
-                // Until Home and Today merge into one room, the Today room shows the old Home page for the stage and
-                // the old Today page for the day column (Ctrl+2 keeps its target).
-                var view = room == ShellRoom.Today ? (d.Section == "day-column" ? "today" : "home") : d.Name;
-                return new(ShellPlace.Room, d.Name, d.Section, RoomAutomationId(room), view);
+                // Home and the old Today page are one room now: the stage on the left, the day column on the right.
+                // The section ("stage", "day-column", "ribbon", "dock") says which part the caller wants in view.
+                return new(ShellPlace.Room, d.Name, d.Section, RoomAutomationId(room), d.Name);
             case "surface" when d.Name == "settings":
                 return new(ShellPlace.Surface, d.Name, d.Section, SurfaceAutomationId(ShellSurface.Settings), "settings");
             case "panel" when d.Name == "pro":
-                return new(ShellPlace.Surface, d.Name, d.Section, SurfaceAutomationId(ShellSurface.Pro), "pro");
+                return new(ShellPlace.Panel, d.Name, d.Section, PanelAutomationId(ShellPanel.Pro), "pro");
             case "panel" when d.Name == "about":
-                return new(ShellPlace.Surface, d.Name, d.Section, SurfaceAutomationId(ShellSurface.About), "about");
+                return new(ShellPlace.Panel, d.Name, d.Section, PanelAutomationId(ShellPanel.About), "about");
             case "titlebar" when d.Name == "pause":
                 return new(ShellPlace.TitleBar, d.Name, null, PauseId, null);
             case "titlebar" when d.Name == "pro-chip":
@@ -125,7 +137,7 @@ public static class ShellRoutes
         if (head.IndexOf('#') is var hash and >= 0) { section = head[(hash + 1)..]; head = head[..hash]; }
         var d = DeskPalRoutes.Resolve(DeskPalRouteKind.NavTarget, head);
         var target = d is null ? null : ForDestination(d);
-        if (target is null || target.Place is not (ShellPlace.Room or ShellPlace.Surface))
+        if (target is null || target.Place is not (ShellPlace.Room or ShellPlace.Surface or ShellPlace.Panel))
             target = ForDestination(DeskPalDestination.Parse("room:today#stage"))!;
         // A Settings section named by the caller is a heading to scroll to, kept as given.
         return section is not null && target.Place == ShellPlace.Surface ? target with { Section = section } : target;

@@ -263,6 +263,104 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+            <!-- The Today room: break-family glyphs and rings (glyph-only colours), the day ribbon, the desk. Styles, so every brush
+                 resolves against the element's own theme. -->
+            <Style x:Key="DpFamilyMoveIconStyle" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource DpFamilyMoveBrush}" />
+            </Style>
+            <Style x:Key="DpFamilyEyesIconStyle" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource DpFamilyEyesBrush}" />
+            </Style>
+            <Style x:Key="DpFamilyWaterIconStyle" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource DpFamilyWaterBrush}" />
+            </Style>
+            <Style x:Key="DpRingMoveStyle" TargetType="ProgressRing" BasedOn="{StaticResource ProgressRingTrackStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource DpFamilyMoveBrush}" />
+            </Style>
+            <Style x:Key="DpRingEyesStyle" TargetType="ProgressRing" BasedOn="{StaticResource ProgressRingTrackStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource DpFamilyEyesBrush}" />
+            </Style>
+            <Style x:Key="DpRingWaterStyle" TargetType="ProgressRing" BasedOn="{StaticResource ProgressRingTrackStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource DpFamilyWaterBrush}" />
+            </Style>
+            <Style x:Key="DpBeadMoveStyle" TargetType="Ellipse">
+                <Setter Property="Fill" Value="{ThemeResource DpFamilyMoveBrush}" />
+                <Setter Property="Stroke" Value="{ThemeResource DpFamilyMoveBrush}" />
+                <Setter Property="StrokeThickness" Value="2" />
+            </Style>
+            <Style x:Key="DpBeadEyesStyle" TargetType="Ellipse">
+                <Setter Property="Fill" Value="{ThemeResource DpFamilyEyesBrush}" />
+                <Setter Property="Stroke" Value="{ThemeResource DpFamilyEyesBrush}" />
+                <Setter Property="StrokeThickness" Value="2" />
+            </Style>
+            <Style x:Key="DpBeadWaterStyle" TargetType="Ellipse">
+                <Setter Property="Fill" Value="{ThemeResource DpFamilyWaterBrush}" />
+                <Setter Property="Stroke" Value="{ThemeResource DpFamilyWaterBrush}" />
+                <Setter Property="StrokeThickness" Value="2" />
+            </Style>
+            <Style x:Key="DpBeadMoveHollowStyle" TargetType="Ellipse" BasedOn="{StaticResource DpBeadMoveStyle}">
+                <Setter Property="Fill" Value="Transparent" />
+            </Style>
+            <Style x:Key="DpBeadEyesHollowStyle" TargetType="Ellipse" BasedOn="{StaticResource DpBeadEyesStyle}">
+                <Setter Property="Fill" Value="Transparent" />
+            </Style>
+            <Style x:Key="DpBeadWaterHollowStyle" TargetType="Ellipse" BasedOn="{StaticResource DpBeadWaterStyle}">
+                <Setter Property="Fill" Value="Transparent" />
+            </Style>
+            <Style x:Key="DpBeadSkippedStyle" TargetType="Ellipse">
+                <Setter Property="Fill" Value="Transparent" />
+                <Setter Property="Stroke" Value="{ThemeResource DpRibbonTrackBrush}" />
+                <Setter Property="StrokeThickness" Value="2" />
+                <Setter Property="StrokeDashArray">
+                    <Setter.Value>
+                        <DoubleCollection>2,2</DoubleCollection>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="DpRibbonTrackLineStyle" TargetType="Rectangle">
+                <Setter Property="Fill" Value="{ThemeResource DpRibbonTrackBrush}" />
+            </Style>
+            <Style x:Key="DpRibbonSpanStyle" TargetType="Border">
+                <Setter Property="BorderBrush" Value="{ThemeResource DpRibbonHoldBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="5" />
+            </Style>
+            <Style x:Key="DpRibbonHatchStyle" TargetType="Line">
+                <Setter Property="Stroke" Value="{ThemeResource DpRibbonHoldBrush}" />
+                <Setter Property="StrokeThickness" Value="1" />
+            </Style>
+            <Style x:Key="DpRibbonNowStyle" TargetType="Rectangle">
+                <Setter Property="Fill" Value="{ThemeResource DpIdentityBrush}" />
+            </Style>
+            <Style x:Key="DpRibbonNowChipStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DpIdentityBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource DpIdentityBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style x:Key="DpRibbonNowTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource DpIdentityOnBrush}" />
+            </Style>
+            <Style x:Key="DpDeskTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource DpDeskTextBrush}" />
+            </Style>
+            <!-- A bead on the ribbon is a button with no chrome of its own: the bead is its content, the focus ring is the control's. -->
+            <Style x:Key="DpBeadButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource DpIdentityLinkBrush}" />
+                <Setter Property="FocusVisualMargin" Value="-3" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter x:Name="ContentPresenter" Background="Transparent" Content="{TemplateBinding Content}"
+                                              Padding="{TemplateBinding Padding}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                              CornerRadius="{TemplateBinding CornerRadius}" AutomationProperties.AccessibilityView="Raw" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

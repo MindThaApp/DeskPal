@@ -127,7 +127,7 @@ public class DocsAndPackagingTests
     }
 
     [Fact]
-    public void All20LocaleResources_PreserveBomXmlAnd614KeyParity()
+    public void All20LocaleResources_PreserveBomXmlAndKeyParity()
     {
         var root = RepoRoot();
         var stringsDir = Path.Combine(root, "src", "DeskPal", "Strings");
@@ -137,7 +137,7 @@ public class DocsAndPackagingTests
         var enPath = Path.Combine(stringsDir, "en-US", "Resources.resw");
         var enDoc = XDocument.Load(enPath);
         var enKeys = enDoc.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToHashSet(StringComparer.Ordinal);
-        Assert.Equal(693, enKeys.Count);
+        Assert.Equal(737, enKeys.Count);
 
         foreach (var file in files)
         {
@@ -150,7 +150,7 @@ public class DocsAndPackagingTests
 
             var doc = XDocument.Parse(text);
             var keys = doc.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToList();
-            Assert.Equal(693, keys.Count);
+            Assert.Equal(737, keys.Count);
             Assert.True(enKeys.SetEquals(keys), $"Key parity mismatch in {file}");
         }
     }

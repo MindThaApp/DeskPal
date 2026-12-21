@@ -100,7 +100,7 @@ public class TrayExitTests
         var main = ReadSource("DeskPal", "MainWindow.cs");
         Assert.Contains("FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);", main, StringComparison.Ordinal);
         Assert.Contains("_home.Dispose();", main, StringComparison.Ordinal);
-        Assert.Contains("_todayPage?.Dispose();", main, StringComparison.Ordinal);
+        Assert.DoesNotContain("_todayPage", main, StringComparison.Ordinal);   // one Today room: the old page is gone
         Assert.Contains("_quit = true;", main, StringComparison.Ordinal);
 
         var settings = ReadSource("DeskPal", "SettingsWindow.cs");

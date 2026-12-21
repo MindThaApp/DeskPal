@@ -2192,4 +2192,136 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>คัดลอกรายละเอียดทั้งหมดไปยังคลิปบอร์ด</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>ปิดแผงนี้</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>วันของคุณ</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>วันของคุณ: การพักและการหยุดชั่วคราว</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>การแจ้งเตือนทั้งหมดปิดอยู่ จึงไม่มีการพักให้แสดง</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>วันนี้เป็นวันหยุด เวลาทำงานจะเริ่มอีกครั้ง {0}</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>หมดเวลาทำงานแล้ว: พักแล้ว {0} จาก {1} ครั้ง</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>หมดเวลาทำงานแล้ว วันนี้ไม่มีการพักที่บันทึกไว้</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>หยุดชั่วคราว: {0} ถึง {1}</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>การพักครั้งแรกของคุณคือ {0}</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>พักครบทั้ง {0} ครั้งแล้ว วันนี้ยอดเยี่ยม</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>ทำแล้ว {0} ข้าม {1} วันนี้ไม่มีการพักอีกแล้ว</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>วันนี้ไม่มีการพักที่วางแผนไว้อีก</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>ทำแล้ว {0} · ถัดไป: {1} เวลา {2}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>ทำแล้ว {0} ข้าม {1} · ถัดไป: {2} เวลา {3}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>ตอนนี้ {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>ขยับตัว</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>ดวงตา</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>น้ำ</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>ข้ามแล้ว</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>หยุดชั่วคราว</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}, {1}, {2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>หยุดชั่วคราว: {0}, {1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>{0} ถึง {1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>เมื่อไร: {0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>ผลลัพธ์: {0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>เสร็จแล้ว</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>ข้ามแล้ว</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>กำลังจะมาถึง</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>การแจ้งเตือนกำลังรออยู่</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>การแจ้งเตือนรอแล้ว</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>โต๊ะของ Bloop</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>การทำงานด่วน</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>แก้ว {0} มล.</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>จากนั้น {0} เวลา {1}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>เริ่มเลย</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>เริ่มการพักครั้งถัดไปเลย</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{0} จาก {1}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{0} จาก {1} มล.</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>การแจ้งเตือนดื่มน้ำปิดอยู่</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>เปิดการแจ้งเตือนดื่มน้ำพร้อมการพัก</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>การตั้งค่านี้มาจาก Desk Pal เวอร์ชันใหม่กว่า จึงเปลี่ยนที่นี่ไม่ได้</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>ยกเลิกแก้วล่าสุด</value>
+  </data>
 </root>

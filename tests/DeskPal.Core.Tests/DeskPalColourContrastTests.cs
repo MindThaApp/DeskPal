@@ -282,4 +282,57 @@ public class DeskPalColourContrastTests
             Assert.True(Ratio(b[DpPalette.SwitcherUnderline], b[DpPalette.SwitcherIndicator]) >= 3.0, theme + " room underline " + fill);
         }
     }
+
+    // The Today room: the desk scene, the ribbon track and hold hatching, the Now marker and the family rings and beads.
+    // Graphics need 3:1 against what they sit on, text 4.5:1; the desk edge carries the identity but is never a large wash.
+    [Fact]
+    public void TheTodayRoomColours_ReachTheirMinimums_InSixThemes()
+    {
+        foreach (var (theme, page, raised, card) in new[] { (DpTheme.Light, Mica, Mica, Card), (DpTheme.Dark, DarkPage, DarkRaised, DarkPage) })
+        {
+            var b = DpPalette.For(theme);
+            string C(string key) => ResolveIn(b[key], null);
+            Assert.True(Ratio(C(DpPalette.DeskText), C(DpPalette.Desk)) >= 4.5, theme + ": desk label on the desk");
+            Assert.True(Ratio(C(DpPalette.DeskEdge), C(DpPalette.Wall)) >= 3.0, theme + ": desk edge against the wall");
+            Assert.True(Ratio(C(DpPalette.Identity), C(DpPalette.Wall)) >= 3.0, theme + ": the primary dock button against the wall");
+            Assert.True(Ratio(C(DpPalette.RibbonTrack), card) >= 3.0, theme + ": ribbon track and skipped bead against the card");
+            Assert.True(Ratio(C(DpPalette.RibbonTrack), raised) >= 3.0, theme + ": ribbon track against a raised card");
+            Assert.True(Ratio(C(DpPalette.RibbonHold), card) >= 3.0, theme + ": hold hatching against the card");
+            Assert.True(Ratio(C(DpPalette.Identity), card) >= 3.0, theme + ": the Now marker against the card");
+            Assert.True(Ratio(C(DpPalette.IdentityOn), C(DpPalette.Identity)) >= 4.5, theme + ": the Now chip label on its fill");
+            foreach (var family in new[] { DpPalette.FamilyMove, DpPalette.FamilyEyes, DpPalette.FamilyWater })
+            {
+                Assert.True(Ratio(C(family), card) >= 3.0, theme + ": " + family + " ring and bead against the card");
+                Assert.True(Ratio(C(family), C(DpPalette.Wall)) >= 3.0, theme + ": " + family + " glyph against the wall");
+            }
+        }
+        foreach (var (name, hc) in HighContrast)
+        {
+            var b = DpPalette.For(DpTheme.HighContrast);
+            string C(string key) => ResolveIn(b[key], hc);
+            Assert.True(Ratio(C(DpPalette.DeskText), C(DpPalette.Desk)) >= 4.5, name + ": desk label on the desk");
+            Assert.True(Ratio(C(DpPalette.DeskEdge), C(DpPalette.Wall)) >= 4.5, name + ": desk edge against the wall");
+            Assert.True(Ratio(C(DpPalette.RibbonTrack), hc[0]) >= 4.5, name + ": ribbon track on the window");
+            Assert.True(Ratio(C(DpPalette.RibbonHold), hc[0]) >= 4.5, name + ": hold hatching on the window");
+            foreach (var family in new[] { DpPalette.FamilyMove, DpPalette.FamilyEyes, DpPalette.FamilyWater })
+                Assert.True(Ratio(C(family), hc[0]) >= 4.5, name + ": " + family + " ring on the window");
+        }
+    }
+
+    // The desk follows the chosen accent: its label and edge keep their pairs for every preset.
+    [Theory]
+    [InlineData("0F6CBD", "479EF5")]
+    [InlineData("0B7A75", "3CC4BC")]
+    [InlineData("6B4FBB", "A58BF0")]
+    [InlineData("B4325A", "F07A9C")]
+    [InlineData("B5530F", "F2A15B")]
+    public void TheDesk_KeepsItsPairs_ForEveryAccent(string light, string dark)
+    {
+        foreach (var theme in new[] { DpTheme.Light, DpTheme.Dark })
+        {
+            var b = DpPalette.ForPreset(theme, "#" + light, "#" + dark);
+            Assert.True(Ratio(b[DpPalette.DeskText], b[DpPalette.Desk]) >= 4.5, theme + " desk label " + light);
+            Assert.True(Ratio(b[DpPalette.DeskEdge], b[DpPalette.Wall]) >= 3.0, theme + " desk edge " + light);
+        }
+    }
 }

@@ -22,8 +22,8 @@ using WinRT.Interop;
 namespace DeskPal;
 
 // The app's real window: a 40 px title bar (app menu, palette pill, Pro chip, Pause, gear), the centred room switcher
-// (Today, Bloop, Garden) and the content area. Settings, Pro and About open over the rooms with a Back button (Esc).
-// Rooms and surfaces are built once and kept; switching never rebuilds them. Closing only hides the window, so the tray
+// (Today, Bloop, Garden) and the content area. Settings opens over the rooms with a Back button (Esc); Pro and About open
+// as right-side panels beside the room (Esc or Close). Rooms, surfaces and panels are built once and kept; switching never rebuilds them. Closing only hides the window, so the tray
 // app is never left without its window object; the Today room's 3D surface sleeps whenever it is not on screen.
 public sealed class MainWindow : Window
 {
@@ -42,11 +42,15 @@ public sealed class MainWindow : Window
     private readonly Border _guardLine;
     private readonly TextBlock _guardText;
     private readonly Grid _host = new();
+    private readonly Border _panel;
+    private readonly Button _panelClose;
+    private readonly TextBlock _panelTitle;
+    private readonly ContentPresenter _panelBody = new();
+    private readonly TranslateTransform _panelSlide = new();
     private readonly TranslateTransform _hostSlide = new();
     private readonly DispatcherTimer _refresh = new() { Interval = TimeSpan.FromSeconds(10) };
 
     private readonly HomePage _home;
-    private TodayPage? _todayPage;
     private BloopPage? _bloopPage;
     private GardenPage? _gardenPage;
     private AboutPage? _aboutPage;
@@ -54,9 +58,9 @@ public sealed class MainWindow : Window
     private SettingsPage? _settingsPage;
 
     private ShellRoom _room = ShellRoom.Today;
-    private string _roomView = "home";
     private ShellSurface _surface = ShellSurface.None;
-    private string _view = "home";
+    private ShellPanel _panelKind = ShellPanel.None;
+    private string _view = "today";
     private RoomSwitcherState _state;
     private bool _quit;
 
@@ -86,7 +90,7 @@ public sealed class MainWindow : Window
         RestoreBounds();
         if (AppData.OffScreen) ParkOffscreen();
 
-        _state = RoomSwitcherState.Evaluate(new RoomSwitcherInput(_room, _surface, 0, SettingsReadOnly: ctx.Hub.File.IsNewerVersion));
+        _state = RoomSwitcherState.Evaluate(new RoomSwitcherInput(_room, _surface, 0, SettingsReadOnly: ctx.Hub.File.IsNewerVersion, Panel: _panelKind));
 
         // ---- rows: title bar, switcher, the settings-file line, content ----
         _root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(ShellTitleBar.Height40) });
@@ -98,7 +102,7 @@ public sealed class MainWindow : Window
         _titleBar.MenuCommand += RunMenuCommand;
         _titleBar.PaletteRequested += anchor => CommandPaletteFlyout.Show(_root, _ctx, anchor);
         _titleBar.SettingsRequested += () => Navigate("settings");
-        _titleBar.ProRequested += () => Navigate("pro");
+        _titleBar.ProRequested += () => { if (_panelKind == ShellPanel.Pro) ClosePanel(); else Navigate("pro"); };
         _root.Children.Add(_titleBar);
 
         // The switcher row: the Back bar of an open surface on the left, the room switcher in the centre.
@@ -140,7 +144,7 @@ public sealed class MainWindow : Window
         switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         Grid.SetColumn(_switcher, 1);
-        _switcher.RoomInvoked += room => Navigate(room switch { ShellRoom.Bloop => "bloop", ShellRoom.Garden => "garden", _ => _roomView is "today" && _room == ShellRoom.Today ? "today" : "home" });
+        _switcher.RoomInvoked += room => Navigate(room switch { ShellRoom.Bloop => "bloop", ShellRoom.Garden => "garden", _ => "home" });
         Grid.SetRow(switcherRow, 1);
         _root.Children.Add(switcherRow);
 
@@ -186,11 +190,62 @@ public sealed class MainWindow : Window
         Grid.SetRow(_host, 3);
         _root.Children.Add(_host);
 
+        // The right-side panel (Pro, About) over the room: a header with the name and Close, the page below.
+        var closeIcon = new FontIcon { Glyph = "\uE711", FontSize = 14 };
+        AutomationProperties.SetAccessibilityView(closeIcon, AccessibilityView.Raw);
+        _panelClose = new Button
+        {
+            Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { closeIcon, new TextBlock { Text = Loc.Get("Panel_Close") } } },
+            Style = (Style)Application.Current.Resources["DpTitleBarButtonStyle"],
+            Padding = new Thickness(10, 6, 12, 6),
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        AutomationProperties.SetAutomationId(_panelClose, ShellRoutes.PanelCloseId);
+        AutomationProperties.SetName(_panelClose, Loc.Get("Panel_Close"));
+        Keys.Annotate(_panelClose, Loc.Get("Panel_Close_Tip"), "Esc");
+        _panelClose.Click += (_, _) => TickGuard.Run("panel-close", ClosePanel);
+        _panelTitle = new TextBlock
+        {
+            FontSize = 16,
+            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+            VerticalAlignment = VerticalAlignment.Center,
+            IsTextSelectionEnabled = true,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+        };
+        AutomationProperties.SetHeadingLevel(_panelTitle, AutomationHeadingLevel.Level1);
+        var panelHead = new Grid { ColumnSpacing = 8, Margin = new Thickness(16, 8, 8, 4) };
+        panelHead.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        panelHead.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        panelHead.Children.Add(_panelTitle);
+        Grid.SetColumn(_panelClose, 1);
+        panelHead.Children.Add(_panelClose);
+        var panelGrid = new Grid { Children = { panelHead, _panelBody } };
+        panelGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        panelGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        Grid.SetRow(_panelBody, 1);
+        _panelBody.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        _panelBody.VerticalContentAlignment = VerticalAlignment.Stretch;
+        _panel = new Border
+        {
+            Style = (Style)Application.Current.Resources["CardSurfaceStyle"],
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(12),
+            Margin = new Thickness(0, 0, 12, 12),
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Width = 420,
+            Child = panelGrid,
+            Visibility = Visibility.Collapsed,
+            RenderTransform = _panelSlide,
+        };
+        AutomationProperties.SetAutomationId(_panel, ShellRoutes.PanelAutomationId(ShellPanel.Pro));
+        Grid.SetRow(_panel, 3);
+        _root.Children.Add(_panel);
+
         Content = _root;
         Appearance.Register(this, _root, Appearance.Role.Chrome);
         AddShortcuts();
         RefreshGuardLine();
-        Show("home", 0);
+        Show("today", 0);
         ApplyState(animate: false);
 
         _root.SizeChanged += (_, e) => TickGuard.Run("main-size", () => { ApplyState(animate: false); UpdateDragRegions(); });
@@ -233,7 +288,7 @@ public sealed class MainWindow : Window
     // ---- keyboard ----
 
     // Ctrl+1..6 keep the targets they had in the old pane (Home, Today, Bloop, Garden, Pro, About); Ctrl+, opens Settings,
-    // Ctrl+K (and Ctrl+Shift+P) the palette, F1 and Ctrl+/ the shortcut sheet. Esc goes back from an open surface.
+    // Ctrl+K (and Ctrl+Shift+P) the palette, F1 and Ctrl+/ the shortcut sheet. Esc closes an open panel (Pro, About) or goes back from Settings.
     private void AddShortcuts()
     {
         for (var i = 0; i < ShellRoutes.NumberKeyTags.Count; i++)
@@ -248,10 +303,11 @@ public sealed class MainWindow : Window
         Accelerator((VirtualKey)0xBF /* VK_OEM_2, the / key */, VirtualKeyModifiers.Control, ShowShortcuts);
         _root.KeyDown += (_, e) =>
         {
-            if (e.Key != VirtualKey.Escape || e.Handled || _surface == ShellSurface.None) return;
+            if (e.Key != VirtualKey.Escape || e.Handled || (_surface == ShellSurface.None && _panelKind == ShellPanel.None)) return;
             if (e.OriginalSource is ComboBox { IsDropDownOpen: true }) return;
             e.Handled = true;
-            TickGuard.Run("surface-escape", CloseSurface);
+            // A panel sits on top, so Esc closes it first; Settings (never open together with a panel) goes back.
+            TickGuard.Run("surface-escape", () => { if (_panelKind != ShellPanel.None) ClosePanel(); else CloseSurface(); });
         };
     }
 
@@ -288,28 +344,72 @@ public sealed class MainWindow : Window
         var target = ShellRoutes.ForNavTag(tag);
         var oldRoom = _room;
         var oldSurface = _surface;
+        var oldPanel = _panelKind;
         if (ShellRoutes.RoomOf(target) is { } room)
         {
             _room = room;
-            _roomView = target.View ?? "home";
+            _surface = ShellSurface.None;
+            _panelKind = ShellPanel.None;
+        }
+        else if (ShellRoutes.PanelOf(target) is not ShellPanel.None and var panel)
+        {
+            // A panel opens beside the room that is on screen; opened from Settings it brings the room back first.
+            _panelKind = panel;
             _surface = ShellSurface.None;
         }
         else
         {
             _surface = ShellRoutes.SurfaceOf(target);
+            _panelKind = ShellPanel.None;
         }
-        var direction = _surface != ShellSurface.None || oldSurface != ShellSurface.None ? 0 : Math.Sign((int)_room - (int)oldRoom);
-        Show(_surface == ShellSurface.None ? _roomView : target.View ?? "settings", direction);
+        var direction = _surface != ShellSurface.None || oldSurface != ShellSurface.None || _panelKind != ShellPanel.None || oldPanel != ShellPanel.None
+            ? 0 : Math.Sign((int)_room - (int)oldRoom);
+        Show(_surface == ShellSurface.None ? RoomView(_room) : target.View ?? "settings", direction);
+        ShowPanel(animate: oldPanel != _panelKind);
         ApplyState(animate: true);
+        if (ShellRoutes.RoomOf(target) is ShellRoom.Today) _home.ShowSection(target.Section);
         if (target.Section is { } section && _surface == ShellSurface.Settings) _settingsPage?.ScrollToSection(section);
     }
+
+    private static string RoomView(ShellRoom room) => room switch { ShellRoom.Bloop => "bloop", ShellRoom.Garden => "garden", _ => "today" };
 
     private void CloseSurface()
     {
         if (_surface == ShellSurface.None) return;
         _surface = ShellSurface.None;
-        Show(_roomView, 0);
+        Show(RoomView(_room), 0);
         ApplyState(animate: true);
+    }
+
+    private void ClosePanel()
+    {
+        if (_panelKind == ShellPanel.None) return;
+        _panelKind = ShellPanel.None;
+        ShowPanel(animate: true);
+        ApplyState(animate: true);
+    }
+
+    // The panel host: Pro or About body, slid in 8 px from the right with a fade (Motion tokens; Reduced or Off snaps).
+    private void ShowPanel(bool animate)
+    {
+        if (_panelKind == ShellPanel.None)
+        {
+            if (_panel.Visibility == Visibility.Visible)
+            {
+                _panel.Visibility = Visibility.Collapsed;
+                _panelBody.Content = null;
+            }
+            return;
+        }
+        FrameworkElement page = _panelKind == ShellPanel.Pro ? _proPage ??= new ProPage(_ctx) : _aboutPage ??= new AboutPage(_ctx);
+        var wasOpen = _panel.Visibility == Visibility.Visible;
+        _panelBody.Content = page;
+        _panelTitle.Text = Loc.Get(_panelKind == ShellPanel.Pro ? "Main_Nav_Pro" : "Main_Nav_About");
+        AutomationProperties.SetName(_panel, _panelTitle.Text);
+        AutomationProperties.SetAutomationId(_panel, ShellRoutes.PanelAutomationId(_panelKind));
+        _panel.Visibility = Visibility.Visible;
+        if (animate || !wasOpen) Motion.FadeAndSlide(_panel, 0, 1, _panelSlide, "X", _root.FlowDirection == FlowDirection.RightToLeft ? -8 : 8, 0, 250);
+        if (!AppData.OffScreen) _panelClose.Focus(FocusState.Programmatic);
     }
 
     private void RunMenuCommand(string id)
@@ -373,11 +473,8 @@ public sealed class MainWindow : Window
     {
         FrameworkElement page = view switch
         {
-            "today" => _todayPage ??= new TodayPage(_ctx),
             "bloop" => _bloopPage ??= new BloopPage(_ctx),
             "garden" => _gardenPage ??= new GardenPage(_ctx),
-            "about" => _aboutPage ??= new AboutPage(_ctx),
-            "pro" => _proPage ??= new ProPage(_ctx),
             "settings" => _settingsPage ??= new SettingsPage(_ctx.Hub, () => WindowNative.GetWindowHandle(this)),
             _ => _home,
         };
@@ -394,18 +491,13 @@ public sealed class MainWindow : Window
     private void ApplyState(bool animate)
     {
         var width = _root.ActualWidth > 0 ? _root.ActualWidth : AppWindow.ClientSize.Width / Math.Max(1, _root.XamlRoot?.RasterizationScale ?? 1);
-        _state = RoomSwitcherState.Evaluate(new RoomSwitcherInput(_room, _surface, width, SettingsReadOnly: _ctx.Hub.File.IsNewerVersion));
+        _state = RoomSwitcherState.Evaluate(new RoomSwitcherInput(_room, _surface, width, SettingsReadOnly: _ctx.Hub.File.IsNewerVersion, Panel: _panelKind));
         _switcher.Apply(_state, animate);
         _titleBar.ApplyLayout(_state);
         _surfaceBar.Visibility = _state.BackVisible ? Visibility.Visible : Visibility.Collapsed;
         if (_state.BackVisible)
         {
-            _surfaceTitle.Text = Loc.Get(_state.Surface switch
-            {
-                ShellSurface.Pro => "Main_Nav_Pro",
-                ShellSurface.About => "Main_Nav_About",
-                _ => "Settings_Title",
-            });
+            _surfaceTitle.Text = Loc.Get("Settings_Title");
             var roomName = Loc.Get(RoomSwitcherState.RoomInfo[_state.Room].LabelKey);
             var status = Loc.Format(_state.StatusKey, roomName);
             Keys.Annotate(_back, Loc.Format("Shell_Back_Tip", roomName), "Esc");
@@ -413,6 +505,14 @@ public sealed class MainWindow : Window
             AutomationProperties.SetHelpText(_back, status);
         }
         AutomationProperties.SetAutomationId(_surfaceBar, _state.Surface == ShellSurface.None ? "ShellSurfaceBar" : ShellRoutes.SurfaceAutomationId(_state.Surface));
+        // The panel: narrow windows give it most of the width; its status line is read out with the Close button.
+        _panel.Width = Math.Max(300, Math.Min(420, width - 32));
+        if (_state.Panel != ShellPanel.None)
+        {
+            var roomName = Loc.Get(RoomSwitcherState.RoomInfo[_state.Room].LabelKey);
+            AutomationProperties.SetHelpText(_panelClose, Loc.Format(_state.StatusKey, roomName));
+            AutomationProperties.SetAutomationId(_panel, ShellRoutes.PanelAutomationId(_state.Panel));
+        }
     }
 
     private void RefreshGuardLine()
@@ -485,7 +585,11 @@ public sealed class MainWindow : Window
         var pill = _titleBar.PaletteWidth;
         var bar = _titleBar.IsClipped();
         clipped |= bar;
-        Logger.Log($"shell fit: width {_root.ActualWidth:F0} narrow {_state.Narrow} rooms [{rooms}] pill {pill:F0} title bar {(bar ? "overlaps" : "fits")} {(clipped ? "CLIPPED" : "ok")}");
+        // The Today room: every piece of text, the dock, the rings and the ribbon stay inside the card that holds them.
+        var room = _home.Fit();
+        var roomBad = room.Where(r => r.Clipped).Select(r => $"{r.Name} {r.Detail}").ToList();
+        clipped |= roomBad.Count > 0;
+        Logger.Log($"shell fit: width {_root.ActualWidth:F0} narrow {_state.Narrow} rooms [{rooms}] pill {pill:F0} title bar {(bar ? "overlaps" : "fits")} today [{room.Count} checked{(roomBad.Count > 0 ? ": " + string.Join("; ", roomBad) : "")}] {(clipped ? "CLIPPED" : "ok")}");
     }
 
     // ---- visibility and lifetime ----
@@ -569,14 +673,13 @@ public sealed class MainWindow : Window
         FlyoutWindowTeardown.CloseOpenPopups(Content?.XamlRoot);
         _home.SetActive(false);
         _home.Dispose();
-        _todayPage?.Dispose();
         Close();
     }
 
     private void UpdateSurface()
     {
         var shown = AppWindow.IsVisible && AppWindow.Presenter is not OverlappedPresenter { State: OverlappedPresenterState.Minimized };
-        _home.SetActive(shown && _view == "home");
+        _home.SetActive(shown && _view == "today");
         if (shown) _refresh.Start(); else _refresh.Stop();
     }
 

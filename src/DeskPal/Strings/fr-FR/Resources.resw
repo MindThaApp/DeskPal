@@ -2196,4 +2196,136 @@ Les modifications faites maintenant ne sont pas enregistrées.</value>
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>Copier tous les détails dans le presse-papiers</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>Fermer ce panneau</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>Votre journée</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>Votre journée : pauses et suspensions</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>Tous les rappels sont désactivés, il n'y a donc aucune pause à afficher.</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>Jour de repos. Les heures de travail reprennent {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>Les heures de travail sont terminées : {0} pauses sur {1} faites.</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>Les heures de travail sont terminées. Aucune pause n'a été enregistrée aujourd'hui.</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>En pause : {0} jusqu'à {1}.</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>Votre première pause est à {0}.</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>Les {0} pauses sont faites. Belle journée.</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>{0} faites, {1} ignorées. Plus de pause aujourd'hui.</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>Aucune autre pause n'est prévue aujourd'hui.</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>{0} faites · prochaine : {1} à {2}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>{0} faites, {1} ignorées · prochaine : {2} à {3}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>Maintenant {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>Mouvement</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>Yeux</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>Eau</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>Ignorée</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>En pause</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}, {1}, {2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>En pause : {0}, {1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>De {0} à {1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>Quand : {0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>Résultat : {0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>Faite</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>Ignorée</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>À venir</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>Les rappels attendent</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>Les rappels ont attendu</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>Le bureau de Bloop</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>Actions rapides</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>Verre {0} ml</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>Puis {0} à {1}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>Démarrer maintenant</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>Démarrer la prochaine pause maintenant</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{0} sur {1}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{0} sur {1} ml</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>Les rappels d'eau sont désactivés</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>Activer les rappels d'eau avec les pauses</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>Ces réglages viennent d'une version plus récente de Desk Pal et ne peuvent pas être modifiés ici.</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>Annuler le dernier verre</value>
+  </data>
 </root>

@@ -92,7 +92,7 @@ public class DiscoverabilityAndDelightAuditTests
 
     [Theory]
     [InlineData("HomePage.xaml")]
-    [InlineData("MainPages.cs")]
+    [InlineData("Shell\\DayRibbonView.cs")]
     [InlineData("WeeklyTrendsView.cs")]
     [InlineData("NudgeCardWindow.xaml")]
     [InlineData("EyeCuePillWindow.xaml")]

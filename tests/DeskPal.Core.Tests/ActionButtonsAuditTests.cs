@@ -46,7 +46,7 @@ public class ActionButtonsAuditTests
         Assert.Contains("AutomationProperties.SetName(RestoreButton", cs, StringComparison.Ordinal);
         Assert.Contains("AutomationProperties.SetName(NextUpResumeButton", cs, StringComparison.Ordinal);
         Assert.Contains("AutomationProperties.SetName(NextUpSettingsButton", cs, StringComparison.Ordinal);
-        Assert.Contains("AutomationProperties.SetName(PauseButton", cs, StringComparison.Ordinal);
+        Assert.Contains("AutomationProperties.SetName(StartNowButton", cs, StringComparison.Ordinal);
         Assert.Contains("AutomationProperties.SetHelpText(WaterAdd", cs, StringComparison.Ordinal);
     }
 
@@ -55,10 +55,13 @@ public class ActionButtonsAuditTests
     {
         var pages = ReadUi("MainPages.cs");
         var trends = ReadUi("WeeklyTrendsView.cs");
+        var room = ReadUi("HomePage.xaml");
 
-        Assert.Contains("TodayEmptyStretchButton", pages, StringComparison.Ordinal);
-        Assert.Contains("TodayNextUpResumeButton", pages, StringComparison.Ordinal);
-        Assert.Contains("TodayNextUpSettingsButton", pages, StringComparison.Ordinal);
+        // The Today room (stage, dock, day column): Start now for the next break, Resume and the settings action, the glass button.
+        Assert.Contains("TodayStartNowButton", room, StringComparison.Ordinal);
+        Assert.Contains("HomeNextUpResumeButton", room, StringComparison.Ordinal);
+        Assert.Contains("HomeNextUpSettingsButton", room, StringComparison.Ordinal);
+        Assert.Contains("TodayWaterAdd", room, StringComparison.Ordinal);
         Assert.Contains("GardenStretchButton", pages, StringComparison.Ordinal);
         Assert.Contains("GardenTodayButton", pages, StringComparison.Ordinal);
         Assert.Contains("AutomationProperties.SetName(card, $\"{label} ({Loc.Get(\"Garden_CurrentStage\")})\")", pages, StringComparison.Ordinal);

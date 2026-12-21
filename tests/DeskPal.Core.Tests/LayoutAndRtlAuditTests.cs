@@ -39,10 +39,13 @@ public class LayoutAndRtlAuditTests
         var xaml = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "HomePage.xaml"));
         var cs = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "HomePage.xaml.cs"));
 
-        Assert.Contains("StageCanvas\" FlowDirection=\"LeftToRight\"", xaml, StringComparison.Ordinal);
+        // Bloop's 3D stage keeps its left-to-right canvas in right-to-left languages.
+        Assert.Contains("FlowDirection=\"LeftToRight\"", xaml[xaml.IndexOf("x:Name=\"StageCanvas\"", StringComparison.Ordinal)..], StringComparison.Ordinal);
         Assert.Contains("HorizontalScrollMode=\"Disabled\"", xaml, StringComparison.Ordinal);
         Assert.Contains("UpdateResponsiveLayout", cs, StringComparison.Ordinal);
-        Assert.Contains("width < 720", cs, StringComparison.Ordinal);
+        // The day column drops under the stage below 900 px (the one narrow breakpoint of the shell).
+        Assert.Contains("_narrow = width < RoomSwitcherState.NarrowBelow", cs, StringComparison.Ordinal);
+        Assert.Equal(900, RoomSwitcherState.NarrowBelow);
         Assert.Contains("WrapButtonLabel", cs, StringComparison.Ordinal);
     }
 

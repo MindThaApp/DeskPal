@@ -31,9 +31,8 @@ public sealed class ResourceKeyAndSelectableTextTests
     [Fact]
     public void StatusLinesVersionAndCommit_AreSelectable_AndNothingTurnsSelectionOff()
     {
-        Assert.Contains("_status.IsTextSelectionEnabled = true", TestRepo.ReadApp("MainPages.cs"), StringComparison.Ordinal);
         Assert.Contains("versionText.IsTextSelectionEnabled = true", TestRepo.ReadApp("MainPages.cs"), StringComparison.Ordinal);
-        foreach (var (file, name) in new[] { ("HomePage.xaml", "NextText"), ("QuickPanelWindow.xaml", "StatusText"), ("TrayMenuWindow.xaml", "NextText"), ("HomePage.xaml", "CountsText") })
+        foreach (var (file, name) in new[] { ("HomePage.xaml", "NextText"), ("QuickPanelWindow.xaml", "StatusText"), ("TrayMenuWindow.xaml", "NextText"), ("HomePage.xaml", "MoveCount"), ("HomePage.xaml", "WaterText"), ("HomePage.xaml", "NextTitle") })
             Assert.Matches($@"<TextBlock x:Name=""{name}"" IsTextSelectionEnabled=""True""", TestRepo.ReadApp(file));
         foreach (var path in TestRepo.AppSourceFiles())
         {

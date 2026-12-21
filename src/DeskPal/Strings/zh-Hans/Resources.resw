@@ -2196,4 +2196,136 @@
   <data name="Common_CopyDetails_Tip" xml:space="preserve">
     <value>将完整详细信息复制到剪贴板</value>
   </data>
+  <data name="Panel_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Panel_Close_Tip" xml:space="preserve">
+    <value>关闭此面板</value>
+  </data>
+  <data name="Ribbon_Title" xml:space="preserve">
+    <value>你的一天</value>
+  </data>
+  <data name="Ribbon_Name" xml:space="preserve">
+    <value>你的一天：休息与暂停</value>
+  </data>
+  <data name="Ribbon_Line_AllOff" xml:space="preserve">
+    <value>所有提醒都已关闭，因此没有可显示的休息。</value>
+  </data>
+  <data name="Ribbon_Line_RestDay" xml:space="preserve">
+    <value>今天休息。工作时间将于{0}重新开始。</value>
+  </data>
+  <data name="Ribbon_Line_AfterHours" xml:space="preserve">
+    <value>工作时间已结束：已完成 {0}/{1} 次休息。</value>
+  </data>
+  <data name="Ribbon_Line_AfterHoursNone" xml:space="preserve">
+    <value>工作时间已结束。今天没有记录任何休息。</value>
+  </data>
+  <data name="Ribbon_Line_Holding" xml:space="preserve">
+    <value>已暂停：{0}至{1}。</value>
+  </data>
+  <data name="Ribbon_Line_EmptyDay" xml:space="preserve">
+    <value>你的第一次休息在{0}。</value>
+  </data>
+  <data name="Ribbon_Line_AllDone" xml:space="preserve">
+    <value>{0} 次休息全部完成。美好的一天。</value>
+  </data>
+  <data name="Ribbon_Line_WrapUp" xml:space="preserve">
+    <value>已完成 {0} 次，跳过 {1} 次。今天没有更多休息了。</value>
+  </data>
+  <data name="Ribbon_Line_NoneLeft" xml:space="preserve">
+    <value>今天没有更多计划的休息。</value>
+  </data>
+  <data name="Ribbon_Line_MidDay" xml:space="preserve">
+    <value>已完成 {0} 次 · 下一次：{2}的{1}</value>
+  </data>
+  <data name="Ribbon_Line_MidDaySkipped" xml:space="preserve">
+    <value>已完成 {0} 次，跳过 {1} 次 · 下一次：{3}的{2}</value>
+  </data>
+  <data name="Ribbon_Now" xml:space="preserve">
+    <value>现在 {0}</value>
+  </data>
+  <data name="Ribbon_Family_Move" xml:space="preserve">
+    <value>活动</value>
+  </data>
+  <data name="Ribbon_Family_Eyes" xml:space="preserve">
+    <value>眼睛</value>
+  </data>
+  <data name="Ribbon_Family_Water" xml:space="preserve">
+    <value>喝水</value>
+  </data>
+  <data name="Ribbon_Legend_Skipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="Ribbon_Legend_Hold" xml:space="preserve">
+    <value>已暂停</value>
+  </data>
+  <data name="Ribbon_Bead_Name" xml:space="preserve">
+    <value>{0}，{1}，{2}</value>
+  </data>
+  <data name="Ribbon_Span_Name" xml:space="preserve">
+    <value>已暂停：{0}，{1}</value>
+  </data>
+  <data name="Ribbon_Span_When" xml:space="preserve">
+    <value>{0}至{1}</value>
+  </data>
+  <data name="Ribbon_Flyout_When" xml:space="preserve">
+    <value>时间：{0}</value>
+  </data>
+  <data name="Ribbon_Flyout_Outcome" xml:space="preserve">
+    <value>结果：{0}</value>
+  </data>
+  <data name="Ribbon_Outcome_Done" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Ribbon_Outcome_Skipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="Ribbon_Outcome_Upcoming" xml:space="preserve">
+    <value>即将开始</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldRunning" xml:space="preserve">
+    <value>提醒正在等待</value>
+  </data>
+  <data name="Ribbon_Outcome_HoldDone" xml:space="preserve">
+    <value>提醒已等待</value>
+  </data>
+  <data name="Today_DeskLabel" xml:space="preserve">
+    <value>Bloop 的书桌</value>
+  </data>
+  <data name="Today_Dock_Name" xml:space="preserve">
+    <value>快捷操作</value>
+  </data>
+  <data name="Today_DockGlass" xml:space="preserve">
+    <value>一杯 {0} 毫升</value>
+  </data>
+  <data name="Today_ThenAt" xml:space="preserve">
+    <value>然后 {1} {0}</value>
+  </data>
+  <data name="Today_StartNow" xml:space="preserve">
+    <value>立即开始</value>
+  </data>
+  <data name="Today_StartNow_Tip" xml:space="preserve">
+    <value>立即开始下一次休息</value>
+  </data>
+  <data name="Today_RingCount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Today_RingWater" xml:space="preserve">
+    <value>{0} / {1} 毫升</value>
+  </data>
+  <data name="Today_WaterOff" xml:space="preserve">
+    <value>喝水提醒已关闭</value>
+  </data>
+  <data name="Today_WaterOn" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="Today_WaterOn_Tip" xml:space="preserve">
+    <value>随休息一起开启喝水提醒</value>
+  </data>
+  <data name="Today_WaterOn_Locked" xml:space="preserve">
+    <value>这些设置来自更新版本的 Desk Pal，无法在此更改。</value>
+  </data>
+  <data name="Today_WaterUndo" xml:space="preserve">
+    <value>撤销最后一杯</value>
+  </data>
 </root>

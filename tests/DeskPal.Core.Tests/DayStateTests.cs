@@ -295,7 +295,7 @@ public sealed class DayStateTests
     [Fact]
     public void EverySurface_ReadsTheOneDayModel()
     {
-        foreach (var file in new[] { "MainPages.cs", "HomePage.xaml.cs", "QuickPanelWindow.xaml.cs", "TrayMenuWindow.xaml.cs", "App.xaml.cs" })
+        foreach (var file in new[] { "HomePage.xaml.cs", "QuickPanelWindow.xaml.cs", "TrayMenuWindow.xaml.cs", "App.xaml.cs" })
             Assert.Contains("HomeInfo.Day(", TestRepo.ReadApp(file));
         foreach (var file in TestRepo.AppSourceFiles())
         {

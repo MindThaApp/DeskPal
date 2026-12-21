@@ -11,7 +11,9 @@ public sealed record RoomSwitcherInput(
     // Rooms that cannot be opened right now, each with the resource key of its reason. Today can never be locked.
     IReadOnlyDictionary<ShellRoom, string>? Locked = null,
     // The settings file is from a newer Desk Pal: Settings opens, but nothing is saved.
-    bool SettingsReadOnly = false);
+    bool SettingsReadOnly = false,
+    // A right-side panel (Pro or About) open over the room.
+    ShellPanel Panel = ShellPanel.None);
 
 public sealed record RoomSegment(
     ShellRoom Room,
@@ -24,7 +26,7 @@ public sealed record RoomSegment(
     string TooltipKey);
 
 // The room switcher and the title bar in one model: which segment is selected, which work, whether the window is narrow,
-// whether a surface (Settings, Pro, About) is open over the rooms with a Back button, and the one status line.
+// whether Settings is open over the rooms with a Back button or a Pro/About panel is open beside the room, and the one status line.
 public sealed record RoomSwitcherState(
     ShellStateKind Kind,
     bool Narrow,
@@ -34,6 +36,8 @@ public sealed record RoomSwitcherState(
     // The room underneath: where Back (Esc) returns to.
     ShellRoom Room,
     ShellSurface Surface,
+    // The panel open beside the room; the room stays selected under it.
+    ShellPanel Panel,
     bool BackVisible,
     string StatusKey,
     // Wide windows show the Pro trial chip in the title bar; narrow ones keep it in the app menu (Desk Pal Evolution).
@@ -63,12 +67,12 @@ public sealed record RoomSwitcherState(
         var surface = input.Surface;
         var narrow = input.WidthDip > 0 && input.WidthDip < NarrowBelow;
 
+        // Settings covers the room; a panel sits beside it. Settings wins if both are asked for.
+        var panel = surface == ShellSurface.None ? input.Panel : ShellPanel.None;
         var kind = surface switch
         {
             ShellSurface.Settings => input.SettingsReadOnly ? ShellStateKind.SettingsReadOnly : ShellStateKind.Settings,
-            ShellSurface.Pro => ShellStateKind.Pro,
-            ShellSurface.About => ShellStateKind.About,
-            _ => ShellStateKind.Room,
+            _ => panel switch { ShellPanel.Pro => ShellStateKind.Pro, ShellPanel.About => ShellStateKind.About, _ => ShellStateKind.Room },
         };
         var statusKey = kind switch
         {
@@ -78,7 +82,8 @@ public sealed record RoomSwitcherState(
             ShellStateKind.About => "Shell_Status_About",
             _ => "Shell_Status_Room",
         };
-        ShellRoom? selected = kind == ShellStateKind.Room ? room : null;
+        // A panel leaves the room on screen and selected; only Settings hides the rooms.
+        ShellRoom? selected = surface == ShellSurface.None ? room : null;
 
         var segments = ShellRoutes.Rooms.Select(r =>
         {
@@ -97,7 +102,8 @@ public sealed record RoomSwitcherState(
             Selected: selected,
             Room: room,
             Surface: surface,
-            BackVisible: kind != ShellStateKind.Room,
+            Panel: panel,
+            BackVisible: surface != ShellSurface.None,
             StatusKey: statusKey,
             ProChipInTitleBar: !narrow,
             PalettePillWidth: narrow ? 240 : 420,
