@@ -16,6 +16,9 @@ public static class OffscreenMode
     public const string ThemeVariable = "DESKPAL_OFFSCREEN_THEME";
     // "<width>x<height>" in device-independent pixels, for example 1280x800.
     public const string SizeVariable = "DESKPAL_OFFSCREEN_SIZE";
+    // Milliseconds before an --offscreen run exits cleanly on its own (1 ms..1 hour). Ignored outside --offscreen.
+    public const string QuitAfterMsVariable = "DESKPAL_TEST_QUIT_AFTER_MS";
+    public const int MaxQuitAfterMs = 3_600_000;
     // Far enough left of any monitor layout, still inside the 16-bit coordinate range Windows accepts.
     public const int ParkX = -30000;
     public const int ParkY = 100;
@@ -64,6 +67,15 @@ public static class OffscreenMode
         var parts = text.Trim().ToLowerInvariant().Split('x');
         if (parts.Length != 2 || !int.TryParse(parts[0], out var w) || !int.TryParse(parts[1], out var h)) return null;
         return w is >= 400 and <= 4000 && h is >= 300 and <= 3000 ? (w, h) : null;
+    }
+
+    // Milliseconds to wait before quitting cleanly in --offscreen mode; returns null outside --offscreen or on invalid values.
+    public static TimeSpan? QuitAfter(bool offscreen, string? text)
+    {
+        if (!offscreen || string.IsNullOrWhiteSpace(text)) return null;
+        if (!int.TryParse(text.Trim(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var ms))
+            return null;
+        return ms is > 0 and <= MaxQuitAfterMs ? TimeSpan.FromMilliseconds(ms) : null;
     }
 
     // The mutex name part for an off-screen run: one per data folder, so parallel throwaway runs never meet.

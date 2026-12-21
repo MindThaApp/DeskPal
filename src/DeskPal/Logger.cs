@@ -13,6 +13,7 @@ public static class AppData
         Path.GetTempPath(),
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DeskPal"));
     public static readonly bool OffScreen = OffscreenRequest is { Requested: true, Allowed: true };
+    public static readonly TimeSpan? OffscreenQuitAfter = OffScreen ? OffscreenMode.QuitAfter(OffScreen, Environment.GetEnvironmentVariable(OffscreenMode.QuitAfterMsVariable)) : null;
 
     // In --offscreen mode every flag that would open a pop-up, toast or second window is ignored.
     public static readonly bool DebugEyeCue = !OffScreen && HasArg("--debug-eyecue");

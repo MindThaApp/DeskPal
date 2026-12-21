@@ -108,6 +108,32 @@ public class OffscreenModeTests
     [InlineData("99999x800")]
     public void ParseSize_IgnoresNonsense(string? text) => Assert.Null(OffscreenMode.ParseSize(text));
 
+    [Theory]
+    [InlineData("5000")]
+    [InlineData("1")]
+    public void QuitAfter_IsIgnoredOutsideOffscreenMode(string text) =>
+        Assert.Null(OffscreenMode.QuitAfter(false, text));
+
+    [Theory]
+    [InlineData("1", 1)]
+    [InlineData("2500", 2500)]
+    [InlineData(" 8000 ", 8000)]
+    [InlineData("3600000", 3600000)]
+    public void QuitAfter_ParsesMilliseconds_OnlyInOffscreenMode(string text, int expectedMs) =>
+        Assert.Equal(TimeSpan.FromMilliseconds(expectedMs), OffscreenMode.QuitAfter(true, text));
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("0")]
+    [InlineData("-100")]
+    [InlineData("abc")]
+    [InlineData("3600001")]
+    [InlineData("999999999999")]
+    public void QuitAfter_IgnoresInvalidOrOutOfRangeValues(string? text) =>
+        Assert.Null(OffscreenMode.QuitAfter(true, text));
+
     [Fact]
     public void EachDataFolderGetsItsOwnInstanceName()
     {
@@ -155,6 +181,34 @@ public class OffscreenModeTests
             Assert.True(at > 0, flag + " not found");
             var line = text[text.LastIndexOf('\n', at)..text.IndexOf('\n', at)];
             Assert.Contains("!OffScreen", line, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public void TheApp_QuitHook_IsUnreachableOutsideOffscreenMode()
+    {
+        var core = File.ReadAllText(Path.Combine(TestRepo.Root(), "src", "DeskPal.Core", "OffscreenMode.cs"));
+        Assert.Contains("DESKPAL_TEST_QUIT_AFTER_MS", core, StringComparison.Ordinal);
+
+        var logger = TestRepo.ReadApp("Logger.cs");
+        Assert.Contains("OffscreenQuitAfter", logger, StringComparison.Ordinal);
+        Assert.Contains("OffScreen ? OffscreenMode.QuitAfter(OffScreen, Environment.GetEnvironmentVariable(OffscreenMode.QuitAfterMsVariable)) : null", logger, StringComparison.Ordinal);
+
+        var app = TestRepo.ReadApp("App.xaml.cs");
+        Assert.Contains("if (AppData.OffScreen && AppData.OffscreenQuitAfter is { } quitAfter)", app, StringComparison.Ordinal);
+        Assert.Contains("ExitApp();", app[app.IndexOf("AppData.OffscreenQuitAfter", StringComparison.Ordinal)..], StringComparison.Ordinal);
+        Assert.Contains("_testQuitTimer?.Stop();", app, StringComparison.Ordinal);
+
+        foreach (var path in TestRepo.AppSourceFiles())
+        {
+            var name = Path.GetFileName(path);
+            var text = File.ReadAllText(path);
+            Assert.DoesNotContain("DESKPAL_TEST_QUIT_AFTER_MS", text, StringComparison.Ordinal);
+            if (!string.Equals(name, "Logger.cs", StringComparison.OrdinalIgnoreCase))
+                Assert.DoesNotContain("QuitAfterMsVariable", text, StringComparison.Ordinal);
+            if (!string.Equals(name, "Logger.cs", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(name, "App.xaml.cs", StringComparison.OrdinalIgnoreCase))
+                Assert.DoesNotContain("OffscreenQuitAfter", text, StringComparison.Ordinal);
         }
     }
 }

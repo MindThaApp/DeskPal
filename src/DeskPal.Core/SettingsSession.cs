@@ -14,17 +14,19 @@ public sealed class SettingsSession
     private readonly DeskPalSettings _live;
     private readonly string? _path;
     private readonly TimeProvider _time;
+    private readonly int _currentVersion;
     private DeskPalSettings? _baseline;
     private string _baselineJson = "";
 
     // The same enum spelling the settings store writes.
     private static readonly System.Text.Json.JsonSerializerOptions ReadOptions = new() { Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } };
 
-    public SettingsSession(DeskPalSettings live, string? persistPath, TimeProvider? time = null)
+    public SettingsSession(DeskPalSettings live, string? persistPath, TimeProvider? time = null, int currentVersion = DeskPalSettings.CurrentVersion)
     {
         _live = live ?? throw new ArgumentNullException(nameof(live));
         _path = persistPath;
         _time = time ?? TimeProvider.System;
+        _currentVersion = currentVersion;
     }
 
     public bool IsActive => _baseline is not null;
@@ -79,11 +81,15 @@ public sealed class SettingsSession
         try
         {
             if (!File.Exists(_path)) return false;
+            // Never read, migrate, overwrite or delete a baseline written by a newer version of Desk Pal.
+            if (IsNewerBaselineOnDisk()) return false;
             var age = _time.GetUtcNow() - File.GetLastWriteTimeUtc(_path);
             if (age > ResumeWindow || age < TimeSpan.FromMinutes(-5)) { Clear(); return false; }
             // Read only (never JsonFileStore.Load, which sets a damaged file aside): a file that does not parse is simply not a baseline.
             var loaded = System.Text.Json.JsonSerializer.Deserialize<DeskPalSettings>(File.ReadAllText(_path), ReadOptions);
             if (loaded is null) { Clear(); return false; }
+            if (loaded.SettingsVersion > _currentVersion) return false;
+            if (loaded.SettingsVersion < _currentVersion || loaded.SettingsVersion == DeskPalSettings.CurrentVersion) loaded.Migrate();
             baseline = SettingsTransfer.Snapshot(loaded);
             return true;
         }
@@ -92,7 +98,7 @@ public sealed class SettingsSession
 
     private void Persist(DeskPalSettings baseline)
     {
-        if (_path is null) return;
+        if (_path is null || IsNewerBaselineOnDisk()) return;
         // A baseline that cannot be written costs only the "after a restart" part; Revert still works in this run.
         try { JsonFileStore.Save(_path, baseline); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
@@ -101,13 +107,16 @@ public sealed class SettingsSession
     // Removes this session's own baseline file (and the .bak the store keeps next to it); nothing else is touched.
     private void Clear()
     {
-        if (_path is null) return;
+        if (_path is null || IsNewerBaselineOnDisk()) return;
         foreach (var file in new[] { _path, _path + ".bak" })
         {
             try { if (File.Exists(file)) File.Delete(file); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
     }
+
+    private bool IsNewerBaselineOnDisk() =>
+        _path is not null && SettingsFile.ReadVersion(_path) is { } v && v > _currentVersion;
 }
 
 public enum SettingsRevertKind { Clean, Changed, ChangedBeforeRestart, NewerFile, SaveBlocked }

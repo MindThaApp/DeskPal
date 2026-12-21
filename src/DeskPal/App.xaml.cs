@@ -57,6 +57,7 @@ public partial class App : Application
     private DispatcherQueueTimer? _debugApprovalTimer;
     private ApprovalCardWindow? _debugApprovalCard;
     private DispatcherQueueTimer? _debugCrashTimer;
+    private DispatcherQueueTimer? _testQuitTimer;
     private readonly List<DispatcherQueueTimer> _debugBloopTimers = [];
     private readonly CancellationTokenSource _shutdownCts = new();
     private bool _shuttingDown;
@@ -313,6 +314,18 @@ public partial class App : Application
                 Logger.Log("debug approval card shown");
             });
             _debugApprovalTimer.Start();
+        }
+        if (AppData.OffScreen && AppData.OffscreenQuitAfter is { } quitAfter)
+        {
+            _testQuitTimer = _dq.CreateTimer();
+            _testQuitTimer.IsRepeating = false;
+            _testQuitTimer.Interval = quitAfter;
+            _testQuitTimer.Tick += (_, _) => TickGuard.Run("offscreen-test-quit", () =>
+            {
+                Logger.Log("offscreen test quit");
+                ExitApp();
+            });
+            _testQuitTimer.Start();
         }
     }
 
@@ -1251,6 +1264,8 @@ public partial class App : Application
         _debugTrayTimer = null;
         _debugPanelTimer?.Stop();
         _debugPanelTimer = null;
+        _testQuitTimer?.Stop();
+        _testQuitTimer = null;
         foreach (var t in _debugBloopTimers) t.Stop();
         _debugBloopTimers.Clear();
 
