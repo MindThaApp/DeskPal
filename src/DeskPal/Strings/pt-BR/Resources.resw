@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@ As alterações feitas agora não são salvas.</value>
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Desfazer último copo</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, como você configurou</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Item Pro: só pré-visualização</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Abra para ver o que ele traz.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Você tem o Desk Pal Pro. Abra para ver seu plano.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>O idioma não pode mudar enquanto o arquivo de configurações for de um Desk Pal mais novo.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>O Desk Pal reinicia para mudar para {0}. Você pode voltar em até 30 segundos.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Este é o idioma em uso. Escolha outro para trocar; o Desk Pal reinicia para aplicá-lo.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Mudar idioma</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Escolha outro idioma da lista</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} e mais {1} removidos</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>Não foi possível remover {0}. Continua permitido.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} removido</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Desfazer</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Colocar de volta</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Reverter</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Não foi possível reverter. Nada foi alterado.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>As alterações valem na hora. Reverter volta ao que era quando você abriu as Configurações.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>As alterações valem na hora. Ainda não há nada para reverter.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Estas configurações vêm de um Desk Pal mais novo, então esta versão não as altera.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>As configurações mudaram antes da reinicialização. Reverter volta ao que eram antes.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Não é possível salvar as configurações agora, então Reverter está desativado.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Volta todas as configurações ao que eram ao abrir as Configurações</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Reverter fica desativado enquanto não for possível salvar as configurações</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Nada mudou ainda</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Salas</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Hoje, Bloop e Jardim são as salas. Alterne entre elas no alto da janela.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Faixa do dia</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Seu dia em uma faixa: o que está feito, o que é agora e o que vem depois.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Encontre tudo</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Pressione Ctrl+K para ir a uma sala, uma configuração ou uma ação digitando o nome.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>A engrenagem abre as Configurações. As alterações valem na hora e Reverter as desfaz.</value>
   </data>
 </root>

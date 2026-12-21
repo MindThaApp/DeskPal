@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@ Kopya: {3}
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Son bardağı geri al</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, ayarladığın gibi</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Pro öğesi: yalnızca önizleme</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Neler kattığını görmek için aç.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Desk Pal Pro'n var. Planını görmek için aç.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Ayar dosyası daha yeni bir Desk Pal'dan geldiği sürece dil değiştirilemez.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal, {0} diline geçmek için yeniden başlar. 30 saniye içinde geri dönebilirsin.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Kullanılan dil bu. Değiştirmek için başka birini seç; Desk Pal uygulamak için yeniden başlar.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Dili değiştir</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Listeden başka bir dil seç</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} ve {1} tane daha kaldırıldı</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>{0} kaldırılamadı. İzinli kalır.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} kaldırıldı</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Geri koy</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Eski haline getir</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Eski haline getirilemedi. Hiçbir şey değişmedi.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Değişiklikler hemen uygulanır. Eski haline getir, Ayarlar'ı açtığındaki duruma döner.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Değişiklikler hemen uygulanır. Henüz geri alınacak bir şey yok.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Bu ayarlar daha yeni bir Desk Pal'dan geldiği için bu sürüm onları değiştirmez.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Ayarlar yeniden başlatmadan önce değişti. Eski haline getir, önceki duruma döner.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Ayarlar şu anda kaydedilemiyor, bu yüzden Eski haline getir kapalı.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Tüm ayarları Ayarlar'ı açtığındaki haline döndür</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Ayarlar kaydedilemezken Eski haline getir kapalı</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Henüz bir şey değişmedi</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Odalar</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Bugün, Bloop ve Bahçe odalardır. Pencerenin üstünden aralarında geçiş yap.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Gün şeridi</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Günün bir şerit olarak: yapılanlar, şimdi olan ve sıradaki.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Her şeyi bul</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Adını yazarak bir odaya, ayara veya eyleme gitmek için Ctrl+K'ya bas.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>Dişli Ayarlar'ı açar. Değişiklikler hemen uygulanır, Eski haline getir onları geri alır.</value>
   </data>
 </root>

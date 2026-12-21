@@ -1550,18 +1550,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1573,12 +1561,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2336,5 +2318,107 @@ Changes made now are not saved.</value>
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Undo last glass</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, as you set it</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Pro item: preview only</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Open to see what it adds.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>You have Desk Pal Pro. Open to see your plan.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>The language can't change while the settings file comes from a newer Desk Pal.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal restarts to switch to {0}. You can go back within 30 seconds.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>This is the language in use. Pick another to switch; Desk Pal restarts to apply it.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Change language</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Choose another language from the list</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>Removed {0} and {1} more</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>Couldn't remove {0}. It stays allowed.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>Removed {0}</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Put it back</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Revert</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Couldn't revert. Nothing was changed.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Changes apply right away. Revert goes back to how things were when you opened Settings.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Changes apply right away. Nothing to revert yet.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>These settings come from a newer Desk Pal, so this version doesn't change them.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Settings changed before the restart. Revert goes back to how they were before.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Settings can't be saved right now, so Revert is off.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Put every setting back as it was when you opened Settings</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Revert is off while settings can't be saved</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Nothing has changed yet</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Rooms</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Today, Bloop and Garden are the rooms. Switch between them at the top of the window.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Day ribbon</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Your day as a ribbon: what is done, what is now and what is next.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Find anything</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Press Ctrl+K to jump to a room, a setting or an action by typing its name.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>The gear opens Settings. Changes apply right away and Revert undoes them.</value>
   </data>
 </root>

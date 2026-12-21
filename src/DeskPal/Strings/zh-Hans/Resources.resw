@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>撤销最后一杯</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>按你的设置显示的 Bloop</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Pro 项目：仅预览</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro。打开查看它增加了什么。</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>你已拥有 Desk Pal Pro。打开查看你的方案。</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>设置文件来自更新的 Desk Pal 时，无法更改语言。</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal 将重新启动以切换到{0}。你可以在 30 秒内返回。</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>这是正在使用的语言。选择另一种语言即可切换；Desk Pal 会重新启动以应用。</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>更改语言</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>从列表中选择另一种语言</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>已移除 {0} 及另外 {1} 项</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>无法移除 {0}。它仍被允许。</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>已移除 {0}</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>放回</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>无法还原。未做任何更改。</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>更改会立即生效。“还原”会回到你打开设置时的状态。</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>更改会立即生效。暂时没有可还原的内容。</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>这些设置来自更新的 Desk Pal，因此此版本不会更改它们。</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>设置在重新启动前已更改。“还原”会回到之前的状态。</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>目前无法保存设置，因此“还原”已关闭。</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>将所有设置还原为打开设置时的状态</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>无法保存设置时，“还原”已关闭</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>尚未更改任何内容</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>房间</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>今天、Bloop 和花园是房间。在窗口顶部切换。</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>日程带</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>把你的一天显示为一条带：已完成的、正在进行的和接下来的。</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>查找一切</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>按 Ctrl+K，输入名称即可跳转到房间、设置或操作。</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>齿轮可打开设置。更改立即生效，“还原”可撤销它们。</value>
   </data>
 </root>

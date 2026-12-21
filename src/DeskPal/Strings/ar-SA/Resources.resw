@@ -1630,18 +1630,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>انقر أيقونتي قرب الساعة للوحة السريعة: أوقف التذكيرات، خذ استراحة الآن أو افتح التطبيق. إن لم تجدها فابحث في سهم الأيقونات المخفية.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>الرئيسية</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Bloop الخاص بك، وما هو قادم، وبعض الإجراءات السريعة. المس بطن Bloop أو رأسه أو خديه لتلعب.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>اليوم</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>تذكيرك التالي وما أنجزته اليوم: استراحات العينين والتمدد والمشي.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1653,12 +1641,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>حديقة صغيرة تنمو كلما اعتنيت بنفسك. حافظ على استراحاتك وشاهدها تزهر.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>التذكيرات</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>اختر عدد مرات تذكير Bloop لك باستراحات العينين والتمدد والمشي، أو أوقف أيًّا منها.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>ساعات العمل</value>
@@ -2326,5 +2308,107 @@
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>تراجع عن آخر كوب</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop كما ضبطته</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>عنصر Pro: معاينة فقط</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. افتحه لترى ما يضيفه.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>لديك Desk Pal Pro. افتحه لترى خطتك.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>لا يمكن تغيير اللغة ما دام ملف الإعدادات من إصدار أحدث من Desk Pal.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>سيعيد Desk Pal التشغيل للتبديل إلى {0}. يمكنك الرجوع خلال 30 ثانية.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>هذه هي اللغة المستخدمة. اختر لغة أخرى للتبديل؛ يعيد Desk Pal التشغيل لتطبيقها.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>تغيير اللغة</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>اختر لغة أخرى من القائمة</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>تمت إزالة {0} و{1} آخرين</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>تعذرت إزالة {0}. يبقى مسموحًا.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>تمت إزالة {0}</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>أعده</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>استعادة</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>تعذرت الاستعادة. لم يتغير شيء.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>تُطبَّق التغييرات فورًا. تعيد «استعادة» الحال إلى ما كان عند فتح الإعدادات.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>تُطبَّق التغييرات فورًا. لا شيء للاستعادة بعد.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>هذه الإعدادات من إصدار أحدث من Desk Pal، لذا لا يغيّرها هذا الإصدار.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>تغيّرت الإعدادات قبل إعادة التشغيل. تعيدها «استعادة» إلى ما كانت عليه.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>تتعذر الآن حفظ الإعدادات، لذا زر «استعادة» معطّل.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>أعد كل الإعدادات إلى ما كانت عليه عند فتح الإعدادات</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>«استعادة» معطّلة ما دام حفظ الإعدادات متعذرًا</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>لم يتغير شيء بعد</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>الغرف</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>اليوم وBloop والحديقة هي الغرف. بدّل بينها في أعلى النافذة.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>شريط اليوم</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>يومك كشريط: ما أُنجز وما يجري الآن وما بعده.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>اعثر على أي شيء</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>اضغط Ctrl+K للانتقال إلى غرفة أو إعداد أو إجراء بكتابة اسمه.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>يفتح الترس الإعدادات. تُطبَّق التغييرات فورًا وتتراجع عنها «استعادة».</value>
   </data>
 </root>

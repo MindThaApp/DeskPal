@@ -1630,18 +1630,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Bấm biểu tượng của mình cạnh đồng hồ để mở bảng nhanh: tạm dừng nhắc nhở, nghỉ ngay hoặc mở ứng dụng. Nếu không thấy, hãy xem mũi tên biểu tượng ẩn.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Trang chủ</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Bloop của bạn, việc sắp tới và vài thao tác nhanh. Chạm vào bụng, đầu hoặc má của Bloop để chơi.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Hôm nay</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Lời nhắc tiếp theo và những gì bạn đã làm hôm nay: nghỉ mắt, giãn cơ và đi bộ.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1653,12 +1641,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>Một khu vườn nhỏ lớn lên khi bạn chăm sóc bản thân. Giữ nhịp nghỉ và xem vườn nở hoa.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Nhắc nhở</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Chọn tần suất Bloop nhắc bạn nghỉ mắt, giãn cơ và đi bộ, hoặc tắt bất kỳ mục nào.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Giờ làm việc</value>
@@ -2326,5 +2308,107 @@ Các thay đổi bây giờ sẽ không được lưu.</value>
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Hoàn tác ly cuối</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, như bạn đã đặt</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Mục Pro: chỉ xem trước</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Mở để xem nó thêm gì.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Bạn có Desk Pal Pro. Mở để xem gói của bạn.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Không thể đổi ngôn ngữ khi tệp cài đặt đến từ Desk Pal mới hơn.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal khởi động lại để chuyển sang {0}. Bạn có thể quay lại trong 30 giây.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Đây là ngôn ngữ đang dùng. Chọn ngôn ngữ khác để chuyển; Desk Pal sẽ khởi động lại để áp dụng.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Đổi ngôn ngữ</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Chọn ngôn ngữ khác trong danh sách</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>Đã xóa {0} và {1} mục khác</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>Không thể xóa {0}. Vẫn được cho phép.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>Đã xóa {0}</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Hoàn tác</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Đặt lại như cũ</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Khôi phục</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Không thể khôi phục. Chưa có gì thay đổi.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Thay đổi có hiệu lực ngay. Khôi phục đưa về trạng thái lúc bạn mở Cài đặt.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Thay đổi có hiệu lực ngay. Chưa có gì để khôi phục.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Các cài đặt này đến từ Desk Pal mới hơn nên phiên bản này không thay đổi chúng.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Cài đặt đã đổi trước khi khởi động lại. Khôi phục đưa về trạng thái trước đó.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Hiện không thể lưu cài đặt nên Khôi phục đang tắt.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Đưa mọi cài đặt về như lúc bạn mở Cài đặt</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Khôi phục tắt khi chưa thể lưu cài đặt</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Chưa có gì thay đổi</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Phòng</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Hôm nay, Bloop và Khu vườn là các phòng. Chuyển giữa chúng ở đầu cửa sổ.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Dải ngày</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Ngày của bạn dưới dạng dải: việc đã xong, việc bây giờ và việc kế tiếp.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Tìm mọi thứ</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Nhấn Ctrl+K để nhảy tới một phòng, cài đặt hoặc thao tác bằng cách gõ tên.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>Bánh răng mở Cài đặt. Thay đổi có hiệu lực ngay và Khôi phục sẽ hoàn tác chúng.</value>
   </data>
 </root>

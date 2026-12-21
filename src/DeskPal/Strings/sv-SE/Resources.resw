@@ -1630,18 +1630,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Klicka på min ikon vid klockan för snabbpanelen: pausa påminnelser, ta en paus nu eller öppna appen. Ser du den inte, titta under pilen för dolda ikoner.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Hem</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Din Bloop, vad som kommer härnäst och några snabba åtgärder. Tryck på Bloops mage, huvud eller kinder för att leka.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Idag</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Din nästa påminnelse och vad du har gjort i dag: ögonpauser, stretchövningar och promenader.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1653,12 +1641,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>En liten trädgård som växer när du tar hand om dig själv. Håll igång pauserna och se den blomma.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Påminnelser</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Välj hur ofta Bloop påminner dig om ögonpauser, stretch och promenader, eller stäng av någon av dem.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Arbetstider</value>
@@ -2326,5 +2308,107 @@ Kopia: {3}
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Ångra senaste glaset</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, som du har ställt in honom</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Pro-objekt: bara förhandsvisning</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Öppna för att se vad det ger.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Du har Desk Pal Pro. Öppna för att se din plan.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Språket kan inte ändras medan inställningsfilen kommer från en nyare Desk Pal.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal startar om för att byta till {0}. Du kan gå tillbaka inom 30 sekunder.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Det här är språket som används. Välj ett annat för att byta; Desk Pal startar om för att tillämpa det.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Byt språk</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Välj ett annat språk i listan</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} och {1} till borttagna</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>Det gick inte att ta bort {0}. Den är kvar som tillåten.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} borttagen</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Ångra</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Lägg tillbaka</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Återställ</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Det gick inte att återställa. Inget ändrades.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Ändringar gäller direkt. Återställ går tillbaka till hur det var när du öppnade Inställningar.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Ändringar gäller direkt. Inget att återställa ännu.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>De här inställningarna kommer från en nyare Desk Pal, så den här versionen ändrar dem inte.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Inställningarna ändrades före omstarten. Återställ går tillbaka till hur de var.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Inställningar kan inte sparas just nu, så Återställ är av.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Sätt tillbaka alla inställningar som när du öppnade Inställningar</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Återställ är av medan inställningar inte kan sparas</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Inget har ändrats ännu</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Rum</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Idag, Bloop och Trädgård är rummen. Byt mellan dem högst upp i fönstret.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Dagsband</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Din dag som ett band: vad som är klart, vad som är nu och vad som kommer.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Hitta allt</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Tryck Ctrl+K för att hoppa till ett rum, en inställning eller en åtgärd genom att skriva namnet.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>Kugghjulet öppnar Inställningar. Ändringar gäller direkt och Återställ ångrar dem.</value>
   </data>
 </root>

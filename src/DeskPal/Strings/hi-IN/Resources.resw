@@ -1630,18 +1630,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>घड़ी के पास मेरे आइकन पर क्लिक करें: रिमाइंडर रोकें, अभी ब्रेक लें या ऐप खोलें। न दिखे तो छिपे आइकन के तीर में देखें।</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>होम</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>आपका Bloop, आगे क्या आने वाला है और कुछ त्वरित क्रियाएँ। खेलने के लिए Bloop के पेट, सिर या गालों को छुएँ।</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>आज</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>आपका अगला रिमाइंडर और आज आपने क्या किया: आँखों के ब्रेक, स्ट्रेच और सैर।</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1653,12 +1641,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>एक छोटा बगीचा जो आपके खुद का ध्यान रखने पर बढ़ता है। ब्रेक लेते रहें और उसे खिलते देखें।</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>रिमाइंडर</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>चुनें कि Bloop आँखों के ब्रेक, स्ट्रेच और सैर के लिए कितनी बार याद दिलाए, या किसी को भी बंद करें।</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>कार्य समय</value>
@@ -2326,5 +2308,107 @@
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>आखिरी गिलास वापस लें</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, जैसा आपने सेट किया</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Pro आइटम: सिर्फ़ पूर्वावलोकन</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. खोलकर देखें कि यह क्या जोड़ता है।</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>आपके पास Desk Pal Pro है। अपना प्लान देखने के लिए खोलें।</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>जब तक सेटिंग फ़ाइल नए Desk Pal की है, भाषा नहीं बदली जा सकती।</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>{0} पर जाने के लिए Desk Pal फिर से शुरू होगा। आप 30 सेकंड में वापस जा सकते हैं।</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>यह उपयोग में आ रही भाषा है। बदलने के लिए दूसरी चुनें; लागू करने के लिए Desk Pal फिर से शुरू होगा।</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>भाषा बदलें</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>सूची से दूसरी भाषा चुनें</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} और {1} अन्य हटाए गए</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>{0} हटाया नहीं जा सका। यह अनुमत रहता है।</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} हटाया गया</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>पूर्ववत करें</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>वापस रखें</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>पहले जैसा करें</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>पहले जैसा नहीं हो सका। कुछ नहीं बदला।</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>बदलाव तुरंत लागू होते हैं। «पहले जैसा करें» सेटिंग खोलते समय की स्थिति पर लौटाता है।</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>बदलाव तुरंत लागू होते हैं। अभी लौटाने के लिए कुछ नहीं है।</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>ये सेटिंग नए Desk Pal की हैं, इसलिए यह संस्करण इन्हें नहीं बदलता।</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>रीस्टार्ट से पहले सेटिंग बदली थीं। «पहले जैसा करें» उन्हें पहले की स्थिति में लौटाता है।</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>अभी सेटिंग सहेजी नहीं जा सकतीं, इसलिए «पहले जैसा करें» बंद है।</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>हर सेटिंग को वैसा कर दें जैसी सेटिंग खोलते समय थी</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>सेटिंग सहेजी न जा सकने तक «पहले जैसा करें» बंद है</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>अभी कुछ नहीं बदला</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>कमरे</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>आज, Bloop और बगीचा कमरे हैं। विंडो के ऊपर से इनके बीच बदलें।</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>दिन की पट्टी</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>आपका दिन एक पट्टी में: क्या हो चुका, क्या अभी है और आगे क्या।</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>कुछ भी खोजें</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>नाम टाइप करके किसी कमरे, सेटिंग या क्रिया पर जाने के लिए Ctrl+K दबाएँ।</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>गियर सेटिंग खोलता है। बदलाव तुरंत लागू होते हैं और «पहले जैसा करें» उन्हें वापस ले लेता है।</value>
   </data>
 </root>

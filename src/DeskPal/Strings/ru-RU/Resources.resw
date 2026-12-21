@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Отменить последний стакан</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop так, как вы его настроили</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Элемент Pro: только просмотр</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Откройте, чтобы увидеть, что он добавляет.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>У вас есть Desk Pal Pro. Откройте, чтобы увидеть свой тариф.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Язык нельзя сменить, пока файл настроек создан более новым Desk Pal.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal перезапустится, чтобы переключиться на {0}. Вернуться можно в течение 30 секунд.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Это текущий язык. Выберите другой, чтобы переключиться; Desk Pal перезапустится.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Сменить язык</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Выберите другой язык из списка</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>Удалено: {0} и ещё {1}</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>Не удалось удалить {0}. Он остаётся разрешённым.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>Удалено: {0}</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Вернуть</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Вернуть как было</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Не удалось вернуть. Ничего не изменилось.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Изменения применяются сразу. «Вернуть как было» возвращает состояние на момент открытия настроек.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Изменения применяются сразу. Пока нечего возвращать.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Эти настройки созданы более новым Desk Pal, поэтому эта версия их не меняет.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Настройки изменились до перезапуска. «Вернуть как было» возвращает прежнее состояние.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Сейчас настройки нельзя сохранить, поэтому «Вернуть как было» отключено.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Вернуть все настройки как при открытии</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Недоступно, пока настройки нельзя сохранить</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Пока ничего не менялось</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Комнаты</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Сегодня, Bloop и Сад — это комнаты. Переключайтесь между ними вверху окна.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Лента дня</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Ваш день лентой: что сделано, что сейчас и что дальше.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Найти всё</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Нажмите Ctrl+K, чтобы перейти в комнату, к настройке или действию, набрав название.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>Шестерёнка открывает настройки. Изменения применяются сразу, а «Вернуть как было» отменяет их.</value>
   </data>
 </root>

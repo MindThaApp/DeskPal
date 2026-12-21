@@ -1630,18 +1630,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>คลิกไอคอนของฉันข้างนาฬิกาเพื่อเปิดแผงด่วน: หยุดการแจ้งเตือนชั่วคราว พักเลย หรือเปิดแอป ถ้าไม่เห็น ให้ดูที่ลูกศรไอคอนที่ซ่อน</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>หน้าแรก</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Bloop ของคุณ สิ่งที่กำลังจะมา และทางลัดบางอย่าง แตะที่พุง หัว หรือแก้มของ Bloop เพื่อเล่น</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>วันนี้</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>การแจ้งเตือนถัดไปและสิ่งที่คุณทำวันนี้: พักสายตา ยืดเส้น และเดิน</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1653,12 +1641,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>สวนเล็ก ๆ ที่เติบโตเมื่อคุณดูแลตัวเอง พักให้สม่ำเสมอแล้วดูมันบาน</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>การแจ้งเตือน</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>เลือกว่า Bloop จะเตือนให้พักสายตา ยืดเส้น และเดินบ่อยแค่ไหน หรือปิดรายการใดก็ได้</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>เวลาทำงาน</value>
@@ -2326,5 +2308,107 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>ยกเลิกแก้วล่าสุด</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop ตามที่คุณตั้งไว้</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>รายการ Pro: ดูตัวอย่างเท่านั้น</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro เปิดเพื่อดูว่ามีอะไรเพิ่ม</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>คุณมี Desk Pal Pro เปิดเพื่อดูแผนของคุณ</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>เปลี่ยนภาษาไม่ได้ขณะที่ไฟล์การตั้งค่ามาจาก Desk Pal เวอร์ชันใหม่กว่า</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal จะรีสตาร์ตเพื่อเปลี่ยนเป็น {0} คุณย้อนกลับได้ภายใน 30 วินาที</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>นี่คือภาษาที่ใช้อยู่ เลือกภาษาอื่นเพื่อเปลี่ยน Desk Pal จะรีสตาร์ตเพื่อใช้ภาษานั้น</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>เปลี่ยนภาษา</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>เลือกภาษาอื่นจากรายการ</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>นำ {0} และอีก {1} รายการออกแล้ว</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>นำ {0} ออกไม่ได้ ยังคงอนุญาตอยู่</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>นำ {0} ออกแล้ว</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>เลิกทำ</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>ใส่กลับ</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>ย้อนกลับ</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>ย้อนกลับไม่ได้ ไม่มีอะไรเปลี่ยนแปลง</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>การเปลี่ยนแปลงมีผลทันที ย้อนกลับจะคืนค่าเป็นตอนที่คุณเปิดการตั้งค่า</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>การเปลี่ยนแปลงมีผลทันที ยังไม่มีอะไรให้ย้อนกลับ</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>การตั้งค่านี้มาจาก Desk Pal เวอร์ชันใหม่กว่า เวอร์ชันนี้จึงไม่แก้ไข</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>การตั้งค่าเปลี่ยนก่อนรีสตาร์ต ย้อนกลับจะคืนค่าเป็นก่อนหน้านั้น</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>ตอนนี้บันทึกการตั้งค่าไม่ได้ ย้อนกลับจึงปิดอยู่</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>คืนทุกการตั้งค่าเป็นตอนที่คุณเปิดการตั้งค่า</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>ย้อนกลับปิดอยู่ขณะที่บันทึกการตั้งค่าไม่ได้</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>ยังไม่มีอะไรเปลี่ยน</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>ห้อง</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>วันนี้ Bloop และสวนคือห้องต่าง ๆ สลับระหว่างห้องได้ที่ด้านบนของหน้าต่าง</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>แถบวัน</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>วันของคุณเป็นแถบ: อะไรเสร็จแล้ว อะไรกำลังเป็นอยู่ และอะไรถัดไป</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>ค้นหาทุกอย่าง</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>กด Ctrl+K เพื่อไปยังห้อง การตั้งค่า หรือการทำงานโดยพิมพ์ชื่อ</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>เฟืองเปิดการตั้งค่า การเปลี่ยนแปลงมีผลทันทีและย้อนกลับจะยกเลิกให้</value>
   </data>
 </root>

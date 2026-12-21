@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@ Los cambios hechos ahora no se guardan.</value>
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Deshacer último vaso</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, como lo has configurado</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Elemento Pro: solo vista previa</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Ábrelo para ver qué añade.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Tienes Desk Pal Pro. Ábrelo para ver tu plan.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>El idioma no se puede cambiar mientras el archivo de ajustes sea de un Desk Pal más nuevo.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal se reinicia para cambiar a {0}. Puedes volver atrás en 30 segundos.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Este es el idioma en uso. Elige otro para cambiar; Desk Pal se reinicia para aplicarlo.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Cambiar idioma</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Elige otro idioma de la lista</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} y {1} más quitados</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>No se pudo quitar {0}. Sigue permitido.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} quitado</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Volver a ponerlo</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Revertir</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>No se pudo revertir. No se cambió nada.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Los cambios se aplican al instante. Revertir vuelve a como estaba al abrir Ajustes.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Los cambios se aplican al instante. Aún no hay nada que revertir.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Estos ajustes vienen de un Desk Pal más nuevo, así que esta versión no los cambia.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Los ajustes cambiaron antes del reinicio. Revertir vuelve a como estaban antes.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Ahora no se pueden guardar los ajustes, así que Revertir está desactivado.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Devolver todos los ajustes a como estaban al abrir Ajustes</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Revertir está desactivado mientras no se puedan guardar los ajustes</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Aún no ha cambiado nada</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Salas</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Hoy, Bloop y Jardín son las salas. Cambia entre ellas en la parte superior de la ventana.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Cinta del día</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Tu día en una cinta: lo hecho, lo de ahora y lo siguiente.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Encuentra todo</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Pulsa Ctrl+K para ir a una sala, un ajuste o una acción escribiendo su nombre.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>El engranaje abre Ajustes. Los cambios se aplican al instante y Revertir los deshace.</value>
   </data>
 </root>

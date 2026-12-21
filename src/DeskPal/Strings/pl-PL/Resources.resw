@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@ Zmiany wprowadzone teraz nie są zapisywane.</value>
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Cofnij ostatnią szklankę</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, tak jak go ustawiłeś</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Element Pro: tylko podgląd</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Otwórz, aby zobaczyć, co dodaje.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Masz Desk Pal Pro. Otwórz, aby zobaczyć swój plan.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Języka nie można zmienić, dopóki plik ustawień pochodzi z nowszego Desk Pal.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal uruchomi się ponownie, aby przełączyć na {0}. Możesz wrócić w ciągu 30 sekund.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>To jest używany język. Wybierz inny, aby przełączyć; Desk Pal uruchomi się ponownie, aby go zastosować.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Zmień język</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Wybierz inny język z listy</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Język</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>Usunięto {0} i jeszcze {1}</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>Nie można usunąć {0}. Pozostaje dozwolone.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>Usunięto {0}</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Cofnij</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Przywróć</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Cofnij zmiany</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Nie udało się cofnąć. Nic nie zmieniono.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Zmiany działają od razu. Cofnij zmiany wraca do stanu z chwili otwarcia Ustawień.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Zmiany działają od razu. Na razie nie ma czego cofać.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Te ustawienia pochodzą z nowszego Desk Pal, więc ta wersja ich nie zmienia.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Ustawienia zmieniono przed restartem. Cofnij zmiany wraca do poprzedniego stanu.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Ustawień nie można teraz zapisać, więc Cofnij zmiany jest wyłączone.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Przywróć wszystkie ustawienia do stanu z chwili otwarcia Ustawień</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Cofnij zmiany jest wyłączone, dopóki nie można zapisać ustawień</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Nic jeszcze się nie zmieniło</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Pokoje</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Dziś, Bloop i Ogród to pokoje. Przełączasz je u góry okna.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Wstęga dnia</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Twój dzień jako wstęga: co zrobione, co teraz i co dalej.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Znajdź wszystko</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Naciśnij Ctrl+K, aby przejść do pokoju, ustawienia lub działania, wpisując jego nazwę.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>Zębatka otwiera Ustawienia. Zmiany działają od razu, a Cofnij zmiany je anuluje.</value>
   </data>
 </root>

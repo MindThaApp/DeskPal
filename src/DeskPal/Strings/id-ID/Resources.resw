@@ -1630,18 +1630,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Klik ikonku di dekat jam untuk panel cepat: jeda pengingat, istirahat sekarang, atau buka aplikasi. Jika tidak terlihat, cek panah ikon tersembunyi.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Beranda</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Bloop Anda, apa yang akan datang, dan beberapa aksi cepat. Ketuk perut, kepala, atau pipi Bloop untuk bermain.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Hari ini</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Pengingat berikutnya dan apa yang sudah Anda lakukan hari ini: istirahat mata, peregangan, dan jalan kaki.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1653,12 +1641,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>Kebun kecil yang tumbuh saat Anda merawat diri. Jaga istirahat Anda dan lihat ia mekar.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Pengingat</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pilih seberapa sering Bloop mengingatkan istirahat mata, peregangan, dan jalan kaki, atau matikan salah satunya.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Jam kerja</value>
@@ -2326,5 +2308,107 @@ Perubahan yang dibuat sekarang tidak disimpan.</value>
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Urungkan gelas terakhir</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, sesuai pengaturanmu</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Item Pro: hanya pratinjau</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Buka untuk melihat tambahannya.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Kamu punya Desk Pal Pro. Buka untuk melihat paketmu.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Bahasa tidak bisa diubah selama file pengaturan berasal dari Desk Pal yang lebih baru.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal dimulai ulang untuk beralih ke {0}. Kamu bisa kembali dalam 30 detik.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Ini bahasa yang dipakai. Pilih bahasa lain untuk beralih; Desk Pal dimulai ulang untuk menerapkannya.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Ganti bahasa</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Pilih bahasa lain dari daftar</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} dan {1} lainnya dihapus</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>{0} tidak bisa dihapus. Tetap diizinkan.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} dihapus</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Urungkan</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Kembalikan</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Kembalikan semula</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Tidak bisa mengembalikan. Tidak ada yang berubah.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Perubahan langsung berlaku. Kembalikan semula ke keadaan saat Pengaturan dibuka.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Perubahan langsung berlaku. Belum ada yang bisa dikembalikan.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Pengaturan ini berasal dari Desk Pal yang lebih baru, jadi versi ini tidak mengubahnya.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Pengaturan berubah sebelum dimulai ulang. Kembalikan semula ke keadaan sebelumnya.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Pengaturan tidak bisa disimpan sekarang, jadi Kembalikan semula nonaktif.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Kembalikan semua pengaturan ke keadaan saat Pengaturan dibuka</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Kembalikan semula nonaktif selama pengaturan tidak bisa disimpan</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Belum ada yang berubah</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Ruang</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Hari Ini, Bloop, dan Taman adalah ruangnya. Beralih di antara ruang di bagian atas jendela.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Pita hari</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Harimu sebagai pita: yang selesai, yang sedang berlangsung, dan yang berikutnya.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Temukan apa saja</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Tekan Ctrl+K untuk melompat ke ruang, pengaturan, atau tindakan dengan mengetik namanya.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>Roda gigi membuka Pengaturan. Perubahan langsung berlaku dan Kembalikan semula membatalkannya.</value>
   </data>
 </root>

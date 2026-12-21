@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@ Wijzigingen die je nu maakt, worden niet opgeslagen.</value>
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Laatste glas ongedaan maken</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, zoals je hem hebt ingesteld</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Pro-onderdeel: alleen voorbeeld</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Open om te zien wat het toevoegt.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Je hebt Desk Pal Pro. Open om je abonnement te zien.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>De taal kan niet veranderen zolang het instellingenbestand van een nieuwere Desk Pal komt.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal start opnieuw op om naar {0} te wisselen. Binnen 30 seconden kun je terug.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Dit is de taal die nu wordt gebruikt. Kies een andere om te wisselen; Desk Pal start opnieuw op om die toe te passen.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Taal wijzigen</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Kies een andere taal uit de lijst</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} en nog {1} verwijderd</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>{0} kon niet worden verwijderd. Het blijft toegestaan.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} verwijderd</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Ongedaan maken</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Terugzetten</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Terugdraaien</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Terugdraaien is niet gelukt. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Wijzigingen gelden meteen. Terugdraaien gaat terug naar hoe het was toen je Instellingen opende.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Wijzigingen gelden meteen. Er valt nog niets terug te draaien.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Deze instellingen komen van een nieuwere Desk Pal, dus deze versie wijzigt ze niet.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Instellingen zijn gewijzigd vóór de herstart. Terugdraaien gaat terug naar hoe ze waren.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Instellingen kunnen nu niet worden opgeslagen, dus Terugdraaien staat uit.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Zet alle instellingen terug zoals ze waren toen je Instellingen opende</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Terugdraaien staat uit zolang instellingen niet kunnen worden opgeslagen</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Er is nog niets gewijzigd</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Kamers</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Vandaag, Bloop en Tuin zijn de kamers. Wissel er bovenaan het venster tussen.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Dagband</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Je dag als band: wat af is, wat nu is en wat daarna komt.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Vind alles</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Druk op Ctrl+K om naar een kamer, instelling of actie te gaan door de naam te typen.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>Het tandwiel opent Instellingen. Wijzigingen gelden meteen en Terugdraaien maakt ze ongedaan.</value>
   </data>
 </root>

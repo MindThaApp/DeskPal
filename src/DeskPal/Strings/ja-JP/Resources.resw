@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>直前の1杯を取り消す</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>設定どおりの Bloop</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Pro の項目: プレビューのみ</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro。開くと追加される内容を確認できます。</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Desk Pal Pro をご利用中です。開くとプランを確認できます。</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>設定ファイルがより新しい Desk Pal のものである間は、言語を変更できません。</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal を再起動して{0}に切り替えます。30 秒以内なら元に戻せます。</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>現在使用中の言語です。別の言語を選ぶと切り替わります。適用のため Desk Pal が再起動します。</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>言語を変更</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>一覧から別の言語を選びます</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} ほか {1} 件を削除しました</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>{0} を削除できませんでした。許可されたままです。</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} を削除しました</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>戻す</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>元に戻せませんでした。何も変更されていません。</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>変更はすぐに反映されます。「元に戻す」で設定を開いた時点の状態に戻ります。</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>変更はすぐに反映されます。まだ元に戻す内容はありません。</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>この設定はより新しい Desk Pal のものです。このバージョンでは変更しません。</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>再起動の前に設定が変更されました。「元に戻す」で以前の状態に戻ります。</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>今は設定を保存できないため、「元に戻す」は使えません。</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>すべての設定を、設定を開いた時点の状態に戻します</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>設定を保存できない間は「元に戻す」は使えません</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>まだ何も変更されていません</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>ルーム</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>今日、Bloop、ガーデンがルームです。ウィンドウ上部で切り替えられます。</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>一日のリボン</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>一日をリボンで表示: 終わったこと、今のこと、次のこと。</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>何でも検索</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Ctrl+K を押して名前を入力すると、ルーム、設定、操作に移動できます。</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>歯車で設定を開きます。変更はすぐに反映され、「元に戻す」で取り消せます。</value>
   </data>
 </root>

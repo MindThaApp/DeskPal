@@ -1505,18 +1505,6 @@
   <data name="Tour_tray_Body" xml:space="preserve">
     <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
   </data>
-  <data name="Tour_home_Title" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="Tour_home_Body" xml:space="preserve">
-    <value>Your Bloop, what is coming next and a few quick actions. Tap Bloop's belly, head or cheeks to play.</value>
-  </data>
-  <data name="Tour_today_Title" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Tour_today_Body" xml:space="preserve">
-    <value>Your next reminder and what you have done today: eye breaks, stretches and walks.</value>
-  </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
@@ -1528,12 +1516,6 @@
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
     <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
-  </data>
-  <data name="Tour_reminders_Title" xml:space="preserve">
-    <value>Reminders</value>
-  </data>
-  <data name="Tour_reminders_Body" xml:space="preserve">
-    <value>Pick how often Bloop nudges you for eye breaks, stretches and walks, or switch any of them off.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>
@@ -2330,5 +2312,107 @@ Les modifications faites maintenant ne sont pas enregistrées.</value>
   </data>
   <data name="Today_WaterUndo" xml:space="preserve">
     <value>Annuler le dernier verre</value>
+  </data>
+  <data name="Bloop_Stage_Label" xml:space="preserve">
+    <value>Bloop, tel que vous l'avez réglé</value>
+  </data>
+  <data name="Custom_Tile_PreviewOnly" xml:space="preserve">
+    <value>Élément Pro : aperçu seulement</value>
+  </data>
+  <data name="Pro_Chip_Plain" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Pro_Chip_Free_Tip" xml:space="preserve">
+    <value>Desk Pal Pro. Ouvrez pour voir ce qu'il apporte.</value>
+  </data>
+  <data name="Pro_Chip_Owned_Tip" xml:space="preserve">
+    <value>Vous avez Desk Pal Pro. Ouvrez pour voir votre offre.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>La langue ne peut pas changer tant que le fichier de réglages vient d'un Desk Pal plus récent.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Desk Pal redémarre pour passer en {0}. Vous pouvez revenir en arrière pendant 30 secondes.</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>C'est la langue utilisée. Choisissez-en une autre pour changer ; Desk Pal redémarre pour l'appliquer.</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Changer de langue</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Choisir une autre langue dans la liste</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Remove_Toast_Many" xml:space="preserve">
+    <value>{0} et {1} autres supprimés</value>
+  </data>
+  <data name="Remove_Toast_NotSaved" xml:space="preserve">
+    <value>Impossible de supprimer {0}. Il reste autorisé.</value>
+  </data>
+  <data name="Remove_Toast_One" xml:space="preserve">
+    <value>{0} supprimé</value>
+  </data>
+  <data name="Remove_Undo" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Remove_Undo_Tip" xml:space="preserve">
+    <value>Le remettre</value>
+  </data>
+  <data name="Settings_Revert_Button" xml:space="preserve">
+    <value>Rétablir</value>
+  </data>
+  <data name="Settings_Revert_Failed" xml:space="preserve">
+    <value>Impossible de rétablir. Rien n'a été modifié.</value>
+  </data>
+  <data name="Settings_Revert_Line_Changed" xml:space="preserve">
+    <value>Les changements s'appliquent tout de suite. Rétablir revient à l'état à l'ouverture des Réglages.</value>
+  </data>
+  <data name="Settings_Revert_Line_Clean" xml:space="preserve">
+    <value>Les changements s'appliquent tout de suite. Rien à rétablir pour l'instant.</value>
+  </data>
+  <data name="Settings_Revert_Line_Newer" xml:space="preserve">
+    <value>Ces réglages viennent d'un Desk Pal plus récent ; cette version ne les modifie donc pas.</value>
+  </data>
+  <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
+    <value>Les réglages ont changé avant le redémarrage. Rétablir revient à leur état précédent.</value>
+  </data>
+  <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
+    <value>Les réglages ne peuvent pas être enregistrés pour le moment, donc Rétablir est désactivé.</value>
+  </data>
+  <data name="Settings_Revert_Tip" xml:space="preserve">
+    <value>Remettre tous les réglages comme à l'ouverture des Réglages</value>
+  </data>
+  <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
+    <value>Rétablir est désactivé tant que les réglages ne peuvent pas être enregistrés</value>
+  </data>
+  <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
+    <value>Rien n'a encore changé</value>
+  </data>
+  <data name="Tour_rooms_Title" xml:space="preserve">
+    <value>Pièces</value>
+  </data>
+  <data name="Tour_rooms_Body" xml:space="preserve">
+    <value>Aujourd'hui, Bloop et Jardin sont les pièces. Passez de l'une à l'autre en haut de la fenêtre.</value>
+  </data>
+  <data name="Tour_ribbon_Title" xml:space="preserve">
+    <value>Ruban du jour</value>
+  </data>
+  <data name="Tour_ribbon_Body" xml:space="preserve">
+    <value>Votre journée en ruban : ce qui est fait, ce qui est en cours et ce qui vient.</value>
+  </data>
+  <data name="Tour_palette_Title" xml:space="preserve">
+    <value>Tout trouver</value>
+  </data>
+  <data name="Tour_palette_Body" xml:space="preserve">
+    <value>Appuyez sur Ctrl+K pour aller à une pièce, un réglage ou une action en tapant son nom.</value>
+  </data>
+  <data name="Tour_gear_Title" xml:space="preserve">
+    <value>Réglages</value>
+  </data>
+  <data name="Tour_gear_Body" xml:space="preserve">
+    <value>L'engrenage ouvre les Réglages. Les changements s'appliquent tout de suite et Rétablir les annule.</value>
   </data>
 </root>
