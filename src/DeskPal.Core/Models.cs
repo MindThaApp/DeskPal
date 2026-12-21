@@ -6,6 +6,14 @@ public sealed record StretchInfo(string Id, string Name, string BodyArea, int Du
 
 public sealed record Hold(string Source, string Reason, DateTimeOffset Until, bool Seated = false);
 
+public enum BreakOutcome { Done, Skipped }
+
+// A break the user answered today: when, which kind (Stretch and Walk are Move, Eyes, Water) and what they did.
+public sealed record BreakLogEntry(DateTimeOffset At, NudgeKind Kind, BreakOutcome Outcome);
+
+// A stretch of the day in which no reminders came, and why. Active = still running (it ends at its planned end).
+public sealed record HoldSpan(string Source, string Reason, DateTimeOffset From, DateTimeOffset Until, bool Active = false);
+
 public sealed record Nudge(
     Guid Id,
     IReadOnlyList<NudgeKind> Kinds,

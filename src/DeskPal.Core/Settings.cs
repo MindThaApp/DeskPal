@@ -174,6 +174,11 @@ public sealed class DeskPalState
     public int CarePoints { get; set; }
     // Daily history, best streaks and weekly recap bookkeeping; files from before this existed load empty.
     public StreakBook Streaks { get; set; } = new();
+    // Today's answered breaks and finished holds for the day ribbon; files from before this existed load empty.
+    public List<BreakLogEntry> BreakLog { get; set; } = [];
+    public List<HoldSpan> HoldSpans { get; set; } = [];
+    // When each running hold began (for the ribbon's hatched span).
+    public Dictionary<string, DateTimeOffset> HoldStarts { get; set; } = [];
     public MainWindowUi Ui { get; set; } = new();
 }
 

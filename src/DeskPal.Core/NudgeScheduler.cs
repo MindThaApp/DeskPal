@@ -41,6 +41,11 @@ public sealed class NudgeScheduler : ICommandRouter
     private int _waterMlToday;
     private readonly Stack<int> _waterLog = new();
     private bool _snoozedPending;
+    // Today's breaks as answered, and the holds that came and went: what the Today room's day ribbon draws. Cleared each day.
+    private readonly List<BreakLogEntry> _log = [];
+    private readonly List<HoldSpan> _spans = [];
+    private readonly Dictionary<string, DateTimeOffset> _holdStarts = [];
+    public const int MaxLogEntries = 300;
     private readonly StreakBook _book;
 
     public NudgeScheduler(TimeProvider time, DeskPalSettings settings, DeskPalState? state = null)
@@ -63,6 +68,13 @@ public sealed class NudgeScheduler : ICommandRouter
         if (state is not null)
             foreach (var h in state.Holds)
                 if (h.Until > now && !IsMachineSource(h.Source)) _holds.Add(h);
+        if (state is not null && state.CountersDate == _countersDate)
+        {
+            _log.AddRange((state.BreakLog ?? []).Take(MaxLogEntries));
+            _spans.AddRange((state.HoldSpans ?? []).Take(MaxLogEntries));
+        }
+        foreach (var h in _holds)
+            _holdStarts[h.Source] = state?.HoldStarts is { } starts && starts.TryGetValue(h.Source, out var from) ? from : now;
     }
 
     public event Action<SchedulerEvent>? Event;
@@ -151,6 +163,29 @@ public sealed class NudgeScheduler : ICommandRouter
         get { lock (_gate) return _holds.ToList(); }
     }
 
+    // The breaks answered today (done or skipped), oldest first.
+    public IReadOnlyList<BreakLogEntry> BreakLog
+    {
+        get { lock (_gate) { RollDay(Now); return _log.ToList(); } }
+    }
+
+    // The holds of today, finished and still running (a running one ends at its planned end), oldest first.
+    public IReadOnlyList<HoldSpan> HoldSpansToday
+    {
+        get
+        {
+            lock (_gate)
+            {
+                var now = Now;
+                RollDay(now);
+                var all = _spans.ToList();
+                foreach (var h in _holds)
+                    all.Add(new HoldSpan(h.Source, h.Reason, _holdStarts.TryGetValue(h.Source, out var from) ? from : now, h.Until, Active: true));
+                return all.OrderBy(x => x.From).ToList();
+            }
+        }
+    }
+
     public Hold? ManualHold
     {
         get { lock (_gate) return _holds.FirstOrDefault(h => h.Source == ManualSource); }
@@ -198,6 +233,9 @@ public sealed class NudgeScheduler : ICommandRouter
                 WaterMlToday = _waterMlToday,
                 CarePoints = CarePoints,
                 Streaks = _book,
+                BreakLog = _log.ToList(),
+                HoldSpans = _spans.ToList(),
+                HoldStarts = _holds.Where(h => !IsMachineSource(h.Source) && _holdStarts.ContainsKey(h.Source)).ToDictionary(h => h.Source, h => _holdStarts[h.Source]),
             };
         }
     }
@@ -222,6 +260,7 @@ public sealed class NudgeScheduler : ICommandRouter
                 return;
             }
             _holds.Add(hold);
+            _holdStarts[source] = Now;
             if (source == CallSource) _callStart = Now;
             Raise(new SchedulerEvent(SchedulerEventType.HoldStarted, Hold: hold));
         }
@@ -310,6 +349,7 @@ public sealed class NudgeScheduler : ICommandRouter
             if (cueDue && Current is null && _holds.Count == 0 && _pending.Count == 0)
             {
                 _eyeBreaksToday++;
+                AddLog(now, NudgeKind.Eyes, BreakOutcome.Done);
                 var cue = new Nudge(Guid.NewGuid(), [NudgeKind.Eyes], NudgeKind.Eyes, Str.Get("Nudge_EyeCue_Title"),
                     Str.Get("Nudge_EyeCue_Message"), null, null, 20, "bloop-idle", false, now);
                 Raise(new SchedulerEvent(SchedulerEventType.EyeCue, cue));
@@ -368,6 +408,11 @@ public sealed class NudgeScheduler : ICommandRouter
 
     private void HoldEnded(Hold hold, DateTimeOffset now)
     {
+        var from = _holdStarts.TryGetValue(hold.Source, out var f) ? f : now;
+        _holdStarts.Remove(hold.Source);
+        // A hold that ran out ended at its planned end; one that was cancelled ended now.
+        var to = hold.Until < now ? hold.Until : now;
+        if (to > from && _spans.Count < MaxLogEntries) _spans.Add(new HoldSpan(hold.Source, hold.Reason, from, to, Active: false));
         Raise(new SchedulerEvent(SchedulerEventType.HoldEnded, Hold: hold));
         if (hold.Source != CallSource || _callStart is not { } start) return;
         if (!_settings.MovementEnabled) { _callStart = null; return; }
@@ -395,6 +440,9 @@ public sealed class NudgeScheduler : ICommandRouter
         _walksToday = 0;
         _waterMlToday = 0;
         _waterLog.Clear();
+        _log.Clear();
+        _spans.Clear();
+        foreach (var h in _holds) _holdStarts[h.Source] = now.Date;
     }
 
     private DayRecord RecordFor(DateOnly date, bool paused)
@@ -527,10 +575,26 @@ public sealed class NudgeScheduler : ICommandRouter
                     CarePoints += points;
                 }
             }
+            if (!nudge.IsTest) LogAnswer(nudge, now, type == SchedulerEventType.NudgeDone ? BreakOutcome.Done : BreakOutcome.Skipped);
             Current = null;
             Raise(new SchedulerEvent(type, nudge, Points: points));
             return true;
         }
+    }
+
+    private void AddLog(DateTimeOffset at, NudgeKind kind, BreakOutcome outcome)
+    {
+        if (_log.Count < MaxLogEntries) _log.Add(new BreakLogEntry(at, kind, outcome));
+    }
+
+    // One entry per family of break in the answered nudge. Water that rides along with a stretch is part of that break.
+    private void LogAnswer(Nudge nudge, DateTimeOffset now, BreakOutcome outcome)
+    {
+        RollDay(now);
+        var moves = nudge.Kinds.Contains(NudgeKind.Walk) ? NudgeKind.Walk : nudge.Kinds.Contains(NudgeKind.Stretch) ? NudgeKind.Stretch : (NudgeKind?)null;
+        if (moves is { } m) AddLog(now, m, outcome);
+        if (nudge.Kinds.Contains(NudgeKind.Eyes)) AddLog(now, NudgeKind.Eyes, outcome);
+        if (moves is null && nudge.Kinds.Contains(NudgeKind.Water)) AddLog(now, NudgeKind.Water, outcome);
     }
 
     private bool Snooze(Guid? id)

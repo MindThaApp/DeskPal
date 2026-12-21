@@ -27,6 +27,16 @@ public static class DpPalette
     public const string SwitcherIndicatorText = "DpSwitcherIndicatorTextBrush";
     public const string SwitcherUnderline = "DpSwitcherUnderlineBrush";
 
+    // The Today stage: the wall, the Midnight Ink desk with its edge, and the label on the desk. The scene art itself
+    // (window, shelf, clock, mug, lamp) is drawn in the mascot's art colours and is switched off in high contrast.
+    public const string Wall = "DpWallBrush";
+    public const string Desk = "DpDeskBrush";
+    public const string DeskEdge = "DpDeskEdgeBrush";
+    public const string DeskText = "DpDeskTextBrush";
+    // The day ribbon: the track line (and the dashed outline of a skipped break) and the hatching of a hold.
+    public const string RibbonTrack = "DpRibbonTrackBrush";
+    public const string RibbonHold = "DpRibbonHoldBrush";
+
     public const string SysPrefix = "sys:";
     public const string Highlight = "sys:SystemColorHighlightColor";
     public const string HighlightText = "sys:SystemColorHighlightTextColor";
@@ -41,6 +51,7 @@ public static class DpPalette
         Identity, IdentityOn, IdentityHover, IdentityPressed, IdentityBorder, IdentityLink, IdentityLinkHover,
         FamilyMove, FamilyEyes, FamilyWater,
         SwitcherTrack, SwitcherTrackBorder, SwitcherText, SwitcherIndicator, SwitcherIndicatorBorder, SwitcherIndicatorText, SwitcherUnderline,
+        Wall, Desk, DeskEdge, DeskText, RibbonTrack, RibbonHold,
     ];
 
     public static IReadOnlyDictionary<string, string> For(DpTheme theme) => theme switch
@@ -55,6 +66,8 @@ public static class DpPalette
             [SwitcherTrack] = "#EAEAEA", [SwitcherTrackBorder] = "#D4D4D4", [SwitcherText] = "#3B3B3B",
             [SwitcherIndicator] = "#FFFFFF", [SwitcherIndicatorBorder] = "#D4D4D4", [SwitcherIndicatorText] = "#1A1A1A",
             [SwitcherUnderline] = "#012837",
+            [Wall] = "#F4EBE3", [Desk] = "#012837", [DeskEdge] = "#001B26", [DeskText] = "#FFFFFF",
+            [RibbonTrack] = "#767676", [RibbonHold] = "#6B6B6B",
         },
         DpTheme.Dark => new Dictionary<string, string>
         {
@@ -66,6 +79,8 @@ public static class DpPalette
             [SwitcherTrack] = "#2A2A2A", [SwitcherTrackBorder] = "#3A3A3A", [SwitcherText] = "#D6D6D6",
             [SwitcherIndicator] = "#3D3D3D", [SwitcherIndicatorBorder] = "#4A4A4A", [SwitcherIndicatorText] = "#FFFFFF",
             [SwitcherUnderline] = "#A3EAF5",
+            [Wall] = "#222B31", [Desk] = "#12303C", [DeskEdge] = "#A3EAF5", [DeskText] = "#E8F6F8",
+            [RibbonTrack] = "#8C8C8C", [RibbonHold] = "#9A9A9A",
         },
         _ => new Dictionary<string, string>
         {
@@ -78,6 +93,9 @@ public static class DpPalette
             [SwitcherTrack] = Window, [SwitcherTrackBorder] = ButtonText, [SwitcherText] = WindowText,
             [SwitcherIndicator] = Highlight, [SwitcherIndicatorBorder] = ButtonText, [SwitcherIndicatorText] = HighlightText,
             [SwitcherUnderline] = HighlightText,
+            // High contrast: no scene art; the desk is the window with a WindowText rule.
+            [Wall] = Window, [Desk] = Window, [DeskEdge] = WindowText, [DeskText] = WindowText,
+            [RibbonTrack] = WindowText, [RibbonHold] = WindowText,
         },
     };
 
@@ -99,6 +117,9 @@ public static class DpPalette
         var link = theme == DpTheme.Dark ? fill : Darken(fill, 0.8);
         map[IdentityLink] = link;
         map[IdentityLinkHover] = theme == DpTheme.Dark ? "#E6" + rgb : Darken(fill, 0.7);
+        // The desk follows the chosen colour: its fill in light, its edge in dark.
+        if (theme == DpTheme.Dark) map[DeskEdge] = fill;
+        else { map[Desk] = fill; map[DeskEdge] = Darken(fill, 0.7); map[DeskText] = map[IdentityOn]; }
         return map;
     }
 
