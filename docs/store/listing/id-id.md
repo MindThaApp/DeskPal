@@ -42,8 +42,5 @@ Desk Pal menawarkan tips dan pengingat kesehatan umum. Ini bukan perangkat medis
 pengingat peregangan, pengingat istirahat, pengingat minum, istirahat mata, kesehatan di meja kerja, teman meja kerja, postur
 
 ## Release notes
-Yang baru di 1.2
-• Meregang bersama Bloop: Bloop menampilkan setiap peregangan dalam 3D langsung dan bisa mengikuti gerakanmu lewat webcam. Kamera bersifat opsional dan semuanya tetap di perangkatmu.
-• Gerakan lebih mulus di seluruh aplikasi.
-• Kini tersedia dalam 20 bahasa.
-• Perbaikan dan penyempurnaan.
+Yang baru di 1.3.6
+• Memperbaiki label tombol di halaman Hari Ini yang menampilkan nama internal alih-alih teks, serta beberapa label serupa.

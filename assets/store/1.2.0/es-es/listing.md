@@ -49,7 +49,6 @@ recordatorio estiramientos, recordatorio descanso, recordatorio beber agua, desc
 
 ## Release notes
 Novedades de la 1.2
-• Estira con Bloop: Bloop muestra cada estiramiento en 3D en vivo y puede seguirte con tu cámara web. La cámara es opcional y todo se queda en tu dispositivo.
 • Movimiento más fluido en toda la aplicación.
 • Ahora disponible en 20 idiomas.
 • Correcciones y mejoras.

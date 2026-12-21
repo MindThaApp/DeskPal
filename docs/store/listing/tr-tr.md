@@ -42,8 +42,5 @@ Desk Pal genel iyi oluş ipuçları ve hatırlatmalar sunar. Tıbbi bir cihaz de
 esneme hatırlatıcı, mola hatırlatıcı, su içme hatırlatıcı, göz molası, masa başı sağlık, ofis egzersizi, duruş
 
 ## Release notes
-1.2'deki yenilikler
-• Bloop ile Esneme: Bloop her esnemeyi canlı 3B olarak gösterir ve web kameranla seni takip edebilir. Kamera isteğe bağlıdır ve her şey cihazında kalır.
-• Uygulamanın her yerinde daha akıcı hareket.
-• Artık 20 dilde kullanılabiliyor.
-• Düzeltmeler ve iyileştirmeler.
+1.3.6 sürümündeki yenilikler
+• Bugün sayfasında metin yerine iç adları gösteren düğme etiketleri ve benzer birkaç etiket düzeltildi.

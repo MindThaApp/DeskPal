@@ -42,8 +42,5 @@ Desk Pal bietet allgemeine Tipps und Erinnerungen für das Wohlbefinden. Es ist 
 Dehnübungen Erinnerung, Pausenerinnerung, Trinkerinnerung, Augenpause, Büro Wohlbefinden, Bewegungspause, Haltung
 
 ## Release notes
-Neu in 1.2
-• Mit Bloop dehnen: Bloop zeigt jede Dehnübung in Live-3D und kann mit deiner Webcam mitmachen. Die Kamera ist optional und alles bleibt auf deinem Gerät.
-• Flüssigere Bewegungen in der ganzen App.
-• Jetzt in 20 Sprachen verfügbar.
-• Fehlerbehebungen und Feinschliff.
+Neu in 1.3.6
+• Schaltflächenbeschriftungen auf der Seite „Heute“ korrigiert, die interne Namen statt Text anzeigten, sowie mehrere ähnliche Beschriftungen.

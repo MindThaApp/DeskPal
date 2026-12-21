@@ -42,8 +42,5 @@ Desk Pal oferuje ogólne wskazówki i przypomnienia dotyczące dobrego samopoczu
 przypomnienie rozciąganie, przypomnienie o przerwie, przypomnienie pić wodę, przerwa dla oczu, zdrowie przy biurku, ćwiczenia w pracy, postawa
 
 ## Release notes
-Nowości w wersji 1.2
-• Rozciąganie z Bloopem: Bloop pokazuje każde ćwiczenie w 3D na żywo i może powtarzać Twoje ruchy przez kamerę internetową. Kamera jest opcjonalna, a wszystko zostaje na Twoim urządzeniu.
-• Płynniejszy ruch w całej aplikacji.
-• Teraz dostępna w 20 językach.
-• Poprawki i dopracowanie.
+Co nowego w 1.3.6
+• Naprawiono etykiety przycisków na stronie Dzisiaj, które pokazywały nazwy wewnętrzne zamiast tekstu, oraz kilka podobnych etykiet.

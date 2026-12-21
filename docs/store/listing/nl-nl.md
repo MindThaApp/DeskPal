@@ -42,8 +42,5 @@ Desk Pal biedt algemene welzijnstips en herinneringen. Het is geen medisch hulpm
 rekoefeningen herinnering, pauzeherinnering, water drinken herinnering, oogpauze, welzijn op kantoor, bureaumaatje, houding
 
 ## Release notes
-Nieuw in 1.2
-• Rekken met Bloop: Bloop laat elke rekoefening in live 3D zien en kan met je webcam meebewegen. De camera is optioneel en alles blijft op je apparaat.
-• Soepelere beweging in de hele app.
-• Nu beschikbaar in 20 talen.
-• Fixes en verfijningen.
+Nieuw in 1.3.6
+• Knoplabels op de pagina Vandaag hersteld die interne namen in plaats van tekst toonden, en een aantal vergelijkbare labels.

@@ -42,8 +42,5 @@ Desk Pal đưa ra các mẹo và lời nhắc chăm sóc sức khỏe chung. Đ�
 nhắc giãn cơ, nhắc nghỉ giải lao, nhắc uống nước, nghỉ mắt, sức khỏe dân văn phòng, bạn đồng hành bàn làm việc, tư thế ngồi
 
 ## Release notes
-Có gì mới trong 1.2
-• Giãn cơ cùng Bloop: Bloop trình bày từng bài giãn cơ bằng 3D trực tiếp và có thể làm theo chuyển động của bạn qua webcam. Camera là tùy chọn và mọi thứ vẫn nằm trên thiết bị của bạn.
-• Chuyển động mượt mà hơn trong toàn bộ ứng dụng.
-• Nay có sẵn trong 20 ngôn ngữ.
-• Sửa lỗi và tinh chỉnh.
+Có gì mới trong 1.3.6
+• Đã sửa nhãn nút trên trang Hôm nay hiển thị tên nội bộ thay vì văn bản, cùng một số nhãn tương tự.

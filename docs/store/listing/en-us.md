@@ -42,8 +42,5 @@ Desk Pal offers general wellbeing tips and reminders. It is not a medical device
 stretch reminder, break reminder, water reminder, eye break, desk wellbeing, desk companion, posture
 
 ## Release notes
-What's new in 1.2
-• Stretch with Bloop: Bloop shows each stretch in live 3D and can follow along with your webcam. The camera is optional and everything stays on your device.
-• Smoother motion across the app.
-• Now available in 20 languages.
-• Fixes and polish.
+What's new in 1.3.6
+• Fixed button labels on the Today page that showed internal names instead of text, and several similar labels.
