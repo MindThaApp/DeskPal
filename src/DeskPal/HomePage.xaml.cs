@@ -550,7 +550,7 @@ public sealed partial class HomePage : Page, IDisposable
     });
 
     private void OnOpenDataFolder(object sender, RoutedEventArgs e) =>
-        TickGuard.Run("home-data-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir));
+        TickGuard.Run("home-data-folder", () => _ = OffscreenGate.OpenDataFolder());
 
     private void OnRestorePending(object sender, RoutedEventArgs e) =>
         TickGuard.Run("home-restore", () => _ctx.Hub.RestorePending?.Invoke());

@@ -18,6 +18,7 @@ internal static class FeedbackLink
 
     public static async void Open()
     {
+        if (OffscreenGate.Blocked("feedback mail")) return;
         try { await Launcher.LaunchUriAsync(Draft()); }
         catch (Exception ex) { Logger.Log("feedback link failed: " + ex.Message); }
     }

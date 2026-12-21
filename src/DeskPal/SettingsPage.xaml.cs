@@ -699,7 +699,7 @@ public sealed partial class SettingsPage : Page
         if (JsonFileStore.IsWriteProtected(AppData.SettingsPath))
         {
             say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                () => TickGuard.Run("settings-import-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir)));
+                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
             return;
         }
 
@@ -710,7 +710,7 @@ public sealed partial class SettingsPage : Page
         {
             Logger.Log("settings backup before import failed: " + ex.Message);
             say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                () => TickGuard.Run("settings-import-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir)));
+                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
             return;
         }
 
@@ -729,7 +729,7 @@ public sealed partial class SettingsPage : Page
                 break;
             case ImportOutcome.NotSaved:
                 say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                    () => TickGuard.Run("settings-import-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir)));
+                    () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
                 break;
             default:
                 say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport());

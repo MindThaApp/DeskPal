@@ -71,8 +71,11 @@ public partial class App : Application
             e.SetObserved();
         };
 
+        // --offscreen without a throwaway data folder under the temp folder is refused before anything is read or written.
+        if (AppData.OffscreenRequest is { Requested: true, Allowed: false })
+            Environment.Exit(OffscreenMode.ExitRefused);
         var sid = WindowsIdentity.GetCurrent().User?.Value ?? Environment.UserName;
-        var mutexName = "DeskPal-" + sid + (AppData.DebugSettings ? "-debug-settings" : AppData.DebugMain ? "-debug-main" : AppData.DebugQuickPanel ? "-debug-quickpanel" : AppData.DebugTrayMenu ? "-debug-traymenu" : AppData.IsDebugRun ? "-debug" : "");
+        var mutexName = "DeskPal-" + sid + (AppData.OffScreen ? OffscreenMode.InstanceSuffix(AppData.Dir) : AppData.DebugSettings ? "-debug-settings" : AppData.DebugMain ? "-debug-main" : AppData.DebugQuickPanel ? "-debug-quickpanel" : AppData.DebugTrayMenu ? "-debug-traymenu" : AppData.IsDebugRun ? "-debug" : "");
         _instanceMutex = AppRestart.AcquireMutex(mutexName, out var created);
         if (!created)
         {
@@ -110,6 +113,7 @@ public partial class App : Application
         DispatcherShutdownMode = DispatcherShutdownMode.OnExplicitShutdown;
         _dq = DispatcherQueue.GetForCurrentThread();
         _settings = JsonFileStore.Load<DeskPalSettings>(AppData.SettingsPath, TimeProvider.System);
+        if (AppData.OffScreen) OffscreenMode.ApplyLook(_settings.Appearance, Environment.GetEnvironmentVariable(OffscreenMode.ThemeVariable));
         if (JsonFileStore.IsWriteProtected(AppData.SettingsPath)) Logger.Log("settings file could not be read; running on defaults and not saving over it");
         if (_settings.Migrate())
         {
@@ -126,7 +130,7 @@ public partial class App : Application
         }
         // The pipeline check always sends: it only runs in the debug data root, with a test exception.
         Loc.Apply(_settings.Language);
-        CrashReporting.Apply(AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports);
+        CrashReporting.Apply(AppData.OffScreen ? CrashReportingMode.Never : AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports);
         StoreClickMarker.Configure(Path.Combine(AppData.Dir, "logs"));
         if (StoreClickMarker.ConsumeIncomplete() is { } incompleteStoreMarker)
         {
@@ -154,22 +158,29 @@ public partial class App : Application
         _hub.Changed += OnSettingsChanged;
         _calls = new CallMonitor(new RegistryCallDetector(), _scheduler, TimeProvider.System);
         _scheduler.Event += e => _dq.TryEnqueue(() => OnSchedulerEvent(e));
-        try
+        // A test run never talks to the real Automation Portal.
+        if (!AppData.OffScreen)
         {
-            _link = new AutomationPortalLink(_dq, _hub, _scheduler);
-            _hub.Link = _link;
-            _link.OpenPage = (page, _) => OpenMain(page);
-            _link.Start();
-        }
-        catch (Exception ex)
-        {
-            Logger.Log("automation portal link failed: " + ex.Message);
-            CrashReporting.CaptureCrash(ex, "AutomationPortalLink", handled: true);
+            try
+            {
+                _link = new AutomationPortalLink(_dq, _hub, _scheduler);
+                _hub.Link = _link;
+                _link.OpenPage = (page, _) => OpenMain(page);
+                _link.Start();
+            }
+            catch (Exception ex)
+            {
+                Logger.Log("automation portal link failed: " + ex.Message);
+                CrashReporting.CaptureCrash(ex, "AutomationPortalLink", handled: true);
+            }
         }
 
-        var manager = AppNotificationManager.Default;
-        manager.NotificationInvoked += OnNotificationInvoked;
-        manager.Register();
+        if (!AppData.OffScreen)
+        {
+            var manager = AppNotificationManager.Default;
+            manager.NotificationInvoked += OnNotificationInvoked;
+            manager.Register();
+        }
 
         _icons = new TrayIcons();
         StartTrayIconCreation();
@@ -191,7 +202,7 @@ public partial class App : Application
         _ = RefreshProAsync(force: true);
         TourWindow.Configure(OpenMainPage);
         StartDebugTriggers();
-        DeskPalProtocol.RegisterInBackground();
+        if (!AppData.OffScreen) DeskPalProtocol.RegisterInBackground();
         HandleStartLink();
     }
 
@@ -208,7 +219,7 @@ public partial class App : Application
     private void StartDebugTriggers()
     {
         if (AppData.DebugSettings) OpenSettings();
-        if (AppData.DebugMain) OpenMain(AppData.DebugPage);
+        if (AppData.DebugMain || AppData.OffScreen) OpenMain(AppData.DebugPage);
         else if (!_ui.FirstRunShown) ShowWizard();
         if (AppData.DebugTour >= 0) TourWindow.Open(AppData.DebugTour);
         ShowKeepLanguagePrompt();
@@ -336,7 +347,7 @@ public partial class App : Application
     {
         _dq.TryEnqueue(() =>
         {
-            if (_shuttingDown) return;
+            if (_shuttingDown || OffscreenGate.Blocked("settings window")) return;
             try
             {
                 _settingsWindow ??= new SettingsWindow(_hub);
@@ -354,6 +365,8 @@ public partial class App : Application
 
     private void CheckBusy()
     {
+        // Calls and Do Not Disturb on the machine running a capture must not change what the app shows.
+        if (AppData.OffScreen) return;
         bool busy;
         try { busy = _busy.IsBusy(); }
         catch { busy = false; }
@@ -366,6 +379,8 @@ public partial class App : Application
 
     private void StartTrayIconCreation()
     {
+        // A test run never puts an icon in the owner's notification area.
+        if (AppData.OffScreen) return;
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
         TaskbarIcon CreateAttempt(int attempt)
         {
@@ -450,7 +465,7 @@ public partial class App : Application
                 .BuildNotification();
             toast.Tag = "tray-failed";
             toast.Group = "tray-failed";
-            AppNotificationManager.Default.Show(toast);
+            ShowToast(toast);
         }
         catch (Exception ex) { Logger.Log("tray failed notice failed: " + ex.Message); }
     }
@@ -534,6 +549,7 @@ public partial class App : Application
     {
         if (_shuttingDown) return;
         Logger.Log($"{e.Type} {e.Nudge?.Title ?? e.Hold?.Source}");
+        if (OffscreenGate.Blocked("scheduler pop-up " + e.Type)) return;
         switch (e.Type)
         {
             case SchedulerEventType.EyeCue:
@@ -640,7 +656,7 @@ public partial class App : Application
             toast.Tag = ToastTag;
             toast.Group = ToastTag;
             toast.Expiration = DateTimeOffset.Now.AddMinutes(10);
-            AppNotificationManager.Default.Show(toast);
+            ShowToast(toast);
             ArmToastTimer(nudge.Id);
         }
         catch (Exception ex)
@@ -727,7 +743,7 @@ public partial class App : Application
                 _dq.TryEnqueue(() => _hub.Commit(true));
                 break;
             case "open-data-folder":
-                _dq.TryEnqueue(() => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir));
+                _dq.TryEnqueue(() => _ = OffscreenGate.OpenDataFolder());
                 break;
             case "open-main":
                 _dq.TryEnqueue(() => OpenMain(null));
@@ -743,7 +759,7 @@ public partial class App : Application
 
     private void ShowEyeCue()
     {
-        if (_shuttingDown) return;
+        if (_shuttingDown || OffscreenGate.Blocked("eye cue")) return;
         try
         {
             if (_pill is null)
@@ -814,7 +830,7 @@ public partial class App : Application
 
     private void ShowQuick()
     {
-        if (_shuttingDown) return;
+        if (_shuttingDown || OffscreenGate.Blocked("quick panel")) return;
         try
         {
             _quick ??= new QuickPanelWindow(PanelContext());
@@ -852,7 +868,7 @@ public partial class App : Application
 
     private void ShowMenu()
     {
-        if (_shuttingDown) return;
+        if (_shuttingDown || OffscreenGate.Blocked("tray menu")) return;
         try
         {
             _menu ??= new TrayMenuWindow(PanelContext());
@@ -894,7 +910,7 @@ public partial class App : Application
             toast.Tag = "trial";
             toast.Group = "trial";
             toast.Expiration = DateTimeOffset.Now.AddHours(20);
-            AppNotificationManager.Default.Show(toast);
+            ShowToast(toast);
         }
         catch (Exception ex) { Logger.Log("trial toast failed: " + ex.Message); }
     }
@@ -918,7 +934,7 @@ public partial class App : Application
                 .BuildNotification();
             toast.Tag = "save-blocked";
             toast.Group = "save-blocked";
-            AppNotificationManager.Default.Show(toast);
+            ShowToast(toast);
         }
         catch (Exception ex) { Logger.Log("save notice failed: " + ex.Message); }
     }
@@ -944,7 +960,7 @@ public partial class App : Application
                 .BuildNotification();
             toast.Tag = "restore";
             toast.Group = "restore";
-            AppNotificationManager.Default.Show(toast);
+            ShowToast(toast);
         }
         catch (Exception ex) { Logger.Log("restore offer failed: " + ex.Message); }
     }
@@ -970,6 +986,12 @@ public partial class App : Application
         try { if (_pro is not null && !_shuttingDown) await _pro.RefreshAsync(force, _shutdownCts.Token); }
         catch (OperationCanceledException) when (_shuttingDown) { }
         catch (Exception ex) { Logger.Log("pro refresh failed: " + ex.Message); }
+    }
+
+    private static void ShowToast(AppNotification toast)
+    {
+        if (OffscreenGate.Blocked("toast")) return;
+        AppNotificationManager.Default.Show(toast);
     }
 
     private nint MainWindowHandle() => _main is null ? 0 : WinRT.Interop.WindowNative.GetWindowHandle(_main);
@@ -1015,7 +1037,7 @@ public partial class App : Application
     {
         try
         {
-            AppNotificationManager.Default.Show(new AppNotificationBuilder().AddText(Loc.Get("Toast_StillHere")).BuildNotification());
+            ShowToast(new AppNotificationBuilder().AddText(Loc.Get("Toast_StillHere")).BuildNotification());
         }
         catch (Exception ex)
         {
@@ -1057,6 +1079,7 @@ public partial class App : Application
 
     private void ShowKeepLanguagePrompt()
     {
+        if (AppData.OffScreen) return;
         var decision = LanguageRevert.Evaluate(_settings, DateTimeOffset.Now);
         if (decision.Action != RevertAction.AskToKeep) return;
         _keepWindow = new LanguageKeepWindow(_settings,
@@ -1093,6 +1116,7 @@ public partial class App : Application
 
     private void ShowWizard()
     {
+        if (OffscreenGate.Blocked("welcome window")) return;
         var applied = string.IsNullOrEmpty(_settings.Language) ? Loc.ResolveWindowsLanguage() : _settings.Language;
         _wizard = new WelcomeWizardWindow(_hub, applied, AppData.DebugWizardPage >= 0 ? AppData.DebugWizardPage : AppRestart.HasArg(AppRestart.WizardResumeArg) ? 1 : 0,
             finished: () =>
@@ -1230,8 +1254,11 @@ public partial class App : Application
 
         try
         {
-            AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
-            AppNotificationManager.Default.Unregister();
+            if (!AppData.OffScreen)
+            {
+                AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
+                AppNotificationManager.Default.Unregister();
+            }
         }
         catch (Exception ex) { Logger.Log("notification unregister failed: " + ex.Message); }
 

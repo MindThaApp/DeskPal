@@ -305,6 +305,7 @@ public sealed class ProPage : Page
 
     private static bool TryShell(string target)
     {
+        if (OffscreenGate.Blocked("store link")) return true;
         try
         {
             using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(target) { UseShellExecute = true });

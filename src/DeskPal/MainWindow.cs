@@ -51,6 +51,7 @@ public sealed class MainWindow : Window
         AppWindow.SetIcon(iconPath);
         ApplyTaskbarIcon(WinRT.Interop.WindowNative.GetWindowHandle(this), iconPath);
         RestoreBounds();
+        if (AppData.OffScreen) ParkOffscreen();
 
         _nav.PaneDisplayMode = NavigationViewPaneDisplayMode.Auto;
         _nav.CompactModeThresholdWidth = 640;
@@ -217,8 +218,16 @@ public sealed class MainWindow : Window
     {
         if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } p) p.Restore();
         if (page is not null) Navigate(page);
-        AppWindow.Show(true);
-        Activate();
+        if (AppData.OffScreen)
+        {
+            // Test and capture runs: shown where nobody looks, never activated, so focus stays where the user left it.
+            AppWindow.Show(false);
+        }
+        else
+        {
+            AppWindow.Show(true);
+            Activate();
+        }
         UpdateSurface();
     }
 
@@ -355,6 +364,12 @@ public sealed class MainWindow : Window
     {
         var scale = GetDpiForWindow(WindowNative.GetWindowHandle(this)) / 96.0;
         var rect = new RectInt32(_ui.X, _ui.Y, _ui.Width, _ui.Height);
+        if (AppData.OffScreen)
+        {
+            var (w, h) = OffscreenMode.ParseSize(Environment.GetEnvironmentVariable(OffscreenMode.SizeVariable)) ?? (1000, 700);
+            AppWindow.MoveAndResize(new RectInt32(OffscreenMode.ParkX, OffscreenMode.ParkY, (int)(w * scale), (int)(h * scale)));
+            return;
+        }
         if (AppData.IsDebugRun && Environment.GetEnvironmentVariable("DESKPAL_DEBUG_WINPOS")?.Split(',') is [var px, var py]
             && int.TryParse(px, out var dx) && int.TryParse(py, out var dy))
         {
@@ -383,6 +398,7 @@ public sealed class MainWindow : Window
 
     private void SaveBounds()
     {
+        if (AppData.OffScreen) return;
         if (AppWindow.Presenter is OverlappedPresenter { State: not OverlappedPresenterState.Restored }) return;
         var pos = AppWindow.Position;
         var size = AppWindow.Size;
@@ -392,6 +408,24 @@ public sealed class MainWindow : Window
         _ui.Height = size.Height;
         _saveUi();
     }
+
+    // --offscreen: the window can never take focus (no-activate), has no taskbar button or Alt+Tab entry.
+    // Its parked position is never saved as the window position (see SaveBounds).
+    private void ParkOffscreen()
+    {
+        var hwnd = WindowNative.GetWindowHandle(this);
+        const int GWL_EXSTYLE = -20;
+        const long WS_EX_TOOLWINDOW = 0x80, WS_EX_NOACTIVATE = 0x08000000;
+        var style = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
+        SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(style | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE));
+        try { AppWindow.IsShownInSwitchers = false; } catch { }
+    }
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
+    private static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int nIndex);
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
+    private static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
 
     [DllImport("user32.dll")]
     private static extern uint GetDpiForWindow(IntPtr hWnd);

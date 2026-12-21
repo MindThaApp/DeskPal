@@ -25,6 +25,7 @@ internal sealed class WhatsNewWindow : Window
     // One window at a time: a second request brings the open one forward.
     public static void Open(Action<string> navigate)
     {
+        if (OffscreenGate.Blocked("what's new")) return;
         if (_open is { } w) { w.Activate(); return; }
         _open = new WhatsNewWindow(navigate);
         _open.Closed += (_, _) => _open = null;

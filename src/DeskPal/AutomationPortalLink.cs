@@ -196,6 +196,7 @@ public sealed class AutomationPortalLink : IControlHost, IDisposable
 
     private static bool Shell(string target)
     {
+        if (OffscreenGate.Blocked("open link")) return true;
         try
         {
             using var _ = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(target) { UseShellExecute = true });

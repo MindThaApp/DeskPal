@@ -601,7 +601,7 @@ public sealed class AboutPage : Page
         ToolTipService.SetToolTip(folder, Loc.Get("About_DataFolder_Tip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(folder, Loc.Get("About_DataFolder"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(folder, Loc.Get("About_DataFolder_Tip"));
-        folder.Click += (_, _) => TickGuard.Run("about-data-folder", () => _ = Windows.System.Launcher.LaunchFolderPathAsync(AppData.Dir));
+        folder.Click += (_, _) => TickGuard.Run("about-data-folder", () => _ = OffscreenGate.OpenDataFolder());
         var licenceText = PageKit.Body("", 0.8);
         void Refresh()
         {

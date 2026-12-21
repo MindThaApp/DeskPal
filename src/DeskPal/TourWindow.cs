@@ -30,6 +30,7 @@ internal sealed class TourWindow : Window
     // One tour at a time: a second request brings the open one forward.
     public static void Open(int start = 0)
     {
+        if (OffscreenGate.Blocked("tour")) return;
         if (_open is { } w) { w.Activate(); return; }
         _open = new TourWindow(new TourFlow(start: start));
         _open.Closed += (_, _) => _open = null;
