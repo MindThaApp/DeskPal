@@ -14,13 +14,16 @@ public enum SettingsFileStatus
 // the replaced file is the settings.json.bak next to the settings, which is kept as it is from then on.
 public enum SettingsSaveResult { Saved, KeptNewerFile, SavedOverNewerFile }
 
-// The one way the app reads and writes settings.json. Settings never go backwards: a file with a higher SettingsVersion
+// The one way the app reads and writes settings.json and state.json. They never go backwards: a file with a higher version
 // than this build knows would lose every field this build does not know about if it were loaded and saved again, so it is
-// left exactly as it is (byte for byte), copied once to a backup with a unique name, and the run goes on with defaults
-// that are never saved over it. The check runs again before every save, so a newer file that appears while the app runs
-// (another, newer copy of Desk Pal) is never overwritten either.
-public sealed class SettingsFile(string path, TimeProvider time, int currentVersion = DeskPalSettings.CurrentVersion)
+// left exactly as it is (byte for byte), copied once to a backup with a unique name, and nothing is saved over it in this
+// run. The check runs again before every save, so a newer file that appears while the app runs (another, newer copy of
+// Desk Pal) is never overwritten either. A file that cannot be read has no known version, so it is not written either.
+public abstract class VersionedFile<T>(string path, TimeProvider time, int currentVersion, string versionName) where T : class, new()
 {
+    private const int LoadAttempts = 6;
+    private const int SaveAttempts = 3;
+
     public string Path { get; } = path;
     public int CurrentVersion { get; } = currentVersion;
     public SettingsFileStatus Status { get; private set; } = SettingsFileStatus.Normal;
@@ -29,6 +32,9 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
     public string? BackupError { get; private set; }
 
     public bool IsNewerVersion => Status == SettingsFileStatus.NewerVersion;
+
+    // True when the last Load could not read the file: the run holds defaults, and the store refuses to save them over it.
+    public bool IsUnreadable { get; private set; }
 
     // True when a newer file slipped in between the check and the write: it was replaced, and is kept as the .bak.
     public bool RaceKept { get; private set; }
@@ -40,38 +46,119 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
     // Raised once, when a newer file is found (at start or before a save).
     public event Action? StatusChanged;
 
-    // The SettingsVersion written in a settings file, or null when the file is missing, unreadable or has none.
-    public static int? ReadVersion(string path)
-    {
-        try
-        {
-            if (!File.Exists(path)) return null;
-            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-            using var doc = JsonDocument.Parse(fs);
-            if (doc.RootElement.ValueKind != JsonValueKind.Object) return null;
-            foreach (var p in doc.RootElement.EnumerateObject())
-                if (string.Equals(p.Name, nameof(DeskPalSettings.SettingsVersion), StringComparison.OrdinalIgnoreCase)
-                    && p.Value.ValueKind == JsonValueKind.Number && p.Value.TryGetInt32(out var v))
-                    return v;
-            return null;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { return null; }
-    }
-
     // True when the file on disk comes from a newer Desk Pal. The first time, a copy is made and writes are blocked.
     public bool CheckNewer()
     {
         if (IsNewerVersion) return true;
-        var version = ReadVersion(Path);
+        var version = SettingsFile.ReadVersion(Path, versionName);
         if (version is not { } v || v <= CurrentVersion) return false;
         FileVersion = v;
         // Save refuses this path from now on, whatever calls it.
         JsonFileStore.BlockWrites(Path);
-        try { BackupPath = BackupCopy(Path, v, time); }
+        try { BackupPath = SettingsFile.BackupCopy(Path, v, time); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { BackupError = ex.Message; }
         Status = SettingsFileStatus.NewerVersion;
         StatusChanged?.Invoke();
         return true;
+    }
+
+    // What the run uses when the file is from a newer Desk Pal. It is never saved.
+    protected abstract T ForNewerFile();
+
+    // Reads the file for this run. A newer file never reaches the store's Load (which would set a file it cannot parse
+    // aside). A file that stays locked is left alone, and the store refuses to save the defaults over it.
+    public T Load()
+    {
+        var readable = WaitUntilReadable(LoadAttempts, 200);
+        if (CheckNewer()) return ForNewerFile();
+        if (!readable)
+        {
+            JsonFileStore.BlockWrites(Path);
+            IsUnreadable = true;
+            return new T();
+        }
+        var value = JsonFileStore.Load<T>(Path, time);
+        IsUnreadable = JsonFileStore.IsWriteProtected(Path);
+        return value;
+    }
+
+    // Saves unless the file on disk is from a newer Desk Pal. Write errors are thrown as JsonFileStore.Save throws them;
+    // a file whose version cannot be read now is not written and throws too.
+    public SettingsSaveResult Save(T value)
+    {
+        if (CheckNewer()) return SettingsSaveResult.KeptNewerFile;
+        if (!WaitUntilReadable(SaveAttempts, 100))
+            throw new IOException("Not saved: the existing file cannot be read now, so it is left untouched: " + System.IO.Path.GetFileName(Path));
+        if (CheckNewer()) return SettingsSaveResult.KeptNewerFile;
+        AfterCheckBeforeWrite?.Invoke();
+        JsonFileStore.Save(Path, value);
+        return CheckReplacedNewer() ? SettingsSaveResult.SavedOverNewerFile : SettingsSaveResult.Saved;
+    }
+
+    private bool WaitUntilReadable(int attempts, int delayMs)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            if (SettingsFile.TryReadVersion(Path, versionName, out _)) return true;
+            if (attempt >= attempts) return false;
+            Thread.Sleep(delayMs);
+        }
+    }
+
+    // The write turns the file it replaces into "<name>.bak". When that file is from a newer Desk Pal, it appeared after the
+    // check: its bytes are in the .bak (the store only renames it, never edits it). Further saves are blocked, because the next
+    // one would turn our own file into the .bak and lose the newer bytes, and the status line names the .bak.
+    private bool CheckReplacedNewer()
+    {
+        var bak = Path + ".bak";
+        if (SettingsFile.ReadVersion(bak, versionName) is not { } v || v <= CurrentVersion) return false;
+        FileVersion = v;
+        JsonFileStore.BlockWrites(Path);
+        BackupPath = System.IO.Path.GetFullPath(bak);
+        BackupError = null;
+        RaceKept = true;
+        Status = SettingsFileStatus.NewerVersion;
+        StatusChanged?.Invoke();
+        return true;
+    }
+
+    // The one status line about this file (resource key and its arguments); null in the normal state.
+    public abstract (string Key, object[] Args)? StatusLine();
+
+    // Everything a support mail needs, for the Copy details action: the file, both versions, the copy (or why there is none).
+    public abstract (string Key, object[] Args)? Details();
+}
+
+// settings.json. A newer file is not parsed into this build's class at all; the run gets defaults instead.
+public sealed class SettingsFile(string path, TimeProvider time, int currentVersion = DeskPalSettings.CurrentVersion)
+    : VersionedFile<DeskPalSettings>(path, time, currentVersion, nameof(DeskPalSettings.SettingsVersion))
+{
+    protected override DeskPalSettings ForNewerFile() => new() { SettingsVersion = CurrentVersion };
+
+    // The version written in a file (SettingsVersion unless another name is given), or null when the file is missing,
+    // unreadable or has none. A number no version can hold counts as the highest one.
+    public static int? ReadVersion(string path, string name = nameof(DeskPalSettings.SettingsVersion)) =>
+        TryReadVersion(path, name, out var version) ? version : null;
+
+    // False when the file is there but cannot be read now (locked, no access), so its version is not known.
+    public static bool TryReadVersion(string path, string name, out int? version)
+    {
+        version = null;
+        try
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var doc = JsonDocument.Parse(fs);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object) return true;
+            foreach (var p in doc.RootElement.EnumerateObject())
+                if (string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase) && p.Value.ValueKind == JsonValueKind.Number)
+                {
+                    version = p.Value.TryGetInt32(out var v) ? v : (int)Math.Clamp(Math.Ceiling(p.Value.GetDouble()), int.MinValue, int.MaxValue);
+                    return true;
+                }
+            return true;
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException or JsonException) { return true; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
 
     // Copies the file to "<name>.v<version>-<time>.json" next to it, or "... (2).json" and so on when that name is taken.
@@ -106,42 +193,8 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
         return x.Length == y.Length && File.ReadAllBytes(a).AsSpan().SequenceEqual(File.ReadAllBytes(b));
     }
 
-    // Reads the settings for this run. A newer file is not parsed into this build's class at all (the store would
-    // quarantine a file it cannot parse); the run gets defaults instead.
-    public DeskPalSettings Load()
-    {
-        if (CheckNewer()) return new DeskPalSettings { SettingsVersion = CurrentVersion };
-        return JsonFileStore.Load<DeskPalSettings>(Path, time);
-    }
-
-    // Saves unless the file on disk is from a newer Desk Pal. Write errors are thrown as JsonFileStore.Save throws them.
-    public SettingsSaveResult Save(DeskPalSettings settings)
-    {
-        if (CheckNewer()) return SettingsSaveResult.KeptNewerFile;
-        AfterCheckBeforeWrite?.Invoke();
-        JsonFileStore.Save(Path, settings);
-        return CheckReplacedNewer() ? SettingsSaveResult.SavedOverNewerFile : SettingsSaveResult.Saved;
-    }
-
-    // The write turns the file it replaces into "<name>.bak". When that file is from a newer Desk Pal, it appeared after the
-    // check: its bytes are in the .bak (the store only renames it, never edits it). Further saves are blocked, because the next
-    // one would turn our own file into the .bak and lose the newer bytes, and the status line names the .bak.
-    private bool CheckReplacedNewer()
-    {
-        var bak = Path + ".bak";
-        if (ReadVersion(bak) is not { } v || v <= CurrentVersion) return false;
-        FileVersion = v;
-        JsonFileStore.BlockWrites(Path);
-        BackupPath = System.IO.Path.GetFullPath(bak);
-        BackupError = null;
-        RaceKept = true;
-        Status = SettingsFileStatus.NewerVersion;
-        StatusChanged?.Invoke();
-        return true;
-    }
-
     // The one status line for the newer-file state (resource key and its arguments); null in the normal state.
-    public (string Key, object[] Args)? StatusLine() => !IsNewerVersion
+    public override (string Key, object[] Args)? StatusLine() => !IsNewerVersion
         ? null
         : RaceKept && BackupPath is not null
             ? ("Settings_Newer_StatusRaced", [FileVersion ?? 0, System.IO.Path.GetFileName(BackupPath)])
@@ -150,7 +203,24 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
             : ("Settings_Newer_StatusNoCopy", [FileVersion ?? 0]);
 
     // Everything a support mail needs, for the Copy details action: the file, both versions, the copy (or why there is none).
-    public (string Key, object[] Args)? Details() => !IsNewerVersion
+    public override (string Key, object[] Args)? Details() => !IsNewerVersion
         ? null
         : ("Settings_Newer_Details", [System.IO.Path.GetFullPath(Path), FileVersion ?? 0, CurrentVersion, BackupPath ?? BackupError ?? "-"]);
+}
+
+// state.json: streaks, care points, pauses and today's log. A file without a StateVersion is version 1. A newer file is read as
+// far as this build understands it (only read), so streaks show and the setup does not start again.
+public sealed class StateFile(string path, TimeProvider time, int currentVersion = DeskPalState.CurrentVersion)
+    : VersionedFile<DeskPalState>(path, time, currentVersion, nameof(DeskPalState.StateVersion))
+{
+    protected override DeskPalState ForNewerFile() => JsonFileStore.ReadOnly<DeskPalState>(Path) ?? new DeskPalState();
+
+    public override (string Key, object[] Args)? StatusLine() => IsNewerVersion
+        // The newer bytes are in the file itself, or in the .bak when the file appeared in the instant before a save.
+        ? ("State_Newer_Status", [FileVersion ?? 0, System.IO.Path.GetFileName(RaceKept && BackupPath is not null ? BackupPath : Path)])
+        : IsUnreadable ? ("State_Unreadable_Status", [System.IO.Path.GetFileName(Path)]) : null;
+
+    public override (string Key, object[] Args)? Details() => IsNewerVersion || IsUnreadable
+        ? ("State_File_Details", [System.IO.Path.GetFullPath(Path), FileVersion?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "-", CurrentVersion, BackupPath ?? BackupError ?? "-"])
+        : null;
 }

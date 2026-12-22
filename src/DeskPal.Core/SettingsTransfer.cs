@@ -303,6 +303,9 @@ public static class SettingsTransfer
             .Select(x => x.Path)
             .ToList();
 
+    private static bool IsOwnFormat(string path) =>
+        SettingsFile.TryReadVersion(path, nameof(Document.Version), out var version) && !(version > FormatVersion);
+
     private static bool IsSameContent(string path, byte[] bytes)
     {
         try
@@ -313,12 +316,15 @@ public static class SettingsTransfer
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
 
-    /// <summary>Deletes all but the <see cref="MaxBackups"/> newest files with exactly the backup name pattern.</summary>
+    /// <summary>
+    /// Deletes all but the <see cref="MaxBackups"/> newest files with exactly the backup name pattern. A backup from a newer
+    /// Desk Pal, or one that cannot be read to tell, is never deleted and does not count.
+    /// </summary>
     public static void PruneBackups(string settingsPath)
     {
         var dir = Path.GetDirectoryName(Path.GetFullPath(settingsPath));
         if (dir is null) return;
-        foreach (var path in BackupsNewestFirst(dir).Skip(MaxBackups))
+        foreach (var path in BackupsNewestFirst(dir).Where(IsOwnFormat).Skip(MaxBackups))
         {
             try { File.Delete(path); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }

@@ -18,6 +18,10 @@ public sealed class DayRecord
     public int GoalWaterMl { get; set; }
     public bool Relaxed { get; set; }
 
+    // Fields this build does not know, kept when the state is saved.
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public Dictionary<string, System.Text.Json.JsonElement>? Extra { get; set; }
+
     public int Done(StreakGoal g) => g switch { StreakGoal.Stretch => Stretches, StreakGoal.Eyes => EyeBreaks, _ => Walks };
     public int Goal(StreakGoal g) => g switch { StreakGoal.Stretch => GoalStretches, StreakGoal.Eyes => GoalEyes, _ => GoalWalks };
 
@@ -300,6 +304,9 @@ public sealed class StreakBook
     public DateOnly PausedDate { get; set; }
     // The week (its first day) whose "last week" recap was already shown.
     public DateOnly RecapShownWeek { get; set; }
+    // Fields this build does not know, kept when the state is saved.
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public Dictionary<string, System.Text.Json.JsonElement>? Extra { get; set; }
 
     public void Normalize()
     {
