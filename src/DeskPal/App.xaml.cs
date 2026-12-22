@@ -1344,6 +1344,7 @@ public partial class App : Application
         if (_shuttingDown) return;
         _shuttingDown = true;
 
+        Appearance.Stop();
         HideAllWindows();
         SaveSettingsForTheLastTime();
         SaveStateForTheLastTime();

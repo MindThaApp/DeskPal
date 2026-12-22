@@ -3,6 +3,10 @@ namespace DeskPal.Core;
 // Formats error and status messages with optional technical details for the clipboard ("Copy details").
 public static class ErrorDetails
 {
+    // For logs: some Windows exceptions carry an empty message, so the type and HRESULT are always named.
+    public static string Describe(Exception ex) =>
+        $"{ex.GetType().FullName} 0x{ex.HResult:X8}" + (string.IsNullOrWhiteSpace(ex.Message) ? "" : ": " + ex.Message);
+
     public static string Format(string? title, string message, string? detail = null, string? version = null)
     {
         var lines = new List<string>();
