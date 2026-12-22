@@ -701,6 +701,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>Help problemen op te lossen door een rapport te sturen als de app crasht</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>Voorlopig uit: Desk Pal kan je instellingenbestand nog niet openen en kent je keuze dus niet. Je opgeslagen keuze komt terug zodra het bestand opengaat.</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>Uit omdat je instellingenbestand beschadigd was en je keuze niet kon worden gelezen. Zet dit aan om crashrapporten te verzenden.</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>Uit omdat Desk Pal geen opgeslagen keuze heeft gevonden. Zet dit aan om crashrapporten te verzenden.</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>Toegestane apps</value>
   </data>

@@ -701,6 +701,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>应用崩溃时发送报告，帮助我们修复问题</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>暂时关闭：Desk Pal 还无法打开设置文件，因此不知道您的选择。文件能打开后，会立即恢复您保存的选择。</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>已关闭，因为设置文件已损坏，无法读取您的选择。打开此项即可发送崩溃报告。</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>已关闭，因为 Desk Pal 没有找到已保存的选择。打开此项即可发送崩溃报告。</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>已允许的应用</value>
   </data>

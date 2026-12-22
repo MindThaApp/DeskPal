@@ -984,7 +984,7 @@ public sealed partial class HomePage : Page, IDisposable
 
     private void OnSaveRetry(object sender, RoutedEventArgs e) => TickGuard.Run("home-save-retry", () =>
     {
-        _ctx.Hub.Commit(true);
+        _ctx.Hub.RetrySave();
         RefreshStatusBars();
     });
 

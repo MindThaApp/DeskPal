@@ -32,6 +32,7 @@ public sealed class SettingsCrashFailClosedTests : IDisposable
     {
         File.WriteAllText(SettingsPath, """{ "SettingsVersion": 4, "CrashReports": "Always" }""");
         var file = NewSettingsFile();
+        DeskPalSettings live;
 
         using (new FileStream(SettingsPath, FileMode.Open, FileAccess.Read, FileShare.None))
         {
@@ -39,14 +40,17 @@ public sealed class SettingsCrashFailClosedTests : IDisposable
             Assert.True(file.IsUnreadable);
             Assert.Equal(CrashReportingMode.Never, blocked.CrashReports);
             Assert.False(CrashReportGate.StartsReporter(blocked.CrashReports));
-            Assert.Null(file.TryLoadAgain());
+            Assert.Equal("Settings_CrashReports_Locked", file.CrashReportsLine(blocked)?.Key);
+            Assert.Equal(SettingsResumeResult.StillUnreadable, file.TryResume(blocked, DateTimeOffset.Now));
+            Assert.Equal(CrashReportingMode.Never, blocked.CrashReports);
+            live = blocked;
         }
 
-        var reloaded = file.TryLoadAgain();
-        Assert.NotNull(reloaded);
+        Assert.Equal(SettingsResumeResult.Resumed, file.TryResume(live, DateTimeOffset.Now));
         Assert.False(file.IsUnreadable);
-        Assert.Equal(CrashReportingMode.Always, reloaded!.CrashReports);
-        Assert.True(CrashReportGate.StartsReporter(reloaded.CrashReports));
+        Assert.Equal(CrashReportingMode.Always, live.CrashReports);
+        Assert.True(CrashReportGate.StartsReporter(live.CrashReports));
+        Assert.Null(file.CrashReportsLine(live));
     }
 
     [Fact]
@@ -54,17 +58,18 @@ public sealed class SettingsCrashFailClosedTests : IDisposable
     {
         File.WriteAllText(SettingsPath, """{ "SettingsVersion": 4, "CrashReports": "Never" }""");
         var file = NewSettingsFile();
+        DeskPalSettings live;
 
         using (new FileStream(SettingsPath, FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            var blocked = file.Load();
-            Assert.Equal(CrashReportingMode.Never, blocked.CrashReports);
+            live = file.Load();
+            Assert.Equal(CrashReportingMode.Never, live.CrashReports);
         }
 
-        var reloaded = file.TryLoadAgain();
-        Assert.NotNull(reloaded);
-        Assert.Equal(CrashReportingMode.Never, reloaded!.CrashReports);
-        Assert.False(CrashReportGate.StartsReporter(reloaded.CrashReports));
+        Assert.Equal(SettingsResumeResult.Resumed, file.TryResume(live, DateTimeOffset.Now));
+        Assert.Equal(CrashReportingMode.Never, live.CrashReports);
+        Assert.False(CrashReportGate.StartsReporter(live.CrashReports));
+        Assert.Null(file.CrashReportsLine(live)); // the user's own choice needs no explanation
     }
 
     [Theory]
@@ -95,6 +100,76 @@ public sealed class SettingsCrashFailClosedTests : IDisposable
         Assert.Equal(45, settings.StretchMinutes);
         Assert.Equal(CrashReportingMode.Never, settings.CrashReports);
         Assert.False(CrashReportGate.StartsReporter(settings.CrashReports));
+    }
+
+    // Run 1 finds a damaged file, sets it aside and cannot save. Run 2 finds no settings file: that is not a first run.
+    [Theory]
+    [InlineData("{ not json", false, "Settings_CrashReports_Damaged")]
+    [InlineData("", false, "Settings_CrashReports_Damaged")]
+    [InlineData("{ not json", true, "Settings_CrashReports_Damaged")]
+    public void AfterADamagedFileWasSetAside_TheNextRunIsNotAFirstRun(string damaged, bool damagedBackup, string line)
+    {
+        File.WriteAllText(SettingsPath, damaged);
+        if (damagedBackup) File.WriteAllText(SettingsPath + ".bak", damaged);
+        _ = NewSettingsFile().Load();
+        Assert.False(File.Exists(SettingsPath));
+        if (damagedBackup) File.Delete(SettingsPath + ".bak");
+
+        var file = NewSettingsFile();
+        var settings = file.Load();
+
+        Assert.Equal(CrashReportingMode.Never, settings.CrashReports);
+        Assert.Equal(line, file.CrashReportsLine(settings)?.Key);
+    }
+
+    [Theory]
+    [InlineData("settings.v99-20261201-101010.json")]
+    [InlineData("settings.json.before-restore-20261201-101010.json")]
+    [InlineData("settings.before-import-20261201-101010.json")]
+    [InlineData("settings.json.0a1b2c3d.tmp")]
+    public void ACopyOfEarlierSettings_MeansTheChoiceIsUnknown(string copy)
+    {
+        File.WriteAllText(Path.Combine(_dir, copy), "{}");
+        var file = NewSettingsFile();
+        var settings = file.Load();
+        Assert.Equal(CrashReportingMode.Never, settings.CrashReports);
+        Assert.Equal("Settings_CrashReports_Missing", file.CrashReportsLine(settings)?.Key);
+    }
+
+    [Fact]
+    public void TheReasonIsStillThereAfterARestart_AndGoesWithTheUsersChoice()
+    {
+        File.WriteAllText(SettingsPath, "");
+        var first = NewSettingsFile();
+        var settings = first.Load();
+        Assert.Equal("Settings_CrashReports_Damaged", first.CrashReportsLine(settings)?.Key);
+        first.Save(settings);
+
+        var second = NewSettingsFile();
+        settings = second.Load();
+        Assert.Equal("Settings_CrashReports_Damaged", second.CrashReportsLine(settings)?.Key);
+        settings.ChooseCrashReports(on: false);
+        Assert.Null(second.CrashReportsLine(settings));
+        settings.ChooseCrashReports(on: true);
+        second.Save(settings);
+
+        Assert.Equal(CrashReportingMode.Always, NewSettingsFile().Load().CrashReports);
+    }
+
+    [Fact]
+    public void ANewerFile_ExplainsItselfWithItsOwnLine()
+    {
+        File.WriteAllText(SettingsPath, """{ "SettingsVersion": 99, "CrashReports": "Always" }""");
+        var file = NewSettingsFile();
+        Assert.Equal("Settings_Newer_Status", file.CrashReportsLine(file.Load())?.Key);
+    }
+
+    [Fact]
+    public void AMissingKey_SaysSo()
+    {
+        File.WriteAllText(SettingsPath, """{ "SettingsVersion": 4 }""");
+        var file = NewSettingsFile();
+        Assert.Equal("Settings_CrashReports_Missing", file.CrashReportsLine(file.Load())?.Key);
     }
 
     [Fact]

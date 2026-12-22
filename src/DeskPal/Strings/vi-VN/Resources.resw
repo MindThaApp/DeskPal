@@ -688,6 +688,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>Giúp sửa lỗi bằng cách gửi báo cáo khi ứng dụng gặp sự cố</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>Tạm thời tắt: Desk Pal chưa mở được tệp cài đặt nên chưa biết lựa chọn của bạn. Lựa chọn đã lưu sẽ trở lại ngay khi mở được tệp.</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>Đang tắt vì tệp cài đặt bị hỏng và không đọc được lựa chọn của bạn. Bật tùy chọn này để gửi báo cáo sự cố.</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>Đang tắt vì Desk Pal không tìm thấy lựa chọn đã lưu. Bật tùy chọn này để gửi báo cáo sự cố.</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>Ứng dụng bạn đã cho phép</value>
   </data>

@@ -701,6 +701,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>Hilf mit, Probleme zu beheben, indem bei einem Absturz ein Bericht gesendet wird</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>Vorerst aus: Desk Pal kann deine Einstellungsdatei noch nicht öffnen und kennt deine Wahl deshalb nicht. Deine gespeicherte Wahl gilt wieder, sobald sich die Datei öffnen lässt.</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>Aus, weil deine Einstellungsdatei beschädigt war und deine Wahl nicht gelesen werden konnte. Schalte dies ein, um Absturzberichte zu senden.</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>Aus, weil Desk Pal keine gespeicherte Wahl gefunden hat. Schalte dies ein, um Absturzberichte zu senden.</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>Erlaubte Apps</value>
   </data>

@@ -73,6 +73,7 @@ public sealed partial class SettingsPage : Page
 
     private SettingsSession? _session;
     private bool _exiting;
+    private bool _visiting;
     private readonly Microsoft.UI.Xaml.DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private string? _toastNote;
     private string? _toastNoteDetail;
@@ -84,12 +85,8 @@ public sealed partial class SettingsPage : Page
     private void BeginVisit()
     {
         _exiting = false;
-        // A settings file from a newer Desk Pal is never written: no baseline file is written either.
-        if (!_hub.File.IsNewerVersion)
-        {
-            _session ??= new SettingsSession(_s, Path.Combine(AppData.Dir, SettingsSession.FileName));
-            _session.Begin();
-        }
+        _visiting = true;
+        BeginSession();
         _revertFailed = false;
         _revertError = null;
         _hub.Removals.Changed -= OnRemovalsChanged;
@@ -100,12 +97,22 @@ public sealed partial class SettingsPage : Page
         RefreshToast();
     }
 
+    // A settings file from a newer Desk Pal is never written: no baseline file is written either. While the file cannot be read the
+    // live settings are defaults, and Revert must not lead back to those: the baseline is taken once the file is open.
+    private void BeginSession()
+    {
+        if (!_visiting || _session?.IsActive == true || _hub.File.IsNewerVersion || _hub.File.IsUnreadable) return;
+        _session ??= new SettingsSession(_s, Path.Combine(AppData.Dir, SettingsSession.FileName));
+        _session.Begin();
+    }
+
     // Leaving Settings (Back, another room, a panel): removals still waiting are committed now, and the changes stay.
     private void EndVisit()
     {
         _hub.Removals.Changed -= OnRemovalsChanged;
         _toastTimer.Tick -= OnToastTick;
         _toastTimer.Stop();
+        _visiting = false;
         if (_exiting) return;
         _hub.Removals.Flush();
         _session?.End();
@@ -228,6 +235,7 @@ public sealed partial class SettingsPage : Page
 
     private void Sync()
     {
+        BeginSession();
         _loading = true;
         try { foreach (var s in _syncs) s(); }
         finally { _loading = false; }
@@ -323,7 +331,8 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(Header(Loc.Get("Settings_Section_Privacy")));
         AddSwitch(Loc.Get("Settings_CrashReports"), Loc.Get("Settings_CrashReportsSub"),
             () => _s.CrashReports == CrashReportingMode.Always,
-            b => { _s.CrashReports = b ? CrashReportingMode.Always : CrashReportingMode.Never; _hub.Commit(false); });
+            b => { _s.ChooseCrashReports(on: b); _hub.Commit(false); },
+            () => _hub.File.CrashReportsLine(_s) is { } line ? Loc.Format(line.Key, line.Args) : null, "SettingsCrashReportsStatus");
 
         Root.Children.Add(Header(Loc.Get("Pro_Title")));
         AddProCard();
@@ -855,7 +864,7 @@ public sealed partial class SettingsPage : Page
         AutomationProperties.SetName(retry, Loc.Get("Common_Retry"));
         AutomationProperties.SetHelpText(retry, Loc.Get("Common_Retry_Tip"));
         AutomationProperties.SetAutomationId(retry, "SettingsSaveRetryButton");
-        retry.Click += (_, _) => TickGuard.Run("settings-save-retry", () => _hub.Commit(true));
+        retry.Click += (_, _) => TickGuard.Run("settings-save-retry", () => _hub.RetrySave());
         bar.ActionButton = retry;
         var dismissed = false;
         bar.Closed += (_, _) => { dismissed = true; bar.Visibility = Visibility.Collapsed; };
@@ -1350,7 +1359,8 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
     }
 
-    private ToggleSwitch AddSwitch(string name, string sub, Func<bool> get, Action<bool> set)
+    // status: one line under the text for a state that needs a reason; null while there is none.
+    private ToggleSwitch AddSwitch(string name, string sub, Func<bool> get, Action<bool> set, Func<string?>? status = null, string? statusId = null)
     {
         var toggle = new ToggleSwitch { OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), MinWidth = 0 };
         AutomationProperties.SetName(toggle, name);
@@ -1360,7 +1370,20 @@ public sealed partial class SettingsPage : Page
         };
         _syncs.Add(() => toggle.IsOn = get());
         toggle.HorizontalAlignment = HorizontalAlignment.Right;
-        Root.Children.Add(Card(TitleBlock(name, sub), toggle, alignToggle: true));
+        var text = TitleBlock(name, sub);
+        if (status is not null)
+        {
+            var line = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Margin = new Thickness(0, 4, 0, 0) };
+            AutomationProperties.SetAutomationId(line, statusId ?? "");
+            AutomationProperties.SetLiveSetting(line, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+            _syncs.Add(() =>
+            {
+                line.Text = status() ?? "";
+                line.Visibility = line.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            });
+            text.Children.Add(line);
+        }
+        Root.Children.Add(Card(text, toggle, alignToggle: true));
         return toggle;
     }
 

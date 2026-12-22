@@ -701,6 +701,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>Ayuda a corregir fallos enviando un informe cuando la aplicación se cierra</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>Desactivado por ahora: Desk Pal todavía no puede abrir tu archivo de configuración, así que no conoce tu elección. Tu elección guardada volverá en cuanto se abra el archivo.</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>Desactivado porque tu archivo de configuración estaba dañado y no se pudo leer tu elección. Actívalo para enviar informes de fallos.</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>Desactivado porque Desk Pal no encontró ninguna elección guardada. Actívalo para enviar informes de fallos.</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>Aplicaciones permitidas</value>
   </data>

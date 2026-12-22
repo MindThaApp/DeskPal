@@ -701,6 +701,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>アプリがクラッシュしたときにレポートを送って、問題の改善に協力します</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>現在はオフです。Desk Pal はまだ設定ファイルを開けないため、あなたの選択がわかりません。ファイルが開けるようになりしだい、保存した選択に戻ります。</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>設定ファイルが破損していて選択を読み取れなかったため、オフになっています。クラッシュレポートを送信するにはオンにしてください。</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>保存された選択が見つからなかったため、オフになっています。クラッシュレポートを送信するにはオンにしてください。</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>許可したアプリ</value>
   </data>

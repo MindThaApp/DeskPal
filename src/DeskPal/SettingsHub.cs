@@ -100,8 +100,30 @@ public sealed class SettingsHub
     // Tells every view to refresh without saving anything.
     public void RaiseChanged() => Changed?.Invoke();
 
-    public void RefreshSaveBlocked() =>
+    private void RefreshSaveBlocked() =>
         SaveBlocked = JsonFileStore.IsWriteProtected(AppData.SettingsPath) && !File.IsNewerVersion;
+
+    // A settings file that was locked at start is read again as soon as it opens: what it holds and what was changed meanwhile come
+    // together in the live settings (SettingsFile.TryResume), which are then saved. False while there is nothing new.
+    public bool ResumeSettings()
+    {
+        var result = File.TryResume(Settings, DateTimeOffset.Now);
+        if (result is SettingsResumeResult.NotNeeded or SettingsResumeResult.StillUnreadable) return false;
+        Logger.Log("settings file could be read after all: " + result);
+        if (result == SettingsResumeResult.Resumed) Commit(reminders: true);
+        else
+        {
+            RefreshSaveBlocked();
+            RaiseChanged();
+        }
+        return true;
+    }
+
+    // "Try again" on the notice that settings are not saved.
+    public void RetrySave()
+    {
+        if (!ResumeSettings()) Commit(reminders: true);
+    }
 
     // True when the latest Commit wrote the file, even if a later step of that Commit threw.
     public bool LastSaveSucceeded { get; private set; }

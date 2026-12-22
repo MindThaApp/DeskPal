@@ -27,14 +27,14 @@ internal static class CrashConsentUi
         AutomationProperties.SetName(check, Loc.Get("Crash_Consent"));
         check.Click += (_, _) =>
         {
-            s.CrashReports = check.IsChecked == true ? CrashReportingMode.Always : CrashReportingMode.Never;
+            s.ChooseCrashReports(on: check.IsChecked == true);
             hub.Commit(false);
         };
         var text = new TextBlock { Text = Loc.Get("Crash_Consent"), TextWrapping = TextWrapping.Wrap };
         text.Tapped += (_, _) =>
         {
             check.IsChecked = check.IsChecked != true;
-            s.CrashReports = check.IsChecked == true ? CrashReportingMode.Always : CrashReportingMode.Never;
+            s.ChooseCrashReports(on: check.IsChecked == true);
             hub.Commit(false);
         };
         var row = new Grid();

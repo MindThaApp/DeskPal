@@ -351,38 +351,32 @@ public partial class App : Application
         _hub.Commit(false);
     }
 
-    private bool _crashChoiceChangedByUser;
-    private bool _reloadingSettings;
-
     private CrashReportingMode EffectiveCrashMode() =>
         AppData.OffScreen ? CrashReportingMode.Never : AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports;
 
-    // A settings file that was locked at start is read again as soon as it can be opened, so a temporary lock does not
-    // silence crash reports for the rest of the run when the user allowed them.
+    // A settings file that was locked at start: tried every 30 seconds, when Settings opens and when Desk Pal closes.
     private void ReloadSettingsIfReadable()
     {
-        if (!_settingsFile.IsUnreadable || _settingsFile.TryLoadAgain() is not { } loaded) return;
-        Logger.Log("settings file could be read after all; newer version: " + _settingsFile.IsNewerVersion);
-        if (!_settingsFile.IsNewerVersion && _settingsFile.DamagedKeptAs is null && !_settingsFile.BackupUsed && loaded.Migrate())
+        if (!_restoring) _hub.ResumeSettings();
+    }
+
+    // On the way out: changes that are only in memory get up to a second more to reach the file.
+    private void SaveSettingsForTheLastTime()
+    {
+        if (_restoring) return; // the restored file must stay as it is
+        ReloadSettingsIfReadable();
+        for (var i = 0; i < 5 && _settingsFile.IsUnreadable; i++)
         {
-            try { _settingsFile.Save(loaded); }
-            catch (Exception ex) { Logger.Log("settings save failed: " + ex.Message); }
+            Thread.Sleep(200);
+            ReloadSettingsIfReadable();
         }
-        if (!_crashChoiceChangedByUser)
-        {
-            _settings.CrashReports = loaded.CrashReports;
-        }
-        _hub.RefreshSaveBlocked();
-        _reloadingSettings = true;
-        try { _hub.RaiseChanged(); }
-        finally { _reloadingSettings = false; }
+        if (_settingsFile.IsUnreadable) Logger.Log("settings file still could not be read; changes of this run are not saved");
     }
 
     // On sends reports as they happen; off is Never, which keeps and sends nothing.
     private void ToggleCrashReports()
     {
-        _crashChoiceChangedByUser = true;
-        _settings.CrashReports = _settings.CrashReports != CrashReportingMode.Always ? CrashReportingMode.Always : CrashReportingMode.Never;
+        _settings.ChooseCrashReports(on: _settings.CrashReports != CrashReportingMode.Always);
         _hub.Commit(false);
     }
 
@@ -397,7 +391,6 @@ public partial class App : Application
     {
         if (!_settings.AnimateTray) _anim?.Stop();
         var nextCrashMode = EffectiveCrashMode();
-        if (!_reloadingSettings && nextCrashMode != _appliedCrashMode) _crashChoiceChangedByUser = true;
         if (nextCrashMode != _appliedCrashMode)
         {
             _appliedCrashMode = nextCrashMode;
@@ -860,7 +853,7 @@ public partial class App : Application
                 _dq.TryEnqueue(RetryTrayIconCreation);
                 break;
             case "retry-save":
-                _dq.TryEnqueue(() => _hub.Commit(true));
+                _dq.TryEnqueue(() => _hub.RetrySave());
                 break;
             case "open-data-folder":
                 _dq.TryEnqueue(() => _ = OffscreenGate.OpenDataFolder());
@@ -1352,6 +1345,7 @@ public partial class App : Application
         _shuttingDown = true;
 
         HideAllWindows();
+        SaveSettingsForTheLastTime();
         SaveStateForTheLastTime();
         _shutdownCts.Cancel();
         _tickTimer?.Stop();

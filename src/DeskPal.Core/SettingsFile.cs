@@ -14,6 +14,9 @@ public enum SettingsFileStatus
 // the replaced file is the settings.json.bak next to the settings, which is kept as it is from then on.
 public enum SettingsSaveResult { Saved, KeptNewerFile, SavedOverNewerFile }
 
+// Resumed: the live settings hold what the file holds, plus what the user changed meanwhile, and can be saved.
+public enum SettingsResumeResult { NotNeeded, StillUnreadable, NewerVersion, Resumed }
+
 // The one way the app reads and writes settings.json and state.json. They never go backwards: a file with a higher version
 // than this build knows would lose every field this build does not know about if it were loaded and saved again, so it is
 // left exactly as it is (byte for byte), copied once to a backup with a unique name, and nothing is saved over it in this
@@ -29,6 +32,11 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
 
     private string BakPath => Path + ".bak";
     private bool _missingAtLoad;
+
+    // One save or one second reading at a time, whatever thread it comes from.
+    protected Lock Gate { get; } = new();
+    // True from the moment the file is read again until its values are in use: a save in between would write the old ones.
+    protected bool SavesHeld { get; set; }
 
     public string Path { get; } = path;
     public int CurrentVersion { get; } = currentVersion;
@@ -121,7 +129,7 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
 
     // Tries a file again that could not be read at start, without waiting. Returns its content once it can be read (from then
     // on saves work, unless it is from a newer Desk Pal), and null while it cannot.
-    public T? TryLoadAgain()
+    protected T? ReadAgain()
     {
         if (!IsUnreadable || !SettingsFile.TryReadVersion(Path, versionName, out _) || !SettingsFile.TryReadVersion(BakPath, versionName, out _)) return null;
         IsUnreadable = false;
@@ -132,10 +140,23 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
         return value;
     }
 
+    // Back to the state before ReadAgain: nothing is written to the file.
+    protected void KeepUnreadable()
+    {
+        JsonFileStore.BlockWrites(Path);
+        IsUnreadable = true;
+    }
+
     // Saves unless the file on disk is from a newer Desk Pal. Write errors are thrown as JsonFileStore.Save throws them;
     // a file whose version cannot be read now is not written and throws too.
     public SettingsSaveResult Save(T value)
     {
+        lock (Gate) return SaveNow(value);
+    }
+
+    private SettingsSaveResult SaveNow(T value)
+    {
+        if (SavesHeld) throw new IOException("Not saved: the file is being read: " + System.IO.Path.GetFileName(Path));
         if (CheckNewer()) return SettingsSaveResult.KeptNewerFile;
         if (!WaitUntilReadable(SaveAttempts, 100))
             throw new IOException("Not saved: the existing file cannot be read now, so it is left untouched: " + System.IO.Path.GetFileName(Path));
@@ -205,21 +226,82 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
 {
     protected override DeskPalSettings ForNewerFile() => new() { SettingsVersion = CurrentVersion, CrashReports = CrashReportingMode.Never };
 
-    protected override DeskPalSettings ForUnreadableFile() => new() { CrashReports = CrashReportingMode.Never };
+    protected override DeskPalSettings ForUnreadableFile() => new() { CrashReports = CrashReportingMode.Never, CrashChoiceGap = CrashChoiceGap.Locked };
 
     protected override void OnLoaded(DeskPalSettings value)
     {
-        if (IsUnreadable || IsNewerVersion || DamagedKeptAs is not null || BackupUsed || BackupUnreadable || !Enum.IsDefined(value.CrashReports))
-        {
-            value.CrashReports = CrashReportingMode.Never;
-            return;
-        }
-
-        // Only a brand-new install (no settings.json on disk) keeps the default On; an existing file whose CrashReports
-        // key was renamed, removed or replaced with an unknown value fails closed.
-        if (File.Exists(Path) && !HasValidCrashReportsProperty(Path))
-            value.CrashReports = CrashReportingMode.Never;
+        // Only a brand-new install keeps the default On. Everything else needs a choice in the settings file itself; the backup may
+        // confirm "off".
+        var gap =
+            IsUnreadable || BackupUnreadable ? CrashChoiceGap.Locked
+            : DamagedKeptAs is not null ? CrashChoiceGap.Damaged
+            : BackupUsed ? CrashChoiceGap.Missing
+            : File.Exists(Path) ? (HasValidCrashReportsProperty(Path) ? CrashChoiceGap.None : CrashChoiceGap.Missing)
+            : TracesOfEarlierSettings();
+        if (gap == CrashChoiceGap.None || BackupUsed && value.CrashReports == CrashReportingMode.Never) return;
+        value.CrashReports = CrashReportingMode.Never;
+        value.CrashChoiceGap = gap;
     }
+
+    // No settings file and no backup, but a copy next to it (set aside as damaged, from a newer version, before a restore or an
+    // import, or from a save that did not finish): not a first run, and the choice in it is not known.
+    private CrashChoiceGap TracesOfEarlierSettings()
+    {
+        try
+        {
+            var name = System.IO.Path.GetFileNameWithoutExtension(Path);
+            var dir = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(Path))!;
+            if (!Directory.Exists(dir)) return CrashChoiceGap.None;
+            var traces = Directory.EnumerateFiles(dir, name + ".*").Select(f => System.IO.Path.GetFileName(f)).ToList();
+            return traces.Count == 0 ? CrashChoiceGap.None
+                : traces.Exists(f => f.StartsWith(name + ".corrupt-", StringComparison.OrdinalIgnoreCase) || f.StartsWith(name + ".bak-corrupt-", StringComparison.OrdinalIgnoreCase))
+                    ? CrashChoiceGap.Damaged
+                    : CrashChoiceGap.Missing;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return CrashChoiceGap.Missing; }
+    }
+
+    // Reads a file that could not be opened at start again, without waiting, and brings the live settings up to date with it before
+    // anything can be saved: all that the file holds, except what the user changed in the meantime (see SettingsMerge). The caller
+    // then saves. While this gives anything but Resumed, the live settings stay as they are and no save goes through.
+    public SettingsResumeResult TryResume(DeskPalSettings live, DateTimeOffset now)
+    {
+        lock (Gate)
+        {
+            if (!IsUnreadable || SavesHeld) return SettingsResumeResult.NotNeeded;
+            SavesHeld = true;
+            try
+            {
+                if (ReadAgain() is not { } saved) return SettingsResumeResult.StillUnreadable;
+                if (IsNewerVersion) return SettingsResumeResult.NewerVersion;
+                // The same steps as at a start.
+                saved.Migrate();
+                if (LanguageRevert.Evaluate(saved, now).Action == RevertAction.RevertNow) LanguageRevert.Revert(saved);
+                SettingsMerge.Into(live, ForUnreadableFile(), saved);
+                live.Migrate();
+                return SettingsResumeResult.Resumed;
+            }
+            catch (Exception)
+            {
+                // Not all of it is in use, so nothing may be written. The next try starts over.
+                KeepUnreadable();
+                return SettingsResumeResult.StillUnreadable;
+            }
+            finally { SavesHeld = false; }
+        }
+    }
+
+    // Why crash reports are off when the user did not turn them off (resource key and its arguments); null otherwise.
+    public (string Key, object[] Args)? CrashReportsLine(DeskPalSettings live) =>
+        live.CrashReports != CrashReportingMode.Never ? null
+        : IsNewerVersion ? StatusLine()
+        : live.CrashChoiceGap switch
+        {
+            CrashChoiceGap.Locked => ("Settings_CrashReports_Locked", []),
+            CrashChoiceGap.Damaged => ("Settings_CrashReports_Damaged", []),
+            CrashChoiceGap.Missing => ("Settings_CrashReports_Missing", []),
+            _ => null,
+        };
 
     private static bool HasValidCrashReportsProperty(string path)
     {
@@ -325,6 +407,9 @@ public sealed class StateFile(string path, TimeProvider time, int currentVersion
 {
     protected override DeskPalState ForNewerFile() => JsonFileStore.ReadOnly<DeskPalState>(Path) ?? new DeskPalState();
     protected override DeskPalState ForNewerBackup(DeskPalState loaded) => loaded;
+
+    // Tries a file again that could not be read at start. The caller adds what was counted meanwhile (NudgeScheduler.Adopt).
+    public DeskPalState? TryLoadAgain() { lock (Gate) return ReadAgain(); }
 
     // One short wait: the app tries again every 30 seconds and before each save, and adds what was counted meanwhile.
     protected override int LoadAttempts => 2;
