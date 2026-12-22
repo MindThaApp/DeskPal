@@ -932,10 +932,10 @@
     <value>{0} / {1}</value>
   </data>
   <data name="Trends_BreakdownWater" xml:space="preserve">
-    <value>{0} / {1} ml</value>
+    <value>{0} / {1} 毫升</value>
   </data>
   <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
-    <value>{0} ml</value>
+    <value>{0} 毫升</value>
   </data>
   <data name="Trends_Breakdown_Eyes" xml:space="preserve">
     <value>護眼休息</value>
@@ -1760,115 +1760,115 @@
     <value>開啟設定</value>
   </data>
   <data name="SnoozeBreak_HelpText" xml:space="preserve">
-    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+    <value>將休息提醒延後 5、10 或 15 分鐘。</value>
   </data>
   <data name="SnoozeBreak_Tooltip" xml:space="preserve">
-    <value>Snooze break reminder</value>
+    <value>延後休息提醒</value>
   </data>
   <data name="StartFocus_HelpText" xml:space="preserve">
-    <value>Begins a focused work timer and tracks your daily streak.</value>
+    <value>開始專注工作計時器並追蹤你的每日連續紀錄。</value>
   </data>
   <data name="StartFocus_Tooltip" xml:space="preserve">
-    <value>Start a Pomodoro focus session</value>
+    <value>開始番茄鐘專注工作階段</value>
   </data>
   <data name="TakeBreak_HelpText" xml:space="preserve">
-    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+    <value>開始休息倒數，並附帶護眼與伸展提醒。</value>
   </data>
   <data name="TakeBreak_Tooltip" xml:space="preserve">
-    <value>Start a wellness break now</value>
+    <value>立即開始健康休息</value>
   </data>
   <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
-    <value>Keep the companion character visible above other windows.</value>
+    <value>讓夥伴角色保持顯示在其他視窗上方。</value>
   </data>
   <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
-    <value>Always on top</value>
+    <value>永遠顯示在最上層</value>
   </data>
   <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
-    <value>Minutes of work before suggesting a break.</value>
+    <value>建議休息前的工作分鐘數。</value>
   </data>
   <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
-    <value>Break interval (minutes)</value>
+    <value>休息間隔（分鐘）</value>
   </data>
   <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
-    <value>Length of a Pomodoro focus session.</value>
+    <value>番茄鐘專注工作階段的長度。</value>
   </data>
   <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
-    <value>Focus duration (minutes)</value>
+    <value>專注時長（分鐘）</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don't have permission to access this file or folder.</value>
+    <value>你沒有權限存取此檔案或資料夾。</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
-    <value>Check folder permissions or sign in with an administrator account.</value>
+    <value>請檢查資料夾權限或使用系統管理員帳戶登入。</value>
   </data>
   <data name="Error_AccessDenied_Title" xml:space="preserve">
-    <value>Access denied</value>
+    <value>存取被拒</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn't enough free space on the destination drive to complete this operation.</value>
+    <value>目的地磁碟機上的可用空間不足，無法完成此操作。</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
-    <value>Free up disk space or choose another drive.</value>
+    <value>請釋放磁碟空間或選擇其他磁碟機。</value>
   </data>
   <data name="Error_DiskFull_Title" xml:space="preserve">
-    <value>Not enough disk space</value>
+    <value>磁碟空間不足</value>
   </data>
   <data name="Error_DpFocusAssist_Message" xml:space="preserve">
-    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+    <value>Windows 專注輔助正在運作中，因此休息通知已暫停。</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
+    <value>請停用專注輔助，或在設定中關閉「遵循 Windows 專注輔助」。</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
-    <value>Notifications silenced</value>
+    <value>通知已靜音</value>
   </data>
   <data name="Error_FileInUse_Message" xml:space="preserve">
-    <value>Another app is currently using this file.</value>
+    <value>另一個應用程式目前正在使用此檔案。</value>
   </data>
   <data name="Error_FileInUse_Recovery" xml:space="preserve">
-    <value>Close the other app and try again.</value>
+    <value>請關閉其他應用程式並再試一次。</value>
   </data>
   <data name="Error_FileInUse_Title" xml:space="preserve">
-    <value>File is in use</value>
+    <value>檔案使用中</value>
   </data>
   <data name="Error_FileNotFound_Message" xml:space="preserve">
-    <value>This file has been moved or deleted since it was last listed.</value>
+    <value>自上次列出以來，此檔案已被移動或刪除。</value>
   </data>
   <data name="Error_FileNotFound_Recovery" xml:space="preserve">
-    <value>Browse to the new location or check the Recycle Bin.</value>
+    <value>請瀏覽至新位置或檢查資源回收筒。</value>
   </data>
   <data name="Error_FileNotFound_Title" xml:space="preserve">
-    <value>File not found</value>
+    <value>找不到檔案</value>
   </data>
   <data name="Error_GpuFallback_Message" xml:space="preserve">
-    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+    <value>未偵測到相容的 GPU，因此處理已改回使用你的 CPU。</value>
   </data>
   <data name="Error_GpuFallback_Recovery" xml:space="preserve">
-    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+    <value>效能可能會較慢。請更新 GPU 驅動程式或選擇較小的模型。</value>
   </data>
   <data name="Error_GpuFallback_Title" xml:space="preserve">
-    <value>Running on CPU</value>
+    <value>正在 CPU 上執行</value>
   </data>
   <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
-    <value>Your settings file could not be read and has been restored to defaults.</value>
+    <value>無法讀取你的設定檔，已還原為預設值。</value>
   </data>
   <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
-    <value>Review your preferences in Settings.</value>
+    <value>請在設定中檢視你的偏好設定。</value>
   </data>
   <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
-    <value>Settings reset</value>
+    <value>已重設設定</value>
   </data>
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
-    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+    <value>開始/停止專注工作階段 (Ctrl+Shift+F)</value>
   </data>
   <data name="SnoozeBreak_AutomationName" xml:space="preserve">
-    <value>snooze break</value>
+    <value>延後休息</value>
   </data>
   <data name="StartFocus_AutomationName" xml:space="preserve">
-    <value>start focus</value>
+    <value>開始專注</value>
   </data>
   <data name="TakeBreak_AutomationName" xml:space="preserve">
-    <value>take break</value>
+    <value>休息一下</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
     <value>更多暫停選項</value>
@@ -2081,7 +2081,7 @@
     <value>全螢幕應用程式</value>
   </data>
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
-    <value>Midnight Ink</value>
+    <value>午夜墨黑</value>
   </data>
   <data name="Shell_AppMenu_Name" xml:space="preserve">
     <value>Desk Pal 選單</value>
