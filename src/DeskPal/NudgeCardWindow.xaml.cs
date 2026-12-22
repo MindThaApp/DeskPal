@@ -182,15 +182,16 @@ public sealed partial class NudgeCardWindow : Window
     }
 
     // The text, tooltip and accessible help of a card button, so a notice can borrow it and give it back.
-    private sealed record ButtonLook(object Content, object? Tip, string Help)
+    private sealed record ButtonLook(object Content, object? Tip, string Help, string Name)
     {
-        public static ButtonLook Of(Button b) => new(b.Content, ToolTipService.GetToolTip(b), AutomationProperties.GetHelpText(b));
+        public static ButtonLook Of(Button b) => new(b.Content, ToolTipService.GetToolTip(b), AutomationProperties.GetHelpText(b), AutomationProperties.GetName(b));
 
         public void Restore(Button b)
         {
             b.Content = Content;
             ToolTipService.SetToolTip(b, Tip);
             AutomationProperties.SetHelpText(b, Help);
+            AutomationProperties.SetName(b, Name);
         }
 
         public static void Apply(Button b, string label, string tip)
@@ -198,6 +199,7 @@ public sealed partial class NudgeCardWindow : Window
             b.Content = label;
             ToolTipService.SetToolTip(b, tip);
             AutomationProperties.SetHelpText(b, tip);
+            AutomationProperties.SetName(b, label);
         }
     }
 
