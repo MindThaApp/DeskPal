@@ -156,4 +156,19 @@ public static class DpPalette
         if (requestedDark.HasValue) return requestedDark.Value ? "Dark" : "Light";
         return actualDark ? "Dark" : "Light";
     }
+
+    // The theme a window root may request. A forced Light or Dark must never override the High Contrast palette, so while
+    // High Contrast is on the root follows the system (Default); it goes back to the forced theme when High Contrast ends.
+    public static RequestedThemeKind RequestedTheme(ThemeChoice choice, bool highContrast)
+    {
+        if (highContrast) return RequestedThemeKind.Default;
+        return choice switch
+        {
+            ThemeChoice.Light => RequestedThemeKind.Light,
+            ThemeChoice.Dark => RequestedThemeKind.Dark,
+            _ => RequestedThemeKind.Default,
+        };
+    }
 }
+
+public enum RequestedThemeKind { Default, Light, Dark }

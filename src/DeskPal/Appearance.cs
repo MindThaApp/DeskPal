@@ -311,10 +311,10 @@ internal static class Appearance
 
     private static void ApplyWindow(Entry e, Window w, FrameworkElement root, AppearanceSettings a, bool hc, bool refresh)
     {
-        var wanted = a.Theme switch
+        var wanted = DpPalette.RequestedTheme(a.Theme, hc) switch
         {
-            ThemeChoice.Light => ElementTheme.Light,
-            ThemeChoice.Dark => ElementTheme.Dark,
+            RequestedThemeKind.Light => ElementTheme.Light,
+            RequestedThemeKind.Dark => ElementTheme.Dark,
             _ => ElementTheme.Default,
         };
         if (refresh && root.RequestedTheme == wanted && root.IsLoaded)
