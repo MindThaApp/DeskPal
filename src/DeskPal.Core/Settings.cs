@@ -154,6 +154,13 @@ public sealed class DeskPalSettings
         return changed;
     }
 
+    // What ResetRemindersToRecommended sets.
+    public static readonly string[] ReminderSettings =
+    [
+        nameof(MovementEnabled), nameof(StretchMinutes), nameof(EyesEnabled), nameof(EyesMinutes), nameof(Water),
+        nameof(WaterGoalMl), nameof(WalkAfterStretches), nameof(SitStandEnabled), nameof(SitStandMinutes),
+    ];
+
     public void ResetRemindersToRecommended()
     {
         MovementEnabled = true;

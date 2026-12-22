@@ -703,6 +703,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>वे ऐप जो Desk Pal को बदल सकते हैं। दोबारा पूछे जाने के लिए किसी को हटाएँ</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal अधिकतम {0} अनुमति वाले ऐप्स रखता है। अब अनुमति नहीं है: {1}. जब ऐसा कोई ऐप Desk Pal को बदलना चाहेगा, तो आपसे फिर पूछा जाएगा।</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>Automation Portal खोलें</value>
   </data>

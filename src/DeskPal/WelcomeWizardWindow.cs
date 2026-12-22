@@ -298,7 +298,7 @@ internal sealed class WelcomeWizardWindow : Window
         var defaults = new WorkingHours();
         s.WorkingHours.Start = defaults.Start;
         s.WorkingHours.End = defaults.End;
-        _hub.Commit(true);
+        _hub.Commit(true, [.. DeskPalSettings.ReminderSettings, "WorkingHours.Start", "WorkingHours.End"]);
         _refreshDay?.Invoke();
         // On the last step this is the end of setup; the crash-report tick stays as it is.
         if (_page == Pages - 1) Finish();

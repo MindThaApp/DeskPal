@@ -128,9 +128,13 @@ public sealed class SettingsHub
     // True when the latest Commit wrote the file, even if a later step of that Commit threw.
     public bool LastSaveSucceeded { get; private set; }
 
-    // False when the settings file could not be written.
-    public bool Commit(bool reminders)
+    // Apps that lost their place in a full list when the settings file was read late, without the ones allowed again since.
+    public IReadOnlyList<string> AppsOverLimit() => File.AppsOverLimit.Except(Settings.ApprovedControlApps, StringComparer.OrdinalIgnoreCase).ToList();
+
+    // False when the settings file could not be written. A reset names what it sets: the values may be the same as before.
+    public bool Commit(bool reminders, params string[] reset)
     {
+        if (reset.Length > 0) File.Touch(reset);
         var saved = true;
         LastSaveSucceeded = false;
         try { saved = File.Save(Settings) == SettingsSaveResult.Saved; }

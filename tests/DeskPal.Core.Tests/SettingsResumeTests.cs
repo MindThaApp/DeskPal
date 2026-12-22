@@ -259,6 +259,142 @@ public sealed class SettingsResumeTests : IDisposable
         Assert.Equal(bytes, File.ReadAllBytes(SettingsPath));
     }
 
+    // What a handler in the app does: change the live settings, then commit them. The file is still locked, so the save is refused.
+    private static void Commit(SettingsFile file, DeskPalSettings live, Action<DeskPalSettings> change)
+    {
+        change(live);
+        Assert.Throws<IOException>(() => file.Save(live));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(CrashReportingMode.Always)]
+    public void AFileThatIsGoneWhenItIsReadAgain_IsNotAFirstRun(CrashReportingMode? chosen)
+    {
+        var (file, live) = StartLocked(Saved());
+        if (chosen is not null) Commit(file, live, s => s.ChooseCrashReports(on: true));
+        File.Delete(SettingsPath);
+        Assert.False(File.Exists(SettingsPath + ".bak"));
+
+        Assert.Equal(SettingsResumeResult.Resumed, file.TryResume(live, Now));
+        Assert.Equal(chosen ?? CrashReportingMode.Never, live.CrashReports);
+        Assert.Equal(chosen is null ? "Settings_CrashReports_Missing" : null, file.CrashReportsLine(live)?.Key);
+        file.Save(live);
+        Assert.Equal(chosen ?? CrashReportingMode.Never, new SettingsFile(SettingsPath, TimeProvider.System).Load().CrashReports);
+    }
+
+    [Fact]
+    public async Task AFileThatGoesWhileTheStartWaitsForIt_IsNotAFirstRun()
+    {
+        JsonFileStore.Save(SettingsPath, Saved());
+        var file = new SettingsFile(SettingsPath, TimeProvider.System);
+        var hold = new FileStream(SettingsPath, FileMode.Open, FileAccess.Read, FileShare.Delete);
+        var load = Task.Run(file.Load);
+        await Task.Delay(100);
+        File.Delete(SettingsPath);
+        hold.Dispose();
+        var live = await load;
+        Assert.Equal(CrashReportingMode.Never, live.CrashReports);
+    }
+
+    [Fact]
+    public void ASwitchTurnedOnAndOffAgainStaysOff()
+    {
+        var (file, live) = StartLocked(Saved()); // both are on in the file
+        Commit(file, live, s => s.AllowExternalControl = true);
+        Commit(file, live, s => s.AllowExternalControl = false);
+        Commit(file, live, s => s.ShareEventsWithAutomationPortal = true);
+        Commit(file, live, s => s.ShareEventsWithAutomationPortal = false);
+        file.TryResume(live, Now);
+        file.Save(live);
+        Assert.False(OnDisk().AllowExternalControl);
+        Assert.False(OnDisk().ShareEventsWithAutomationPortal);
+        Assert.Equal(60, OnDisk().StretchMinutes);
+    }
+
+    [Fact]
+    public void AValueSetBackToItsDefaultStays_AlsoInsideAGroup()
+    {
+        var (file, live) = StartLocked(Saved()); // 60 minutes, dark theme, text size 2
+        Commit(file, live, s => s.StretchMinutes = 45);
+        Commit(file, live, s => s.StretchMinutes = 30);
+        Commit(file, live, s => s.Appearance.Theme = ThemeChoice.Light);
+        Commit(file, live, s => s.Appearance.Theme = ThemeChoice.System);
+        file.TryResume(live, Now);
+        Assert.Equal(30, live.StretchMinutes);
+        Assert.Equal(ThemeChoice.System, live.Appearance.Theme);
+        Assert.Equal(2, live.Appearance.TextStep);
+    }
+
+    [Fact]
+    public void AResetCounts_EvenWhenTheDefaultsWereShownAlready()
+    {
+        var (file, live) = StartLocked(Saved());
+        file.Touch(DeskPalSettings.ReminderSettings);
+        Commit(file, live, s => s.ResetRemindersToRecommended());
+        file.TryResume(live, Now);
+        Assert.Equal((30, 20, WaterMode.WithBreaks, true), (live.StretchMinutes, live.EyesMinutes, live.Water, live.MovementEnabled));
+        Assert.Equal("de-DE", live.Language);
+    }
+
+    [Fact]
+    public void ReminderSettings_NamesEverythingTheResetChanges()
+    {
+        var before = Saved();
+        var after = Saved();
+        after.ResetRemindersToRecommended();
+        var changed = typeof(DeskPalSettings).GetProperties().Where(p => p.CanWrite)
+            .Where(p => JsonSerializer.Serialize(p.GetValue(before), Json) != JsonSerializer.Serialize(p.GetValue(after), Json)).Select(p => p.Name);
+        Assert.Equal(changed.Order(), DeskPalSettings.ReminderSettings.Order());
+    }
+
+    [Fact]
+    public void AnAppAllowedAndThenRemovedDoesNotReturn_AndTheOthersStay()
+    {
+        var saved = Saved();
+        saved.ApprovedControlApps = ["pkg:Mine", "pkg:Other"];
+        var (file, live) = StartLocked(saved);
+        Commit(file, live, s => s.ApprovedControlApps.Add("pkg:mine"));
+        Commit(file, live, s => s.ApprovedControlApps.Clear());
+        Commit(file, live, s => s.ApprovedControlApps.Add("pkg:New"));
+        file.TryResume(live, Now);
+        Assert.Equal(["pkg:Other", "pkg:New"], live.ApprovedControlApps);
+        Assert.Empty(file.AppsOverLimit);
+    }
+
+    [Fact]
+    public void WithAFullList_TheNewestAppStaysAndTheOneThatGoesIsNamed()
+    {
+        var saved = Saved();
+        saved.ApprovedControlApps = [.. Enumerable.Range(1, DeskPalSettings.MaxApprovedApps).Select(i => "pkg:App" + i)];
+        var (file, live) = StartLocked(saved);
+        Commit(file, live, s => s.ApprovedControlApps.Add("pkg:New"));
+        file.TryResume(live, Now);
+        file.Save(live);
+        Assert.Equal(DeskPalSettings.MaxApprovedApps, OnDisk().ApprovedControlApps.Count);
+        Assert.Equal("pkg:New", OnDisk().ApprovedControlApps[^1]);
+        Assert.Equal(["pkg:App1"], file.AppsOverLimit);
+    }
+
+    [Theory]
+    // what the user set while the file was locked, what the file holds, what counts
+    [InlineData("12:00-17:30", "07:00-11:00", "12:00-17:30")]
+    [InlineData("09:00-10:00", "13:00-20:00", "09:00-10:00")]
+    [InlineData(null, "07:00-11:00", "07:00-11:00")]
+    [InlineData(null, "20:00-08:00", "09:00-17:30")]
+    [InlineData("18:00-12:00", "07:00-11:00", "07:00-11:00")]
+    public void WorkStartAndEndStayTogether_AndTheEndIsAfterTheStart(string? changed, string inFile, string expected)
+    {
+        static (TimeOnly, TimeOnly) Hours(string s) => (TimeOnly.Parse(s[..5], System.Globalization.CultureInfo.InvariantCulture), TimeOnly.Parse(s[6..], System.Globalization.CultureInfo.InvariantCulture));
+        var saved = Saved();
+        (saved.WorkingHours.Start, saved.WorkingHours.End) = Hours(inFile);
+        var (file, live) = StartLocked(saved);
+        if (changed is not null) Commit(file, live, s => (s.WorkingHours.Start, s.WorkingHours.End) = Hours(changed));
+        file.TryResume(live, Now);
+        Assert.Equal(Hours(expected), (live.WorkingHours.Start, live.WorkingHours.End));
+        Assert.Equal([DayOfWeek.Sunday, DayOfWeek.Monday], live.WorkingHours.Days);
+    }
+
     [Fact]
     public void AFileThatTurnsOutDamagedIsSetAside_AndTheUsersChangesStay()
     {

@@ -33,6 +33,9 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
     private string BakPath => Path + ".bak";
     private bool _missingAtLoad;
 
+    // True once the file or its backup was there in this run. When both are gone later, that is not a first run.
+    protected bool WasThere { get; private set; }
+
     // One save or one second reading at a time, whatever thread it comes from.
     protected Lock Gate { get; } = new();
     // True from the moment the file is read again until its values are in use: a save in between would write the old ones.
@@ -98,10 +101,14 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
     // Runs after Load reads a value so subclasses can enforce fail-closed defaults.
     protected virtual void OnLoaded(T value) { }
 
+    // Runs when a save is refused because the file cannot be read yet.
+    protected virtual void OnNotSavedYet(T value) { }
+
     // Reads the file for this run. A newer file never reaches the store's Load (which would set a file it cannot parse
     // aside). A file that stays locked is left alone, and the store refuses to save the defaults over it.
     public T Load()
     {
+        WasThere |= File.Exists(Path) || File.Exists(BakPath);
         var readable = WaitUntilReadable(LoadAttempts, 200);
         if (CheckNewer()) return ForNewerFile();
         if (!readable)
@@ -157,6 +164,7 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
     private SettingsSaveResult SaveNow(T value)
     {
         if (SavesHeld) throw new IOException("Not saved: the file is being read: " + System.IO.Path.GetFileName(Path));
+        if (IsUnreadable) OnNotSavedYet(value);
         if (CheckNewer()) return SettingsSaveResult.KeptNewerFile;
         if (!WaitUntilReadable(SaveAttempts, 100))
             throw new IOException("Not saved: the existing file cannot be read now, so it is left untouched: " + System.IO.Path.GetFileName(Path));
@@ -237,7 +245,7 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
             : DamagedKeptAs is not null ? CrashChoiceGap.Damaged
             : BackupUsed ? CrashChoiceGap.Missing
             : File.Exists(Path) ? (HasValidCrashReportsProperty(Path) ? CrashChoiceGap.None : CrashChoiceGap.Missing)
-            : TracesOfEarlierSettings();
+            : TracesOfEarlierSettings() is var traces && traces == CrashChoiceGap.None && WasThere ? CrashChoiceGap.Missing : traces;
         if (gap == CrashChoiceGap.None || BackupUsed && value.CrashReports == CrashReportingMode.Never) return;
         value.CrashReports = CrashReportingMode.Never;
         value.CrashChoiceGap = gap;
@@ -261,6 +269,22 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return CrashChoiceGap.Missing; }
     }
 
+    // Set while the file cannot be read: what the user set in this run.
+    private SettingsTouched? _touched;
+    private SettingsTouched Touched => _touched ??= new SettingsTouched(ForUnreadableFile());
+
+    protected override void OnNotSavedYet(DeskPalSettings value) => Touched.Look(value);
+
+    // For a reset, before it is saved: these settings were set on purpose, even where they had that value already.
+    public void Touch(params string[] names)
+    {
+        lock (Gate)
+            if (IsUnreadable) Touched.Add(names);
+    }
+
+    // Apps that are no longer allowed because TryResume found more than the list can hold.
+    public IReadOnlyList<string> AppsOverLimit { get; private set; } = [];
+
     // Reads a file that could not be opened at start again, without waiting, and brings the live settings up to date with it before
     // anything can be saved: all that the file holds, except what the user changed in the meantime (see SettingsMerge). The caller
     // then saves. While this gives anything but Resumed, the live settings stay as they are and no save goes through.
@@ -277,8 +301,10 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
                 // The same steps as at a start.
                 saved.Migrate();
                 if (LanguageRevert.Evaluate(saved, now).Action == RevertAction.RevertNow) LanguageRevert.Revert(saved);
-                SettingsMerge.Into(live, ForUnreadableFile(), saved);
+                Touched.Look(live);
+                AppsOverLimit = SettingsMerge.Into(live, ForUnreadableFile(), saved, Touched);
                 live.Migrate();
+                _touched = null;
                 return SettingsResumeResult.Resumed;
             }
             catch (Exception)
