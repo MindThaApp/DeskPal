@@ -716,6 +716,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>Desk Pal'ı değiştirebilen uygulamalar. Yeniden sorulması için birini kaldır</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal en fazla {0} izinli uygulama saklar. Artık izinli değil: {1}. Böyle bir uygulama Desk Pal'ı değiştirmek istediğinde size yeniden sorulur.</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>Automation Portal'ı aç</value>
   </data>

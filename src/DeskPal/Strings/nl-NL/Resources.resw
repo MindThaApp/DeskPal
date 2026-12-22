@@ -716,6 +716,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>Apps die Desk Pal mogen aanpassen. Verwijder er een om opnieuw gevraagd te worden</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal bewaart maximaal {0} toegestane apps. Niet meer toegestaan: {1}. Je krijgt de vraag opnieuw als zo'n app Desk Pal wil wijzigen.</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>Automation Portal openen</value>
   </data>

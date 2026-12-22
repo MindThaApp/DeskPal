@@ -703,6 +703,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>แอปที่เปลี่ยนแปลง Desk Pal ได้ ลบออกเพื่อให้ถามอีกครั้ง</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal เก็บแอปที่อนุญาตได้สูงสุด {0} แอป ไม่ได้รับอนุญาตแล้ว: {1} ระบบจะถามคุณอีกครั้งเมื่อแอปนั้นต้องการเปลี่ยน Desk Pal</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>เปิด Automation Portal</value>
   </data>

@@ -716,6 +716,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>可以更改 Desk Pal 的应用。移除后会再次询问你</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal 最多保留 {0} 个已允许的应用。不再允许：{1}。当这类应用想要更改 Desk Pal 时，会再次询问您。</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>打开 Automation Portal</value>
   </data>

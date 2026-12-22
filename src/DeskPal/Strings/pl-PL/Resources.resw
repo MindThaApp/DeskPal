@@ -716,6 +716,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>Aplikacje, które mogą zmieniać Desk Pal. Usuń jedną, aby zapytać ponownie</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal przechowuje do {0} dozwolonych aplikacji. Już niedozwolone: {1}. Pytanie pojawi się ponownie, gdy taka aplikacja zechce zmienić Desk Pal.</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>Otwórz Automation Portal</value>
   </data>

@@ -716,6 +716,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>Desk Pal을 바꿀 수 있는 앱이에요. 삭제하면 다시 물어봐요</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal은 허용된 앱을 최대 {0}개까지 보관합니다. 더 이상 허용되지 않는 앱: {1}. 이 앱이 Desk Pal을 변경하려고 하면 다시 묻습니다.</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>Automation Portal 열기</value>
   </data>

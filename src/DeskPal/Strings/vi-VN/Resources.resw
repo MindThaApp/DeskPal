@@ -703,6 +703,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>Các ứng dụng được phép thay đổi Desk Pal. Gỡ một ứng dụng để được hỏi lại</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal lưu tối đa {0} ứng dụng được phép. Không còn được phép: {1}. Bạn sẽ được hỏi lại khi ứng dụng đó muốn thay đổi Desk Pal.</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>Mở Automation Portal</value>
   </data>

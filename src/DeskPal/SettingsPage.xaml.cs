@@ -294,7 +294,7 @@ public sealed partial class SettingsPage : Page
         resetAll.Click += (_, _) =>
         {
             _s.ResetRemindersToRecommended();
-            _hub.Commit(true);
+            _hub.Commit(true, DeskPalSettings.ReminderSettings);
         };
         Root.Children.Add(resetAll);
 
@@ -634,7 +634,7 @@ public sealed partial class SettingsPage : Page
         reset.Click += (_, _) =>
         {
             _s.Appearance.Reset();
-            _hub.Commit(false);
+            _hub.Commit(false, nameof(DeskPalSettings.Appearance));
         };
         _syncs.Add(() => reset.IsEnabled = !_s.Appearance.IsDefault);
         Root.Children.Add(reset);
@@ -1061,6 +1061,10 @@ public sealed partial class SettingsPage : Page
         approvedSection.Children.Add(TitleBlock(Loc.Get("Settings_AppsAllowed"), Loc.Get("Settings_AppsAllowedSub")));
         var list = new StackPanel { Spacing = 4 };
         approvedSection.Children.Add(list);
+        var overLimit = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        AutomationProperties.SetAutomationId(overLimit, "SettingsAppsLimitStatus");
+        AutomationProperties.SetLiveSetting(overLimit, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        approvedSection.Children.Add(overLimit);
         content.Children.Add(approvedSection);
 
         var skipped = Secondary("");
@@ -1140,6 +1144,11 @@ public sealed partial class SettingsPage : Page
                 row.Children.Add(remove);
                 list.Children.Add(row);
             }
+
+            var over = _hub.AppsOverLimit();
+            overLimit.Text = over.Count == 0 ? "" : Loc.Format("Settings_AppsLimit", DeskPalSettings.MaxApprovedApps,
+                string.Join(", ", over.Select(DeskPal.Core.Integration.CallerInfo.DisplayNameFor)));
+            overLimit.Visibility = over.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
 
             skipped.Text = n == 1 ? Loc.Get("Settings_SkippedOne")
                 : Loc.Format("Settings_SkippedMany", n);
@@ -1463,7 +1472,7 @@ public sealed partial class SettingsPage : Page
         reset.Click += (_, _) =>
         {
             _s.WorkingHours = new WorkingHours();
-            _hub.Commit(true);
+            _hub.Commit(true, nameof(DeskPalSettings.WorkingHours));
         };
         _syncs.Add(() =>
         {

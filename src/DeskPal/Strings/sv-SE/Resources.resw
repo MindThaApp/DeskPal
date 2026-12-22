@@ -703,6 +703,9 @@
   <data name="Settings_AppsAllowedSub" xml:space="preserve">
     <value>Appar som får ändra Desk Pal. Ta bort en för att bli tillfrågad igen</value>
   </data>
+  <data name="Settings_AppsLimit" xml:space="preserve">
+    <value>Desk Pal sparar upp till {0} tillåtna appar. Inte längre tillåtna: {1}. Du får frågan igen när en sådan app vill ändra Desk Pal.</value>
+  </data>
   <data name="Settings_OpenPortal" xml:space="preserve">
     <value>Öppna Automation Portal</value>
   </data>
