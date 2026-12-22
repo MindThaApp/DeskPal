@@ -21,7 +21,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock x:Name="TitleText" IsTextSelectionEnabled="True" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+            <TextBlock x:Name="TitleText" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
                        VerticalAlignment="Center" />
             <Button x:Name="MoreButton" Grid.Column="1" Width="28" Height="24" Padding="0" Background="Transparent"
                     BorderThickness="0" x:Uid="Nudge_More">
@@ -42,8 +42,8 @@
             </Grid.ColumnDefinitions>
             <StackPanel x:Name="CountdownPanel" Orientation="Horizontal" Spacing="6" Visibility="Collapsed" VerticalAlignment="Center">
                 <ProgressRing x:Name="Ring" Width="16" Height="16" IsIndeterminate="False" Minimum="0" Maximum="100" AutomationProperties.AccessibilityView="Raw" />
-                <TextBlock x:Name="CountdownText" IsTextSelectionEnabled="True" VerticalAlignment="Center" FontSize="12" Style="{StaticResource SecondaryTextStyle}" Typography.NumeralAlignment="Tabular" />
-                <TextBlock x:Name="BonusHint" IsTextSelectionEnabled="True" x:Uid="Nudge_BonusHintText" VerticalAlignment="Center" FontSize="12" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" MaxWidth="150"
+                <TextBlock x:Name="CountdownText" VerticalAlignment="Center" FontSize="12" Style="{StaticResource SecondaryTextStyle}" Typography.NumeralAlignment="Tabular" />
+                <TextBlock x:Name="BonusHint" x:Uid="Nudge_BonusHintText" VerticalAlignment="Center" FontSize="12" Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" MaxWidth="150"
                            />
             </StackPanel>
             <Button x:Name="DoneButton" Grid.Column="1" x:Uid="Nudge_Done" FontSize="12" Padding="12,3" MinHeight="26"

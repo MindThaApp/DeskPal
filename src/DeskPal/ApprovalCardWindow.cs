@@ -17,7 +17,7 @@ public sealed class ApprovalCardWindow : Window
     private const int WidthDip = 440;
     private const int HeightDip = 250;
     private const int MarginDip = 16;
-    private readonly TextBlock _title = new() { FontWeight = FontWeights.SemiBold, FontSize = 16, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+    private readonly TextBlock _title = new() { FontWeight = FontWeights.SemiBold, FontSize = 16, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _body = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
     private readonly TextBlock _detail = new() { Style = DpStyles.Secondary, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, IsTextSelectionEnabled = true };
     private readonly IntPtr _hwnd;

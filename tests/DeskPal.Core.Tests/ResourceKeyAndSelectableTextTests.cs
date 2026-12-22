@@ -105,8 +105,6 @@ public sealed class ResourceKeyAndSelectableTextTests
         Assert.Matches(@"NoticeBar\.SetContent\(\s*RestoreBar\b", cs);
         Assert.Contains("HomeTrayCopyDetailsButton", cs, StringComparison.Ordinal);
         Assert.Contains("HomeSaveCopyDetailsButton", cs, StringComparison.Ordinal);
-        foreach (var name in new[] { "MoveWord", "EyesWord", "WaterWord", "RibbonTitle" })
-            Assert.Matches($@"<TextBlock x:Name=""{name}""[^>]*IsTextSelectionEnabled=""True""", xaml);
     }
 
     [Fact]

@@ -43,6 +43,17 @@ internal static class NoticeBar
         IsTextSelectionEnabled = true,
     };
 
+    // The message each bar was last given: InfoBar.Message is emptied once the text moves into Content, so a second
+    // SetContent (language change, refresh) reads it back from here instead of from the empty property.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<InfoBar, string> Messages = new();
+
+    public static string MessageOf(InfoBar bar) =>
+        !string.IsNullOrEmpty(bar.Message) ? bar.Message : Messages.TryGetValue(bar, out var m) ? m : string.Empty;
+
+    // Screen readers read InfoBar.Message, which is empty once the text lives in Content: name the bar with its text.
+    internal static string AccessibleName(string? title, string message) =>
+        string.IsNullOrEmpty(title) ? message : string.IsNullOrEmpty(message) ? title : title + ". " + message;
+
     public static void SetContent(
         InfoBar bar,
         string message,
@@ -52,6 +63,12 @@ internal static class NoticeBar
         params FrameworkElement[] extraActions)
     {
         bar.Message = string.Empty;
+        Messages.Remove(bar);
+        Messages.Add(bar, message ?? string.Empty);
+        AutomationProperties.SetName(bar, AccessibleName(bar.Title, message ?? string.Empty));
+        // A control still sitting in an earlier row cannot be added to a new one: take it out first.
+        foreach (var item in extraActions)
+            if (item.Parent is Panel old) old.Children.Remove(item);
         var body = new StackPanel
         {
             Spacing = 8,

@@ -652,7 +652,7 @@ public sealed partial class SettingsPage : Page
         {
             Orientation = Orientation.Horizontal,
             Spacing = 8,
-            Children = { new TextBlock { Text = Loc.Get("Pro_SettingsName"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true }, new ProBadge { HideWhenUnlocked = false } },
+            Children = { new TextBlock { Text = Loc.Get("Pro_SettingsName"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }, new ProBadge { HideWhenUnlocked = false } },
         });
         title.Children.Add(status);
         var open = new Button { Content = new TextBlock { Text = Loc.Get("Pro_SeeMore"), TextWrapping = TextWrapping.Wrap }, HorizontalAlignment = HorizontalAlignment.Right };
@@ -704,7 +704,7 @@ public sealed partial class SettingsPage : Page
         change.HorizontalAlignment = HorizontalAlignment.Right;
 
         // ---- the sheet ----
-        var sheetTitle = new TextBlock { Text = Loc.Get("Language_Sheet_Title"), FontSize = 16, FontWeight = FontWeights.SemiBold, IsTextSelectionEnabled = true };
+        var sheetTitle = new TextBlock { Text = Loc.Get("Language_Sheet_Title"), FontSize = 16, FontWeight = FontWeights.SemiBold };
         AutomationProperties.SetHeadingLevel(sheetTitle, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level2);
         var line = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         AutomationProperties.SetAutomationId(line, "SettingsLanguageSheetLine");
@@ -1114,7 +1114,7 @@ public sealed partial class SettingsPage : Page
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 var name = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-                name.Children.Add(new TextBlock { Text = DeskPal.Core.Integration.CallerInfo.DisplayNameFor(app), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+                name.Children.Add(new TextBlock { Text = DeskPal.Core.Integration.CallerInfo.DisplayNameFor(app), TextWrapping = TextWrapping.Wrap });
                 var path = Secondary(app);
                 path.TextWrapping = TextWrapping.NoWrap;
                 path.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -1162,7 +1162,6 @@ public sealed partial class SettingsPage : Page
             FontWeight = FontWeights.SemiBold,
             FontSize = 16,
             TextWrapping = TextWrapping.Wrap,
-            IsTextSelectionEnabled = true,
         };
         AutomationProperties.SetHeadingLevel(t, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level2);
         return t;
@@ -1174,7 +1173,6 @@ public sealed partial class SettingsPage : Page
         {
             Text = text,
             TextWrapping = TextWrapping.Wrap,
-            IsTextSelectionEnabled = true,
             Style = (Style)Application.Current.Resources["SecondaryTextStyle"],
         };
         Appearance.TrackSecondary(t);
@@ -1201,7 +1199,7 @@ public sealed partial class SettingsPage : Page
     private static StackPanel TitleBlock(string title, string sub)
     {
         var p = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-        p.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        p.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         p.Children.Add(Secondary(sub));
         return p;
     }
