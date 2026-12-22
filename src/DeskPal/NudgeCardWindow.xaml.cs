@@ -55,9 +55,11 @@ public sealed partial class NudgeCardWindow : Window
         InitializeComponent();
         Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
         Appearance.Register(this, Root, Appearance.Role.Surface);
-        Keys.Wire(Root, () => Keys.Invoke(SnoozeButton), () => Keys.Invoke(DoneButton));
+        Keys.Wire(Root, () => { if (_notice is not null) DismissNotice(); else Keys.Invoke(SnoozeButton); }, () => Keys.Invoke(DoneButton));
         Keys.Annotate(DoneButton, Loc.Get("Nudge_Done.Content"), "Enter");
         Keys.Annotate(SnoozeButton, Loc.Get("Nudge_Snooze.ToolTipService.ToolTip"), "Esc");
+        _doneLook = ButtonLook.Of(DoneButton);
+        _snoozeLook = ButtonLook.Of(SnoozeButton);
         _hwnd = WindowNative.GetWindowHandle(this);
         _timer.Tick += (s, e) => TickGuard.Run("nudge-card", () => OnTimer(s, e));
         if (AppData.Debug3D) After(10, "debug-3d-stats", LogStats, repeat: true);
@@ -90,8 +92,124 @@ public sealed partial class NudgeCardWindow : Window
     // Seconds a card left alone stays up; read from the settings when each card opens.
     public Func<int> HideSeconds { get; set; } = () => DeskPalSettings.RecommendedHideNudgeSeconds;
 
+    // A notice about the user's data, shown here while Windows notifications are not available: a title, one selectable
+    // line, an action button and Got it. It never counts down and never hides by itself; a reminder that arrives first or
+    // meanwhile goes before it, and the notice comes back when the reminder is gone.
+    public sealed record Notice(string Title, string Text, string ActionLabel, string ActionTip, Action Action);
+
+    private Notice? _notice;
+    private Notice? _pendingNotice;
+    private readonly ButtonLook _doneLook;
+    private readonly ButtonLook _snoozeLook;
+
+    public bool NoticeShown => _notice is not null;
+
+    public void ShowNotice(Notice notice)
+    {
+        if (_quit) return;
+        if (_nudge is not null)
+        {
+            _pendingNotice = notice;
+            return;
+        }
+        _pendingNotice = null;
+        _notice = notice;
+        _loadVersion++;
+        _timer.Stop();
+        _autoHide.Stop();
+        _repeating = false;
+        BloopStage.Release(this); // a celebration still running gives Bloop back
+        TitleText.Text = notice.Title;
+        ToolTipService.SetToolTip(TitleText, notice.Title);
+        HintText.Text = notice.Text;
+        HintText.Visibility = Visibility.Visible;
+        ToolTipService.SetToolTip(HintText, null);
+        CountdownPanel.Visibility = Visibility.Collapsed;
+        MoreButton.Visibility = Visibility.Collapsed;
+        HideLine.Visibility = Visibility.Collapsed;
+        ButtonLook.Apply(DoneButton, Loc.Get("Pro_Expiry_Dismiss"), Loc.Get("Panel_Close"));
+        ButtonLook.Apply(SnoozeButton, notice.ActionLabel, notice.ActionTip);
+        DoneButton.IsEnabled = SnoozeButton.IsEnabled = true;
+
+        CancelCardAnimations();
+        FlyoutWindowTeardown.PrepareShow(this, _hwnd, applyCardChrome: true, cornerPreference: FlyoutWindowTeardown.DwmCornerRound, restoreAppearanceBackdrop: true);
+        _suppressDpiDismiss = true;
+        try { Place(); }
+        finally { _suppressDpiDismiss = false; }
+        Root.Opacity = 0;
+        Slide.Y = 8;
+        AppWindow.Show(false);
+        SetWindowPos(_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        _suppressDpiDismiss = true;
+        try { Place(); }
+        finally { _suppressDpiDismiss = false; }
+        PlayEntrance();
+        Logger.Log("card shows a notice");
+    }
+
+    // The notice is no longer true (the file opened): it goes, and is not shown again later.
+    public void WithdrawNotice()
+    {
+        _pendingNotice = null;
+        if (_notice is not null) DismissNotice();
+    }
+
+    private void DismissNotice()
+    {
+        if (_notice is null) return;
+        _notice = null;
+        RestoreNudgeLook();
+        _loadVersion++;
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, CancelCardAnimations, clearBackdrop: true);
+    }
+
+    private void RestoreNudgeLook()
+    {
+        _doneLook.Restore(DoneButton);
+        _snoozeLook.Restore(SnoozeButton);
+        MoreButton.Visibility = Visibility.Visible;
+        HideLine.Visibility = Visibility.Visible;
+    }
+
+    // A reminder that was in the way is gone: a notice that waited behind it comes back.
+    private void ShowPendingNotice()
+    {
+        if (_quit || _nudge is not null || _pendingNotice is not { } pending) return;
+        DispatcherQueue.TryEnqueue(() => TickGuard.Run("card-pending-notice", () =>
+        {
+            if (_nudge is null && _notice is null && ReferenceEquals(_pendingNotice, pending)) ShowNotice(pending);
+        }));
+    }
+
+    // The text, tooltip and accessible help of a card button, so a notice can borrow it and give it back.
+    private sealed record ButtonLook(object Content, object? Tip, string Help)
+    {
+        public static ButtonLook Of(Button b) => new(b.Content, ToolTipService.GetToolTip(b), AutomationProperties.GetHelpText(b));
+
+        public void Restore(Button b)
+        {
+            b.Content = Content;
+            ToolTipService.SetToolTip(b, Tip);
+            AutomationProperties.SetHelpText(b, Help);
+        }
+
+        public static void Apply(Button b, string label, string tip)
+        {
+            b.Content = label;
+            ToolTipService.SetToolTip(b, tip);
+            AutomationProperties.SetHelpText(b, tip);
+        }
+    }
+
     public async Task ShowNudgeAsync(Nudge nudge, string style)
     {
+        // A notice on screen steps aside for the reminder and comes back after it.
+        if (_notice is { } shown)
+        {
+            _pendingNotice = shown;
+            _notice = null;
+            RestoreNudgeLook();
+        }
         _nudge = nudge;
         _style = style;
         var version = ++_loadVersion;
@@ -191,6 +309,7 @@ public sealed partial class NudgeCardWindow : Window
     // Done: a high five from Bloop beside the card, then a little celebration, then the card goes.
     public void CelebrateThenHide()
     {
+        if (_notice is not null && _nudge is null) return; // a reminder answered elsewhere leaves the notice alone
         if (BloopStage.LiveFor(this) is not { } viewport || Stage3D.Failed)
         {
             HideCard();
@@ -219,6 +338,8 @@ public sealed partial class NudgeCardWindow : Window
     // Hides the card; Bloop hops back to the card's side, fades and hides (or goes back to the quick panel).
     public void HideCard()
     {
+        if (_notice is not null && _nudge is null && !_quit) return; // a reminder answered elsewhere leaves the notice alone
+        if (_notice is not null) { _notice = null; RestoreNudgeLook(); }
         _repeating = false;
         _timer.Stop();
         _autoHide.Stop();
@@ -227,6 +348,7 @@ public sealed partial class NudgeCardWindow : Window
         BloopStage.Release(this);
         FlyoutWindowTeardown.SafeHide(this, _hwnd, CancelCardAnimations, clearBackdrop: true);
         if (AppData.IsDebugRun) LogStats("card hidden");
+        ShowPendingNotice();
     }
 
     public void Quit()
@@ -252,6 +374,11 @@ public sealed partial class NudgeCardWindow : Window
 
     private void DismissFromSystem()
     {
+        if (_notice is not null && _nudge is null)
+        {
+            DismissNotice();
+            return;
+        }
         var pending = _nudge;
         HideCard();
         if (pending is not null) Expired?.Invoke(pending.Id);
@@ -281,6 +408,7 @@ public sealed partial class NudgeCardWindow : Window
             _nudge = null;
             FlyoutWindowTeardown.SafeHide(this, _hwnd, CancelCardAnimations, clearBackdrop: true);
             Expired?.Invoke(nudge.Id);
+            ShowPendingNotice();
         }));
     }
 
@@ -405,6 +533,11 @@ public sealed partial class NudgeCardWindow : Window
 
     private void OnDone(object sender, RoutedEventArgs e)
     {
+        if (_notice is not null)
+        {
+            DismissNotice();
+            return;
+        }
         // Time on the countdown only counts once the user engaged; Done before that earns no share of the exercise.
         var share = _timedSeconds <= 0 ? 1.0
             : !_autoHide.Engaged ? 0.0
@@ -413,6 +546,12 @@ public sealed partial class NudgeCardWindow : Window
     }
     private void OnSnooze(object sender, RoutedEventArgs e)
     {
+        // In a notice this is its action (open the data folder); the notice stays until Got it.
+        if (_notice is { } notice)
+        {
+            notice.Action();
+            return;
+        }
         BloopStage.LiveFor(this)?.Sulk();
         Send(id => new SnoozeCommand(id));
     }

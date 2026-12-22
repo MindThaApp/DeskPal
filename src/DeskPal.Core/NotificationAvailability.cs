@@ -20,6 +20,10 @@ public static class NotificationAvailability
     public static bool UseInAppCard(bool preferCard, NotificationRegistration registration) =>
         preferCard || !registration.ToastsAvailable;
 
+    // A notice about the user's own data (the streaks file) is never dropped: without Windows notifications it appears in
+    // Desk Pal's card instead.
+    public static bool DataNoticeInApp(NotificationRegistration registration) => !registration.ToastsAvailable;
+
     // The card or notification choice only means something while Windows notifications work.
     public static bool StyleChoiceEnabled(NotificationRegistration registration) =>
         registration.Kind is NotificationRegistrationKind.Registered or NotificationRegistrationKind.NotYet;

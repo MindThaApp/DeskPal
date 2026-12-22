@@ -6,6 +6,15 @@ namespace DeskPal.Core.Tests;
 public sealed class NotificationAvailabilityTests
 {
     [Fact]
+    public void DataNotice_UsesTheCardWheneverWindowsNotificationsAreNotSetUp()
+    {
+        Assert.False(NotificationAvailability.DataNoticeInApp(NotificationRegistration.Registered));
+        Assert.True(NotificationAvailability.DataNoticeInApp(NotificationRegistration.TestCopy));
+        Assert.True(NotificationAvailability.DataNoticeInApp(NotificationRegistration.NotYet));
+        Assert.True(NotificationAvailability.DataNoticeInApp(NotificationRegistration.Failed(unchecked((int)0x8007007E), "x")));
+    }
+
+    [Fact]
     public void Registered_UsesTheChosenStyleAndShowsNoLine()
     {
         var r = NotificationRegistration.Registered;

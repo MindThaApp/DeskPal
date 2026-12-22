@@ -682,8 +682,12 @@ public partial class App : Application
         if (_stateNoticeShown && !AppData.OffScreen)
         {
             _stateNoticeShown = false;
-            try { _ = AppNotificationManager.Default.RemoveByTagAndGroupAsync("state-notice", "state-notice"); }
-            catch (Exception ex) { Logger.Log("state notice not removed: " + ex.Message); }
+            _card?.WithdrawNotice();
+            if (s_notifications.ToastsAvailable)
+            {
+                try { _ = AppNotificationManager.Default.RemoveByTagAndGroupAsync("state-notice", "state-notice"); }
+                catch (Exception ex) { Logger.Log("state notice not removed: " + ex.Message); }
+            }
         }
         UpdateTray();
     }
@@ -692,8 +696,22 @@ public partial class App : Application
     // status line is. The text is the same line.
     private void ShowStateNotice()
     {
-        if (_stateNoticeShown || _restoring || AppData.OffScreen || _stateFile.StatusLine() is not { } line) return;
+        if (_stateNoticeShown || _restoring || AppData.OffScreen || _shuttingDown || _stateFile.StatusLine() is not { } line) return;
         _stateNoticeShown = true;
+        // Without Windows notifications the notice appears in Desk Pal's own card rather than being dropped.
+        if (NotificationAvailability.DataNoticeInApp(s_notifications))
+        {
+            try
+            {
+                EnsureCard().ShowNotice(new NudgeCardWindow.Notice(
+                    Loc.Get("Home_StreakHeader.Text"), Loc.Format(line.Key, line.Args),
+                    Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
+                    () => _ = OffscreenGate.OpenDataFolder()));
+                Logger.Log("state notice shown in the card");
+            }
+            catch (Exception ex) { Logger.Log("state notice card failed: " + ex.Message); }
+            return;
+        }
         try
         {
             var toast = new AppNotificationBuilder()
@@ -730,6 +748,11 @@ public partial class App : Application
     private Task ShowCardAsync(Nudge nudge)
     {
         if (_shuttingDown) return Task.CompletedTask;
+        return EnsureCard().ShowNudgeAsync(nudge, AppData.Debug3D ? "3d" : _settings.AvatarStyle);
+    }
+
+    private NudgeCardWindow EnsureCard()
+    {
         if (_card is null)
         {
             _card = new NudgeCardWindow(_router)
@@ -742,7 +765,7 @@ public partial class App : Application
                 _scheduler.Expire(id);
             };
         }
-        return _card.ShowNudgeAsync(nudge, AppData.Debug3D ? "3d" : _settings.AvatarStyle);
+        return _card;
     }
 
     private async Task ShowToastAsync(Nudge nudge)
