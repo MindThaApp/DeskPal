@@ -2184,6 +2184,16 @@
 प्रति: {3}
 अभी दर्ज किए गए ब्रेक सहेजे नहीं जाते।</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>फ़ाइल क्षतिग्रस्त होने के कारण Desk Pal आपकी स्ट्रीक नहीं पढ़ सका। पिछली बार सहेजा गया बैकअप इस्तेमाल किया गया, इसलिए आपके सबसे नए ब्रेक गायब हो सकते हैं। क्षतिग्रस्त फ़ाइल {0} के रूप में रखी गई है।</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>फ़ाइल क्षतिग्रस्त होने के कारण Desk Pal आपकी स्ट्रीक नहीं पढ़ सका। कोई उपयोगी बैकअप नहीं था, इसलिए आपकी स्ट्रीक फिर से शुरू होती हैं। क्षतिग्रस्त फ़ाइल {0} के रूप में रखी गई है।</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>स्ट्रीक फ़ाइल: {0}
+क्षतिग्रस्त फ़ाइल इस रूप में रखी गई: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>विवरण कॉपी करें</value>
   </data>

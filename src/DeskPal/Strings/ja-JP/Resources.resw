@@ -2188,6 +2188,16 @@
 コピー: {3}
 今記録した休憩は保存されません。</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>ファイルが破損していたため、Desk Pal は連続記録を読み取れませんでした。前回保存時のバックアップを使用したため、最新の休憩が欠けている可能性があります。破損したファイルは {0} として残しています。</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>ファイルが破損していたため、Desk Pal は連続記録を読み取れませんでした。使用できるバックアップがなかったため、連続記録は最初から始まります。破損したファイルは {0} として残しています。</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>連続記録のファイル: {0}
+破損したファイルの保存名: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>詳細をコピー</value>
   </data>

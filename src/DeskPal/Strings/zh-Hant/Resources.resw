@@ -2184,6 +2184,16 @@
 副本：{3}
 現在記錄的休息不會儲存。</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>檔案已損毀，Desk Pal 無法讀取你的連續紀錄。已使用上次儲存的備份，因此最近的休息可能缺少。損毀的檔案保留為 {0}。</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>檔案已損毀，Desk Pal 無法讀取你的連續紀錄。沒有可用的備份，因此連續紀錄將重新開始。損毀的檔案保留為 {0}。</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>連續紀錄檔：{0}
+損毀的檔案保留為：{1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>複製詳細資料</value>
   </data>

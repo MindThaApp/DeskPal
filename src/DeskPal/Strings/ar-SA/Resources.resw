@@ -2184,6 +2184,16 @@
 النسخة: {3}
 لن تُحفظ الاستراحات المسجّلة الآن.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>تعذّر على Desk Pal قراءة متتالياتك لأن الملف تالف. استُخدمت النسخة الاحتياطية من آخر حفظ، لذلك قد تكون أحدث استراحاتك مفقودة. الملف التالف محفوظ باسم {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>تعذّر على Desk Pal قراءة متتالياتك لأن الملف تالف. لم تتوفر نسخة احتياطية صالحة، لذلك تبدأ متتالياتك من جديد. الملف التالف محفوظ باسم {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>ملف المتتاليات: {0}
+الملف التالف محفوظ باسم: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>نسخ التفاصيل</value>
   </data>

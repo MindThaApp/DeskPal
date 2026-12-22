@@ -17,6 +17,14 @@ namespace DeskPal.Core;
 // Save writes to a unique temp file under a per-path lock, then replaces the target (the old file becomes the .bak).
 public static class JsonFileStore
 {
+    // What a Load did besides reading: where the damaged file was kept, and what became of the .bak.
+    internal sealed class LoadNotes
+    {
+        public string? DamagedKeptAs { get; set; }
+        public bool BackupUsed { get; set; }
+        public bool BackupUnreadable { get; set; }
+    }
+
     private static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
@@ -35,15 +43,17 @@ public static class JsonFileStore
     /// <summary>True when the last Load of this path could not read it, so Save will not write it.</summary>
     public static bool IsWriteProtected(string path) => Protected.ContainsKey(Key(path));
 
-    public static T Load<T>(string path, TimeProvider time) where T : class, new()
+    public static T Load<T>(string path, TimeProvider time) where T : class, new() => Load<T>(path, time, new LoadNotes());
+
+    internal static T Load<T>(string path, TimeProvider time, LoadNotes notes) where T : class, new()
     {
         lock (LockFor(path))
         {
-            if (!File.Exists(path)) return MissingMain<T>(path, time);
+            if (!File.Exists(path)) return MissingMain<T>(path, time, notes);
             string text;
             try { text = ReadWithRetry(path); }
-            catch (FileNotFoundException) { return MissingMain<T>(path, time); }
-            catch (DirectoryNotFoundException) { return MissingMain<T>(path, time); }
+            catch (FileNotFoundException) { return MissingMain<T>(path, time, notes); }
+            catch (DirectoryNotFoundException) { return MissingMain<T>(path, time, notes); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 Protected[Key(path)] = 0;
@@ -58,14 +68,14 @@ public static class JsonFileStore
             }
             catch (Exception ex) when (ex is JsonException or NotSupportedException)
             {
-                try { QuarantineCorrupt(path, time); }
+                try { notes.DamagedKeptAs = QuarantineCorrupt(path, time); }
                 catch (Exception qex) when (qex is IOException or UnauthorizedAccessException)
                 {
                     Protected[Key(path)] = 0;
                     return new T();
                 }
                 Protected.TryRemove(Key(path), out _);
-                return RecoverFromBackup<T>(path, time) ?? new T();
+                return RecoverFromBackup<T>(path, time, notes) ?? new T();
             }
         }
     }
@@ -78,10 +88,10 @@ public static class JsonFileStore
     }
 
     // The main file is absent (first run, or it vanished or was lost mid-replace): the last good copy may still be the .bak.
-    private static T MissingMain<T>(string path, TimeProvider time) where T : class, new()
+    private static T MissingMain<T>(string path, TimeProvider time, LoadNotes notes) where T : class, new()
     {
         Protected.TryRemove(Key(path), out _);
-        return RecoverFromBackup<T>(path, time) ?? new T();
+        return RecoverFromBackup<T>(path, time, notes) ?? new T();
     }
 
     private static string ReadWithRetry(string path)
@@ -103,7 +113,7 @@ public static class JsonFileStore
     }
 
     // Returns the backup's content, or null when there is no usable backup. Never moves or writes the .bak.
-    private static T? RecoverFromBackup<T>(string path, TimeProvider time) where T : class
+    private static T? RecoverFromBackup<T>(string path, TimeProvider time, LoadNotes notes) where T : class
     {
         var bak = path + ".bak";
         if (!File.Exists(bak)) return null;
@@ -113,12 +123,15 @@ public static class JsonFileStore
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // Cannot read the backup: do not let a later Save overwrite it with defaults.
+            notes.BackupUnreadable = true;
             Protected[Key(path)] = 0;
             return null;
         }
         try
         {
-            return JsonSerializer.Deserialize<T>(text, Options);
+            var value = JsonSerializer.Deserialize<T>(text, Options);
+            notes.BackupUsed = value is not null;
+            return value;
         }
         catch (Exception ex) when (ex is JsonException or NotSupportedException)
         {
@@ -249,10 +262,11 @@ public static class JsonFileStore
         return Path.Combine(dir, $"{name}.{kind}-{stamp}-{Guid.NewGuid():N}.json");
     }
 
-    private static void QuarantineCorrupt(string path, TimeProvider time)
+    private static string QuarantineCorrupt(string path, TimeProvider time)
     {
         var target = UniqueAside(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path), "corrupt", time);
         File.Move(path, target, overwrite: false);
+        return target;
     }
 
     private static void CopyAside(string bakPath, TimeProvider time)

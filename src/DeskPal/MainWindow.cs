@@ -148,7 +148,7 @@ public sealed class MainWindow : Window
         Grid.SetRow(switcherRow, 1);
         _root.Children.Add(switcherRow);
 
-        // The one status line for a settings or state file that is not saved (from a newer Desk Pal, or unreadable): selectable, with Copy details.
+        // The one status line for a settings or state file that is not saved (from a newer Desk Pal, or unreadable) or was damaged: selectable, with Copy details.
         _guardText = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, VerticalAlignment = VerticalAlignment.Center };
         var warn = new FontIcon { Glyph = "\uE7BA", FontSize = 16, Style = (Style)Application.Current.Resources["DpCautionIconStyle"] };
         AutomationProperties.SetAccessibilityView(warn, AccessibilityView.Raw);

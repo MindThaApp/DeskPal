@@ -2188,6 +2188,16 @@
 Копия: {3}
 Отмеченные сейчас перерывы не сохраняются.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal не удалось прочитать ваши серии: файл повреждён. Использована резервная копия последнего сохранения, поэтому недавних перерывов может не хватать. Повреждённый файл хранится как {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal не удалось прочитать ваши серии: файл повреждён. Пригодной резервной копии не было, поэтому серии начинаются заново. Повреждённый файл хранится как {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Файл серий: {0}
+Повреждённый файл сохранён как: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Копировать подробности</value>
   </data>

@@ -2188,6 +2188,16 @@ Este Desk Pal lee hasta la versión: {2}
 Copia: {3}
 Las pausas registradas ahora no se guardan.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal no pudo leer tus rachas porque el archivo estaba dañado. Se usó la copia de seguridad del último guardado, así que pueden faltar tus últimas pausas. El archivo dañado se conserva como {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal no pudo leer tus rachas porque el archivo estaba dañado. No había una copia de seguridad utilizable, así que tus rachas empiezan de nuevo. El archivo dañado se conserva como {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Archivo de rachas: {0}
+Archivo dañado conservado como: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copiar detalles</value>
   </data>
