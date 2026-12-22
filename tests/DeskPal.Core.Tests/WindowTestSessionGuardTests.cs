@@ -69,6 +69,33 @@ public sealed class WindowTestSessionGuardTests
     }
 
     [Fact]
+    public void Blocked_decision_reports_Skipped_and_never_silent_return()
+    {
+        var blockedReason = WindowTestSessionGuard.SkipReasonIfBlocked(
+            currentSessionId: 1,
+            activeConsoleSessionId: 1u,
+            currentUserName: "OwnerUser",
+            desktopName: "Default",
+            launchesChildProcess: true);
+        Assert.Equal(ExpectedReason, blockedReason);
+
+        var fact = new FactAttribute();
+        if (blockedReason is { } reason)
+        {
+            fact.Skip = reason;
+        }
+        Assert.Equal(ExpectedReason, fact.Skip);
+
+        var allowedReason = WindowTestSessionGuard.SkipReasonIfBlocked(
+            currentSessionId: 2,
+            activeConsoleSessionId: 1u,
+            currentUserName: "SpTest",
+            desktopName: "Default",
+            launchesChildProcess: true);
+        Assert.Null(allowedReason);
+    }
+
+    [Fact]
     public void Retired_owner_away_flag_is_never_read_by_the_guard_or_any_test_source()
     {
         var repoRoot = FindRepoRoot();
@@ -144,12 +171,22 @@ public sealed class WindowTestSessionGuardTests
             {
                 var ctorBody = ExtractMethodBody(text, "public RealScreenFactAttribute");
                 Assert.Contains("WindowTestSessionGuard.EvaluateCurrentProcess(", ctorBody, StringComparison.Ordinal);
+                Assert.Contains("Skip = reason", ctorBody, StringComparison.Ordinal);
+                Assert.DoesNotMatch(@"\breturn\s*;", ctorBody);
+            }
+
+            if (text.Contains("class UiSmokeLockFixture", StringComparison.Ordinal))
+            {
+                var runBody = ExtractMethodBody(text, "public void Run");
+                Assert.Contains("WindowTestSessionGuard.ThrowIfBlocked(", runBody, StringComparison.Ordinal);
+                Assert.DoesNotMatch(@"\breturn\s*;", runBody);
             }
 
             if (text.Contains("void RunSerialized(", StringComparison.Ordinal))
             {
                 var helperBody = ExtractMethodBody(text, "void RunSerialized");
                 Assert.Contains("WindowTestSessionGuard.ThrowIfBlocked(", helperBody, StringComparison.Ordinal);
+                Assert.DoesNotMatch(@"\breturn\s*;", helperBody);
             }
 
             if (Regex.IsMatch(text, @"\[(?:RealScreenFact|Fact|Theory)\b"))
@@ -162,6 +199,7 @@ public sealed class WindowTestSessionGuardTests
                 {
                     testMethodCount++;
                     Assert.Contains("RunSerialized(", body, StringComparison.Ordinal);
+                    Assert.DoesNotMatch(@"(?:WindowTestSessionGuard|EvaluateCurrentProcess|SkipReason|OwnerAway)[^\n]*[\r\n]+\s*(?:\{\s*)?return\s*;", body);
                 }
             }
         }

@@ -23,34 +23,48 @@ public sealed class RealScreenFactAttribute : FactAttribute
 public sealed class UiSmokeLockFixture : IDisposable
 {
     private const string UiSmokeLockName = @"Global\PortalMarathonUiSmokeLock";
-    private readonly Thread? _staThread;
-    private readonly BlockingCollection<(Action Work, TaskCompletionSource Done)>? _queue;
-    private readonly ManualResetEventSlim? _ready;
+    private readonly object _initLock = new();
+    private Thread? _staThread;
+    private BlockingCollection<(Action Work, TaskCompletionSource Done)>? _queue;
+    private ManualResetEventSlim? _ready;
     private Exception? _initError;
 
-    public UiSmokeLockFixture()
+    private void EnsureStarted()
     {
-        if (WindowTestSessionGuard.EvaluateCurrentProcess() is not null)
+        if (_queue is not null)
             return;
 
-        _queue = new BlockingCollection<(Action, TaskCompletionSource)>();
-        _ready = new ManualResetEventSlim(false);
-        _staThread = new Thread(RunLoop) { IsBackground = true };
-        _staThread.SetApartmentState(ApartmentState.STA);
-        _staThread.Start();
-        _ready.Wait();
-        if (_initError is not null)
-            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(_initError).Throw();
+        lock (_initLock)
+        {
+            if (_queue is not null)
+                return;
+
+            var queue = new BlockingCollection<(Action, TaskCompletionSource)>();
+            var ready = new ManualResetEventSlim(false);
+            var staThread = new Thread(() => RunLoop(queue, ready)) { IsBackground = true };
+            staThread.SetApartmentState(ApartmentState.STA);
+            staThread.Start();
+            ready.Wait();
+            if (_initError is not null)
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(_initError).Throw();
+            _ready = ready;
+            _staThread = staThread;
+            _queue = queue;
+        }
     }
 
     public void Run(Action action)
     {
+        WindowTestSessionGuard.ThrowIfBlocked();
+        EnsureStarted();
         var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _queue!.Add((action, tcs));
         tcs.Task.GetAwaiter().GetResult();
     }
 
-    private void RunLoop()
+    private void RunLoop(
+        BlockingCollection<(Action Work, TaskCompletionSource Done)> queue,
+        ManualResetEventSlim ready)
     {
         var waitSeconds = int.TryParse(Environment.GetEnvironmentVariable("DESKPAL_UI_LOCK_WAIT_SECONDS"), out var s) && s > 0
             ? s
@@ -64,9 +78,9 @@ public sealed class UiSmokeLockFixture : IDisposable
             if (!acquired)
                 throw new TimeoutException($"Timed out waiting for {UiSmokeLockName}.");
             var holdWatchdog = Stopwatch.StartNew();
-            _ready!.Set();
+            ready.Set();
 
-            foreach (var (work, tcs) in _queue!.GetConsumingEnumerable())
+            foreach (var (work, tcs) in queue.GetConsumingEnumerable())
             {
                 try
                 {
@@ -84,7 +98,7 @@ public sealed class UiSmokeLockFixture : IDisposable
         catch (Exception ex)
         {
             _initError = ex;
-            _ready!.Set();
+            ready.Set();
         }
         finally
         {
