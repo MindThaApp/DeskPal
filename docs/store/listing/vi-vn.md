@@ -6,7 +6,7 @@ Người bạn thân thiện trong khay hệ thống nhắc bạn giãn cơ, u�
 ## Description
 Desk Pal là người bạn thân thiện sống trong khay hệ thống Windows và giúp bạn chăm sóc bản thân khi làm việc.
 
-Những ngày dài ngồi bàn làm việc dồn lại: vai cứng, mắt mỏi, quên uống nước. Desk Pal nhắc bạn nhẹ nhàng, đúng lúc để giãn cơ, uống nước, cho mắt nghỉ và đi bộ một đoạn ngắn. Bloop, chú chấm xanh vui vẻ, chỉ cho bạn từng bài giãn cơ, và Sprout, chậu cây nhỏ, lớn lên khi bạn hoàn thành mục tiêu mỗi ngày.
+Những ngày dài ngồi bàn làm việc dồn lại: vai cứng, mắt mỏi, quên uống nước. Desk Pal nhắc bạn nhẹ nhàng, đúng lúc để giãn cơ, uống nước, cho mắt nghỉ và đi bộ một đoạn ngắn. Bloop, chú chấm xanh vui vẻ, chỉ cho bạn từng bài giãn cơ, còn Sprout, chậu cây nhỏ, làm bạn đồng hành trên bàn làm việc của bạn.
 
 Lời nhắc tôn trọng ngày của bạn
 • Một lịch thông minh gộp các lời nhắc để bạn không bị làm phiền dồn dập, và giữ chúng ở mức hợp lý mỗi giờ.
@@ -16,7 +16,7 @@ Lời nhắc tôn trọng ngày của bạn
 
 Bloop và Sprout
 • Bloop minh họa các bài giãn cơ trong chế độ xem 3D trực tiếp và phản ứng khi bạn chọc, vỗ hoặc chơi cùng.
-• Sprout theo dõi tiến độ của bạn, nên hoàn thành một giờ nghỉ giống như một chiến thắng nhỏ hơn là một việc phải làm.
+• Sprout ngồi bên cạnh Bloop trên bàn làm việc, phản hồi khi bạn chạm vào ở chế độ 3D và có bốn giai đoạn để xem trong Khu vườn.
 • Không áp lực: bỏ lỡ giờ nghỉ không bao giờ bị phạt.
 
 Dành cho máy tính của bạn
@@ -27,7 +27,7 @@ Dành cho máy tính của bạn
 
 Riêng tư từ thiết kế
 • Không tài khoản, không quảng cáo, không theo dõi. Tiến độ của bạn ở lại trên PC.
-• Báo cáo sự cố chỉ được gửi nếu bạn cho phép.
+• Báo cáo sự cố đã được ẩn thông tin nhạy cảm mặc định được bật và có thể tắt trong lúc thiết lập ban đầu hoặc trong Cài đặt > Quyền riêng tư.
 
 Desk Pal đưa ra các mẹo và lời nhắc chăm sóc sức khỏe chung. Đây không phải thiết bị y tế và không đưa ra lời khuyên y khoa.
 

@@ -12,7 +12,7 @@ Un compagnon sympathique dans la zone de notification qui vous invite à vous é
 ## Description
 Desk Pal est un compagnon sympathique qui vit dans la zone de notification de Windows et vous aide à prendre soin de vous pendant que vous travaillez.
 
-Les longues journées au bureau se font sentir : épaules raides, yeux fatigués, eau oubliée. Desk Pal vous envoie de douces invitations, bien choisies, à vous étirer, boire de l'eau, reposer vos yeux et marcher un peu. Bloop, une joyeuse boule bleue, vous montre chaque étirement, et Sprout, une petite plante en pot, grandit à mesure que vous atteignez vos objectifs quotidiens.
+Les longues journées au bureau se font sentir : épaules raides, yeux fatigués, eau oubliée. Desk Pal vous envoie de douces invitations, bien choisies, à vous étirer, boire de l'eau, reposer vos yeux et marcher un peu. Bloop, une joyeuse boule bleue, vous montre chaque étirement, et Sprout, une petite plante en pot, vous tient compagnie sur votre bureau.
 
 Des rappels qui respectent votre journée
 • Un planning intelligent regroupe les rappels pour que vous ne soyez jamais submergé, et les limite à un nombre raisonnable par heure.
@@ -22,7 +22,7 @@ Des rappels qui respectent votre journée
 
 Bloop et Sprout
 • Bloop montre les étirements dans une vue 3D en direct et réagit quand vous le touchez, le caressez ou jouez avec lui.
-• Sprout suit vos progrès : terminer une pause devient une petite victoire plutôt qu'une corvée.
+• Sprout reste aux côtés de Bloop sur votre bureau, réagit quand vous le touchez en 3D et présente quatre stades à voir dans le Jardin.
 • Pas de culpabilité : manquer une pause n'est jamais puni.
 
 Conçu pour votre bureau
@@ -33,7 +33,7 @@ Conçu pour votre bureau
 
 Confidentialité dès la conception
 • Pas de compte, pas de publicité, pas de suivi. Vos progrès restent sur votre PC.
-• Les rapports de plantage ne sont envoyés que si vous l'autorisez.
+• Les rapports de plantage expurgés sont activés par défaut et peuvent être désactivés lors de la configuration ou dans Paramètres > Confidentialité.
 
 Desk Pal propose des conseils et rappels généraux de bien-être. Ce n'est pas un dispositif médical et il ne fournit aucun avis médical.
 

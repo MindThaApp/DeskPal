@@ -12,7 +12,7 @@ En vänlig följeslagare i systemfältet som påminner dig om att stretcha, dric
 ## Description
 Desk Pal är en vänlig följeslagare som bor i Windows systemfält och hjälper dig att ta hand om dig själv medan du arbetar.
 
-Långa dagar vid skrivbordet tar ut sin rätt: stela axlar, trötta ögon, glömt vatten. Desk Pal ger dig milda, välplacerade påminnelser om att stretcha, dricka vatten, vila ögonen och ta en kort promenad. Bloop, en glad blå klump, visar dig varje stretch, och Sprout, en liten krukväxt, växer när du når dina dagliga mål.
+Långa dagar vid skrivbordet tar ut sin rätt: stela axlar, trötta ögon, glömt vatten. Desk Pal ger dig milda, välplacerade påminnelser om att stretcha, dricka vatten, vila ögonen och ta en kort promenad. Bloop, en glad blå klump, visar dig varje stretch, och Sprout, en liten krukväxt, håller dig sällskap på skrivbordet.
 
 Påminnelser som respekterar din dag
 • Ett smart schema slår ihop påminnelser så att du aldrig översköljs, och håller dem till ett rimligt antal per timme.
@@ -22,7 +22,7 @@ Påminnelser som respekterar din dag
 
 Bloop och Sprout
 • Bloop visar stretchövningar i en levande 3D-vy och reagerar när du petar, klappar eller leker med den.
-• Sprout följer dina framsteg, så att en avklarad paus känns som en liten seger snarare än en plikt.
+• Sprout står bredvid Bloop på skrivbordet, reagerar när du trycker på den i 3D och har fyra stadier att se i Trädgård.
 • Inget dåligt samvete: en missad paus bestraffas aldrig.
 
 Gjord för ditt skrivbord
@@ -33,7 +33,7 @@ Gjord för ditt skrivbord
 
 Sekretess från början
 • Inget konto, inga annonser, ingen spårning. Dina framsteg stannar på din dator.
-• Kraschrapporter skickas bara om du tillåter det.
+• Maskerade kraschrapporter är aktiverade som standard och kan stängas av vid installationen eller i Inställningar > Sekretess.
 
 Desk Pal ger allmänna tips och påminnelser om välbefinnande. Det är inte en medicinsk produkt och ger inga medicinska råd.
 

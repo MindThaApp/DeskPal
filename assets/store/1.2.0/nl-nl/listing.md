@@ -12,7 +12,7 @@ Een vriendelijke metgezel in het systeemvak die je eraan herinnert te rekken, wa
 ## Description
 Desk Pal is een vriendelijke metgezel die in je Windows-systeemvak woont en je helpt goed voor jezelf te zorgen terwijl je werkt.
 
-Lange dagen achter een bureau tellen op: stijve schouders, vermoeide ogen, vergeten water. Desk Pal geeft je zachte, goed getimede duwtjes om te rekken, water te drinken, je ogen te laten rusten en even te wandelen. Bloop, een vrolijke blauwe klodder, laat je elke rekoefening zien, en Sprout, een klein plantje in een pot, groeit mee als je je dagdoelen haalt.
+Lange dagen achter een bureau tellen op: stijve schouders, vermoeide ogen, vergeten water. Desk Pal geeft je zachte, goed getimede duwtjes om te rekken, water te drinken, je ogen te laten rusten en even te wandelen. Bloop, een vrolijke blauwe klodder, laat je elke rekoefening zien, en Sprout, een klein plantje in een pot, houdt je gezelschap op je bureau.
 
 Herinneringen die rekening houden met je dag
 • Eén slim schema voegt herinneringen samen zodat je nooit wordt overspoeld, en houdt ze op een redelijk aantal per uur.
@@ -22,7 +22,7 @@ Herinneringen die rekening houden met je dag
 
 Bloop en Sprout
 • Bloop laat rekoefeningen zien in een live 3D-weergave en reageert als je hem port, aait of ermee speelt.
-• Sprout houdt je voortgang bij, zodat een pauze afronden voelt als een klein succesje in plaats van een klus.
+• Sprout staat naast Bloop op je bureau, reageert als je erop tikt in 3D en heeft vier fasen om te bekijken in de Tuin.
 • Geen schuldgevoel: een gemiste pauze wordt nooit bestraft.
 
 Gemaakt voor je bureaublad
@@ -33,7 +33,7 @@ Gemaakt voor je bureaublad
 
 Privé door ontwerp
 • Geen account, geen advertenties, geen tracking. Je voortgang blijft op je pc.
-• Crashrapporten worden alleen verstuurd als je dat toestaat.
+• Geanonimiseerde crashrapporten staan standaard aan en kunnen bij het instellen of in Instellingen > Privacy worden uitgezet.
 
 Desk Pal biedt algemene welzijnstips en herinneringen. Het is geen medisch hulpmiddel en geeft geen medisch advies.
 

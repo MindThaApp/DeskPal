@@ -12,7 +12,7 @@ Teman baki yang ramah dan mengingatkanmu untuk meregang, minum air, mengistiraha
 ## Description
 Desk Pal adalah teman ramah yang tinggal di baki Windows dan membantumu menjaga diri saat bekerja.
 
-Berhari-hari di depan meja menumpuk: bahu kaku, mata lelah, lupa minum. Desk Pal memberimu pengingat lembut dengan waktu yang pas untuk meregang, minum air, mengistirahatkan mata, dan berjalan sebentar. Bloop, makhluk biru yang ceria, menunjukkan setiap gerakan peregangan, dan Sprout, tanaman kecil dalam pot, tumbuh saat kamu memenuhi target harianmu.
+Berhari-hari di depan meja menumpuk: bahu kaku, mata lelah, lupa minum. Desk Pal memberimu pengingat lembut dengan waktu yang pas untuk meregang, minum air, mengistirahatkan mata, dan berjalan sebentar. Bloop, makhluk biru yang ceria, menunjukkan setiap gerakan peregangan, dan Sprout, tanaman kecil dalam pot, menemanimu di meja.
 
 Pengingat yang menghargai harimu
 • Satu jadwal pintar menggabungkan pengingat agar kamu tidak kewalahan, dan membatasinya pada jumlah yang wajar per jam.
@@ -22,7 +22,7 @@ Pengingat yang menghargai harimu
 
 Bloop dan Sprout
 • Bloop memperagakan peregangan dalam tampilan 3D langsung dan bereaksi saat kamu mencolek, menepuk, atau bermain dengannya.
-• Sprout melacak kemajuanmu, sehingga menyelesaikan istirahat terasa seperti kemenangan kecil, bukan kewajiban.
+• Sprout duduk di samping Bloop di mejamu, bereaksi saat kamu mengetuknya dalam 3D, dan memiliki empat tahap untuk dilihat di Kebun.
 • Tanpa rasa bersalah: melewatkan istirahat tidak pernah dihukum.
 
 Dibuat untuk desktop-mu
@@ -33,7 +33,7 @@ Dibuat untuk desktop-mu
 
 Privat sejak awal
 • Tanpa akun, tanpa iklan, tanpa pelacakan. Kemajuanmu tetap di PC-mu.
-• Laporan error hanya dikirim jika kamu mengizinkan.
+• Laporan error yang telah disunting aktif secara default dan dapat dimatikan saat penyiapan awal atau di Pengaturan > Privasi.
 
 Desk Pal menawarkan tips dan pengingat kesehatan umum. Ini bukan perangkat medis dan tidak memberikan saran medis.
 

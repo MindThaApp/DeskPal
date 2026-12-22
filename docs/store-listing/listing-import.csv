@@ -1,7 +1,7 @@
 ﻿Field,ID,Type (Type),default,en-us,es-es,de-de,fr-fr,pt-br,it-it,nl-nl,pl-pl,tr-tr,ja-jp,ko-kr,zh-hans-cn,ru-ru,ar-sa,hi-in,id-id,vi-vn,th-th,sv-se,zh-hant-tw
 Description,2,Text,,"Desk Pal is a friendly companion that lives in your Windows tray and helps you look after yourself while you work.
 
-Long days at a desk add up: stiff shoulders, tired eyes, forgotten water. Desk Pal gives you gentle, well-timed nudges to stretch, drink water, rest your eyes and take a short walk. Bloop, a cheerful blue blob, shows you each stretch, and Sprout, a little potted plant, grows as you keep your daily goals.
+Long days at a desk add up: stiff shoulders, tired eyes, forgotten water. Desk Pal gives you gentle, well-timed nudges to stretch, drink water, rest your eyes and take a short walk. Bloop, a cheerful blue blob, shows you each stretch, and Sprout, a little potted plant, keeps you company on your desk.
 
 Nudges that respect your day
 • One smart schedule merges reminders so you are never flooded, and keeps them to a sensible number per hour.
@@ -11,7 +11,7 @@ Nudges that respect your day
 
 Bloop and Sprout
 • Bloop demonstrates stretches in a live 3D view and reacts when you poke, pat or play with it.
-• Sprout tracks your progress, so finishing a break feels like a small win rather than a chore.
+• Sprout sits beside Bloop on your desk, reacts when you tap it in 3D, and has four stages to view in the Garden.
 • No guilt: missing a break never punishes you.
 
 Made for your desktop
@@ -22,11 +22,11 @@ Made for your desktop
 
 Private by design
 • No account, no ads, no tracking. Your progress stays on your PC.
-• Crash reports are only sent if you allow it.
+• Redacted crash reports are enabled by default and can be turned off during setup or in Settings > Privacy.
 
 Desk Pal offers general wellbeing tips and reminders. It is not a medical device and does not give medical advice.","Desk Pal es un compañero simpático que vive en la bandeja de Windows y te ayuda a cuidarte mientras trabajas.
 
-Las jornadas largas frente al escritorio pasan factura: hombros rígidos, ojos cansados, agua olvidada. Desk Pal te da avisos suaves y bien elegidos para estirarte, beber agua, descansar la vista y dar un breve paseo. Bloop, una alegre mancha azul, te enseña cada estiramiento, y Sprout, una plantita en su maceta, crece a medida que cumples tus objetivos diarios.
+Las jornadas largas frente al escritorio pasan factura: hombros rígidos, ojos cansados, agua olvidada. Desk Pal te da avisos suaves y bien elegidos para estirarte, beber agua, descansar la vista y dar un breve paseo. Bloop, una alegre mancha azul, te enseña cada estiramiento, y Sprout, una plantita en su maceta, te acompaña en tu escritorio.
 
 Avisos que respetan tu día
 • Un calendario inteligente combina los recordatorios para que nunca te inunden y los limita a un número razonable por hora.
@@ -36,7 +36,7 @@ Avisos que respetan tu día
 
 Bloop y Sprout
 • Bloop te muestra los estiramientos en una vista 3D en vivo y reacciona cuando lo tocas, lo acaricias o juegas con él.
-• Sprout registra tu progreso, así que terminar un descanso se siente como una pequeña victoria y no como una obligación.
+• Sprout acompaña a Bloop en tu escritorio, reacciona cuando lo tocas en 3D y tiene cuatro etapas para ver en el Jardín.
 • Sin culpa: saltarte un descanso nunca tiene castigo.
 
 Pensado para tu escritorio
@@ -47,11 +47,11 @@ Pensado para tu escritorio
 
 Privado por diseño
 • Sin cuenta, sin anuncios, sin seguimiento. Tu progreso se queda en tu PC.
-• Los informes de errores solo se envían si tú lo permites.
+• Los informes de errores anonimizados están activados de forma predeterminada y pueden desactivarse durante la configuración o en Ajustes > Privacidad.
 
 Desk Pal ofrece consejos y recordatorios generales de bienestar. No es un producto sanitario y no ofrece consejo médico.","Desk Pal ist ein freundlicher Begleiter, der in deinem Windows-Infobereich wohnt und dir hilft, während der Arbeit gut auf dich zu achten.
 
-Lange Tage am Schreibtisch summieren sich: verspannte Schultern, müde Augen, vergessenes Trinken. Desk Pal erinnert dich sanft und zur passenden Zeit daran, dich zu dehnen, Wasser zu trinken, die Augen auszuruhen und kurz zu gehen. Bloop, ein fröhlicher blauer Blob, zeigt dir jede Dehnübung, und Sprout, eine kleine Topfpflanze, wächst mit, wenn du deine Tagesziele erreichst.
+Lange Tage am Schreibtisch summieren sich: verspannte Schultern, müde Augen, vergessenes Trinken. Desk Pal erinnert dich sanft und zur passenden Zeit daran, dich zu dehnen, Wasser zu trinken, die Augen auszuruhen und kurz zu gehen. Bloop, ein fröhlicher blauer Blob, zeigt dir jede Dehnübung, und Sprout, eine kleine Topfpflanze, leistet dir auf deinem Schreibtisch Gesellschaft.
 
 Erinnerungen, die deinen Tag respektieren
 • Ein intelligenter Zeitplan fasst Erinnerungen zusammen, damit du nie überflutet wirst, und begrenzt sie auf eine sinnvolle Anzahl pro Stunde.
@@ -61,7 +61,7 @@ Erinnerungen, die deinen Tag respektieren
 
 Bloop und Sprout
 • Bloop zeigt Dehnübungen in einer 3D-Live-Ansicht und reagiert, wenn du ihn anstupst, streichelst oder mit ihm spielst.
-• Sprout hält deinen Fortschritt fest, sodass eine abgeschlossene Pause sich wie ein kleiner Erfolg anfühlt und nicht wie eine Pflicht.
+• Sprout steht neben Bloop auf deinem Schreibtisch, reagiert, wenn du ihn in 3D antippst, und zeigt im Garten vier Stufen.
 • Kein schlechtes Gewissen: Eine verpasste Pause wird nie bestraft.
 
 Für deinen Desktop gemacht
@@ -72,11 +72,11 @@ Für deinen Desktop gemacht
 
 Privat von Grund auf
 • Kein Konto, keine Werbung, kein Tracking. Dein Fortschritt bleibt auf deinem PC.
-• Absturzberichte werden nur gesendet, wenn du es erlaubst.
+• Bereinigte Absturzberichte sind standardmäßig aktiviert und können bei der Einrichtung oder unter Einstellungen > Datenschutz ausgeschaltet werden.
 
 Desk Pal bietet allgemeine Tipps und Erinnerungen für das Wohlbefinden. Es ist kein Medizinprodukt und gibt keine medizinische Beratung.","Desk Pal est un compagnon sympathique qui vit dans la zone de notification de Windows et vous aide à prendre soin de vous pendant que vous travaillez.
 
-Les longues journées au bureau se font sentir : épaules raides, yeux fatigués, eau oubliée. Desk Pal vous envoie de douces invitations, bien choisies, à vous étirer, boire de l'eau, reposer vos yeux et marcher un peu. Bloop, une joyeuse boule bleue, vous montre chaque étirement, et Sprout, une petite plante en pot, grandit à mesure que vous atteignez vos objectifs quotidiens.
+Les longues journées au bureau se font sentir : épaules raides, yeux fatigués, eau oubliée. Desk Pal vous envoie de douces invitations, bien choisies, à vous étirer, boire de l'eau, reposer vos yeux et marcher un peu. Bloop, une joyeuse boule bleue, vous montre chaque étirement, et Sprout, une petite plante en pot, vous tient compagnie sur votre bureau.
 
 Des rappels qui respectent votre journée
 • Un planning intelligent regroupe les rappels pour que vous ne soyez jamais submergé, et les limite à un nombre raisonnable par heure.
@@ -86,7 +86,7 @@ Des rappels qui respectent votre journée
 
 Bloop et Sprout
 • Bloop montre les étirements dans une vue 3D en direct et réagit quand vous le touchez, le caressez ou jouez avec lui.
-• Sprout suit vos progrès : terminer une pause devient une petite victoire plutôt qu'une corvée.
+• Sprout reste aux côtés de Bloop sur votre bureau, réagit quand vous le touchez en 3D et présente quatre stades à voir dans le Jardin.
 • Pas de culpabilité : manquer une pause n'est jamais puni.
 
 Conçu pour votre bureau
@@ -97,11 +97,11 @@ Conçu pour votre bureau
 
 Confidentialité dès la conception
 • Pas de compte, pas de publicité, pas de suivi. Vos progrès restent sur votre PC.
-• Les rapports de plantage ne sont envoyés que si vous l'autorisez.
+• Les rapports de plantage expurgés sont activés par défaut et peuvent être désactivés lors de la configuration ou dans Paramètres > Confidentialité.
 
 Desk Pal propose des conseils et rappels généraux de bien-être. Ce n'est pas un dispositif médical et il ne fournit aucun avis médical.","O Desk Pal é um companheiro simpático que fica na bandeja do Windows e ajuda você a cuidar de si enquanto trabalha.
 
-Dias longos na mesa pesam: ombros tensos, olhos cansados, água esquecida. O Desk Pal envia lembretes gentis e bem cronometrados para você se alongar, beber água, descansar os olhos e dar uma caminhada rápida. O Bloop, uma bolinha azul animada, mostra cada alongamento, e o Sprout, uma plantinha em vaso, cresce conforme você cumpre suas metas diárias.
+Dias longos na mesa pesam: ombros tensos, olhos cansados, água esquecida. O Desk Pal envia lembretes gentis e bem cronometrados para você se alongar, beber água, descansar os olhos e dar uma caminhada rápida. O Bloop, uma bolinha azul animada, mostra cada alongamento, e o Sprout, uma plantinha em vaso, faz companhia na sua mesa.
 
 Lembretes que respeitam o seu dia
 • Uma agenda inteligente combina os lembretes para você nunca ser inundado e os mantém em um número razoável por hora.
@@ -111,7 +111,7 @@ Lembretes que respeitam o seu dia
 
 Bloop e Sprout
 • O Bloop demonstra os alongamentos em uma visualização 3D ao vivo e reage quando você cutuca, faz carinho ou brinca com ele.
-• O Sprout acompanha seu progresso, então terminar uma pausa parece uma pequena vitória, não uma obrigação.
+• O Sprout fica ao lado do Bloop na sua mesa, reage quando você toca nele em 3D e tem quatro estágios para ver no Jardim.
 • Sem culpa: perder uma pausa nunca gera punição.
 
 Feito para o seu desktop
@@ -122,11 +122,11 @@ Feito para o seu desktop
 
 Privado por design
 • Sem conta, sem anúncios, sem rastreamento. Seu progresso fica no seu PC.
-• Relatórios de falhas só são enviados se você permitir.
+• Relatórios de falhas anonimizados vêm ativados por padrão e podem ser desativados na configuração inicial ou em Configurações > Privacidade.
 
 O Desk Pal oferece dicas e lembretes gerais de bem-estar. Não é um dispositivo médico e não oferece aconselhamento médico.","Desk Pal è un compagno simpatico che vive nell'area di notifica di Windows e ti aiuta a prenderti cura di te mentre lavori.
 
-Le lunghe giornate alla scrivania si fanno sentire: spalle rigide, occhi stanchi, acqua dimenticata. Desk Pal ti manda promemoria gentili e ben calibrati per allungarti, bere acqua, riposare gli occhi e fare una breve passeggiata. Bloop, un allegro blob blu, ti mostra ogni esercizio di stretching, e Sprout, una piccola pianta in vaso, cresce quando raggiungi i tuoi obiettivi quotidiani.
+Le lunghe giornate alla scrivania si fanno sentire: spalle rigide, occhi stanchi, acqua dimenticata. Desk Pal ti manda promemoria gentili e ben calibrati per allungarti, bere acqua, riposare gli occhi e fare una breve passeggiata. Bloop, un allegro blob blu, ti mostra ogni esercizio di stretching, e Sprout, una piccola pianta in vaso, ti fa compagnia sulla scrivania.
 
 Promemoria che rispettano la tua giornata
 • Una pianificazione intelligente unisce i promemoria per non sommergerti mai e li limita a un numero sensato ogni ora.
@@ -136,7 +136,7 @@ Promemoria che rispettano la tua giornata
 
 Bloop e Sprout
 • Bloop mostra gli esercizi in una vista 3D dal vivo e reagisce quando lo tocchi, lo accarezzi o giochi con lui.
-• Sprout tiene traccia dei tuoi progressi, così completare una pausa sembra una piccola vittoria e non un dovere.
+• Sprout sta accanto a Bloop sulla scrivania, reagisce quando lo tocchi in 3D e ha quattro fasi da vedere nel Giardino.
 • Nessun senso di colpa: saltare una pausa non ha mai conseguenze.
 
 Pensato per il tuo desktop
@@ -147,11 +147,11 @@ Pensato per il tuo desktop
 
 Privato per progetto
 • Nessun account, nessuna pubblicità, nessun tracciamento. I tuoi progressi restano sul tuo PC.
-• I report di arresto anomalo vengono inviati solo se lo consenti.
+• I report di arresto anomalo oscurati sono attivi per impostazione predefinita e possono essere disattivati durante la configurazione o in Impostazioni > Privacy.
 
 Desk Pal offre consigli e promemoria generali per il benessere. Non è un dispositivo medico e non fornisce consulenza medica.","Desk Pal is een vriendelijke metgezel die in je Windows-systeemvak woont en je helpt goed voor jezelf te zorgen terwijl je werkt.
 
-Lange dagen achter een bureau tellen op: stijve schouders, vermoeide ogen, vergeten water. Desk Pal geeft je zachte, goed getimede duwtjes om te rekken, water te drinken, je ogen te laten rusten en even te wandelen. Bloop, een vrolijke blauwe klodder, laat je elke rekoefening zien, en Sprout, een klein plantje in een pot, groeit mee als je je dagdoelen haalt.
+Lange dagen achter een bureau tellen op: stijve schouders, vermoeide ogen, vergeten water. Desk Pal geeft je zachte, goed getimede duwtjes om te rekken, water te drinken, je ogen te laten rusten en even te wandelen. Bloop, een vrolijke blauwe klodder, laat je elke rekoefening zien, en Sprout, een klein plantje in een pot, houdt je gezelschap op je bureau.
 
 Herinneringen die rekening houden met je dag
 • Eén slim schema voegt herinneringen samen zodat je nooit wordt overspoeld, en houdt ze op een redelijk aantal per uur.
@@ -161,7 +161,7 @@ Herinneringen die rekening houden met je dag
 
 Bloop en Sprout
 • Bloop laat rekoefeningen zien in een live 3D-weergave en reageert als je hem port, aait of ermee speelt.
-• Sprout houdt je voortgang bij, zodat een pauze afronden voelt als een klein succesje in plaats van een klus.
+• Sprout staat naast Bloop op je bureau, reageert als je erop tikt in 3D en heeft vier fasen om te bekijken in de Tuin.
 • Geen schuldgevoel: een gemiste pauze wordt nooit bestraft.
 
 Gemaakt voor je bureaublad
@@ -172,11 +172,11 @@ Gemaakt voor je bureaublad
 
 Privé door ontwerp
 • Geen account, geen advertenties, geen tracking. Je voortgang blijft op je pc.
-• Crashrapporten worden alleen verstuurd als je dat toestaat.
+• Geanonimiseerde crashrapporten staan standaard aan en kunnen bij het instellen of in Instellingen > Privacy worden uitgezet.
 
 Desk Pal biedt algemene welzijnstips en herinneringen. Het is geen medisch hulpmiddel en geeft geen medisch advies.","Desk Pal to przyjazny towarzysz, który mieszka w zasobniku systemowym Windows i pomaga ci dbać o siebie podczas pracy.
 
-Długie dni przy biurku dają się we znaki: sztywne ramiona, zmęczone oczy, zapomniana woda. Desk Pal delikatnie i w dobrym momencie przypomina ci, żeby się rozciągnąć, napić wody, dać odpocząć oczom i krótko się przejść. Bloop, wesoła niebieska kuleczka, pokazuje każde ćwiczenie, a Sprout, mała roślinka w doniczce, rośnie, gdy realizujesz dzienne cele.
+Długie dni przy biurku dają się we znaki: sztywne ramiona, zmęczone oczy, zapomniana woda. Desk Pal delikatnie i w dobrym momencie przypomina ci, żeby się rozciągnąć, napić wody, dać odpocząć oczom i krótko się przejść. Bloop, wesoła niebieska kuleczka, pokazuje każde ćwiczenie, a Sprout, mała roślinka w doniczce, towarzyszy ci na biurku.
 
 Przypomnienia, które szanują twój dzień
 • Jeden inteligentny harmonogram łączy przypomnienia, żebyś nigdy nie był zalewany, i utrzymuje ich rozsądną liczbę na godzinę.
@@ -186,7 +186,7 @@ Przypomnienia, które szanują twój dzień
 
 Bloop i Sprout
 • Bloop pokazuje ćwiczenia w podglądzie 3D na żywo i reaguje, gdy go szturchniesz, pogłaszczesz lub się z nim pobawisz.
-• Sprout śledzi twoje postępy, więc zakończenie przerwy jest małym sukcesem, a nie obowiązkiem.
+• Sprout stoi obok Bloopa na biurku, reaguje na dotknięcie w widoku 3D, a w Ogrodzie można obejrzeć cztery jego etapy.
 • Bez wyrzutów sumienia: pominięta przerwa nigdy nie jest karana.
 
 Stworzony dla twojego pulpitu
@@ -197,11 +197,11 @@ Stworzony dla twojego pulpitu
 
 Prywatność w standardzie
 • Bez konta, bez reklam, bez śledzenia. Twoje postępy zostają na twoim komputerze.
-• Raporty o awariach są wysyłane tylko za twoją zgodą.
+• Zanonimizowane raporty o awariach są domyślnie włączone i można je wyłączyć podczas konfiguracji lub w Ustawienia > Prywatność.
 
 Desk Pal oferuje ogólne wskazówki i przypomnienia dotyczące dobrego samopoczucia. Nie jest wyrobem medycznym i nie udziela porad medycznych.","Desk Pal, Windows bildirim alanında yaşayan ve sen çalışırken kendine iyi bakmana yardım eden dost canlısı bir arkadaştır.
 
-Masa başında geçen uzun günler birikir: tutulmuş omuzlar, yorgun gözler, unutulan su. Desk Pal sana nazik ve doğru zamanlanmış hatırlatmalarla esneme, su içme, gözlerini dinlendirme ve kısa bir yürüyüş yapma önerir. Neşeli mavi bir kütle olan Bloop her esneme hareketini gösterir, saksıdaki küçük bir bitki olan Sprout ise günlük hedeflerine ulaştıkça büyür.
+Masa başında geçen uzun günler birikir: tutulmuş omuzlar, yorgun gözler, unutulan su. Desk Pal sana nazik ve doğru zamanlanmış hatırlatmalarla esneme, su içme, gözlerini dinlendirme ve kısa bir yürüyüş yapma önerir. Neşeli mavi bir kütle olan Bloop her esneme hareketini gösterir, saksıdaki küçük bir bitki olan Sprout ise masanda sana eşlik eder.
 
 Gününe saygı duyan hatırlatmalar
 • Akıllı bir program hatırlatmaları birleştirir, böylece asla bunalmazsın ve saatte makul bir sayıda kalır.
@@ -211,7 +211,7 @@ Gününe saygı duyan hatırlatmalar
 
 Bloop ve Sprout
 • Bloop esneme hareketlerini canlı 3D görünümde gösterir; ona dokunduğunda, sevdiğinde ya da onunla oynadığında tepki verir.
-• Sprout ilerlemeni takip eder, böylece bir molayı bitirmek angarya değil küçük bir zafer gibi hissettirir.
+• Sprout masanda Bloop'un yanında durur, 3B'de dokunduğunda tepki verir ve Bahçe'de görüntülenebilen dört aşamaya sahiptir.
 • Suçluluk yok: bir molayı kaçırmak asla cezalandırılmaz.
 
 Masaüstün için yapıldı
@@ -222,11 +222,11 @@ Masaüstün için yapıldı
 
 Tasarımdan gelen gizlilik
 • Hesap yok, reklam yok, izleme yok. İlerlemen bilgisayarında kalır.
-• Çökme raporları yalnızca izin verirsen gönderilir.
+• Kişisel bilgilerden arındırılmış çökme raporları varsayılan olarak etkindir; ilk kurulumda veya Ayarlar > Gizlilik bölümünden kapatılabilir.
 
 Desk Pal genel iyi oluş ipuçları ve hatırlatmalar sunar. Tıbbi bir cihaz değildir ve tıbbi tavsiye vermez.","Desk Pal は、Windows のタスクトレイに住むフレンドリーなパートナーです。仕事中の自分のケアをそっとサポートします。
 
-デスクワークの長い一日は、肩のこり、目の疲れ、水の飲み忘れとなって積み重なります。Desk Pal は、ストレッチ、水分補給、目の休憩、ちょっとした散歩を、ちょうどよいタイミングでやさしくお知らせします。陽気な青いかたまりの Bloop が各ストレッチを見せてくれて、小さな鉢植えの Sprout は、毎日の目標を達成するほどすくすく育ちます。
+デスクワークの長い一日は、肩のこり、目の疲れ、水の飲み忘れとなって積み重なります。Desk Pal は、ストレッチ、水分補給、目の休憩、ちょっとした散歩を、ちょうどよいタイミングでやさしくお知らせします。陽気な青いかたまりの Bloop が各ストレッチを見せてくれて、小さな鉢植えの Sprout はデスクの上でそばに寄り添います。
 
 あなたの一日を尊重するお知らせ
 • スマートなスケジュールがリマインダーをまとめるので、通知があふれることはなく、1 時間あたりの回数も適度に保たれます。
@@ -236,7 +236,7 @@ Desk Pal genel iyi oluş ipuçları ve hatırlatmalar sunar. Tıbbi bir cihaz de
 
 Bloop と Sprout
 • Bloop はライブ 3D ビューでストレッチを見せてくれて、つついたり、なでたり、遊んだりすると反応します。
-• Sprout が進み具合を記録するので、休憩を終えることが義務ではなく、ちょっとした達成感になります。
+• Sprout はデスクで Bloop の隣に並び、3D でタップすると反応し、ガーデンで 4 つの段階を見ることができます。
 • 罪悪感なし:休憩を逃してもペナルティは一切ありません。
 
 デスクトップのために
@@ -247,11 +247,11 @@ Bloop と Sprout
 
 設計段階からプライベート
 • アカウント不要、広告なし、トラッキングなし。進み具合はお使いの PC に保存されます。
-• クラッシュレポートは、許可した場合のみ送信されます。
+• 個人情報を伏せたクラッシュレポートは既定でオンになっており、初期設定時または［設定］＞［プライバシー］でオフにできます。
 
 Desk Pal は、一般的なウェルビーイングのヒントとリマインダーを提供します。医療機器ではなく、医学的なアドバイスは行いません。","Desk Pal은 Windows 알림 영역에 사는 친근한 동반자로, 일하는 동안 스스로를 돌볼 수 있도록 도와줘요.
 
-책상 앞에서 보내는 긴 하루는 쌓이기 마련이에요. 뻣뻣한 어깨, 피곤한 눈, 깜빡한 물 한 잔까지요. Desk Pal은 스트레칭, 물 마시기, 눈 쉬기, 짧은 산책을 알맞은 때에 부드럽게 알려 줘요. 명랑한 파란 방울 Bloop이 스트레칭을 하나하나 보여 주고, 작은 화분 Sprout은 매일의 목표를 지킬수록 쑥쑥 자라요.
+책상 앞에서 보내는 긴 하루는 쌓이기 마련이에요. 뻣뻣한 어깨, 피곤한 눈, 깜빡한 물 한 잔까지요. Desk Pal은 스트레칭, 물 마시기, 눈 쉬기, 짧은 산책을 알맞은 때에 부드럽게 알려 줘요. 명랑한 파란 방울 Bloop이 스트레칭을 하나하나 보여 주고, 작은 화분 Sprout은 책상 위에서 곁을 지켜 줘요.
 
 하루를 존중하는 알림
 • 스마트 일정이 알림을 하나로 합쳐서 알림이 쏟아지는 일이 없고, 한 시간에 적당한 횟수만 보내요.
@@ -261,7 +261,7 @@ Desk Pal は、一般的なウェルビーイングのヒントとリマイン�
 
 Bloop과 Sprout
 • Bloop은 실시간 3D 화면으로 스트레칭을 보여 주고, 콕콕 찌르거나 쓰다듬거나 놀아 주면 반응해요.
-• Sprout이 진행 상황을 기록해서, 휴식을 마치는 일이 숙제가 아니라 작은 성취처럼 느껴져요.
+• Sprout은 책상 위 Bloop 곁에 자리하고, 3D에서 탭하면 반응하며, 정원에서 네 가지 단계를 볼 수 있어요.
 • 죄책감은 없어요. 휴식을 놓쳐도 벌은 없답니다.
 
 데스크톱을 위해 만들었어요
@@ -272,11 +272,11 @@ Bloop과 Sprout
 
 설계부터 개인정보 보호
 • 계정, 광고, 추적이 없어요. 진행 상황은 내 PC에만 저장돼요.
-• 충돌 보고서는 허용한 경우에만 전송돼요.
+• 민감 정보가 가려진 충돌 보고서는 기본으로 켜져 있으며, 초기 설정이나 설정 > 개인정보에서 끌 수 있어요.
 
 Desk Pal은 일반적인 웰빙 팁과 알림을 제공해요. 의료 기기가 아니며 의학적 조언을 제공하지 않아요.","Desk Pal 是一位住在 Windows 托盘里的友好小伙伴，在你工作时帮你照顾好自己。
 
-在办公桌前长时间工作，疲劳会慢慢累积：肩膀僵硬、眼睛酸涩、忘了喝水。Desk Pal 会在合适的时机轻轻提醒你伸展身体、喝水、让眼睛休息、短暂散步。开朗的蓝色小团子 Bloop 会演示每个伸展动作，盆栽小植物 Sprout 则会随着你完成每日目标而不断成长。
+在办公桌前长时间工作，疲劳会慢慢累积：肩膀僵硬、眼睛酸涩、忘了喝水。Desk Pal 会在合适的时机轻轻提醒你伸展身体、喝水、让眼睛休息、短暂散步。开朗的蓝色小团子 Bloop 会演示每个伸展动作，盆栽小植物 Sprout 则会在桌面陪伴你。
 
 尊重你一天节奏的提醒
 • 智能日程会合并提醒，不会让你被消息淹没，并把每小时的提醒次数控制在合理范围内。
@@ -286,7 +286,7 @@ Desk Pal은 일반적인 웰빙 팁과 알림을 제공해요. 의료 기기가 
 
 Bloop 和 Sprout
 • Bloop 通过实时 3D 视图演示伸展动作，你戳一戳、摸一摸或和它玩耍时，它还会有反应。
-• Sprout 会记录你的进度，让完成一次休息像是一个小小的成就，而不是任务。
+• Sprout 陪伴在桌面的 Bloop 身旁，在 3D 视图中轻点它会作出反应，还可在“花园”中查看四个阶段。
 • 没有负担：错过休息也不会有任何惩罚。
 
 为你的桌面而设计
@@ -297,11 +297,11 @@ Bloop 和 Sprout
 
 隐私优先的设计
 • 无需账户，没有广告，没有跟踪。你的进度只保存在你的电脑上。
-• 只有在你允许时才会发送崩溃报告。
+• 经脱敏处理的崩溃报告默认开启，可在初始设置或“设置 > 隐私”中关闭。
 
 Desk Pal 提供一般性的健康小贴士和提醒。它不是医疗器械，也不提供医疗建议。","Desk Pal — дружелюбный помощник, который живёт в трее Windows и помогает тебе заботиться о себе во время работы.
 
-Долгие дни за столом дают о себе знать: затёкшие плечи, уставшие глаза, забытая вода. Desk Pal мягко и вовремя напоминает тебе размяться, выпить воды, дать отдых глазам и немного пройтись. Bloop, весёлый синий комочек, показывает каждое упражнение, а Sprout, маленькое растение в горшке, растёт, пока ты выполняешь свои ежедневные цели.
+Долгие дни за столом дают о себе знать: затёкшие плечи, уставшие глаза, забытая вода. Desk Pal мягко и вовремя напоминает тебе размяться, выпить воды, дать отдых глазам и немного пройтись. Bloop, весёлый синий комочек, показывает каждое упражнение, а Sprout, маленькое растение в горшке, составляет тебе компанию на рабочем столе.
 
 Напоминания, которые уважают твой день
 • Умное расписание объединяет напоминания, чтобы они никогда не сыпались лавиной, и держит их число в разумных пределах на каждый час.
@@ -311,7 +311,7 @@ Desk Pal 提供一般性的健康小贴士和提醒。它不是医疗器械，�
 
 Bloop и Sprout
 • Bloop показывает упражнения в 3D-просмотре в реальном времени и реагирует, когда ты тыкаешь его, гладишь или играешь с ним.
-• Sprout отслеживает твой прогресс, так что завершённый перерыв ощущается как маленькая победа, а не как обязанность.
+• Sprout стоит рядом с Bloop на столе, реагирует на нажатия в 3D, а в «Саду» можно посмотреть все его четыре стадии.
 • Без чувства вины: пропущенный перерыв никогда не наказывается.
 
 Создан для твоего рабочего стола
@@ -322,11 +322,11 @@ Bloop и Sprout
 
 Приватность по умолчанию
 • Без аккаунта, без рекламы, без слежки. Твой прогресс остаётся на твоём компьютере.
-• Отчёты о сбоях отправляются только с твоего разрешения.
+• Обезличенные отчёты о сбоях включены по умолчанию, но их можно отключить при настройке или в разделе «Настройки > Конфиденциальность».
 
 Desk Pal даёт общие советы и напоминания о самочувствии. Это не медицинское изделие, и оно не даёт медицинских рекомендаций.","Desk Pal رفيق ودود يعيش في شريط مهام Windows ويساعدك على العناية بنفسك أثناء العمل.
 
-الجلوس الطويل أمام المكتب يترك أثره: كتفان متيبسان وعينان متعبتان ونسيان شرب الماء. يمنحك Desk Pal تذكيرات لطيفة في أوقاتها المناسبة لتتمدد وتشرب الماء وتريح عينيك وتمشي قليلًا. يريك Bloop، الكتلة الزرقاء المرحة، كل تمرين تمدد، وينمو Sprout، النبتة الصغيرة في الوعاء، كلما حققت أهدافك اليومية.
+الجلوس الطويل أمام المكتب يترك أثره: كتفان متيبسان وعينان متعبتان ونسيان شرب الماء. يمنحك Desk Pal تذكيرات لطيفة في أوقاتها المناسبة لتتمدد وتشرب الماء وتريح عينيك وتمشي قليلًا. يريك Bloop، الكتلة الزرقاء المرحة، كل تمرين تمدد، ويرافقك Sprout، النبتة الصغيرة في الوعاء، على مكتبك.
 
 تذكيرات تحترم يومك
 • جدول ذكي واحد يدمج التذكيرات فلا تُغمر بها، ويبقيها ضمن عدد معقول في الساعة.
@@ -336,7 +336,7 @@ Desk Pal даёт общие советы и напоминания о само�
 
 Bloop وSprout
 • يعرض Bloop التمددات في عرض ثلاثي الأبعاد حي ويتفاعل عندما تداعبه أو تنقر عليه أو تلعب معه.
-• يتتبع Sprout تقدمك، فيصبح إنهاء الاستراحة انتصارًا صغيرًا لا مهمة ثقيلة.
+• يجلس Sprout بجانب Bloop على مكتبك، ويتفاعل عند النقر عليه بالعرض ثلاثي الأبعاد، وله أربع مراحل يمكنك عرضها في الحديقة.
 • بلا لوم: تفويت استراحة لا يعاقبك أبدًا.
 
 مصمم لسطح مكتبك
@@ -347,11 +347,11 @@ Bloop وSprout
 
 خصوصية بالتصميم
 • بلا حساب ولا إعلانات ولا تتبع. يبقى تقدمك على جهازك.
-• لا تُرسل تقارير الأعطال إلا إذا سمحت بذلك.
+• يتم تفعيل تقارير الأعطال المنقّحة افتراضيًا، ويمكن إيقافها أثناء الإعداد الأولي أو من الإعدادات > الخصوصية.
 
 يقدم Desk Pal نصائح وتذكيرات عامة للعافية. وهو ليس جهازًا طبيًا ولا يقدم نصائح طبية.","Desk Pal एक दोस्ताना साथी है जो आपके Windows ट्रे में रहता है और काम करते समय आपको अपना ख्याल रखने में मदद करता है।
 
-डेस्क पर लंबे दिन असर डालते हैं: अकड़े कंधे, थकी आँखें और भूला हुआ पानी। Desk Pal आपको स्ट्रेच करने, पानी पीने, आँखों को आराम देने और थोड़ा टहलने के लिए हल्के, सही समय पर रिमाइंडर देता है। नीला हँसमुख Bloop आपको हर स्ट्रेच दिखाता है, और गमले का छोटा पौधा Sprout आपके रोज़ के लक्ष्य पूरे करने पर बढ़ता है।
+डेस्क पर लंबे दिन असर डालते हैं: अकड़े कंधे, थकी आँखें और भूला हुआ पानी। Desk Pal आपको स्ट्रेच करने, पानी पीने, आँखों को आराम देने और थोड़ा टहलने के लिए हल्के, सही समय पर रिमाइंडर देता है। नीला हँसमुख Bloop आपको हर स्ट्रेच दिखाता है, और गमले का छोटा पौधा Sprout आपके डेस्क पर आपका साथ देता है।
 
 रिमाइंडर जो आपके दिन का सम्मान करते हैं
 • एक स्मार्ट शेड्यूल रिमाइंडर को मिला देता है ताकि आप कभी परेशान न हों, और उन्हें प्रति घंटे एक समझदार संख्या तक सीमित रखता है।
@@ -361,7 +361,7 @@ Bloop وSprout
 
 Bloop और Sprout
 • Bloop लाइव 3D व्यू में स्ट्रेच दिखाता है और जब आप उसे छूते, सहलाते या उसके साथ खेलते हैं तो प्रतिक्रिया देता है।
-• Sprout आपकी प्रगति दर्ज करता है, इसलिए ब्रेक पूरा करना बोझ नहीं, एक छोटी जीत जैसा लगता है।
+• Sprout आपके डेस्क पर Bloop के पास रहता है, 3D में टैप करने पर प्रतिक्रिया देता है, और बगीचा में इसके चार चरण देखे जा सकते हैं।
 • कोई अपराध-बोध नहीं: ब्रेक छूटने पर आपको कभी सज़ा नहीं मिलती।
 
 आपके डेस्कटॉप के लिए बना
@@ -372,11 +372,11 @@ Bloop और Sprout
 
 गोपनीयता को ध्यान में रखकर बनाया गया
 • कोई खाता नहीं, कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं। आपकी प्रगति आपके पीसी पर ही रहती है।
-• क्रैश रिपोर्ट तभी भेजी जाती हैं जब आप अनुमति दें।
+• संपादित (रेडैक्टेड) क्रैश रिपोर्ट डिफ़ॉल्ट रूप से चालू रहती हैं और इन्हें शुरुआती सेटअप के दौरान या सेटिंग > गोपनीयता में बंद किया जा सकता है।
 
 Desk Pal सामान्य सेहत के सुझाव और रिमाइंडर देता है। यह कोई चिकित्सा उपकरण नहीं है और चिकित्सीय सलाह नहीं देता।","Desk Pal adalah teman ramah yang tinggal di baki Windows dan membantumu menjaga diri saat bekerja.
 
-Berhari-hari di depan meja menumpuk: bahu kaku, mata lelah, lupa minum. Desk Pal memberimu pengingat lembut dengan waktu yang pas untuk meregang, minum air, mengistirahatkan mata, dan berjalan sebentar. Bloop, makhluk biru yang ceria, menunjukkan setiap gerakan peregangan, dan Sprout, tanaman kecil dalam pot, tumbuh saat kamu memenuhi target harianmu.
+Berhari-hari di depan meja menumpuk: bahu kaku, mata lelah, lupa minum. Desk Pal memberimu pengingat lembut dengan waktu yang pas untuk meregang, minum air, mengistirahatkan mata, dan berjalan sebentar. Bloop, makhluk biru yang ceria, menunjukkan setiap gerakan peregangan, dan Sprout, tanaman kecil dalam pot, menemanimu di meja.
 
 Pengingat yang menghargai harimu
 • Satu jadwal pintar menggabungkan pengingat agar kamu tidak kewalahan, dan membatasinya pada jumlah yang wajar per jam.
@@ -386,7 +386,7 @@ Pengingat yang menghargai harimu
 
 Bloop dan Sprout
 • Bloop memperagakan peregangan dalam tampilan 3D langsung dan bereaksi saat kamu mencolek, menepuk, atau bermain dengannya.
-• Sprout melacak kemajuanmu, sehingga menyelesaikan istirahat terasa seperti kemenangan kecil, bukan kewajiban.
+• Sprout duduk di samping Bloop di mejamu, bereaksi saat kamu mengetuknya dalam 3D, dan memiliki empat tahap untuk dilihat di Kebun.
 • Tanpa rasa bersalah: melewatkan istirahat tidak pernah dihukum.
 
 Dibuat untuk desktop-mu
@@ -397,11 +397,11 @@ Dibuat untuk desktop-mu
 
 Privat sejak awal
 • Tanpa akun, tanpa iklan, tanpa pelacakan. Kemajuanmu tetap di PC-mu.
-• Laporan error hanya dikirim jika kamu mengizinkan.
+• Laporan error yang telah disunting aktif secara default dan dapat dimatikan saat penyiapan awal atau di Pengaturan > Privasi.
 
 Desk Pal menawarkan tips dan pengingat kesehatan umum. Ini bukan perangkat medis dan tidak memberikan saran medis.","Desk Pal là người bạn thân thiện sống trong khay hệ thống Windows và giúp bạn chăm sóc bản thân khi làm việc.
 
-Những ngày dài ngồi bàn làm việc dồn lại: vai cứng, mắt mỏi, quên uống nước. Desk Pal nhắc bạn nhẹ nhàng, đúng lúc để giãn cơ, uống nước, cho mắt nghỉ và đi bộ một đoạn ngắn. Bloop, chú chấm xanh vui vẻ, chỉ cho bạn từng bài giãn cơ, và Sprout, chậu cây nhỏ, lớn lên khi bạn hoàn thành mục tiêu mỗi ngày.
+Những ngày dài ngồi bàn làm việc dồn lại: vai cứng, mắt mỏi, quên uống nước. Desk Pal nhắc bạn nhẹ nhàng, đúng lúc để giãn cơ, uống nước, cho mắt nghỉ và đi bộ một đoạn ngắn. Bloop, chú chấm xanh vui vẻ, chỉ cho bạn từng bài giãn cơ, còn Sprout, chậu cây nhỏ, làm bạn đồng hành trên bàn làm việc của bạn.
 
 Lời nhắc tôn trọng ngày của bạn
 • Một lịch thông minh gộp các lời nhắc để bạn không bị làm phiền dồn dập, và giữ chúng ở mức hợp lý mỗi giờ.
@@ -411,7 +411,7 @@ Lời nhắc tôn trọng ngày của bạn
 
 Bloop và Sprout
 • Bloop minh họa các bài giãn cơ trong chế độ xem 3D trực tiếp và phản ứng khi bạn chọc, vỗ hoặc chơi cùng.
-• Sprout theo dõi tiến độ của bạn, nên hoàn thành một giờ nghỉ giống như một chiến thắng nhỏ hơn là một việc phải làm.
+• Sprout ngồi bên cạnh Bloop trên bàn làm việc, phản hồi khi bạn chạm vào ở chế độ 3D và có bốn giai đoạn để xem trong Khu vườn.
 • Không áp lực: bỏ lỡ giờ nghỉ không bao giờ bị phạt.
 
 Dành cho máy tính của bạn
@@ -422,11 +422,11 @@ Dành cho máy tính của bạn
 
 Riêng tư từ thiết kế
 • Không tài khoản, không quảng cáo, không theo dõi. Tiến độ của bạn ở lại trên PC.
-• Báo cáo sự cố chỉ được gửi nếu bạn cho phép.
+• Báo cáo sự cố đã được ẩn thông tin nhạy cảm mặc định được bật và có thể tắt trong lúc thiết lập ban đầu hoặc trong Cài đặt > Quyền riêng tư.
 
 Desk Pal đưa ra các mẹo và lời nhắc chăm sóc sức khỏe chung. Đây không phải thiết bị y tế và không đưa ra lời khuyên y khoa.","Desk Pal คือเพื่อนใจดีที่อยู่ในถาดระบบของ Windows คอยช่วยให้คุณดูแลตัวเองระหว่างทำงาน
 
-การนั่งโต๊ะทำงานทั้งวันสะสมได้หลายอย่าง ทั้งไหล่ตึง ตาล้า และลืมดื่มน้ำ Desk Pal จะเตือนอย่างอ่อนโยนในจังหวะที่เหมาะสมให้คุณยืดเส้น ดื่มน้ำ พักสายตา และเดินสั้น ๆ Bloop ก้อนกลมสีฟ้าอารมณ์ดี จะสาธิตท่ายืดเส้นให้ดูทีละท่า ส่วน Sprout ต้นไม้กระถางเล็ก ๆ จะเติบโตเมื่อคุณทำเป้าหมายประจำวันได้ต่อเนื่อง
+การนั่งโต๊ะทำงานทั้งวันสะสมได้หลายอย่าง ทั้งไหล่ตึง ตาล้า และลืมดื่มน้ำ Desk Pal จะเตือนอย่างอ่อนโยนในจังหวะที่เหมาะสมให้คุณยืดเส้น ดื่มน้ำ พักสายตา และเดินสั้น ๆ Bloop ก้อนกลมสีฟ้าอารมณ์ดี จะสาธิตท่ายืดเส้นให้ดูทีละท่า ส่วน Sprout ต้นไม้กระถางเล็ก ๆ จะอยู่เป็นเพื่อนบนโต๊ะทำงานของคุณ
 
 การเตือนที่เคารพวันของคุณ
 • ตารางเวลาอัจฉริยะรวมการเตือนเข้าด้วยกัน คุณจึงไม่โดนเตือนถี่เกินไป และจำกัดจำนวนต่อชั่วโมงให้พอเหมาะ
@@ -436,7 +436,7 @@ Desk Pal đưa ra các mẹo và lời nhắc chăm sóc sức khỏe chung. Đ�
 
 Bloop และ Sprout
 • Bloop สาธิตท่ายืดเส้นในมุมมอง 3D แบบสด และตอบสนองเมื่อคุณสะกิด ตบเบา ๆ หรือเล่นกับมัน
-• Sprout ติดตามความก้าวหน้าของคุณ ทำให้การพักเสร็จสิ้นรู้สึกเหมือนความสำเร็จเล็ก ๆ ไม่ใช่งานน่าเบื่อ
+• Sprout อยู่ข้าง ๆ Bloop บนโต๊ะทำงาน ตอบสนองเมื่อคุณแตะในมุมมอง 3D และมี 4 ระยะให้ดูในหน้าสวน
 • ไร้ความรู้สึกผิด: พลาดการพักไปก็ไม่มีการลงโทษใด ๆ
 
 ออกแบบมาเพื่อเดสก์ท็อปของคุณ
@@ -447,11 +447,11 @@ Bloop และ Sprout
 
 เป็นส่วนตัวตั้งแต่การออกแบบ
 • ไม่ต้องมีบัญชี ไม่มีโฆษณา ไม่มีการติดตาม ความก้าวหน้าของคุณอยู่บนพีซีของคุณ
-• ส่งรายงานข้อขัดข้องเฉพาะเมื่อคุณอนุญาตเท่านั้น
+• ระบบจะเปิดใช้รายงานข้อขัดข้องที่ปกปิดข้อมูลส่วนบุคคลไว้เป็นค่าเริ่มต้น และสามารถปิดได้ระหว่างการตั้งค่าเริ่มต้นหรือที่ การตั้งค่า > ความเป็นส่วนตัว
 
 Desk Pal ให้เคล็ดลับและการเตือนเพื่อสุขภาวะทั่วไป ไม่ใช่อุปกรณ์ทางการแพทย์ และไม่ให้คำแนะนำทางการแพทย์","Desk Pal är en vänlig följeslagare som bor i Windows systemfält och hjälper dig att ta hand om dig själv medan du arbetar.
 
-Långa dagar vid skrivbordet tar ut sin rätt: stela axlar, trötta ögon, glömt vatten. Desk Pal ger dig milda, välplacerade påminnelser om att stretcha, dricka vatten, vila ögonen och ta en kort promenad. Bloop, en glad blå klump, visar dig varje stretch, och Sprout, en liten krukväxt, växer när du når dina dagliga mål.
+Långa dagar vid skrivbordet tar ut sin rätt: stela axlar, trötta ögon, glömt vatten. Desk Pal ger dig milda, välplacerade påminnelser om att stretcha, dricka vatten, vila ögonen och ta en kort promenad. Bloop, en glad blå klump, visar dig varje stretch, och Sprout, en liten krukväxt, håller dig sällskap på skrivbordet.
 
 Påminnelser som respekterar din dag
 • Ett smart schema slår ihop påminnelser så att du aldrig översköljs, och håller dem till ett rimligt antal per timme.
@@ -461,7 +461,7 @@ Påminnelser som respekterar din dag
 
 Bloop och Sprout
 • Bloop visar stretchövningar i en levande 3D-vy och reagerar när du petar, klappar eller leker med den.
-• Sprout följer dina framsteg, så att en avklarad paus känns som en liten seger snarare än en plikt.
+• Sprout står bredvid Bloop på skrivbordet, reagerar när du trycker på den i 3D och har fyra stadier att se i Trädgård.
 • Inget dåligt samvete: en missad paus bestraffas aldrig.
 
 Gjord för ditt skrivbord
@@ -472,11 +472,11 @@ Gjord för ditt skrivbord
 
 Sekretess från början
 • Inget konto, inga annonser, ingen spårning. Dina framsteg stannar på din dator.
-• Kraschrapporter skickas bara om du tillåter det.
+• Maskerade kraschrapporter är aktiverade som standard och kan stängas av vid installationen eller i Inställningar > Sekretess.
 
 Desk Pal ger allmänna tips och påminnelser om välbefinnande. Det är inte en medicinsk produkt och ger inga medicinska råd.","Desk Pal 是住在 Windows 系統匣裡的親切夥伴，在你工作時幫你照顧自己。
 
-長時間坐在桌前，肩膀僵硬、眼睛疲勞、忘記喝水都會慢慢累積。Desk Pal 會在恰到好處的時機，輕輕提醒你伸展、喝水、讓眼睛休息和短暫散步。開朗的藍色小圓球 Bloop 會示範每個伸展動作，而盆栽小植物 Sprout 會隨著你達成每日目標而成長。
+長時間坐在桌前，肩膀僵硬、眼睛疲勞、忘記喝水都會慢慢累積。Desk Pal 會在恰到好處的時機，輕輕提醒你伸展、喝水、讓眼睛休息和短暫散步。開朗的藍色小圓球 Bloop 會示範每個伸展動作，而盆栽小植物 Sprout 會在桌面上陪伴你。
 
 尊重你一天節奏的提醒
 • 智慧排程會合併提醒，不會讓你被通知淹沒，每小時的次數也保持在合理範圍。
@@ -486,7 +486,7 @@ Desk Pal ger allmänna tips och påminnelser om välbefinnande. Det är inte en 
 
 Bloop 和 Sprout
 • Bloop 會以即時 3D 檢視示範伸展動作，你戳一戳、拍一拍或跟牠玩，牠都會有反應。
-• Sprout 會記錄你的進度，讓完成休息像是一個小小的成就，而不是一件苦差事。
+• Sprout 陪伴在桌面的 Bloop 身旁，在 3D 中輕點它會有所反應，也能在「花園」中查看四個階段。
 • 沒有罪惡感：錯過休息絕不會受到懲罰。
 
 為你的桌面而設計
@@ -497,7 +497,7 @@ Bloop 和 Sprout
 
 以隱私為設計核心
 • 不需帳戶、沒有廣告、不追蹤。你的進度只會保留在你的電腦上。
-• 只有在你允許時才會傳送當機報告。
+• 經去識別化處理的當機報告預設為開啟，你可以在初始設定時或前往 [設定] > [隱私權] 關閉。
 
 Desk Pal 提供一般的健康福祉小提示和提醒。它不是醫療器材，也不提供醫療建議。"
 ReleaseNotes,3,Text,,"What's new in 1.2

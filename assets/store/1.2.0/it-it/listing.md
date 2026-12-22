@@ -12,7 +12,7 @@ Un compagno simpatico nell'area di notifica che ti ricorda di allungarti, bere a
 ## Description
 Desk Pal è un compagno simpatico che vive nell'area di notifica di Windows e ti aiuta a prenderti cura di te mentre lavori.
 
-Le lunghe giornate alla scrivania si fanno sentire: spalle rigide, occhi stanchi, acqua dimenticata. Desk Pal ti manda promemoria gentili e ben calibrati per allungarti, bere acqua, riposare gli occhi e fare una breve passeggiata. Bloop, un allegro blob blu, ti mostra ogni esercizio di stretching, e Sprout, una piccola pianta in vaso, cresce quando raggiungi i tuoi obiettivi quotidiani.
+Le lunghe giornate alla scrivania si fanno sentire: spalle rigide, occhi stanchi, acqua dimenticata. Desk Pal ti manda promemoria gentili e ben calibrati per allungarti, bere acqua, riposare gli occhi e fare una breve passeggiata. Bloop, un allegro blob blu, ti mostra ogni esercizio di stretching, e Sprout, una piccola pianta in vaso, ti fa compagnia sulla scrivania.
 
 Promemoria che rispettano la tua giornata
 • Una pianificazione intelligente unisce i promemoria per non sommergerti mai e li limita a un numero sensato ogni ora.
@@ -22,7 +22,7 @@ Promemoria che rispettano la tua giornata
 
 Bloop e Sprout
 • Bloop mostra gli esercizi in una vista 3D dal vivo e reagisce quando lo tocchi, lo accarezzi o giochi con lui.
-• Sprout tiene traccia dei tuoi progressi, così completare una pausa sembra una piccola vittoria e non un dovere.
+• Sprout sta accanto a Bloop sulla scrivania, reagisce quando lo tocchi in 3D e ha quattro fasi da vedere nel Giardino.
 • Nessun senso di colpa: saltare una pausa non ha mai conseguenze.
 
 Pensato per il tuo desktop
@@ -33,7 +33,7 @@ Pensato per il tuo desktop
 
 Privato per progetto
 • Nessun account, nessuna pubblicità, nessun tracciamento. I tuoi progressi restano sul tuo PC.
-• I report di arresto anomalo vengono inviati solo se lo consenti.
+• I report di arresto anomalo oscurati sono attivi per impostazione predefinita e possono essere disattivati durante la configurazione o in Impostazioni > Privacy.
 
 Desk Pal offre consigli e promemoria generali per il benessere. Non è un dispositivo medico e non fornisce consulenza medica.
 

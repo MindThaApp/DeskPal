@@ -12,7 +12,7 @@ Um companheiro simpático na bandeja que lembra você de se alongar, beber água
 ## Description
 O Desk Pal é um companheiro simpático que fica na bandeja do Windows e ajuda você a cuidar de si enquanto trabalha.
 
-Dias longos na mesa pesam: ombros tensos, olhos cansados, água esquecida. O Desk Pal envia lembretes gentis e bem cronometrados para você se alongar, beber água, descansar os olhos e dar uma caminhada rápida. O Bloop, uma bolinha azul animada, mostra cada alongamento, e o Sprout, uma plantinha em vaso, cresce conforme você cumpre suas metas diárias.
+Dias longos na mesa pesam: ombros tensos, olhos cansados, água esquecida. O Desk Pal envia lembretes gentis e bem cronometrados para você se alongar, beber água, descansar os olhos e dar uma caminhada rápida. O Bloop, uma bolinha azul animada, mostra cada alongamento, e o Sprout, uma plantinha em vaso, faz companhia na sua mesa.
 
 Lembretes que respeitam o seu dia
 • Uma agenda inteligente combina os lembretes para você nunca ser inundado e os mantém em um número razoável por hora.
@@ -22,7 +22,7 @@ Lembretes que respeitam o seu dia
 
 Bloop e Sprout
 • O Bloop demonstra os alongamentos em uma visualização 3D ao vivo e reage quando você cutuca, faz carinho ou brinca com ele.
-• O Sprout acompanha seu progresso, então terminar uma pausa parece uma pequena vitória, não uma obrigação.
+• O Sprout fica ao lado do Bloop na sua mesa, reage quando você toca nele em 3D e tem quatro estágios para ver no Jardim.
 • Sem culpa: perder uma pausa nunca gera punição.
 
 Feito para o seu desktop
@@ -33,7 +33,7 @@ Feito para o seu desktop
 
 Privado por design
 • Sem conta, sem anúncios, sem rastreamento. Seu progresso fica no seu PC.
-• Relatórios de falhas só são enviados se você permitir.
+• Relatórios de falhas anonimizados vêm ativados por padrão e podem ser desativados na configuração inicial ou em Configurações > Privacidade.
 
 O Desk Pal oferece dicas e lembretes gerais de bem-estar. Não é um dispositivo médico e não oferece aconselhamento médico.
 

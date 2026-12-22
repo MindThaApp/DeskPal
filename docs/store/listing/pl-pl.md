@@ -6,7 +6,7 @@ Przyjazny towarzysz w zasobniku, który przypomina ci o rozciąganiu, piciu wody
 ## Description
 Desk Pal to przyjazny towarzysz, który mieszka w zasobniku systemowym Windows i pomaga ci dbać o siebie podczas pracy.
 
-Długie dni przy biurku dają się we znaki: sztywne ramiona, zmęczone oczy, zapomniana woda. Desk Pal delikatnie i w dobrym momencie przypomina ci, żeby się rozciągnąć, napić wody, dać odpocząć oczom i krótko się przejść. Bloop, wesoła niebieska kuleczka, pokazuje każde ćwiczenie, a Sprout, mała roślinka w doniczce, rośnie, gdy realizujesz dzienne cele.
+Długie dni przy biurku dają się we znaki: sztywne ramiona, zmęczone oczy, zapomniana woda. Desk Pal delikatnie i w dobrym momencie przypomina ci, żeby się rozciągnąć, napić wody, dać odpocząć oczom i krótko się przejść. Bloop, wesoła niebieska kuleczka, pokazuje każde ćwiczenie, a Sprout, mała roślinka w doniczce, towarzyszy ci na biurku.
 
 Przypomnienia, które szanują twój dzień
 • Jeden inteligentny harmonogram łączy przypomnienia, żebyś nigdy nie był zalewany, i utrzymuje ich rozsądną liczbę na godzinę.
@@ -16,7 +16,7 @@ Przypomnienia, które szanują twój dzień
 
 Bloop i Sprout
 • Bloop pokazuje ćwiczenia w podglądzie 3D na żywo i reaguje, gdy go szturchniesz, pogłaszczesz lub się z nim pobawisz.
-• Sprout śledzi twoje postępy, więc zakończenie przerwy jest małym sukcesem, a nie obowiązkiem.
+• Sprout stoi obok Bloopa na biurku, reaguje na dotknięcie w widoku 3D, a w Ogrodzie można obejrzeć cztery jego etapy.
 • Bez wyrzutów sumienia: pominięta przerwa nigdy nie jest karana.
 
 Stworzony dla twojego pulpitu
@@ -27,7 +27,7 @@ Stworzony dla twojego pulpitu
 
 Prywatność w standardzie
 • Bez konta, bez reklam, bez śledzenia. Twoje postępy zostają na twoim komputerze.
-• Raporty o awariach są wysyłane tylko za twoją zgodą.
+• Zanonimizowane raporty o awariach są domyślnie włączone i można je wyłączyć podczas konfiguracji lub w Ustawienia > Prywatność.
 
 Desk Pal oferuje ogólne wskazówki i przypomnienia dotyczące dobrego samopoczucia. Nie jest wyrobem medycznym i nie udziela porad medycznych.
 

@@ -1,6 +1,6 @@
 # Desk Pal
 
-A Windows wellbeing companion that lives in the notification area and nudges you, gently, to stretch, rest your eyes, drink water and walk during the working day. Bloop (a round blue blob) shows each stretch and reacts when you play with it; Sprout (a potted plant) grows as you keep your daily goals. No account, no ads, no tracking: your progress stays on your PC.
+A Windows wellbeing companion that lives in the notification area and nudges you, gently, to stretch, rest your eyes, drink water and walk during the working day. Bloop (a round blue blob) shows each stretch and reacts when you play with it; Sprout (a potted plant) keeps you company beside Bloop and reacts when you tap it in 3D. No account, no ads, no tracking: your progress stays on your PC.
 
 Everything a user can do is described in `docs/USER-GUIDE.md`. The product brief is `docs/BRIEF.md`.
 
@@ -14,7 +14,7 @@ Everything a user can do is described in `docs/USER-GUIDE.md`. The product brief
 - **Desk Pal Evolution (Pro):** your own look for Bloop; everything else is free.
 - **Your PC, your look:** light, dark or high contrast, accent, material, corners, density, text size and motion settings; 20 languages; settings export and import.
 - **Automation Portal link (off by default):** shares break events and, if you allow it, takes control commands over a local pipe (`docs/DESKPAL-PIPE-CONTRACT.md`). The app also answers `deskpal:open?page=...` links.
-- **Privacy:** data is stored in `%APPDATA%\DeskPal`. Crash reports are redacted and can be switched off in Settings.
+- **Privacy:** data is stored in `%APPDATA%\DeskPal`. Redacted crash reports are enabled by default and can be switched off during setup or in Settings > Privacy.
 
 ## Layout
 
