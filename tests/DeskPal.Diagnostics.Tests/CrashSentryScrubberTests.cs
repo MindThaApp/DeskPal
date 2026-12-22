@@ -37,7 +37,7 @@ public sealed class CrashSentryScrubberTests
         Assert.False(options.SendDefaultPii);
         Assert.False(options.IsEnvironmentUser);
         Assert.Equal(string.Empty, options.ServerName);
-        Assert.False(options.AutoSessionTracking);
+        Assert.True(options.AutoSessionTracking); // Always: the same as before the hardening
         Assert.False(options.SendClientReports);
         Assert.Equal(ReportAssembliesMode.None, options.ReportAssembliesMode);
         Assert.False(options.EnableLogs);
@@ -154,7 +154,7 @@ public sealed class CrashSentryScrubberTests
         Assert.Null(evt.User.IpAddress);
         Assert.Empty(evt.User.Other);
         Assert.Null(evt.Request.Url);
-        Assert.Empty(evt.Fingerprint ?? []);
+        Assert.Equal(["Alice", @"C:\Users\Alice\secret.docx"], evt.Fingerprint); // grouping must not change
         Assert.Empty(evt.Modules);
         Assert.Empty(evt.DebugImages);
 
@@ -233,6 +233,38 @@ public sealed class CrashSentryScrubberTests
         Assert.NotNull(sent);
         var kept = Assert.Single(hint.Attachments);
         Assert.Equal(CrashSentryScrubber.LogTailName, kept.FileName);
+    }
+
+    [Theory]
+    [InlineData("System.Text.Json.JsonException")]
+    [InlineData("System.Xml.XmlException")]
+    [InlineData("System.IO.FileNotFoundException")]
+    public void Scrub_LeavesExceptionTypesModulesAndPackagesAlone(string typeName)
+    {
+        var evt = new SentryEvent();
+        var frame = new SentryStackFrame { Package = "Newtonsoft.Json", Module = typeName };
+        evt.SentryExceptions =
+        [
+            new SentryException { Type = typeName, Module = "System.Text.Json", Value = "x", Stacktrace = new SentryStackTrace { Frames = [frame] } },
+        ];
+
+        CrashSentryScrubber.Scrub(evt, MakeRedactor());
+
+        var ex = Assert.Single(evt.SentryExceptions!);
+        Assert.Equal(typeName, ex.Type);
+        Assert.Equal("System.Text.Json", ex.Module);
+        Assert.Equal("Newtonsoft.Json", Assert.Single(ex.Stacktrace!.Frames).Package);
+    }
+
+    [Theory]
+    [InlineData(CrashReportingMode.Always, true)]
+    [InlineData(CrashReportingMode.Ask, false)]
+    public void ConfigureOptions_TracksSessionsOnlyWhenAlways(CrashReportingMode mode, bool expected)
+    {
+        var options = new SentryOptions();
+        CrashSentryScrubber.ConfigureOptions(options, "https://public@example.invalid/1", mode, "deskpal@1.3.6", "beta",
+            Path.Combine(Path.GetTempPath(), "dp-outbox-test-" + Guid.NewGuid().ToString("N")), static (e, _) => e, static b => b);
+        Assert.Equal(expected, options.AutoSessionTracking);
     }
 
     private sealed class RecordingHandler : HttpMessageHandler

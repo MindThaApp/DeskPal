@@ -34,11 +34,11 @@ public sealed class CrashReportQueueTests : IDisposable
         Assert.Equal(expected, CrashReportGate.Decide(mode, consented));
 
     [Theory]
-    [InlineData(CrashReportingMode.Always)]
-    [InlineData(CrashReportingMode.Ask)]
-    [InlineData(CrashReportingMode.Never)]
-    public void SessionTrackingIsAlwaysDisabled(CrashReportingMode mode) =>
-        Assert.False(CrashReportGate.TracksSessions(mode));
+    [InlineData(CrashReportingMode.Always, true)]
+    [InlineData(CrashReportingMode.Ask, false)]
+    [InlineData(CrashReportingMode.Never, false)]
+    public void SessionTrackingOnlyWhenAlways(CrashReportingMode mode, bool expected) =>
+        Assert.Equal(expected, CrashReportGate.TracksSessions(mode));
 
     [Theory]
     [InlineData(CrashReportingMode.Always, true)]
