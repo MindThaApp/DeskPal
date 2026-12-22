@@ -12,7 +12,7 @@ Bildirim alanında yaşayan, gününe uygun anlarda esnemeni, su içmeni, gözle
 ## Description
 Desk Pal, Windows bildirim alanında yaşayan ve sen çalışırken kendine iyi bakmana yardım eden dost canlısı bir arkadaştır.
 
-Masa başında geçen uzun günler birikir: tutulmuş omuzlar, yorgun gözler, unutulan su. Desk Pal sana nazik ve doğru zamanlanmış hatırlatmalarla esneme, su içme, gözlerini dinlendirme ve kısa bir yürüyüş yapma önerir. Neşeli mavi bir kütle olan Bloop her esneme hareketini gösterir, saksıdaki küçük bir bitki olan Sprout ise günlük hedeflerine ulaştıkça büyür.
+Masa başında geçen uzun günler birikir: tutulmuş omuzlar, yorgun gözler, unutulan su. Desk Pal sana nazik ve doğru zamanlanmış hatırlatmalarla esneme, su içme, gözlerini dinlendirme ve kısa bir yürüyüş yapma önerir. Neşeli mavi bir kütle olan Bloop her esneme hareketini gösterir, saksıdaki küçük bir bitki olan Sprout ise masanda sana eşlik eder.
 
 Gününe saygı duyan hatırlatmalar
 • Akıllı bir program hatırlatmaları birleştirir, böylece asla bunalmazsın ve saatte makul bir sayıda kalır.
@@ -22,7 +22,7 @@ Gününe saygı duyan hatırlatmalar
 
 Bloop ve Sprout
 • Bloop esneme hareketlerini canlı 3D görünümde gösterir; ona dokunduğunda, sevdiğinde ya da onunla oynadığında tepki verir.
-• Sprout ilerlemeni takip eder, böylece bir molayı bitirmek angarya değil küçük bir zafer gibi hissettirir.
+• Sprout masanda Bloop'un yanında durur, 3B'de dokunduğunda tepki verir ve Bahçe'de görüntülenebilen dört aşamaya sahiptir.
 • Suçluluk yok: bir molayı kaçırmak asla cezalandırılmaz.
 
 Masaüstün için yapıldı
@@ -33,7 +33,7 @@ Masaüstün için yapıldı
 
 Tasarımdan gelen gizlilik
 • Hesap yok, reklam yok, izleme yok. İlerlemen bilgisayarında kalır.
-• Çökme raporları yalnızca izin verirsen gönderilir.
+• Kişisel bilgilerden arındırılmış çökme raporları varsayılan olarak etkindir; ilk kurulumda veya Ayarlar > Gizlilik bölümünden kapatılabilir.
 
 Desk Pal genel iyi oluş ipuçları ve hatırlatmalar sunar. Tıbbi bir cihaz değildir ve tıbbi tavsiye vermez.
 

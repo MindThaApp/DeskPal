@@ -12,7 +12,7 @@ A friendly tray companion that nudges you to stretch, sip water, rest your eyes 
 ## Description
 Desk Pal is a friendly companion that lives in your Windows tray and helps you look after yourself while you work.
 
-Long days at a desk add up: stiff shoulders, tired eyes, forgotten water. Desk Pal gives you gentle, well-timed nudges to stretch, drink water, rest your eyes and take a short walk. Bloop, a cheerful blue blob, shows you each stretch, and Sprout, a little potted plant, grows as you keep your daily goals.
+Long days at a desk add up: stiff shoulders, tired eyes, forgotten water. Desk Pal gives you gentle, well-timed nudges to stretch, drink water, rest your eyes and take a short walk. Bloop, a cheerful blue blob, shows you each stretch, and Sprout, a little potted plant, keeps you company on your desk.
 
 Nudges that respect your day
 • One smart schedule merges reminders so you are never flooded, and keeps them to a sensible number per hour.
@@ -22,7 +22,7 @@ Nudges that respect your day
 
 Bloop and Sprout
 • Bloop demonstrates stretches in a live 3D view and reacts when you poke, pat or play with it.
-• Sprout tracks your progress, so finishing a break feels like a small win rather than a chore.
+• Sprout sits beside Bloop on your desk, reacts when you tap it in 3D, and has four stages to view in the Garden.
 • No guilt: missing a break never punishes you.
 
 Made for your desktop
@@ -33,7 +33,7 @@ Made for your desktop
 
 Private by design
 • No account, no ads, no tracking. Your progress stays on your PC.
-• Crash reports are only sent if you allow it.
+• Redacted crash reports are enabled by default and can be turned off during setup or in Settings > Privacy.
 
 Desk Pal offers general wellbeing tips and reminders. It is not a medical device and does not give medical advice.
 

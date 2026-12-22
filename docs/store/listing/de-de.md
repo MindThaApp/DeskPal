@@ -6,7 +6,7 @@ Ein freundlicher Begleiter im Infobereich, der dich daran erinnert, dich zu dehn
 ## Description
 Desk Pal ist ein freundlicher Begleiter, der in deinem Windows-Infobereich wohnt und dir hilft, während der Arbeit gut auf dich zu achten.
 
-Lange Tage am Schreibtisch summieren sich: verspannte Schultern, müde Augen, vergessenes Trinken. Desk Pal erinnert dich sanft und zur passenden Zeit daran, dich zu dehnen, Wasser zu trinken, die Augen auszuruhen und kurz zu gehen. Bloop, ein fröhlicher blauer Blob, zeigt dir jede Dehnübung, und Sprout, eine kleine Topfpflanze, wächst mit, wenn du deine Tagesziele erreichst.
+Lange Tage am Schreibtisch summieren sich: verspannte Schultern, müde Augen, vergessenes Trinken. Desk Pal erinnert dich sanft und zur passenden Zeit daran, dich zu dehnen, Wasser zu trinken, die Augen auszuruhen und kurz zu gehen. Bloop, ein fröhlicher blauer Blob, zeigt dir jede Dehnübung, und Sprout, eine kleine Topfpflanze, leistet dir auf deinem Schreibtisch Gesellschaft.
 
 Erinnerungen, die deinen Tag respektieren
 • Ein intelligenter Zeitplan fasst Erinnerungen zusammen, damit du nie überflutet wirst, und begrenzt sie auf eine sinnvolle Anzahl pro Stunde.
@@ -16,7 +16,7 @@ Erinnerungen, die deinen Tag respektieren
 
 Bloop und Sprout
 • Bloop zeigt Dehnübungen in einer 3D-Live-Ansicht und reagiert, wenn du ihn anstupst, streichelst oder mit ihm spielst.
-• Sprout hält deinen Fortschritt fest, sodass eine abgeschlossene Pause sich wie ein kleiner Erfolg anfühlt und nicht wie eine Pflicht.
+• Sprout steht neben Bloop auf deinem Schreibtisch, reagiert, wenn du ihn in 3D antippst, und zeigt im Garten vier Stufen.
 • Kein schlechtes Gewissen: Eine verpasste Pause wird nie bestraft.
 
 Für deinen Desktop gemacht
@@ -27,7 +27,7 @@ Für deinen Desktop gemacht
 
 Privat von Grund auf
 • Kein Konto, keine Werbung, kein Tracking. Dein Fortschritt bleibt auf deinem PC.
-• Absturzberichte werden nur gesendet, wenn du es erlaubst.
+• Bereinigte Absturzberichte sind standardmäßig aktiviert und können bei der Einrichtung oder unter Einstellungen > Datenschutz ausgeschaltet werden.
 
 Desk Pal bietet allgemeine Tipps und Erinnerungen für das Wohlbefinden. Es ist kein Medizinprodukt und gibt keine medizinische Beratung.
 

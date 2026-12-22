@@ -51,7 +51,7 @@ Choose between two presentation styles in **Settings › Appearance › Reminder
 
 ---
 
-## 3. Bloop Companion & Garden Growth
+## 3. Bloop Companion & Garden
 
 ### Bloop Styles & Interactions (`Bloop` page, `Ctrl+3`)
 
@@ -69,14 +69,14 @@ On the **Bloop** page, anyone can preview Bloop colours, hats, and Sprout pot st
 
 ### Garden (`Garden` page, `Ctrl+4`)
 
-**Sprout**, your desk plant companion, progresses across four growth stages:
+**Sprout**, your desk plant companion, sits beside Bloop on the Home stage and reacts when tapped in 3D. The **Garden** page displays all four Sprout stages as a gallery:
 
 1. **Seedling**
 2. **Young**
 3. **Bushy**
 4. **Bloom**
 
-The **Garden** page highlights your active stage and includes **Stretch now** and **Go to Today** quick actions.
+The **Garden** page highlights your stored stage and includes **Stretch now** and **Go to Today** quick actions.
 
 ---
 

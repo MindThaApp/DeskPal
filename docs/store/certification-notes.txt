@@ -9,7 +9,7 @@ Capability justification (runFullTrust):
 Required for the desktop notification-area icon and non-focus-stealing corner reminder overlays, detecting Focus Assist / full-screen apps / active calls to hold nudges automatically, handling deskpal: links, and optional local named-pipe integration with Automation Portal on the same PC (off by default).
 
 Privacy and Pro add-on:
-Desk Pal collects no accounts or personal analytics. Anonymous, path-redacted crash reporting can be turned off in Settings at any time. Desk Pal Evolution (Pro) is an optional Store add-on with a 7-day free trial for custom Bloop and Sprout styles; core reminders, hydration tracking, streaks, and Weekly Trends are free.
+Desk Pal collects no accounts or personal analytics. Anonymous, path-redacted crash reporting is enabled by default and can be turned off during first-run setup or in Settings > Privacy at any time. Desk Pal Evolution (Pro) is an optional Store add-on with a 7-day free trial for custom Bloop and Sprout styles; core reminders, hydration tracking, streaks, and Weekly Trends are free.
 
 What changed in 1.3.6.0:
 - Fixed button labels on the Today page that showed internal names instead of text, and several similar labels.
