@@ -70,7 +70,23 @@ internal sealed class RoomSwitcher : Grid
         });
 
         _row.SizeChanged += (_, _) => PlaceIndicator(animate: false);
+        void OnAppearance() => TickGuard.Run("switcher-appearance", ApplyTextScale);
+        Loaded += (_, _) => { Appearance.Applied -= OnAppearance; Appearance.Applied += OnAppearance; ApplyTextScale(); };
+        Unloaded += (_, _) => Appearance.Applied -= OnAppearance;
         KeyDown += OnKeyDown;
+    }
+
+    private void ApplyTextScale()
+    {
+        var step = Appearance.TextStep;
+        var size = Math.Max(8, 14 + step);
+        var minHeight = 32 + 2 * Math.Max(0, step);
+        foreach (var s in _segments)
+        {
+            s.Label.FontSize = size;
+            s.Icon.FontSize = size;
+            s.Button.MinHeight = minHeight;
+        }
     }
 
     // Styles, not brushes: a style's ThemeResource resolves against the element's own theme (the window may differ from the app).
@@ -102,6 +118,7 @@ internal sealed class RoomSwitcher : Grid
     public void Apply(RoomSwitcherState state, bool animate)
     {
         _state = state;
+        ApplyTextScale();
         foreach (var s in _segments)
         {
             var model = state.Segments.Single(m => m.Room == s.Room);

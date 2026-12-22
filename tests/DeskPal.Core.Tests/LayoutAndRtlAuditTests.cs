@@ -79,7 +79,65 @@ public class LayoutAndRtlAuditTests
         Assert.Contains("DpWrappingComboTemplate", xaml, StringComparison.Ordinal);
         Assert.Contains("TextWrapping=\"Wrap\"", xaml, StringComparison.Ordinal);
         Assert.Contains("DpWrappingComboTemplate", cs, StringComparison.Ordinal);
+        Assert.Contains("DpWrappingNavTemplate", xaml, StringComparison.Ordinal);
+        Assert.Contains("DpWrappingNavTemplate", cs, StringComparison.Ordinal);
+        Assert.Contains("RadioButtonsRowSpacing", xaml, StringComparison.Ordinal);
         Assert.Contains("SettingsCardLayout.Evaluate", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsCardLayout.EvaluateSidePaneWidth", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsCardLayout.EvaluateChoiceColumns", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsCardLayout.ShouldStackWorkingHours", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsCardLayout.ShouldWrapDayChips", cs, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void SettingsPage_HasNoTextInHorizontalStackPanels()
+    {
+        var xaml = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "SettingsPage.xaml"));
+        var cs = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "SettingsPage.xaml.cs"));
+
+        // Horizontal StackPanels measure children with infinite width, so wrapping TextBlocks never wrap and get clipped at the edge.
+        foreach (Match m in Regex.Matches(xaml, @"<StackPanel\b[^>]*Orientation=""Horizontal""[^>]*>.*?</StackPanel>", RegexOptions.Singleline))
+            Assert.DoesNotContain("<TextBlock", m.Value, StringComparison.Ordinal);
+
+        foreach (Match m in Regex.Matches(cs, @"new\s+StackPanel\b\s*\{"))
+        {
+            var depth = 1;
+            var i = m.Index + m.Length;
+            while (i < cs.Length && depth > 0)
+            {
+                if (cs[i] == '{') depth++;
+                else if (cs[i] == '}') depth--;
+                i++;
+            }
+            var block = cs[m.Index..i];
+            if (!Regex.IsMatch(block, @"^\s*new\s+StackPanel\b\s*\{[^{}]*Orientation\s*=\s*Orientation\.Horizontal")) continue;
+            Assert.DoesNotContain("TextBlock", block, StringComparison.Ordinal);
+            Assert.DoesNotContain("Secondary(", block, StringComparison.Ordinal);
+            Assert.DoesNotContain("TitleBlock(", block, StringComparison.Ordinal);
+        }
+
+        // Automation Portal status sits in a Grid with a star column so it wraps beside the progress ring.
+        var portalMethod = cs[cs.IndexOf("AddAutomationPortalCard(", StringComparison.Ordinal)..];
+        var statusSection = portalMethod[..portalMethod.IndexOf("portalAction", StringComparison.Ordinal)];
+        Assert.Contains("new Grid", statusSection, StringComparison.Ordinal);
+        Assert.Contains("GridUnitType.Star", statusSection, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ShellAndSettings_ScaleAllTextAndControls_AndNeverTrimPageTitles()
+    {
+        var appearance = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "Appearance.cs"));
+        var mainWindow = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "MainWindow.cs"));
+        var titleBar = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "Shell", "ShellTitleBar.cs"));
+        var switcher = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "Shell", "RoomSwitcher.cs"));
+
+        Assert.Contains("TimePicker", appearance[appearance.IndexOf("IsLeaf(", StringComparison.Ordinal)..appearance.IndexOf("SelectionExceptions", StringComparison.Ordinal)], StringComparison.Ordinal);
+        Assert.DoesNotContain("TextTrimming.CharacterEllipsis", mainWindow, StringComparison.Ordinal);
+        Assert.Contains("RoomSwitcherState.ShouldStackSurfaceBar", mainWindow, StringComparison.Ordinal);
+        Assert.Contains("_titleBar.BarHeight", mainWindow, StringComparison.Ordinal);
+        Assert.Contains("RoomSwitcherState.EvaluatePalettePill", titleBar, StringComparison.Ordinal);
+        Assert.Contains("Appearance.TextStep", titleBar, StringComparison.Ordinal);
+        Assert.Contains("Appearance.TextStep", switcher, StringComparison.Ordinal);
     }
 
     [Fact]

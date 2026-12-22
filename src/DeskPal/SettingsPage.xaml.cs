@@ -18,9 +18,12 @@ public sealed partial class SettingsPage : Page
     private readonly List<Action> _syncs = [];
     private readonly List<(Grid Grid, FrameworkElement Right, bool AlignToggle)> _cardGrids = [];
     private readonly List<ComboBox> _combos = [];
-    private readonly List<(RadioButtons Radios, int Columns)> _choiceGroups = [];
+    private readonly List<(RadioButtons Radios, int Columns, List<TextBlock> Labels)> _choiceGroups = [];
     private readonly List<StackPanel> _horizontalWrapPanels = [];
     private readonly List<(Grid Grid, List<ToggleButton> Buttons)> _dayGrids = [];
+    private StackPanel? _workingHoursRow;
+    private TimePicker? _workingHoursStart;
+    private TimePicker? _workingHoursEnd;
     private bool _loading;
     private string? _pendingSection;
     private readonly Func<nint>? _windowHandle;
@@ -380,6 +383,7 @@ public sealed partial class SettingsPage : Page
             Sections.Items.Add(sec.Name);
             SectionPicker.Items.Add(sec.Name);
         }
+        Sections.ItemTemplate = (DataTemplate)Resources["DpWrappingNavTemplate"];
         SectionPicker.ItemTemplate = CreateWrappingComboTemplate();
         SectionPicker.SelectedIndex = 0;
         AutomationProperties.SetName(SectionPicker, Loc.Get("Settings_SectionsAccessible"));
@@ -453,7 +457,7 @@ public sealed partial class SettingsPage : Page
             Grid.SetColumn(SidePane, 0);
             Grid.SetColumnSpan(SidePane, 1);
             SidePane.HorizontalAlignment = HorizontalAlignment.Left;
-            SidePane.Width = Math.Min(210 + 14 * Math.Max(0, Appearance.TextStep), Math.Max(150, width * 0.28));
+            SidePane.Width = SettingsCardLayout.EvaluateSidePaneWidth(width, DesiredSidePaneItemWidth(), Appearance.TextStep);
             SidePane.Padding = new Thickness(16, 20, 0, 16);
             Sections.Visibility = Visibility.Visible;
             SectionPicker.Visibility = Visibility.Collapsed;
@@ -464,7 +468,7 @@ public sealed partial class SettingsPage : Page
             Root.Padding = new Thickness(28, 20, 28, 28);
         }
 
-        var rootInner = Root.ActualWidth > 0 ? Root.ActualWidth : Math.Min(720, width - (narrow ? 0 : SidePane.Width));
+        var rootInner = Math.Min(720, Math.Max(0, width - (narrow ? 0 : SidePane.Width)));
         var cardContentWidth = Math.Max(0, rootInner - Root.Padding.Left - Root.Padding.Right - Appearance.CardPadding.Left - Appearance.CardPadding.Right - 2);
         var cardLayout = SettingsCardLayout.Evaluate(cardContentWidth, DesiredComboWidth(), Appearance.TextStep, narrow);
         var stack = cardLayout.Stack;
@@ -479,20 +483,40 @@ public sealed partial class SettingsPage : Page
                 right.HorizontalAlignment = stack ? HorizontalAlignment.Left : HorizontalAlignment.Right;
         }
 
-        foreach (var (radios, cols) in _choiceGroups)
-            radios.MaxColumns = narrow ? 1 : Math.Min(cols, 3);
+        var extra = Math.Max(0, Appearance.TextStep);
+        var choiceBottomMargin = 4 + extra;
+        foreach (var (radios, cols, labels) in _choiceGroups)
+        {
+            foreach (var label in labels)
+                label.Margin = new Thickness(0, 0, 0, choiceBottomMargin);
+            var maxOptionWidth = MeasureMaxWidth(labels.Select(l => l.Text));
+            radios.MaxColumns = narrow ? 1 : SettingsCardLayout.EvaluateChoiceColumns(cardContentWidth, maxOptionWidth, cols, narrow);
+            RefreshRadioLayout(radios);
+        }
 
         var stackRows = width < 520;
         foreach (var panel in _horizontalWrapPanels)
             panel.Orientation = stackRows ? Orientation.Vertical : Orientation.Horizontal;
 
-        var twoRowDays = width < 560;
+        if (_workingHoursRow is not null && _workingHoursStart is not null && _workingHoursEnd is not null)
+        {
+            var pickerMin = SettingsCardLayout.MinTimePickerWidth + 12 * extra;
+            _workingHoursStart.MinWidth = pickerMin;
+            _workingHoursEnd.MinWidth = pickerMin;
+            _workingHoursRow.Orientation = SettingsCardLayout.ShouldStackWorkingHours(cardContentWidth, pickerMin, Appearance.TextStep)
+                ? Orientation.Vertical
+                : Orientation.Horizontal;
+        }
+
+        var twoRowDays = width < 560 || SettingsCardLayout.ShouldWrapDayChips(width, cardContentWidth, DesiredDayChipWidth(), Appearance.TextStep);
+        var chipPad = new Thickness(4 + extra, 6 + extra, 4 + extra, 6 + extra);
         foreach (var (daysGrid, dayButtons) in _dayGrids)
         {
             for (var c = 4; c < 7; c++)
                 daysGrid.ColumnDefinitions[c].Width = twoRowDays ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
             for (var i = 0; i < dayButtons.Count; i++)
             {
+                dayButtons[i].Padding = chipPad;
                 Grid.SetColumn(dayButtons[i], twoRowDays ? i % 4 : i);
                 Grid.SetRow(dayButtons[i], twoRowDays ? i / 4 : 0);
             }
@@ -649,12 +673,15 @@ public sealed partial class SettingsPage : Page
     {
         var status = Secondary("");
         var title = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-        title.Children.Add(new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 8,
-            Children = { new TextBlock { Text = Loc.Get("Pro_SettingsName"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }, new ProBadge { HideWhenUnlocked = false } },
-        });
+        var proHeadingRow = new Grid { ColumnSpacing = 8, HorizontalAlignment = HorizontalAlignment.Left };
+        proHeadingRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        proHeadingRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var proName = new TextBlock { Text = Loc.Get("Pro_SettingsName"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        var proBadge = new ProBadge { HideWhenUnlocked = false, VerticalAlignment = VerticalAlignment.Center };
+        Grid.SetColumn(proBadge, 1);
+        proHeadingRow.Children.Add(proName);
+        proHeadingRow.Children.Add(proBadge);
+        title.Children.Add(proHeadingRow);
         title.Children.Add(status);
         var open = new Button { Content = new TextBlock { Text = Loc.Get("Pro_SeeMore"), TextWrapping = TextWrapping.Wrap }, HorizontalAlignment = HorizontalAlignment.Right };
         ToolTipService.SetToolTip(open, Loc.Get("Pro_SeeMore_Tip"));
@@ -786,13 +813,7 @@ public sealed partial class SettingsPage : Page
         });
         _syncs.Add(Render);
 
-        var cardGrid = new Grid { ColumnSpacing = 16 };
-        cardGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        cardGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        cardGrid.Children.Add(head);
-        Grid.SetColumn(change, 1);
-        cardGrid.Children.Add(change);
-        Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = cardGrid });
+        Root.Children.Add(Card(head, change, alignToggle: true));
         Render();
     }
 
@@ -812,19 +833,23 @@ public sealed partial class SettingsPage : Page
         return true;
     }
 
+    private static Grid ButtonContentGrid(string glyph, string label)
+    {
+        var icon = new FontIcon { Glyph = glyph, FontSize = 14, VerticalAlignment = VerticalAlignment.Center };
+        AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+        var text = new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        var grid = new Grid { ColumnSpacing = 8 };
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        grid.Children.Add(icon);
+        Grid.SetColumn(text, 1);
+        grid.Children.Add(text);
+        return grid;
+    }
+
     private Button IconButton(string glyph, string label, string tip)
     {
-        var icon = new FontIcon { Glyph = glyph, FontSize = 14 };
-        AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
-        var b = new Button
-        {
-            Content = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Spacing = 8,
-                Children = { icon, new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap } },
-            },
-        };
+        var b = new Button { Content = ButtonContentGrid(glyph, label) };
         ToolTipService.SetToolTip(b, tip);
         AutomationProperties.SetName(b, label);
         AutomationProperties.SetHelpText(b, tip);
@@ -1007,16 +1032,9 @@ public sealed partial class SettingsPage : Page
 
     private void AddTourCard()
     {
-        var icon = new FontIcon { Glyph = "\uE82F", FontSize = 14 };
-        AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         var button = new Button
         {
-            Content = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Spacing = 8,
-                Children = { icon, new TextBlock { Text = Loc.Get("Tour_Open"), TextWrapping = TextWrapping.Wrap } },
-            },
+            Content = ButtonContentGrid("\uE82F", Loc.Get("Tour_Open")),
             HorizontalAlignment = HorizontalAlignment.Left,
         };
         ToolTipService.SetToolTip(button, Loc.Get("Tour_Open_Tip"));
@@ -1031,11 +1049,15 @@ public sealed partial class SettingsPage : Page
     {
         var content = new StackPanel { Spacing = 8 };
 
-        var statusRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        var busy = new ProgressRing { Width = 16, Height = 16, IsActive = true, Visibility = Visibility.Visible };
+        var statusRow = new Grid { ColumnSpacing = 8 };
+        statusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        statusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        var busy = new ProgressRing { Width = 16, Height = 16, IsActive = true, Visibility = Visibility.Visible, VerticalAlignment = VerticalAlignment.Center };
         var status = Secondary("");
+        status.VerticalAlignment = VerticalAlignment.Center;
         AutomationProperties.SetAutomationId(status, "SettingsAutomationStatusText");
         statusRow.Children.Add(busy);
+        Grid.SetColumn(status, 1);
         statusRow.Children.Add(status);
         content.Children.Add(statusRow);
 
@@ -1088,6 +1110,7 @@ public sealed partial class SettingsPage : Page
                 : Loc.Get(state.StatusKey);
             busy.IsActive = state.ShowBusy;
             busy.Visibility = state.ShowBusy ? Visibility.Visible : Visibility.Collapsed;
+            statusRow.ColumnSpacing = state.ShowBusy ? 8 : 0;
 
             ApplyToggle(shareEventsToggle, state.ShareEventsToggle, Loc.Get("Settings_ShareEventsSub"));
             ApplyToggle(allowControlToggle, state.AllowControlToggle, Loc.Get("Settings_AllowControlSub"));
@@ -1099,7 +1122,7 @@ public sealed partial class SettingsPage : Page
                 var open = state.PrimaryAction == AutomationPortalPrimaryAction.OpenPortal;
                 var label = Loc.Get(open ? "Settings_OpenPortal" : "Settings_GetPortal");
                 var tip = Loc.Get(open ? "Settings_OpenPortal_Tip" : "Settings_GetPortal_Tip");
-                portalAction.Content = label;
+                portalAction.Content = new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap };
                 ToolTipService.SetToolTip(portalAction, tip);
                 AutomationProperties.SetName(portalAction, label);
                 AutomationProperties.SetHelpText(portalAction, tip);
@@ -1181,6 +1204,44 @@ public sealed partial class SettingsPage : Page
     }
 
     private DataTemplate CreateWrappingComboTemplate() => (DataTemplate)Resources["DpWrappingComboTemplate"];
+
+    private double MeasureMaxWidth(IEnumerable<string> texts)
+    {
+        var probe = new TextBlock { FontSize = Appearance.BaseSize };
+        var max = 0.0;
+        foreach (var s in texts)
+        {
+            if (string.IsNullOrEmpty(s)) continue;
+            probe.Text = s;
+            probe.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+            max = Math.Max(max, probe.DesiredSize.Width);
+        }
+        return max;
+    }
+
+    private double DesiredSidePaneItemWidth()
+    {
+        var maxWord = _sections
+            .SelectMany(s => s.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        var wordWidth = MeasureMaxWidth(maxWord);
+        return wordWidth > 0 ? wordWidth + 44 : SettingsCardLayout.BaseSidePaneWidth;
+    }
+
+    private double DesiredDayChipWidth()
+    {
+        var chipTexts = _dayGrids.SelectMany(g => g.Buttons).Select(b => b.Content as string ?? "");
+        var textWidth = MeasureMaxWidth(chipTexts);
+        var pad = 2 * (4 + Math.Max(0, Appearance.TextStep)) + 4;
+        return textWidth > 0 ? textWidth + pad : SettingsCardLayout.MinDayChipWidth;
+    }
+
+    private static void RefreshRadioLayout(DependencyObject node)
+    {
+        if (node is UIElement ui) ui.InvalidateMeasure();
+        var count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(node);
+        for (var i = 0; i < count; i++)
+            RefreshRadioLayout(Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(node, i));
+    }
 
     private double DesiredComboWidth()
     {
@@ -1335,8 +1396,14 @@ public sealed partial class SettingsPage : Page
     {
         var radios = new RadioButtons { MaxColumns = Math.Min(options.Length, 3) };
         AutomationProperties.SetName(radios, name);
-        foreach (var o in options) radios.Items.Add(new TextBlock { Text = o, TextWrapping = TextWrapping.Wrap });
-        _choiceGroups.Add((radios, options.Length));
+        var labels = new List<TextBlock>();
+        foreach (var o in options)
+        {
+            var label = new TextBlock { Text = o, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
+            labels.Add(label);
+            radios.Items.Add(label);
+        }
+        _choiceGroups.Add((radios, options.Length, labels));
         radios.SelectionChanged += (_, _) =>
         {
             if (_loading || radios.SelectedIndex < 0) return;
@@ -1373,7 +1440,9 @@ public sealed partial class SettingsPage : Page
         var times = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
         times.Children.Add(start);
         times.Children.Add(end);
-        _horizontalWrapPanels.Add(times);
+        _workingHoursStart = start;
+        _workingHoursEnd = end;
+        _workingHoursRow = times;
 
         var days = new Grid { ColumnSpacing = 4, RowSpacing = 4 };
         for (var c = 0; c < Week.Length; c++) days.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });

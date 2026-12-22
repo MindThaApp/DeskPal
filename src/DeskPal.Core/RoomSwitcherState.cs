@@ -25,6 +25,8 @@ public sealed record RoomSegment(
     // Tooltip and automation help text: what the room holds, or why it is locked.
     string TooltipKey);
 
+public sealed record PalettePillLayout(bool ShowBadge, bool UseShortText);
+
 // The room switcher and the title bar in one model: which segment is selected, which work, whether the window is narrow,
 // whether Settings is open over the rooms with a Back button or a Pro/About panel is open beside the room, and the one status line.
 public sealed record RoomSwitcherState(
@@ -109,5 +111,25 @@ public sealed record RoomSwitcherState(
             PalettePillWidth: narrow ? 240 : 420,
             SegmentMinWidth: narrow ? 0 : 88,
             SegmentPadding: narrow ? 10 : 14);
+    }
+
+    // Hides the "Ctrl K" badge first when the title-bar pill gets tight, then shortens the placeholder so neither clips.
+    public static PalettePillLayout EvaluatePalettePill(double availableWidth, double fullTextWidth, double badgeWidth, double chromeWidth, double spacing = 8)
+    {
+        if (availableWidth <= 0 || chromeWidth + fullTextWidth + spacing + badgeWidth <= availableWidth + 0.5)
+            return new(ShowBadge: true, UseShortText: false);
+        if (chromeWidth + fullTextWidth <= availableWidth + 0.5)
+            return new(ShowBadge: false, UseShortText: false);
+        return new(ShowBadge: false, UseShortText: true);
+    }
+
+    // Moves the surface bar (Back + page title) onto its own full-width row when the left third cannot hold both without trimming.
+    public static bool ShouldStackSurfaceBar(double rowWidth, double switcherWidth, double surfaceBarWidth)
+    {
+        if (rowWidth <= 0 || switcherWidth <= 0 || surfaceBarWidth <= 0)
+            return false;
+
+        var leftThird = Math.Max(0, (rowWidth - switcherWidth) / 2.0);
+        return surfaceBarWidth > leftThird + 0.5;
     }
 }

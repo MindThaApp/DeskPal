@@ -131,8 +131,8 @@ internal static class Appearance
     }
 
     private static bool IsLeaf(DependencyObject d) =>
-        d is Button or ToggleSwitch or ComboBox or NumberBox or CheckBox or RadioButton or TextBox or NavigationViewItem or ProgressRing
-            or Microsoft.UI.Xaml.Controls.Primitives.ToggleButton;
+        d is Button or ToggleSwitch or ComboBox or NumberBox or CheckBox or RadioButton or TextBox or TimePicker
+            or NavigationViewItem or ProgressRing or Microsoft.UI.Xaml.Controls.Primitives.ToggleButton;
 
     // Text the user can select and copy (status lines, errors, tiles, version and commit, dialogs). The exceptions are
     // text that belongs to something you click: buttons, links, navigation labels, list and menu items.

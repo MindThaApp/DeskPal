@@ -163,4 +163,35 @@ public sealed class RoomSwitcherStateTests
                     $"{Path.GetFileName(dir)}: no string for {key}");
         }
     }
+
+    [Fact]
+    public void PalettePill_HidesBadgeFirst_ThenShortensPlaceholder()
+    {
+        var full = RoomSwitcherState.EvaluatePalettePill(availableWidth: 420, fullTextWidth: 180, badgeWidth: 52, chromeWidth: 41);
+        Assert.True(full.ShowBadge);
+        Assert.False(full.UseShortText);
+
+        // Badge would overflow (41 + 180 + 8 + 52 = 281 > 240), but full placeholder alone fits (41 + 180 = 221 <= 240).
+        var noBadge = RoomSwitcherState.EvaluatePalettePill(availableWidth: 240, fullTextWidth: 180, badgeWidth: 52, chromeWidth: 41);
+        Assert.False(noBadge.ShowBadge);
+        Assert.False(noBadge.UseShortText);
+
+        // Even the full placeholder alone overflows in a 624 px narrow window -> shorten to "Search".
+        var shortened = RoomSwitcherState.EvaluatePalettePill(availableWidth: 110, fullTextWidth: 180, badgeWidth: 52, chromeWidth: 41);
+        Assert.False(shortened.ShowBadge);
+        Assert.True(shortened.UseShortText);
+    }
+
+    [Fact]
+    public void SurfaceBar_StacksOntoFullWidthRow_WhenLeftThirdWouldTrimTitle()
+    {
+        // Wide window (1280): left third is (1280 - 300) / 2 = 490 px -> Back + Settings fits beside switcher.
+        Assert.False(RoomSwitcherState.ShouldStackSurfaceBar(rowWidth: 1280, switcherWidth: 300, surfaceBarWidth: 240));
+
+        // Narrow window (624): left third is (624 - 280) / 2 = 172 px -> stacks so "Einstellungen" is never trimmed.
+        Assert.True(RoomSwitcherState.ShouldStackSurfaceBar(rowWidth: 624, switcherWidth: 280, surfaceBarWidth: 240));
+
+        // Medium window (860) with large German text: left third is (860 - 340) / 2 = 260 px < 290 px -> stacks.
+        Assert.True(RoomSwitcherState.ShouldStackSurfaceBar(rowWidth: 860, switcherWidth: 340, surfaceBarWidth: 290));
+    }
 }

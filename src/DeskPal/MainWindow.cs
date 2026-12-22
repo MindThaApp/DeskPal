@@ -36,8 +36,10 @@ public sealed class MainWindow : Window
     private readonly Grid _root = new();
     private readonly ShellTitleBar _titleBar;
     private readonly RoomSwitcher _switcher = new();
+    private readonly Grid _switcherRow;
     private readonly Grid _surfaceBar;
     private readonly Button _back;
+    private readonly FontIcon _backIcon;
     private readonly TextBlock _surfaceTitle;
     private readonly Border _guardLine;
     private readonly TextBlock _guardText;
@@ -100,6 +102,7 @@ public sealed class MainWindow : Window
         _root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
         _titleBar = new ShellTitleBar(ctx);
+        _root.RowDefinitions[0].Height = new GridLength(_titleBar.BarHeight);
         _titleBar.MenuCommand += RunMenuCommand;
         _titleBar.PaletteRequested += anchor => CommandPaletteFlyout.Show(_root, _ctx, anchor);
         _titleBar.SettingsRequested += () => Navigate("settings");
@@ -107,11 +110,11 @@ public sealed class MainWindow : Window
         _root.Children.Add(_titleBar);
 
         // The switcher row: the Back bar of an open surface on the left, the room switcher in the centre.
-        var backIcon = new FontIcon { Glyph = "\uE72B", FontSize = 14 };
-        AutomationProperties.SetAccessibilityView(backIcon, AccessibilityView.Raw);
+        _backIcon = new FontIcon { Glyph = "\uE72B", FontSize = 14 };
+        AutomationProperties.SetAccessibilityView(_backIcon, AccessibilityView.Raw);
         _back = new Button
         {
-            Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { backIcon, new TextBlock { Text = Loc.Get("Shell_Back") } } },
+            Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _backIcon, new TextBlock { Text = Loc.Get("Shell_Back") } } },
             Style = (Style)Application.Current.Resources["DpTitleBarButtonStyle"],
             Padding = new Thickness(10, 6, 12, 6),
             VerticalAlignment = VerticalAlignment.Center,
@@ -125,9 +128,9 @@ public sealed class MainWindow : Window
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             VerticalAlignment = VerticalAlignment.Center,
             IsTextSelectionEnabled = true,
-            TextTrimming = TextTrimming.CharacterEllipsis,
+            TextWrapping = TextWrapping.Wrap,
         };
-        // Back keeps its size; the surface name takes what is left of the left third and trims (the full name is selectable).
+        // Back keeps its size; the surface name wraps instead of trimming, and when the left third is too tight the bar moves to its own full-width row.
         _surfaceBar = new Grid
         {
             ColumnSpacing = 8,
@@ -140,14 +143,16 @@ public sealed class MainWindow : Window
         _surfaceBar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         Grid.SetColumn(_surfaceTitle, 1);
         // Three columns: equal outer thirds keep the switcher centred, and the Back bar can never run under it.
-        var switcherRow = new Grid { Margin = new Thickness(0, 2, 0, 10), Children = { _surfaceBar, _switcher } };
-        switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        _switcherRow = new Grid { Margin = new Thickness(0, 2, 0, 10), Children = { _surfaceBar, _switcher } };
+        _switcherRow.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _switcherRow.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        _switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        _switcherRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         Grid.SetColumn(_switcher, 1);
         _switcher.RoomInvoked += room => Navigate(room switch { ShellRoom.Bloop => "bloop", ShellRoom.Garden => "garden", _ => "home" });
-        Grid.SetRow(switcherRow, 1);
-        _root.Children.Add(switcherRow);
+        Grid.SetRow(_switcherRow, 1);
+        _root.Children.Add(_switcherRow);
 
         // The one status line for a settings or state file that is not saved (from a newer Desk Pal, or unreadable) or was damaged: selectable, with Copy details.
         _guardText = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, VerticalAlignment = VerticalAlignment.Center };
@@ -212,7 +217,7 @@ public sealed class MainWindow : Window
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             VerticalAlignment = VerticalAlignment.Center,
             IsTextSelectionEnabled = true,
-            TextTrimming = TextTrimming.CharacterEllipsis,
+            TextWrapping = TextWrapping.Wrap,
             // The page below carries its own big heading; this one names the panel for assistive technology only.
             Visibility = Visibility.Collapsed,
         };
@@ -269,6 +274,9 @@ public sealed class MainWindow : Window
         Action onProChanged = () => DispatcherQueue.TryEnqueue(() => _titleBar.Refresh());
         Pro.Changed += onProChanged;
         Closed += (_, _) => Pro.Changed -= onProChanged;
+        Action onAppearanceApplied = () => DispatcherQueue.TryEnqueue(() => TickGuard.Run("main-appearance", () => { ApplyState(animate: false); UpdateDragRegions(); }));
+        Appearance.Applied += onAppearanceApplied;
+        Closed += (_, _) => Appearance.Applied -= onAppearanceApplied;
         Action<SchedulerEvent> onDay = _ => DispatcherQueue.TryEnqueue(() => TickGuard.Run("main-day", _titleBar.Refresh));
         ctx.Scheduler.Event += onDay;
         Closed += (_, _) => ctx.Scheduler.Event -= onDay;
@@ -503,9 +511,12 @@ public sealed class MainWindow : Window
     {
         var width = _root.ActualWidth > 0 ? _root.ActualWidth : AppWindow.ClientSize.Width / Math.Max(1, _root.XamlRoot?.RasterizationScale ?? 1);
         _state = RoomSwitcherState.Evaluate(new RoomSwitcherInput(_room, _surface, width, SettingsReadOnly: _ctx.Hub.File.IsNewerVersion, Panel: _panelKind));
+        _root.RowDefinitions[0].Height = new GridLength(_titleBar.BarHeight);
+        _backIcon.FontSize = Math.Max(8, 14 + Appearance.TextStep);
         _switcher.Apply(_state, animate);
         _titleBar.ApplyLayout(_state);
         _surfaceBar.Visibility = _state.BackVisible ? Visibility.Visible : Visibility.Collapsed;
+        var stackSurfaceBar = false;
         if (_state.BackVisible)
         {
             _surfaceTitle.Text = Loc.Get("Settings_Title");
@@ -514,7 +525,17 @@ public sealed class MainWindow : Window
             Keys.Annotate(_back, Loc.Format("Shell_Back_Tip", roomName), "Esc");
             // The status line of the shell state (Settings open, read-only, Pro, About), read out with the Back button.
             AutomationProperties.SetHelpText(_back, status);
+
+            var inf = new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity);
+            _switcher.Measure(inf);
+            _surfaceBar.Measure(inf);
+            stackSurfaceBar = RoomSwitcherState.ShouldStackSurfaceBar(width, _switcher.DesiredSize.Width, _surfaceBar.DesiredSize.Width);
         }
+        Grid.SetRow(_surfaceBar, 0);
+        Grid.SetColumn(_surfaceBar, 0);
+        Grid.SetColumnSpan(_surfaceBar, stackSurfaceBar ? 3 : 1);
+        Grid.SetRow(_switcher, stackSurfaceBar ? 1 : 0);
+        _switcherRow.RowSpacing = stackSurfaceBar ? 4 : 0;
         AutomationProperties.SetAutomationId(_surfaceBar, _state.Surface == ShellSurface.None ? "ShellSurfaceBar" : ShellRoutes.SurfaceAutomationId(_state.Surface));
         // The panel: narrow windows give it most of the width; its status line is read out with the Close button.
         _panel.Width = Math.Max(300, Math.Min(420, width - 32));
@@ -567,7 +588,7 @@ public sealed class MainWindow : Window
         _titleBar.SetCaptionInset(AppWindow.TitleBar.RightInset / scale);
         var source = InputNonClientPointerSource.GetForWindowId(AppWindow.Id);
         var barWidth = Math.Max(1, Math.Min((int)Math.Ceiling(_titleBar.ActualWidth * scale), AppWindow.ClientSize.Width) - AppWindow.TitleBar.RightInset);
-        RectInt32[] caption = [new(0, 0, barWidth, (int)Math.Ceiling(ShellTitleBar.Height40 * scale))];
+        RectInt32[] caption = [new(0, 0, barWidth, (int)Math.Ceiling(_titleBar.BarHeight * scale))];
         var pass = new List<RectInt32>();
         foreach (var element in _titleBar.InteractiveElements())
         {
