@@ -36,6 +36,8 @@ internal static class Appearance
     private static bool? _appliedHc;
     private static AccessibilitySettings? _accessibility;
     private static UISettings? _colourWatcher;
+    private static bool _watching;
+    private static bool _stopped;
 
     private static AppearanceSettings Current => _settings?.Appearance ?? new AppearanceSettings();
 
@@ -52,21 +54,33 @@ internal static class Appearance
 
     // Windows High Contrast, the system theme and the accent can change while the app runs. The brushes and every open
     // window are re-applied at once, not only when a setting in the app changes.
+    // ColorValuesChanged comes first and on its own: it also fires when High Contrast is switched, and it works in an
+    // unpackaged run, where Windows refuses the HighContrastChanged subscription (COMException 0x80070490).
     private static void WatchSystemColours()
     {
-        if (_accessibility is not null) return;
+        if (_watching) return;
         var queue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
         if (queue is null) return;
-        void Reapply() => queue.TryEnqueue(() => TickGuard.Run("appearance-system-change", () => Apply(force: true)));
-        try
-        {
-            _accessibility = new AccessibilitySettings();
-            _accessibility.HighContrastChanged += (_, _) => Reapply();
-            _colourWatcher = new UISettings();
-            _colourWatcher.ColorValuesChanged += (_, _) => Reapply();
-        }
-        catch (Exception ex) { Logger.Log("system colour watch failed: " + ex.Message); }
+        _watching = true;
+        void Reapply() => queue.TryEnqueue(() => { if (!_stopped) TickGuard.Run("appearance-system-change", () => Apply(force: true)); });
+        SystemWatch.SubscribeEach(Logger.Log,
+            ("colour values", () =>
+            {
+                var ui = new UISettings();
+                ui.ColorValuesChanged += (_, _) => Reapply();
+                _colourWatcher = ui;
+            }),
+            ("high contrast", () =>
+            {
+                var access = new AccessibilitySettings();
+                access.HighContrastChanged += (_, _) => Reapply();
+                _accessibility = access;
+            }));
     }
+
+    // Called first thing when the app quits: work queued for later (text scaling, system colour changes) must not
+    // touch windows whose XAML is already torn down (that throws RPC_E_WRONG_THREAD 0x8001010E).
+    public static void Stop() => _stopped = true;
 
     public static void Register(Window window, FrameworkElement root, Role role)
     {
@@ -126,7 +140,8 @@ internal static class Appearance
         root.DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
             ScaleQueued.Remove(root);
-            try { ScaleTree(root, Current.TextStep); } catch (Exception ex) { Logger.Log("text scale failed: " + ex.Message); }
+            if (_stopped) return;
+            try { ScaleTree(root, Current.TextStep); } catch (Exception ex) { Logger.Log("text scale failed: " + ErrorDetails.Describe(ex)); }
         });
     }
 
