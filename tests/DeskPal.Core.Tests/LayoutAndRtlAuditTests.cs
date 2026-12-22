@@ -76,6 +76,10 @@ public class LayoutAndRtlAuditTests
         Assert.Contains("radios.MaxColumns = narrow ? 1", cs, StringComparison.Ordinal);
         Assert.Contains("twoRowDays = width < 560", cs, StringComparison.Ordinal);
         Assert.Contains("Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight", cs, StringComparison.Ordinal);
+        Assert.Contains("DpWrappingComboTemplate", xaml, StringComparison.Ordinal);
+        Assert.Contains("TextWrapping=\"Wrap\"", xaml, StringComparison.Ordinal);
+        Assert.Contains("DpWrappingComboTemplate", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsCardLayout.Evaluate", cs, StringComparison.Ordinal);
     }
 
     [Fact]

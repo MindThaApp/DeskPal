@@ -18,6 +18,7 @@ public static class DpPalette
     public const string FamilyMove = "DpFamilyMoveBrush";
     public const string FamilyEyes = "DpFamilyEyesBrush";
     public const string FamilyWater = "DpFamilyWaterBrush";
+    public const string RingTrack = "DpRingTrackBrush";
     // The room switcher: its track, the selected room's card with its identity underline, and the labels.
     public const string SwitcherTrack = "DpSwitcherTrackBrush";
     public const string SwitcherTrackBorder = "DpSwitcherTrackBorderBrush";
@@ -54,11 +55,12 @@ public static class DpPalette
     public const string ButtonText = "sys:SystemColorButtonTextColor";
     public const string Window = "sys:SystemColorWindowColor";
     public const string ButtonFace = "sys:SystemColorButtonFaceColor";
+    public const string GrayText = "sys:SystemColorGrayTextColor";
 
     public static readonly IReadOnlyList<string> Keys =
     [
         Identity, IdentityOn, IdentityHover, IdentityPressed, IdentityBorder, IdentityLink, IdentityLinkHover,
-        FamilyMove, FamilyEyes, FamilyWater,
+        FamilyMove, FamilyEyes, FamilyWater, RingTrack,
         SwitcherTrack, SwitcherTrackBorder, SwitcherText, SwitcherIndicator, SwitcherIndicatorBorder, SwitcherIndicatorText, SwitcherUnderline,
         Wall, Desk, DeskEdge, DeskText, RibbonTrack, RibbonHold,
         ShelfSky, ShelfSoil, ShelfSill, ShelfText, Toast, ToastText, ToastAction,
@@ -72,7 +74,7 @@ public static class DpPalette
             [IdentityHover] = "#0E3A4C", [IdentityPressed] = "#1B4A5E",
             [IdentityBorder] = "#00000000",
             [IdentityLink] = "#012837", [IdentityLinkHover] = "#0E3A4C",
-            [FamilyMove] = "#B34A0A", [FamilyEyes] = "#4F52D9", [FamilyWater] = "#0A6E69",
+            [FamilyMove] = "#B34A0A", [FamilyEyes] = "#4F52D9", [FamilyWater] = "#0A6E69", [RingTrack] = "#DCDCDC",
             [SwitcherTrack] = "#EAEAEA", [SwitcherTrackBorder] = "#D4D4D4", [SwitcherText] = "#3B3B3B",
             [SwitcherIndicator] = "#FFFFFF", [SwitcherIndicatorBorder] = "#D4D4D4", [SwitcherIndicatorText] = "#1A1A1A",
             [SwitcherUnderline] = "#012837",
@@ -87,7 +89,7 @@ public static class DpPalette
             [IdentityHover] = "#8FDCE9", [IdentityPressed] = "#7ACBD9",
             [IdentityBorder] = "#00000000",
             [IdentityLink] = "#A3EAF5", [IdentityLinkHover] = "#8FDCE9",
-            [FamilyMove] = "#FF9F5A", [FamilyEyes] = "#9496FF", [FamilyWater] = "#45C9C0",
+            [FamilyMove] = "#FF9F5A", [FamilyEyes] = "#9496FF", [FamilyWater] = "#45C9C0", [RingTrack] = "#3E3E3E",
             [SwitcherTrack] = "#2A2A2A", [SwitcherTrackBorder] = "#3A3A3A", [SwitcherText] = "#D6D6D6",
             [SwitcherIndicator] = "#3D3D3D", [SwitcherIndicatorBorder] = "#4A4A4A", [SwitcherIndicatorText] = "#FFFFFF",
             [SwitcherUnderline] = "#A3EAF5",
@@ -102,7 +104,7 @@ public static class DpPalette
             [IdentityHover] = Highlight, [IdentityPressed] = Highlight,
             [IdentityBorder] = ButtonText,
             [IdentityLink] = Hotlight, [IdentityLinkHover] = Hotlight,
-            [FamilyMove] = WindowText, [FamilyEyes] = WindowText, [FamilyWater] = WindowText,
+            [FamilyMove] = WindowText, [FamilyEyes] = WindowText, [FamilyWater] = WindowText, [RingTrack] = GrayText,
             // High contrast: the track is the window with a ButtonText edge, the selected room is Highlight / HighlightText.
             [SwitcherTrack] = Window, [SwitcherTrackBorder] = ButtonText, [SwitcherText] = WindowText,
             [SwitcherIndicator] = Highlight, [SwitcherIndicatorBorder] = ButtonText, [SwitcherIndicatorText] = HighlightText,

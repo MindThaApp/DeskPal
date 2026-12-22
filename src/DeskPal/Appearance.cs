@@ -569,6 +569,7 @@ internal static class Appearance
             "SystemColorButtonTextColor" => 18,
             "SystemColorWindowColor" => 5,
             "SystemColorButtonFaceColor" => 15,
+            "SystemColorGrayTextColor" => 17,
             _ => 8, // SystemColorWindowTextColor
         };
         var c = GetSysColor(index);

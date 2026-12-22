@@ -1,6 +1,7 @@
 <Application x:Class="DeskPal.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:DeskPal">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -69,7 +70,30 @@
                 <Setter Property="Background" Value="{ThemeResource ControlStrongFillColorDefaultBrush}" />
             </Style>
             <Style x:Key="ProgressRingTrackStyle" TargetType="ProgressRing">
-                <Setter Property="Background" Value="{ThemeResource ControlFillColorSecondaryBrush}" />
+                <Setter Property="Background" Value="{ThemeResource DpRingTrackBrush}" />
+                <Setter Property="Foreground" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="local:RingArc.Attach" Value="True" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ProgressRing">
+                            <Grid x:Name="LayoutRoot" Background="Transparent">
+                                <Ellipse x:Name="TrackEllipse"
+                                         Stroke="{TemplateBinding Background}"
+                                         StrokeThickness="4" />
+                                <Path x:Name="ProgressArc"
+                                      Stroke="{TemplateBinding Foreground}"
+                                      StrokeThickness="4"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      Visibility="Collapsed" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
             </Style>
             <Style x:Key="QuickTileStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
                 <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
