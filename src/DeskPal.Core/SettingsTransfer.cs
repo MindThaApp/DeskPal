@@ -331,35 +331,19 @@ public static class SettingsTransfer
     }
 
     /// <summary>
-    /// Writes an export to the file the user picked. A missing file is created by moving a finished temp file into
-    /// place without overwriting; an empty file (made by the picker) is filled and emptied again if the write fails;
-    /// a file that has content is never touched and a numbered neighbour "name (2).json" is used. Returns the path written.
+    /// Writes an export to the file the user picked. The text goes to a new temp file first. A missing file is created by
+    /// moving it into place without overwriting; an empty regular file (made by the picker) is swapped for it; a link or a file
+    /// that has content is never touched and a numbered neighbour "name (2).json" is used. Returns the path written.
     /// </summary>
-    public static string WriteExportFile(string path, string json)
+    public static string WriteExportFile(string path, string json) => WriteExportFile(path, json, null);
+
+    /// <param name="beforeSwap">Tests only: runs between the last check and the swap.</param>
+    public static string WriteExportFile(string path, string json, Action? beforeSwap)
     {
         if (string.IsNullOrWhiteSpace(path)) throw new IOException("no file path");
         path = Path.GetFullPath(path);
         var dir = Path.GetDirectoryName(path) ?? throw new IOException("no folder");
         var bytes = Utf8.GetBytes(json);
-
-        if (File.Exists(path) && new FileInfo(path).Length == 0)
-        {
-            try
-            {
-                using var fs = new FileStream(path, FileMode.Open, FileAccess.Write, FileShare.None);
-                if (fs.Length == 0)
-                {
-                    try { fs.Write(bytes); fs.Flush(true); }
-                    catch
-                    {
-                        try { fs.SetLength(0); } catch (Exception) { }
-                        throw;
-                    }
-                    return path;
-                }
-            }
-            catch (IOException) { }
-        }
 
         var stem = Path.GetFileNameWithoutExtension(path);
         var ext = Path.GetExtension(path);
@@ -373,16 +357,17 @@ public static class SettingsTransfer
                 fs.Write(bytes);
                 fs.Flush(true);
             }
+            if (TryReplaceEmpty(temp, path, beforeSwap)) return path;
             for (var i = 1; i <= 999; i++)
             {
                 var target = i == 1 ? path : Path.Combine(dir, $"{stem} ({i}){ext}");
-                if (File.Exists(target)) continue;
+                if (IsTaken(target)) continue;
                 try
                 {
                     File.Move(temp, target, overwrite: false);
                     return target;
                 }
-                catch (IOException) when (File.Exists(target)) { }
+                catch (IOException) when (IsTaken(target)) { }
             }
             throw new IOException("no free file name");
         }
@@ -391,5 +376,47 @@ public static class SettingsTransfer
             // Only the temp file this call created; it is gone already after a successful move.
             if (created && File.Exists(temp)) { try { File.Delete(temp); } catch (Exception) { } }
         }
+    }
+
+    // Swaps the finished temp file in for the empty file at the path. What was there is moved to a name of its own first and
+    // removed only when it really is empty, so text written there in the last instant gets its name back.
+    private static bool TryReplaceEmpty(string temp, string path, Action? beforeSwap)
+    {
+        if (!IsEmptyRegularFile(path)) return false;
+        beforeSwap?.Invoke();
+        var aside = Path.Combine(Path.GetDirectoryName(path)!, $"deskpal-{Guid.NewGuid():N}.tmp");
+        try { File.Replace(temp, path, aside, ignoreMetadataErrors: true); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PlatformNotSupportedException)
+        {
+            // Locked, say. A swap that stopped half-way has only moved the file aside: move it back.
+            if (IsTaken(aside) && !IsTaken(path)) File.Move(aside, path, overwrite: false);
+            return false;
+        }
+        if (IsEmptyRegularFile(aside))
+        {
+            // The picker's empty file under the unique name this call gave it.
+            try { File.Delete(aside); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            return true;
+        }
+        File.Move(path, temp, overwrite: false);
+        File.Move(aside, path, overwrite: false);
+        return false;
+    }
+
+    private static bool IsEmptyRegularFile(string path)
+    {
+        try
+        {
+            var info = new FileInfo(path);
+            return info.Exists && info.LinkTarget is null && info.Length == 0;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    // Looks at the name itself, not at what a link points to, so a link to a missing file counts as taken too.
+    private static bool IsTaken(string path)
+    {
+        try { _ = File.GetAttributes(path); return true; }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return false; }
     }
 }
