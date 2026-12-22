@@ -28,8 +28,9 @@ public static class PackagedApp
     // The deskpal: link this launch was started with: from the command line, or (packaged) from the protocol activation.
     public static string? StartLinkArg()
     {
-        var arg = DeskPalLink.FindArg(Environment.GetCommandLineArgs().Skip(1));
-        if (arg is not null || !IsPackaged) return arg;
+        var args = Environment.GetCommandLineArgs().Skip(1).ToArray();
+        var arg = DeskPalLink.FindArg(args);
+        if (arg is not null || !IsPackaged || !DeskPalLink.MayReadActivation(args)) return arg;
         try
         {
             var activated = AppInstance.GetCurrent().GetActivatedEventArgs();

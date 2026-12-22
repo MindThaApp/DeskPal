@@ -11,6 +11,16 @@ public sealed record DeskPalLink(string Page, string? Section, bool Supported)
     // The first deskpal: argument, or null.
     public static string? FindArg(IEnumerable<string> args) => args.FirstOrDefault(IsLinkArg)?.Trim();
 
+    // False for a toast click or any other COM start. Reading the activation arguments of such a start before the
+    // notification manager is registered ends the process, and a second copy never registers; it is never a link either.
+    public static bool MayReadActivation(IEnumerable<string> args) => !args.Any(a =>
+    {
+        var t = a.Trim();
+        return t.StartsWith("----AppNotificationActivated:", StringComparison.OrdinalIgnoreCase)
+            || t.Equals("-Embedding", StringComparison.OrdinalIgnoreCase)
+            || t.Equals("/Embedding", StringComparison.OrdinalIgnoreCase);
+    });
+
     public static string NormalizePage(string? page)
     {
         var p = page?.Trim().ToLowerInvariant();
