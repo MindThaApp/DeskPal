@@ -712,7 +712,7 @@ public sealed partial class SettingsPage : Page
         AutomationProperties.SetAutomationId(card, "SettingsLanguageSheet");
         AutomationProperties.SetName(card, Loc.Get("Language_Sheet_Title"));
         card.FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        var scrim = new Border { Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SmokeFillColorDefaultBrush"] };
+        var scrim = new Border { Style = (Style)Application.Current.Resources["DpScrimStyle"] };
         AutomationProperties.SetAccessibilityView(scrim, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         SheetHost.Children.Add(scrim);
         SheetHost.Children.Add(card);

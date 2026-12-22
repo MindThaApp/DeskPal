@@ -137,8 +137,8 @@ internal sealed class ShellTitleBar : Grid
         Children.Add(_palette);
 
         // ---- right: Pro trial chip, Pause split button, gear ----
-        _proText = new TextBlock { MaxWidth = 200, FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = ProMark.Foreground(), TextTrimming = TextTrimming.CharacterEllipsis };
-        var star = new FontIcon { Glyph = "\uE734", FontSize = 12, Foreground = ProMark.Foreground() };
+        _proText = new TextBlock { MaxWidth = 200, FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Style = (Style)Application.Current.Resources["DpProTextStyle"], TextTrimming = TextTrimming.CharacterEllipsis };
+        var star = new FontIcon { Glyph = "\uE734", FontSize = 12, Style = (Style)Application.Current.Resources["DpProIconStyle"] };
         AutomationProperties.SetAccessibilityView(star, AccessibilityView.Raw);
         _proChip = new Button
         {
@@ -146,7 +146,7 @@ internal sealed class ShellTitleBar : Grid
             {
                 CornerRadius = new CornerRadius(14),
                 Padding = new Thickness(10, 4, 10, 5),
-                Background = ProMark.Background(),
+                Style = (Style)Application.Current.Resources["DpProBadgeStyle"],
                 Child = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { star, _proText } },
             },
             Padding = new Thickness(0),

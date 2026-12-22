@@ -301,9 +301,6 @@ internal sealed class WeeklyTrendsView : UserControl
     {
         _chartGrid.Children.Clear();
         _chartBars.Clear();
-        var accent = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
-        var partial = (Brush)Application.Current.Resources["AccentFillColorSecondaryBrush"];
-        var track = (Brush)Application.Current.Resources["ControlStrongFillColorDefaultBrush"];
 
         for (var i = 0; i < trends.Days.Count; i++)
         {
@@ -311,9 +308,9 @@ internal sealed class WeeklyTrendsView : UserControl
             var barHeight = !day.HasRecord
                 ? 2.0
                 : Math.Max(4.0, Math.Round(ChartHeight * (day.ComplianceScore / 100.0)));
-            var barBrush = !day.HasRecord
-                ? track
-                : day.GoalMet ? accent : day.ComplianceScore > 0 ? partial : track;
+            var barStyleKey = !day.HasRecord
+                ? "DpTrendsBarTrackStyle"
+                : day.GoalMet ? "DpTrendsBarFullStyle" : day.ComplianceScore > 0 ? "DpTrendsBarPartialStyle" : "DpTrendsBarTrackStyle";
 
             var pctLabel = new TextBlock
             {
@@ -331,7 +328,7 @@ internal sealed class WeeklyTrendsView : UserControl
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 Margin = new Thickness(6, 0, 6, 0),
                 CornerRadius = new CornerRadius(3),
-                Background = barBrush,
+                Style = (Style)Application.Current.Resources[barStyleKey],
                 Opacity = day.HasRecord ? 1.0 : 0.35,
             };
             _chartBars.Add(bar);

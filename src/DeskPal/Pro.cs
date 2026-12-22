@@ -52,24 +52,11 @@ internal static class Pro
     public static bool SummaryDue => _licence is { ExpirySummaryDue: true };
 }
 
-// The shared Pro mark: a violet to pink to orange gradient with white bold text. In high contrast it falls back to
-// the system highlight colours. Everything that shows a Pro pill takes its brushes from here.
+// The shared Pro mark: a violet to pink to orange gradient with white bold text. In high contrast Appearance.DefineBrushes
+// supplies the system highlight colours under DpProBackgroundBrush / DpProForegroundBrush.
 internal static class ProMark
 {
-    private static readonly Windows.UI.ViewManagement.AccessibilitySettings Access = new();
-
-    public static bool HighContrast
-    {
-        get { try { return Access.HighContrast; } catch { return false; } }
-    }
-
-    public static Brush Background() => HighContrast ? System("SystemColorHighlightColorBrush") : Gradient();
-
-    public static Brush Foreground() => HighContrast
-        ? System("SystemColorHighlightTextColorBrush")
-        : new SolidColorBrush(Microsoft.UI.Colors.White);
-
-    private static Brush Gradient() => new LinearGradientBrush
+    public static Brush Gradient() => new LinearGradientBrush
     {
         StartPoint = new Windows.Foundation.Point(0, 0),
         EndPoint = new Windows.Foundation.Point(1, 0),
@@ -80,11 +67,6 @@ internal static class ProMark
             new GradientStop { Color = Windows.UI.Color.FromArgb(255, 0xFF, 0x9A, 0x3D), Offset = 1 },
         },
     };
-
-    private static Brush System(string key) =>
-        Application.Current.Resources.TryGetValue(key, out var b) && b is Brush brush
-            ? brush
-            : (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"];
 }
 
 // The small "Pro" pill shown next to Pro items.
@@ -102,13 +84,13 @@ internal sealed partial class ProBadge : UserControl
         {
             CornerRadius = new CornerRadius(8),
             Padding = new Thickness(7, 1, 7, 2),
-            Background = ProMark.Background(),
+            Style = (Style)Application.Current.Resources["DpProBadgeStyle"],
             Child = new TextBlock
             {
                 Text = text,
                 FontSize = 12,
                 FontWeight = Microsoft.UI.Text.FontWeights.Bold,
-                Foreground = ProMark.Foreground(),
+                Style = (Style)Application.Current.Resources["DpProTextStyle"],
             },
         };
         AutomationProperties.SetName(this, text);

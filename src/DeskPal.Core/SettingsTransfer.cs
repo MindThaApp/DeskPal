@@ -187,7 +187,7 @@ public static class SettingsTransfer
     /// <summary>A deep copy of the portable preferences, independent of later changes to <paramref name="s"/>.</summary>
     public static DeskPalSettings Snapshot(DeskPalSettings s)
     {
-        var copy = new DeskPalSettings();
+        var copy = new DeskPalSettings { SettingsVersion = s.SettingsVersion };
         CopyPortable(s, copy);
         var w = s.WorkingHours ?? new();
         copy.WorkingHours = new WorkingHours { Days = [.. w.Days ?? []], Start = w.Start, End = w.End };

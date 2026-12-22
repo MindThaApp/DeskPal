@@ -2,16 +2,51 @@
   <!-- Reproducible builds: keep build machine paths out of binaries and symbols. PathMap is case-sensitive, so map each casing. -->
   <PropertyGroup>
     <Deterministic>true</Deterministic>
-    <RepoRootDir>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</RepoRootDir>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <_RepoRootDir>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</_RepoRootDir>
+    <_RepoRootDirLower>$([System.String]::new('$(_RepoRootDir)').ToLowerInvariant())</_RepoRootDirLower>
     <ProjectDirMapped>$([MSBuild]::EnsureTrailingSlash('$(MSBuildProjectDirectory)'))</ProjectDirMapped>
     <UserProfileDir Condition="'$(USERPROFILE)' != ''">$([MSBuild]::EnsureTrailingSlash('$(USERPROFILE)'))</UserProfileDir>
+    <_UserProfileDirLower Condition="'$(UserProfileDir)' != ''">$([System.String]::new('$(UserProfileDir)').ToLowerInvariant())</_UserProfileDirLower>
     <NuGetCacheDir Condition="'$(NUGET_PACKAGES)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))</NuGetCacheDir>
     <NuGetCacheDir Condition="'$(NuGetCacheDir)' == '' and '$(UserProfileDir)' != ''">$(UserProfileDir).nuget\packages\</NuGetCacheDir>
+    <_NuGetCacheDirLower Condition="'$(NuGetCacheDir)' != ''">$([System.String]::new('$(NuGetCacheDir)').ToLowerInvariant())</_NuGetCacheDirLower>
     <LocalAppDataDir Condition="'$(LOCALAPPDATA)' != ''">$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))</LocalAppDataDir>
-    <PathMap>$(RepoRootDir)=/_/,$(RepoRootDir.ToLowerInvariant())=/_/,$(ProjectDirMapped)=/_p/,$(ProjectDirMapped.ToLowerInvariant())=/_p/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,c:\Dev\=/_d/,C:\DEV\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
-    <PathMap Condition="'$(UserProfileDir)' != ''">$(PathMap),$(UserProfileDir)=/_u/,$(UserProfileDir.ToLowerInvariant())=/_u/</PathMap>
-    <PathMap Condition="'$(NuGetCacheDir)' != ''">$(PathMap),$(NuGetCacheDir)=/_n/,$(NuGetCacheDir.ToLowerInvariant())=/_n/</PathMap>
-    <PathMap Condition="'$(LocalAppDataDir)' != ''">$(PathMap),$(LocalAppDataDir)=/_a/,$(LocalAppDataDir.ToLowerInvariant())=/_a/</PathMap>
+    <_LocalAppDataDirLower Condition="'$(LocalAppDataDir)' != ''">$([System.String]::new('$(LocalAppDataDir)').ToLowerInvariant())</_LocalAppDataDirLower>
+
+    <_PathMapRepo>$(_RepoRootDir)=/_/</_PathMapRepo>
+    <_PathMapRepo Condition="'$(_RepoRootDirLower)' != '$(_RepoRootDir)'">$(_PathMapRepo),$(_RepoRootDirLower)=/_/</_PathMapRepo>
+
+    <!-- Other tools (the XAML compiler) record the same files with a different casing of the drive letter / "Dev" folder
+         than the casing the build was launched from. PathMap is case-sensitive and the generic drive rule below leaves the
+         repo-relative remainder in place, so map the repo root under every casing of that prefix (real and lower-case remainder). -->
+    <_RepoRootTail Condition="$(_RepoRootDir.Length) &gt; 7 and '$(_RepoRootDir.Substring(1, 6))' == ':\dev\'">$(_RepoRootDir.Substring(7))</_RepoRootTail>
+    <_RepoRootTailLower Condition="'$(_RepoRootTail)' != ''">$(_RepoRootTail.ToLowerInvariant())</_RepoRootTailLower>
+    <_RepoDriveUpper Condition="'$(_RepoRootTail)' != ''">$(_RepoRootDir.Substring(0, 1).ToUpperInvariant())</_RepoDriveUpper>
+    <_RepoDriveLower Condition="'$(_RepoRootTail)' != ''">$(_RepoRootDir.Substring(0, 1).ToLowerInvariant())</_RepoDriveLower>
+    <_RepoRootCasings Condition="'$(_RepoRootTail)' != ''">$(_RepoDriveUpper):\Dev\$(_RepoRootTail)=/_/,$(_RepoDriveUpper):\dev\$(_RepoRootTail)=/_/,$(_RepoDriveUpper):\DEV\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\Dev\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\dev\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\DEV\$(_RepoRootTail)=/_/</_RepoRootCasings>
+    <_RepoRootCasings Condition="'$(_RepoRootTail)' != '' and '$(_RepoRootTailLower)' != '$(_RepoRootTail)'">$(_RepoRootCasings),$(_RepoDriveUpper):\Dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveUpper):\dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveUpper):\DEV\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\Dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\DEV\$(_RepoRootTailLower)=/_/</_RepoRootCasings>
+    <_PathMapRepo Condition="'$(_RepoRootCasings)' != ''">$(_RepoRootCasings)</_PathMapRepo>
+    <_PathMapRepo Condition="'$(_RepoRootCasings)' != '' and !$(_RepoRootCasings.Contains('$(_RepoRootDir)=/_/'))">$(_PathMapRepo),$(_RepoRootDir)=/_/</_PathMapRepo>
+
+    <_PathMapNuGet Condition="'$(NuGetCacheDir)' != ''">$(NuGetCacheDir)=/_n/</_PathMapNuGet>
+    <_PathMapNuGet Condition="'$(_NuGetCacheDirLower)' != '' and '$(_NuGetCacheDirLower)' != '$(NuGetCacheDir)'">$(_PathMapNuGet),$(_NuGetCacheDirLower)=/_n/</_PathMapNuGet>
+
+    <_PathMapLocal Condition="'$(LocalAppDataDir)' != ''">$(LocalAppDataDir)=/_a/</_PathMapLocal>
+    <_PathMapLocal Condition="'$(_LocalAppDataDirLower)' != '' and '$(_LocalAppDataDirLower)' != '$(LocalAppDataDir)'">$(_PathMapLocal),$(_LocalAppDataDirLower)=/_a/</_PathMapLocal>
+
+    <_PathMapUser Condition="'$(UserProfileDir)' != ''">$(UserProfileDir)=/_u/</_PathMapUser>
+    <_PathMapUser Condition="'$(_UserProfileDirLower)' != '' and '$(_UserProfileDirLower)' != '$(UserProfileDir)'">$(_PathMapUser),$(_UserProfileDirLower)=/_u/</_PathMapUser>
+
+    <PathMap>$(_PathMapRepo)</PathMap>
+    <PathMap Condition="'$(_PathMapNuGet)' != ''">$(PathMap),$(_PathMapNuGet)</PathMap>
+    <PathMap Condition="'$(_PathMapLocal)' != ''">$(PathMap),$(_PathMapLocal)</PathMap>
+    <PathMap Condition="'$(_PathMapUser)' != ''">$(PathMap),$(_PathMapUser)</PathMap>
+    <PathMap>$(PathMap),$(ProjectDirMapped)=/_p/,$(ProjectDirMapped.ToLowerInvariant())=/_p/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,c:\Dev\=/_d/,C:\DEV\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
+
     <NoPdb Condition="'$(NoPdb)' == '' and ('$(Configuration)' == 'Release' or '$(PublishRelease)' == 'true')">true</NoPdb>
     <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
   </PropertyGroup>

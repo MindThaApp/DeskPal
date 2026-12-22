@@ -226,4 +226,113 @@ public sealed class SettingsSessionTests : IDisposable
         Assert.Contains("_session?.End()", code, StringComparison.Ordinal);
         Assert.Contains("ToolTipService.SetToolTip(RevertButton", code, StringComparison.Ordinal);
     }
+
+    // ---- version bump & destructive gate ----
+
+    [Fact]
+    public void Baseline_CarriesSettingsVersion_SoV4ExplicitChoicesSurviveRestart()
+    {
+        var live = new DeskPalSettings { SettingsVersion = DeskPalSettings.CurrentVersion, StretchMinutes = 40 };
+        live.Appearance.Accent = AccentChoice.Windows;
+        new SettingsSession(live, BaselinePath).Begin();
+
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(BaselinePath));
+        Assert.Equal(DeskPalSettings.CurrentVersion, doc.RootElement.GetProperty("SettingsVersion").GetInt32());
+
+        var afterRestart = new DeskPalSettings { SettingsVersion = DeskPalSettings.CurrentVersion, StretchMinutes = 60 };
+        afterRestart.Appearance.Theme = ThemeChoice.Dark;
+        afterRestart.Appearance.Accent = AccentChoice.MidnightInk;
+        var session = new SettingsSession(afterRestart, BaselinePath);
+        session.Begin();
+        Assert.True(session.Resumed);
+        Assert.Equal(ImportOutcome.Applied, session.Revert(() => true, out _));
+        Assert.Equal(AccentChoice.Windows, afterRestart.Appearance.Accent);
+        Assert.Equal(40, afterRestart.StretchMinutes);
+    }
+
+    [Fact]
+    public void AcrossAVersionBump_ResumedBaselineIsMigratedOnLoad_BeforeCompareAndRevert()
+    {
+        // A v3 session left settings.revert.json with v3 defaults (StretchMinutes=40, CrashReports=Ask, Accent=Windows)
+        // and user also had EyesMinutes=30 before the bump.
+        var v3Baseline = """
+            {
+              "SettingsVersion": 3,
+              "StretchMinutes": 40,
+              "EyesMinutes": 30,
+              "CrashReports": "Ask",
+              "Appearance": { "Accent": "Windows", "Theme": "System" }
+            }
+            """;
+        File.WriteAllText(BaselinePath, v3Baseline);
+        var baselineBytesBefore = File.ReadAllBytes(BaselinePath);
+
+        // App updates to v4: startup migrates settings.json to v4 (Stretch=30, CrashReports=Always, Accent=MidnightInk).
+        // Case A: no user edits after bump -> IsChanged must be false.
+        var migratedLive = new DeskPalSettings { SettingsVersion = DeskPalSettings.CurrentVersion, EyesMinutes = 30 };
+        migratedLive.Migrate();
+        var cleanSession = new SettingsSession(migratedLive, BaselinePath);
+        cleanSession.Begin();
+        Assert.True(cleanSession.Resumed);
+        Assert.False(cleanSession.IsChanged);
+        Assert.Equal(baselineBytesBefore, File.ReadAllBytes(BaselinePath));
+
+        // Case B: user had changed EyesMinutes to 20 before restart, then clicks Revert in v4.
+        var editedLive = new DeskPalSettings { SettingsVersion = DeskPalSettings.CurrentVersion, EyesMinutes = 20 };
+        editedLive.Migrate();
+        var session = new SettingsSession(editedLive, BaselinePath);
+        session.Begin();
+        Assert.True(session.Resumed);
+        Assert.True(session.IsChanged);
+        Assert.Equal(ImportOutcome.Applied, session.Revert(() => true, out _));
+
+        // User's pre-visit EyesMinutes=30 is restored, and v4 migrations stay intact (never reverted to v3 values).
+        Assert.Equal(30, editedLive.EyesMinutes);
+        Assert.Equal(DeskPalSettings.RecommendedMovementMinutes, editedLive.StretchMinutes);
+        Assert.Equal(CrashReportingMode.Always, editedLive.CrashReports);
+        Assert.Equal(AccentChoice.MidnightInk, editedLive.Appearance.Accent);
+        Assert.Equal(DeskPalSettings.CurrentVersion, editedLive.SettingsVersion);
+        Assert.Equal(baselineBytesBefore, File.ReadAllBytes(BaselinePath));
+    }
+
+    [Fact]
+    public void Revert_NeverOverwritesANewerSettingsFile_AndNeverDeletesANewerBaseline()
+    {
+        // A newer Desk Pal left a v99 baseline (with an enum value v4 cannot parse).
+        var newerBaseline = """{ "SettingsVersion": 99, "Water": "FutureMode", "StretchMinutes": 45 }""";
+        File.WriteAllText(BaselinePath, newerBaseline);
+        var baselineBefore = File.ReadAllBytes(BaselinePath);
+
+        var live = new DeskPalSettings { SettingsVersion = DeskPalSettings.CurrentVersion };
+        var session = new SettingsSession(live, BaselinePath);
+        session.Begin();
+        Assert.False(session.Resumed);
+        Assert.Equal(baselineBefore, File.ReadAllBytes(BaselinePath));
+        session.End();
+        Assert.Equal(baselineBefore, File.ReadAllBytes(BaselinePath));
+
+        // Revert across a version bump saves through SettingsFile: if a newer settings.json appeared, it is kept byte-for-byte.
+        var settingsPath = Path.Combine(_dir, "settings.json");
+        var time = new FixedTime(DateTimeOffset.UtcNow);
+        File.WriteAllText(settingsPath, """{ "SettingsVersion": 3, "StretchMinutes": 45, "Appearance": { "Accent": "Windows" } }""");
+        var file = new SettingsFile(settingsPath, time);
+        var loaded = file.Load();
+        loaded.Migrate();
+        Assert.Equal(SettingsSaveResult.Saved, file.Save(loaded));
+
+        var v3BaselinePath = Path.Combine(_dir, "v3." + SettingsSession.FileName);
+        File.WriteAllText(v3BaselinePath, """{ "SettingsVersion": 3, "StretchMinutes": 35, "Appearance": { "Accent": "Windows" } }""");
+        var s = new SettingsSession(loaded, v3BaselinePath, time);
+        s.Begin();
+        Assert.True(s.Resumed);
+
+        var newerSettings = """{ "SettingsVersion": 99, "Water": "FutureMode", "FutureField": 123 }""";
+        File.WriteAllText(settingsPath, newerSettings);
+        var newerBytes = File.ReadAllBytes(settingsPath);
+
+        var outcome = s.Revert(() => file.Save(loaded) == SettingsSaveResult.Saved, out _);
+        Assert.Equal(ImportOutcome.NotSaved, outcome);
+        Assert.Equal(newerBytes, File.ReadAllBytes(settingsPath));
+        Assert.Equal(45, loaded.StretchMinutes);
+    }
 }
