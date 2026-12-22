@@ -1640,7 +1640,7 @@
     <value>Khu vườn</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>Một khu vườn nhỏ lớn lên khi bạn chăm sóc bản thân. Giữ nhịp nghỉ và xem vườn nở hoa.</value>
+    <value>Một khu vườn nhỏ nơi Sprout sống bên cạnh Bloop. Chạm vào Sprout để xem phản ứng của nó và ngắm bốn giai đoạn của nó.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Giờ làm việc</value>

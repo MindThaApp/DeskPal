@@ -1640,7 +1640,7 @@
     <value>花園</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>一座隨著你照顧自己而成長的小花園。持續休息，看它綻放。</value>
+    <value>一座小花園，Sprout 與 Bloop 比鄰而居。輕點 Sprout 看它的反應，也可以查看它的四個階段。</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>工作時間</value>

@@ -1640,7 +1640,7 @@
     <value>สวน</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>สวนเล็ก ๆ ที่เติบโตเมื่อคุณดูแลตัวเอง พักให้สม่ำเสมอแล้วดูมันบาน</value>
+    <value>สวนเล็ก ๆ ที่ Sprout อาศัยอยู่ข้าง ๆ Bloop แตะ Sprout เพื่อดูปฏิกิริยา และชมทั้ง 4 ระยะของมัน</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>เวลาทำงาน</value>

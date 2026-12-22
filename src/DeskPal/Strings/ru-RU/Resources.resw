@@ -1515,7 +1515,7 @@
     <value>Сад</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>Небольшой сад, который растёт, когда вы заботитесь о себе. Не пропускайте перерывы и смотрите, как он цветёт.</value>
+    <value>Небольшой сад, где Sprout живёт рядом с Bloop. Нажми на Sprout, чтобы увидеть его реакцию, и посмотри все четыре стадии.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Рабочие часы</value>

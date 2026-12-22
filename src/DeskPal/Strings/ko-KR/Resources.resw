@@ -1515,7 +1515,7 @@
     <value>정원</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>스스로를 돌볼수록 자라나는 작은 정원입니다. 꾸준히 휴식을 취하며 꽃이 피는 모습을 지켜보세요.</value>
+    <value>Sprout가 Bloop 곁에서 지내는 작은 정원이에요. Sprout를 탭해 반응을 보고, 네 가지 단계를 살펴보세요.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>근무 시간</value>

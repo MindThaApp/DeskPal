@@ -1515,7 +1515,7 @@
     <value>ガーデン</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>自分をいたわるほど育つ小さなガーデンです。休憩を続けて花を咲かせましょう。</value>
+    <value>Sprout が Bloop の隣で暮らす小さなガーデンです。Sprout をタップすると反応を見られ、4 つの段階も眺められます。</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>勤務時間</value>

@@ -1640,7 +1640,7 @@
     <value>الحديقة</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>حديقة صغيرة تنمو كلما اعتنيت بنفسك. حافظ على استراحاتك وشاهدها تزهر.</value>
+    <value>حديقة صغيرة يعيش فيها Sprout بجانب Bloop. انقر على Sprout لترى كيف يتفاعل، وتأمّل مراحله الأربع.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>ساعات العمل</value>

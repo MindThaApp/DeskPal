@@ -1640,7 +1640,7 @@
     <value>बगीचा</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>एक छोटा बगीचा जो आपके खुद का ध्यान रखने पर बढ़ता है। ब्रेक लेते रहें और उसे खिलते देखें।</value>
+    <value>एक छोटा सा बगीचा, जहाँ Sprout, Bloop के पास रहता है। Sprout को टैप करके देखें कि वह कैसे प्रतिक्रिया देता है, और उसके चारों चरण देखें।</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>कार्य समय</value>
