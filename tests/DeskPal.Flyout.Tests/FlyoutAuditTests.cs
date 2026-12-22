@@ -8,17 +8,15 @@ using System.Windows.Media.Imaging;
 
 namespace DeskPal.Flyout.Tests;
 
-// Every test here opens a real window on the desktop, even when it is parked off-screen. It runs only when the process
-// was started with DESKPAL_REAL_SCREEN_TESTS=1, which the owner allows in that turn. No file on disk turns it on.
+// Every test here opens a real window and starts DeskPal.exe. It runs only in the isolated test session
+// (SpTest in a non-console session) per WindowTestSessionGuard; no flag file or environment variable opens it.
 [AttributeUsage(AttributeTargets.Method)]
 public sealed class RealScreenFactAttribute : FactAttribute
 {
-    public const string Variable = "DESKPAL_REAL_SCREEN_TESTS";
-
     public RealScreenFactAttribute()
     {
-        if (Environment.GetEnvironmentVariable(Variable) != "1")
-            Skip = "Opens real windows on the desktop. Set " + Variable + "=1 (only with the owner's word in that turn) to run it.";
+        if (WindowTestSessionGuard.EvaluateCurrentProcess() is { } reason)
+            Skip = reason;
     }
 }
 
@@ -32,6 +30,9 @@ public sealed class UiSmokeLockFixture : IDisposable
 
     public UiSmokeLockFixture()
     {
+        if (WindowTestSessionGuard.EvaluateCurrentProcess() is not null)
+            return;
+
         _queue = new BlockingCollection<(Action, TaskCompletionSource)>();
         _ready = new ManualResetEventSlim(false);
         _staThread = new Thread(RunLoop) { IsBackground = true };
@@ -644,7 +645,11 @@ public class FlyoutAuditTests(UiSmokeLockFixture smokeLock) : IClassFixture<UiSm
         return false;
     }
 
-    private void RunSerialized(Action action) => smokeLock.Run(action);
+    private void RunSerialized(Action action)
+    {
+        WindowTestSessionGuard.ThrowIfBlocked();
+        smokeLock.Run(action);
+    }
 
     private static string RepoRoot()
     {

@@ -157,14 +157,14 @@ public sealed class CaptureHarnessRawKeyScanTests
     }
 }
 
-// Real-window tests run only on the owner's word: each is a [RealScreenFact], and nothing reads a flag file.
+// Real-window tests run only in the isolated test session: each is a [RealScreenFact] backed by WindowTestSessionGuard, and nothing reads a flag file.
 public sealed class RealScreenGateTests
 {
     private static string FlyoutSource() =>
         File.ReadAllText(Path.Combine(TestRepo.Root(), "tests", "DeskPal.Flyout.Tests", "FlyoutAuditTests.cs"));
 
     [Fact]
-    public void EveryFlyoutTest_IsGatedByTheEnvironmentVariable()
+    public void EveryFlyoutTest_IsGatedByWindowTestSessionGuard()
     {
         var text = FlyoutSource();
         Assert.DoesNotContain("[Fact]", text, StringComparison.Ordinal);
@@ -174,8 +174,8 @@ public sealed class RealScreenGateTests
         // Every method that opens a window (they all start with RunSerialized) carries the gate.
         Assert.Equal(tests, Regex.Matches(text, @"public void \w+\(\)\s*\{\s*RunSerialized\(").Count);
         Assert.Contains("class RealScreenFactAttribute : FactAttribute", text, StringComparison.Ordinal);
-        Assert.Contains("DESKPAL_REAL_SCREEN_TESTS", text, StringComparison.Ordinal);
-        Assert.Matches(@"Skip = ""[^""]*""", text);
+        Assert.Contains("WindowTestSessionGuard.EvaluateCurrentProcess(", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("DESKPAL_REAL_SCREEN_TESTS", text, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -194,8 +194,9 @@ public sealed class RealScreenGateTests
             Assert.DoesNotContain(".flag\"", text, StringComparison.OrdinalIgnoreCase);
         }
         var rules = File.ReadAllText(Path.Combine(root, "docs", "FLYOUT-RULES.md"));
-        Assert.Contains("DESKPAL_REAL_SCREEN_TESTS=1", rules, StringComparison.Ordinal);
-        Assert.Contains("owner's word in that turn", rules, StringComparison.Ordinal);
+        Assert.Contains("WindowTestSessionGuard", rules, StringComparison.Ordinal);
+        Assert.Contains("SpTest", rules, StringComparison.Ordinal);
+        Assert.DoesNotContain("DESKPAL_REAL_SCREEN_TESTS", rules, StringComparison.Ordinal);
         Assert.DoesNotContain("owner-away", rules, StringComparison.OrdinalIgnoreCase);
     }
 }
