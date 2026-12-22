@@ -2434,4 +2434,43 @@ Tệp bị hỏng được giữ là: {1}</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Bánh răng mở Cài đặt. Thay đổi có hiệu lực ngay và Khôi phục sẽ hoàn tác chúng.</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}, giờ</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}, phút</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>Chọn giờ cho {0}.</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>Chọn phút cho {0}.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Dùng giờ làm việc và nhịp nghỉ được đề xuất.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Quay lại bước trước.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Xem thử nhắc nhở giãn cơ ngay bây giờ.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Vẫy chào Bloop để xem phản ứng.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Cho phép ứng dụng này điều khiển Desk Pal.</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>Giữ ngôn ngữ này</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>Chuyển lại ngôn ngữ trước đó</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>Chỉ cho tôi: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Mở {0} trong Desk Pal.</value>
+  </data>
 </root>

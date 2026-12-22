@@ -2438,4 +2438,43 @@ Hasarlı dosyanın saklandığı ad: {1}</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Dişli Ayarlar'ı açar. Değişiklikler hemen uygulanır, Eski haline getir onları geri alır.</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}, saat</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}, dakika</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>{0} için saati seçin.</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>{0} için dakikayı seçin.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Önerilen çalışma saatlerini ve mola ritmini kullan.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Önceki adıma geri dön.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Şimdi bir esneme molası hatırlatıcısını dene.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Tepkisini görmek için Bloop'a el salla.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Bu uygulamanın Desk Pal'ı kontrol etmesine izin ver.</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>Bu dili kullanmaya devam et</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>Önceki dile geri dön</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>Göster: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Desk Pal içinde {0} bölümünü aç.</value>
+  </data>
 </root>

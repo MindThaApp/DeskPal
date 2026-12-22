@@ -140,7 +140,7 @@ public class DocsAndPackagingTests
         var enPath = Path.Combine(stringsDir, "en-US", "Resources.resw");
         var enDoc = XDocument.Load(enPath);
         var enKeys = enDoc.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToHashSet(StringComparer.Ordinal);
-        Assert.Equal(772, enKeys.Count);
+        Assert.Equal(785, enKeys.Count);
 
         foreach (var file in files)
         {
@@ -153,7 +153,7 @@ public class DocsAndPackagingTests
 
             var doc = XDocument.Parse(text);
             var keys = doc.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToList();
-            Assert.Equal(772, keys.Count);
+            Assert.Equal(785, keys.Count);
             Assert.True(enKeys.SetEquals(keys), $"Key parity mismatch in {file}");
         }
     }

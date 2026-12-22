@@ -2,6 +2,7 @@ using DeskPal.Core;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
@@ -136,11 +137,17 @@ internal sealed class WhatsNewWindow : Window
     private UIElement BuildCard(string key, string? page)
     {
         var stack = new StackPanel { Spacing = 4 };
-        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Title"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        var title = Loc.Get(key + "_Title");
+        stack.Children.Add(new TextBlock { Text = title, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Body"), TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary });
         if (page is not null)
         {
             var show = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("WhatsNew_ShowMe"), Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0) };
+            var showName = Loc.Format("WhatsNew_ShowMe_Accessible", title);
+            var showTip = Loc.Format("WhatsNew_ShowMe_Tip", title);
+            AutomationProperties.SetName(show, showName);
+            ToolTipService.SetToolTip(show, showTip);
+            AutomationProperties.SetHelpText(show, showTip);
             show.Click += (_, _) => TickGuard.Run("whatsnew-show", () => { _navigate(page); Close(); });
             stack.Children.Add(show);
         }

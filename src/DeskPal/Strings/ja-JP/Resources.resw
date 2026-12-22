@@ -2438,4 +2438,43 @@
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>歯車で設定を開きます。変更はすぐに反映され、「元に戻す」で取り消せます。</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}（時）</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}（分）</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>{0}の時を選択します。</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>{0}の分を選択します。</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>おすすめの稼働時間と休憩リズムを使用します。</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>前の手順に戻ります。</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>ストレッチ休憩のリマインダーを今すぐ試します。</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Bloopに手を振って反応を見てみましょう。</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>このアプリにDesk Palの操作を許可します。</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>この言語を使い続ける</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>前の言語に戻す</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>表示: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Desk Pal で「{0}」を開きます。</value>
+  </data>
 </root>

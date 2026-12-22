@@ -2438,4 +2438,43 @@ Beschädigte Datei aufbewahrt als: {1}</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Das Zahnrad öffnet die Einstellungen. Änderungen gelten sofort, Zurücksetzen macht sie rückgängig.</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}, Stunde</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}, Minute</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>Stunde für {0} auswählen.</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>Minute für {0} auswählen.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Empfohlene Arbeitszeiten und Pausenintervalle übernehmen.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Zum vorherigen Schritt zurückkehren.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Eine Dehnpausen-Erinnerung jetzt testen.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Bloop winken, um seine Reaktion zu sehen.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Dieser App erlauben, Desk Pal zu steuern.</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>Diese Sprache behalten</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>Zur vorherigen Sprache zurückwechseln</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>Zeig mir: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>{0} in Desk Pal öffnen.</value>
+  </data>
 </root>

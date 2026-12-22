@@ -2434,4 +2434,43 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>เฟืองเปิดการตั้งค่า การเปลี่ยนแปลงมีผลทันทีและย้อนกลับจะยกเลิกให้</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}, ชั่วโมง</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}, นาที</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>เลือกชั่วโมงสำหรับ{0}</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>เลือกนาทีสำหรับ{0}</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>ใช้ชั่วโมงทำงานและจังหวะการพักที่แนะนำ</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>ย้อนกลับไปยังขั้นตอนก่อนหน้า</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>ลองดูการเตือนพักยืดเส้นตอนนี้</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>โบกมือทัก Bloop เพื่อดูปฏิกิริยา</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>อนุญาตให้แอปนี้ควบคุม Desk Pal</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>ใช้ภาษานี้ต่อ</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>เปลี่ยนกลับเป็นภาษาก่อนหน้า</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>แสดงให้ดู: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>เปิด {0} ใน Desk Pal</value>
+  </data>
 </root>
