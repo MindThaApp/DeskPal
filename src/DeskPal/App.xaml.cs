@@ -121,22 +121,26 @@ public partial class App : Application
             Logger.Log($"settings file is from a newer Desk Pal (version {_settingsFile.FileVersion}); running on defaults, never saving over it; copy: {_settingsFile.BackupPath ?? _settingsFile.BackupError}");
         if (AppData.OffScreen) OffscreenMode.ApplyLook(_settings.Appearance, Environment.GetEnvironmentVariable(OffscreenMode.ThemeVariable));
         if (JsonFileStore.IsWriteProtected(AppData.SettingsPath) && !_settingsFile.IsNewerVersion) Logger.Log("settings file could not be read; running on defaults and not saving over it");
-        if (_settings.Migrate())
+        if (!_settingsFile.IsUnreadable && !_settingsFile.IsNewerVersion && _settings.Migrate())
         {
             try { _settingsFile.Save(_settings); }
             catch (Exception ex) { Logger.Log("settings save failed: " + ex.Message); }
         }
         // An unconfirmed language switch that ran out of time (or was cut short by a crash or a close) goes back before any text is shown.
-        var revert = LanguageRevert.Evaluate(_settings, DateTimeOffset.Now);
-        if (revert.Action == RevertAction.RevertNow)
+        if (!_settingsFile.IsUnreadable && !_settingsFile.IsNewerVersion)
         {
-            LanguageRevert.Revert(_settings);
-            try { _settingsFile.Save(_settings); }
-            catch (Exception ex) { Logger.Log("settings save failed: " + ex.Message); }
+            var revert = LanguageRevert.Evaluate(_settings, DateTimeOffset.Now);
+            if (revert.Action == RevertAction.RevertNow)
+            {
+                LanguageRevert.Revert(_settings);
+                try { _settingsFile.Save(_settings); }
+                catch (Exception ex) { Logger.Log("settings save failed: " + ex.Message); }
+            }
         }
         // The pipeline check always sends: it only runs in the debug data root, with a test exception.
         Loc.Apply(_settings.Language);
-        CrashReporting.Apply(AppData.OffScreen ? CrashReportingMode.Never : AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports);
+        _appliedCrashMode = EffectiveCrashMode();
+        CrashReporting.Apply(_appliedCrashMode);
         StoreClickMarker.Configure(Path.Combine(AppData.Dir, "logs"));
         if (StoreClickMarker.ConsumeIncomplete() is { } incompleteStoreMarker)
         {
@@ -170,7 +174,6 @@ public partial class App : Application
         Looks.Attach(_hub);
         Appearance.Attach(_settings);
         _hub.Changed += Appearance.Apply;
-        _appliedCrashMode = _settings.CrashReports;
         _hub.Changed += OnSettingsChanged;
         _calls = new CallMonitor(new RegistryCallDetector(), _scheduler, TimeProvider.System);
         _scheduler.Event += e => _dq.TryEnqueue(() => OnSchedulerEvent(e));
@@ -211,7 +214,7 @@ public partial class App : Application
 
         _busyTimer = _dq.CreateTimer();
         _busyTimer.Interval = TimeSpan.FromSeconds(30);
-        _busyTimer.Tick += (_, _) => TickGuard.Run("busy", () => { CheckBusy(); if (_statePending || _stateFile.IsUnreadable) SaveState(); });
+        _busyTimer.Tick += (_, _) => TickGuard.Run("busy", () => { CheckBusy(); ReloadSettingsIfReadable(); if (_statePending || _stateFile.IsUnreadable) SaveState(); });
         _busyTimer.Start();
         CheckBusy();
 
@@ -348,9 +351,37 @@ public partial class App : Application
         _hub.Commit(false);
     }
 
+    private bool _crashChoiceChangedByUser;
+    private bool _reloadingSettings;
+
+    private CrashReportingMode EffectiveCrashMode() =>
+        AppData.OffScreen ? CrashReportingMode.Never : AppData.DebugCrash ? CrashReportingMode.Always : _settings.CrashReports;
+
+    // A settings file that was locked at start is read again as soon as it can be opened, so a temporary lock does not
+    // silence crash reports for the rest of the run when the user allowed them.
+    private void ReloadSettingsIfReadable()
+    {
+        if (!_settingsFile.IsUnreadable || _settingsFile.TryLoadAgain() is not { } loaded) return;
+        Logger.Log("settings file could be read after all; newer version: " + _settingsFile.IsNewerVersion);
+        if (!_settingsFile.IsNewerVersion && _settingsFile.DamagedKeptAs is null && !_settingsFile.BackupUsed && loaded.Migrate())
+        {
+            try { _settingsFile.Save(loaded); }
+            catch (Exception ex) { Logger.Log("settings save failed: " + ex.Message); }
+        }
+        if (!_crashChoiceChangedByUser)
+        {
+            _settings.CrashReports = loaded.CrashReports;
+        }
+        _hub.RefreshSaveBlocked();
+        _reloadingSettings = true;
+        try { _hub.RaiseChanged(); }
+        finally { _reloadingSettings = false; }
+    }
+
     // On sends reports as they happen; off is Never, which keeps and sends nothing.
     private void ToggleCrashReports()
     {
+        _crashChoiceChangedByUser = true;
         _settings.CrashReports = _settings.CrashReports != CrashReportingMode.Always ? CrashReportingMode.Always : CrashReportingMode.Never;
         _hub.Commit(false);
     }
@@ -365,10 +396,12 @@ public partial class App : Application
     private void OnSettingsChanged()
     {
         if (!_settings.AnimateTray) _anim?.Stop();
-        if (_settings.CrashReports != _appliedCrashMode)
+        var nextCrashMode = EffectiveCrashMode();
+        if (!_reloadingSettings && nextCrashMode != _appliedCrashMode) _crashChoiceChangedByUser = true;
+        if (nextCrashMode != _appliedCrashMode)
         {
-            _appliedCrashMode = _settings.CrashReports;
-            CrashReporting.ApplyInBackground(_settings.CrashReports);
+            _appliedCrashMode = nextCrashMode;
+            CrashReporting.ApplyInBackground(nextCrashMode);
         }
         UpdateTray();
     }
@@ -378,6 +411,7 @@ public partial class App : Application
         _dq.TryEnqueue(() =>
         {
             if (_shuttingDown || OffscreenGate.Blocked("settings window")) return;
+            ReloadSettingsIfReadable();
             try
             {
                 _settingsWindow ??= new SettingsWindow(_hub);

@@ -50,7 +50,7 @@ public class CrashConsentTests
     [Theory]
     [InlineData("Could not open Quarterly-report.docx now", "Could not open <file>.docx now")]
     [InlineData("Cannot read 'My holiday plan.pdf'", "Cannot read '<file>.pdf'")]
-    [InlineData(@"Access denied: C:\Users\jane\Documents\secret notes.txt", @"Access denied: %USERPROFILE%\Documents\<file>.txt")]
+    [InlineData(@"Access denied: C:\Users\jane\Documents\secret notes.txt", @"Access denied: <path>")]
     public void FileNamesAreStripped(string input, string expected)
     {
         var result = Redactor().Redact(input);

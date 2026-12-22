@@ -72,8 +72,11 @@ internal static class CrashSentryScrubber
             var consented = evt.Tags.ContainsKey(ConsentTag);
             if (consented) evt.UnsetTag(ConsentTag);
 
-            // No screenshots, no arbitrary files: only our own redacted log tail.
-            var keep = hint.Attachments.Where(static a => a.FileName == LogTailName).ToList();
+            // No screenshots, no arbitrary files: only our own redacted log tail, re-scrubbed in case any unredacted line entered.
+            var keep = hint.Attachments
+                .Where(static a => a.FileName == LogTailName)
+                .Select(a => ScrubAttachment(a, redactor))
+                .ToList();
             hint.Attachments.Clear();
             foreach (var attachment in keep) hint.Attachments.Add(attachment);
 
@@ -195,10 +198,24 @@ internal static class CrashSentryScrubber
                 frame.AbsolutePath = Redactor.Redact(frame.AbsolutePath);
                 frame.ContextLine = Redactor.Redact(frame.ContextLine);
                 frame.Package = Redactor.RedactIdentifier(frame.Package);
+                frame.Module = Redactor.RedactIdentifier(frame.Module);
+                frame.Function = Redactor.RedactIdentifier(frame.Function);
                 frame.PreContext.Clear();
                 frame.PostContext.Clear();
                 frame.Vars.Clear();
             }
         }
+    }
+
+    private static SentryAttachment ScrubAttachment(SentryAttachment attachment, CrashReportRedactor redactor)
+    {
+        using var stream = attachment.Content.GetStream();
+        using var reader = new System.IO.StreamReader(stream, System.Text.Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+        var scrubbed = redactor.Redact(reader.ReadToEnd()) ?? string.Empty;
+        return new SentryAttachment(
+            attachment.Type,
+            new ByteAttachmentContent(System.Text.Encoding.UTF8.GetBytes(scrubbed)),
+            attachment.FileName,
+            attachment.ContentType);
     }
 }

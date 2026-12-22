@@ -84,6 +84,12 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
     // The same when only the .bak is from a newer Desk Pal; loaded is what the store could read from it.
     protected virtual T ForNewerBackup(T loaded) => ForNewerFile();
 
+    // What the run uses when the file cannot be read at start. It is never saved.
+    protected virtual T ForUnreadableFile() => new();
+
+    // Runs after Load reads a value so subclasses can enforce fail-closed defaults.
+    protected virtual void OnLoaded(T value) { }
+
     // Reads the file for this run. A newer file never reaches the store's Load (which would set a file it cannot parse
     // aside). A file that stays locked is left alone, and the store refuses to save the defaults over it.
     public T Load()
@@ -94,7 +100,7 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
         {
             JsonFileStore.BlockWrites(Path);
             IsUnreadable = true;
-            return new T();
+            return ForUnreadableFile();
         }
         var notes = new JsonFileStore.LoadNotes { Attempts = LoadAttempts };
         var value = JsonFileStore.Load<T>(Path, time, notes);
@@ -109,6 +115,7 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
             MarkNewerInBak(v);
             return ForNewerBackup(value);
         }
+        OnLoaded(value);
         return value;
     }
 
@@ -192,10 +199,51 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
 }
 
 // settings.json. A newer file is not parsed into this build's class at all; the run gets defaults instead.
+// Any failure to read the main settings file fails closed for crash reporting: a backup may confirm "off" but never "on".
 public sealed class SettingsFile(string path, TimeProvider time, int currentVersion = DeskPalSettings.CurrentVersion)
     : VersionedFile<DeskPalSettings>(path, time, currentVersion, nameof(DeskPalSettings.SettingsVersion))
 {
-    protected override DeskPalSettings ForNewerFile() => new() { SettingsVersion = CurrentVersion };
+    protected override DeskPalSettings ForNewerFile() => new() { SettingsVersion = CurrentVersion, CrashReports = CrashReportingMode.Never };
+
+    protected override DeskPalSettings ForUnreadableFile() => new() { CrashReports = CrashReportingMode.Never };
+
+    protected override void OnLoaded(DeskPalSettings value)
+    {
+        if (IsUnreadable || IsNewerVersion || DamagedKeptAs is not null || BackupUsed || BackupUnreadable || !Enum.IsDefined(value.CrashReports))
+        {
+            value.CrashReports = CrashReportingMode.Never;
+            return;
+        }
+
+        // Only a brand-new install (no settings.json on disk) keeps the default On; an existing file whose CrashReports
+        // key was renamed, removed or replaced with an unknown value fails closed.
+        if (File.Exists(Path) && !HasValidCrashReportsProperty(Path))
+            value.CrashReports = CrashReportingMode.Never;
+    }
+
+    private static bool HasValidCrashReportsProperty(string path)
+    {
+        try
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var doc = JsonDocument.Parse(fs);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object) return false;
+            if (!doc.RootElement.TryGetProperty(nameof(DeskPalSettings.CrashReports), out var prop)) return false;
+            return prop.ValueKind switch
+            {
+                JsonValueKind.String => prop.GetString() is { } text
+                    && !int.TryParse(text, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out _)
+                    && Enum.TryParse<CrashReportingMode>(text, ignoreCase: true, out var mode)
+                    && Enum.IsDefined(mode),
+                JsonValueKind.Number => prop.TryGetInt32(out var number) && Enum.IsDefined((CrashReportingMode)number),
+                _ => false,
+            };
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return false;
+        }
+    }
 
     // The version written in a file (SettingsVersion unless another name is given), or null when the file is missing,
     // unreadable or has none. A number no version can hold counts as the highest one.
