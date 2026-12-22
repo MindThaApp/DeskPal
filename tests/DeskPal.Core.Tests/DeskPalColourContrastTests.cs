@@ -159,6 +159,10 @@ public class DeskPalColourContrastTests
         var xaml = File.ReadAllText(TestRepo.App("App.xaml"));
         Assert.Contains("x:Key=\"DpPrimaryButtonStyle\"", xaml, StringComparison.Ordinal);
         Assert.Contains("x:Key=\"DpLinkButtonStyle\"", xaml, StringComparison.Ordinal);
+        Assert.Contains("DpRingTrackBrush", palette, StringComparison.Ordinal);
+        Assert.Contains("SystemColorGrayTextColor", text, StringComparison.Ordinal);
+        Assert.Contains("{ThemeResource DpRingTrackBrush}", xaml, StringComparison.Ordinal);
+        Assert.DoesNotContain("ControlFillColorSecondaryBrush\" />\r\n            </Style>\r\n            <Style x:Key=\"QuickTileStyle\"", xaml, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -214,6 +218,7 @@ public class DeskPalColourContrastTests
             "SystemColorButtonTextColor" => hc![6],
             "SystemColorWindowColor" => hc![0],
             "SystemColorButtonFaceColor" => hc![5],
+            "SystemColorGrayTextColor" => hc![7],
             _ => hc![1],
         };
     }
@@ -244,6 +249,8 @@ public class DeskPalColourContrastTests
             Assert.True(Ratio(C(DpPalette.SwitcherIndicatorText), C(DpPalette.SwitcherIndicator)) >= 4.5, theme + ": selected room label on its card");
             Assert.True(Ratio(C(DpPalette.SwitcherUnderline), C(DpPalette.SwitcherIndicator)) >= 3.0, theme + ": selected room underline against its card");
             Assert.True(Ratio(C(DpPalette.SwitcherText), page) >= 4.5, theme + ": room label on the page");
+            Assert.True(Ratio(C(DpPalette.RingTrack), card) > 1.25, theme + ": pale ring track is visible on the card");
+            Assert.True(Ratio(C(DpPalette.RingTrack), card) < 3.0, theme + ": pale ring track stays softer than active progress");
         }
         foreach (var (name, hc) in HighContrast)
         {
@@ -255,6 +262,8 @@ public class DeskPalColourContrastTests
             Assert.True(Ratio(C(DpPalette.IdentityBorder), hc[0]) >= 3.0, name + ": ButtonText border against the window");
             foreach (var family in new[] { DpPalette.FamilyMove, DpPalette.FamilyEyes, DpPalette.FamilyWater })
                 Assert.True(Ratio(C(family), hc[0]) >= 4.5, name + ": " + family + " on the window");
+            Assert.True(Ratio(C(DpPalette.RingTrack), hc[0]) >= 3.0, name + ": ring track (GrayText) against the window");
+            Assert.NotEqual(C(DpPalette.RingTrack), C(DpPalette.FamilyMove));
             Assert.True(Ratio(C(DpPalette.SwitcherText), C(DpPalette.SwitcherTrack)) >= 4.5, name + ": room label (WindowText) on the track (Window)");
             Assert.True(Ratio(C(DpPalette.SwitcherIndicatorText), C(DpPalette.SwitcherIndicator)) >= 4.5, name + ": selected room (HighlightText on Highlight)");
             Assert.True(Ratio(C(DpPalette.SwitcherUnderline), C(DpPalette.SwitcherIndicator)) >= 3.0, name + ": selected underline against Highlight");

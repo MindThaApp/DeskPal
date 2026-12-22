@@ -1214,7 +1214,7 @@
     <value>Mica</value>
   </data>
   <data name="Appearance_Material_Acrylic" xml:space="preserve">
-    <value>Acrylic</value>
+    <value>Acrylic mờ</value>
   </data>
   <data name="Appearance_Material_Solid" xml:space="preserve">
     <value>Đặc</value>

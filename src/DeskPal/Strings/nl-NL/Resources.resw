@@ -1138,7 +1138,7 @@
     <value>Hemelsblauw</value>
   </data>
   <data name="Custom_Colour_Mint" xml:space="preserve">
-    <value>Mint</value>
+    <value>Munt</value>
   </data>
   <data name="Custom_Colour_Peach" xml:space="preserve">
     <value>Perzik</value>
@@ -1461,7 +1461,7 @@
     <value>Een korte rondleiding door de app, stap voor stap</value>
   </data>
   <data name="Settings_Section_Help" xml:space="preserve">
-    <value>Help</value>
+    <value>Hulp</value>
   </data>
   <data name="Settings_TourSub" xml:space="preserve">
     <value>Een korte rondleiding over wat Desk Pal doet en waar je het vindt.</value>
@@ -1980,7 +1980,7 @@
     <value>Desk Pal kon het pictogram niet aan het systeemvak toevoegen. Probeer het opnieuw zodra Windows Verkenner gereed is.</value>
   </data>
   <data name="Settings_OpenPortal_Tip" xml:space="preserve">
-    <value>Open Automation Portal.</value>
+    <value>Automation Portal openen.</value>
   </data>
   <data name="Settings_GetPortal_Tip" xml:space="preserve">
     <value>Download Automation Portal uit de Microsoft Store.</value>
@@ -2478,6 +2478,6 @@ Beschadigd bestand bewaard als: {1}</value>
     <value>Toon mij: {0}</value>
   </data>
   <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
-    <value>Open {0} in Desk Pal.</value>
+    <value>{0} openen in Desk Pal.</value>
   </data>
 </root>

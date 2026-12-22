@@ -17,6 +17,7 @@ public sealed partial class SettingsPage : Page
     private readonly DeskPalSettings _s;
     private readonly List<Action> _syncs = [];
     private readonly List<(Grid Grid, FrameworkElement Right, bool AlignToggle)> _cardGrids = [];
+    private readonly List<ComboBox> _combos = [];
     private readonly List<(RadioButtons Radios, int Columns)> _choiceGroups = [];
     private readonly List<StackPanel> _horizontalWrapPanels = [];
     private readonly List<(Grid Grid, List<ToggleButton> Buttons)> _dayGrids = [];
@@ -379,6 +380,7 @@ public sealed partial class SettingsPage : Page
             Sections.Items.Add(sec.Name);
             SectionPicker.Items.Add(sec.Name);
         }
+        SectionPicker.ItemTemplate = CreateWrappingComboTemplate();
         SectionPicker.SelectedIndex = 0;
         AutomationProperties.SetName(SectionPicker, Loc.Get("Settings_SectionsAccessible"));
         SectionPicker.SelectionChanged += (_, _) =>
@@ -462,12 +464,11 @@ public sealed partial class SettingsPage : Page
             Root.Padding = new Thickness(28, 20, 28, 28);
         }
 
-        var controlWidth = Math.Min(
-            ControlColumnWidth + 36 * Math.Max(0, Appearance.TextStep),
-            Math.Max(200, (width - (narrow ? 0 : SidePane.Width) - 100) * 0.48));
-        // A control column squeezed below its full width would clip the longer choices ("With movement breaks * Recommended");
-        // the controls go under their labels instead, at full card width.
-        var stack = narrow || controlWidth < ControlColumnWidth + 36 * Math.Max(0, Appearance.TextStep) - 0.5;
+        var rootInner = Root.ActualWidth > 0 ? Root.ActualWidth : Math.Min(720, width - (narrow ? 0 : SidePane.Width));
+        var cardContentWidth = Math.Max(0, rootInner - Root.Padding.Left - Root.Padding.Right - Appearance.CardPadding.Left - Appearance.CardPadding.Right - 2);
+        var cardLayout = SettingsCardLayout.Evaluate(cardContentWidth, DesiredComboWidth(), Appearance.TextStep, narrow);
+        var stack = cardLayout.Stack;
+        var controlWidth = cardLayout.ControlColumnWidth;
         foreach (var (grid, right, alignToggle) in _cardGrids)
         {
             grid.ColumnDefinitions[1].Width = stack ? new GridLength(0) : new GridLength(controlWidth);
@@ -1179,7 +1180,26 @@ public sealed partial class SettingsPage : Page
         return t;
     }
 
-    private const double ControlColumnWidth = 340;
+    private DataTemplate CreateWrappingComboTemplate() => (DataTemplate)Resources["DpWrappingComboTemplate"];
+
+    private double DesiredComboWidth()
+    {
+        if (_combos.Count == 0) return SettingsCardLayout.BaseControlWidth;
+        var probe = new TextBlock();
+        var max = 0.0;
+        foreach (var combo in _combos)
+        {
+            probe.FontSize = combo.FontSize > 0 ? combo.FontSize : Appearance.BaseSize;
+            foreach (var item in combo.Items)
+            {
+                if (item is not string s || s.Length == 0) continue;
+                probe.Text = s;
+                probe.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+                max = Math.Max(max, probe.DesiredSize.Width + 56);
+            }
+        }
+        return max;
+    }
 
     private Border Card(UIElement left, FrameworkElement right, bool alignToggle = false)
     {
@@ -1188,7 +1208,7 @@ public sealed partial class SettingsPage : Page
         grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         // Same control column width on every card, so the controls line up; the label column takes the rest and wraps.
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(ControlColumnWidth) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(SettingsCardLayout.BaseControlWidth) });
         grid.Children.Add(left);
         Grid.SetColumn(right, 1);
         grid.Children.Add(right);
@@ -1215,7 +1235,8 @@ public sealed partial class SettingsPage : Page
 
         var toggle = new ToggleSwitch { OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), MinWidth = 0 };
         AutomationProperties.SetName(toggle, Loc.Format("Settings_ReminderOnOff", name));
-        var combo = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
+        var combo = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch, ItemTemplate = CreateWrappingComboTemplate() };
+        _combos.Add(combo);
         AutomationProperties.SetName(combo, Loc.Format("Settings_Frequency", name));
         foreach (var v in values) combo.Items.Add(Label(v));
         if (custom) combo.Items.Add(Loc.Get("Settings_Custom"));
@@ -1296,7 +1317,8 @@ public sealed partial class SettingsPage : Page
     private void AddWaterGoal()
     {
         var goals = DeskPalSettings.WaterGoalChoices;
-        var combo = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
+        var combo = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch, ItemTemplate = CreateWrappingComboTemplate() };
+        _combos.Add(combo);
         AutomationProperties.SetName(combo, Loc.Get("Settings_WaterGoal"));
         foreach (var g in goals) combo.Items.Add(Loc.Format("Settings_WaterGoalMl", g) + (g == DeskPalSettings.RecommendedWaterGoalMl ? Loc.Get("Settings_RecommendedTag") : ""));
         combo.SelectionChanged += (_, _) =>

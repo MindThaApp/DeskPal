@@ -165,7 +165,7 @@
     <value>Bandnivå: kommer snart.</value>
   </data>
   <data name="Bloop_Evolution" xml:space="preserve">
-    <value>Evolution</value>
+    <value>Utveckling</value>
   </data>
   <data name="Bloop_EvolutionText" xml:space="preserve">
     <value>Evolution: kommer snart.</value>
@@ -1055,7 +1055,7 @@
     <value>Sök i inställningar (Ctrl+F)</value>
   </data>
   <data name="Home_StreakHeader.Text" xml:space="preserve">
-    <value>Streaks</value>
+    <value>Sviter</value>
   </data>
   <data name="Home_LastWeekLink.Content" xml:space="preserve">
     <value>Förra veckan</value>
@@ -1121,7 +1121,7 @@
     <value>Himmelsblå</value>
   </data>
   <data name="Custom_Colour_Mint" xml:space="preserve">
-    <value>Mint</value>
+    <value>Mynta</value>
   </data>
   <data name="Custom_Colour_Peach" xml:space="preserve">
     <value>Persika</value>

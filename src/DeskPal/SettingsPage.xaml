@@ -9,6 +9,9 @@
             <Setter Property="CornerRadius" Value="{ThemeResource OverlayCornerRadius}" />
             <Setter Property="Padding" Value="16,12" />
         </Style>
+        <DataTemplate x:Key="DpWrappingComboTemplate">
+            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+        </DataTemplate>
     </Page.Resources>
     <Grid x:Name="LayoutRoot">
         <Grid.RowDefinitions>
