@@ -1760,115 +1760,115 @@
     <value>เปิดการตั้งค่า</value>
   </data>
   <data name="SnoozeBreak_HelpText" xml:space="preserve">
-    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+    <value>เลื่อนการเตือนพักออกไป 5, 10 หรือ 15 นาที</value>
   </data>
   <data name="SnoozeBreak_Tooltip" xml:space="preserve">
-    <value>Snooze break reminder</value>
+    <value>เลื่อนการเตือนพัก</value>
   </data>
   <data name="StartFocus_HelpText" xml:space="preserve">
-    <value>Begins a focused work timer and tracks your daily streak.</value>
+    <value>เริ่มตัวจับเวลาทำงานแบบโฟกัสและติดตามสถิติต่อเนื่องรายวันของคุณ</value>
   </data>
   <data name="StartFocus_Tooltip" xml:space="preserve">
-    <value>Start a Pomodoro focus session</value>
+    <value>เริ่มเซสชันโฟกัสแบบ Pomodoro</value>
   </data>
   <data name="TakeBreak_HelpText" xml:space="preserve">
-    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+    <value>เริ่มนับถอยหลังการพักพร้อมคำแนะนำพักสายตาและยืดเส้น</value>
   </data>
   <data name="TakeBreak_Tooltip" xml:space="preserve">
-    <value>Start a wellness break now</value>
+    <value>เริ่มพักดูแลสุขภาพตอนนี้</value>
   </data>
   <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
-    <value>Keep the companion character visible above other windows.</value>
+    <value>แสดงตัวละครคู่หูให้อยู่เหนือหน้าต่างอื่นเสมอ</value>
   </data>
   <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
-    <value>Always on top</value>
+    <value>อยู่ด้านบนเสมอ</value>
   </data>
   <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
-    <value>Minutes of work before suggesting a break.</value>
+    <value>จำนวนนาทีที่ทำงานก่อนแนะนำให้พัก</value>
   </data>
   <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
-    <value>Break interval (minutes)</value>
+    <value>ระยะห่างการพัก (นาที)</value>
   </data>
   <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
-    <value>Length of a Pomodoro focus session.</value>
+    <value>ความยาวของเซสชันโฟกัสแบบ Pomodoro</value>
   </data>
   <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
-    <value>Focus duration (minutes)</value>
+    <value>ระยะเวลาโฟกัส (นาที)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don't have permission to access this file or folder.</value>
+    <value>คุณไม่มีสิทธิ์เข้าถึงไฟล์หรือโฟลเดอร์นี้</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
-    <value>Check folder permissions or sign in with an administrator account.</value>
+    <value>ตรวจสอบสิทธิ์ของโฟลเดอร์หรือลงชื่อเข้าใช้ด้วยบัญชีผู้ดูแลระบบ</value>
   </data>
   <data name="Error_AccessDenied_Title" xml:space="preserve">
-    <value>Access denied</value>
+    <value>ปฏิเสธการเข้าถึง</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn't enough free space on the destination drive to complete this operation.</value>
+    <value>มีพื้นที่ว่างบนไดรฟ์ปลายทางไม่เพียงพอที่จะดำเนินการนี้ให้เสร็จสมบูรณ์</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
-    <value>Free up disk space or choose another drive.</value>
+    <value>เพิ่มพื้นที่ว่างในดิสก์หรือเลือกไดรฟ์อื่น</value>
   </data>
   <data name="Error_DiskFull_Title" xml:space="preserve">
-    <value>Not enough disk space</value>
+    <value>พื้นที่ดิสก์ไม่เพียงพอ</value>
   </data>
   <data name="Error_DpFocusAssist_Message" xml:space="preserve">
-    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+    <value>ตัวช่วยโฟกัสของ Windows เปิดอยู่ จึงหยุดการแจ้งเตือนพักชั่วคราว</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
+    <value>ปิดตัวช่วยโฟกัส หรือปิด 'ทำตามตัวช่วยโฟกัสของ Windows' ในการตั้งค่า</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
-    <value>Notifications silenced</value>
+    <value>ปิดเสียงการแจ้งเตือน</value>
   </data>
   <data name="Error_FileInUse_Message" xml:space="preserve">
-    <value>Another app is currently using this file.</value>
+    <value>แอปอื่นกำลังใช้งานไฟล์นี้อยู่ในขณะนี้</value>
   </data>
   <data name="Error_FileInUse_Recovery" xml:space="preserve">
-    <value>Close the other app and try again.</value>
+    <value>ปิดแอปอื่นแล้วลองอีกครั้ง</value>
   </data>
   <data name="Error_FileInUse_Title" xml:space="preserve">
-    <value>File is in use</value>
+    <value>ไฟล์กำลังถูกใช้งาน</value>
   </data>
   <data name="Error_FileNotFound_Message" xml:space="preserve">
-    <value>This file has been moved or deleted since it was last listed.</value>
+    <value>ไฟล์นี้ถูกย้ายหรือลบไปแล้วตั้งแต่แสดงรายการครั้งล่าสุด</value>
   </data>
   <data name="Error_FileNotFound_Recovery" xml:space="preserve">
-    <value>Browse to the new location or check the Recycle Bin.</value>
+    <value>เรียกดูไปยังตำแหน่งใหม่หรือตรวจสอบถังรีไซเคิล</value>
   </data>
   <data name="Error_FileNotFound_Title" xml:space="preserve">
-    <value>File not found</value>
+    <value>ไม่พบไฟล์</value>
   </data>
   <data name="Error_GpuFallback_Message" xml:space="preserve">
-    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+    <value>ไม่พบ GPU ที่เข้ากันได้ การประมวลผลจึงสลับมาใช้ CPU ของคุณ</value>
   </data>
   <data name="Error_GpuFallback_Recovery" xml:space="preserve">
-    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+    <value>ประสิทธิภาพอาจช้าลง อัปเดตไดรเวอร์ GPU หรือเลือกโมเดลที่เล็กลง</value>
   </data>
   <data name="Error_GpuFallback_Title" xml:space="preserve">
-    <value>Running on CPU</value>
+    <value>กำลังทำงานบน CPU</value>
   </data>
   <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
-    <value>Your settings file could not be read and has been restored to defaults.</value>
+    <value>ไม่สามารถอ่านไฟล์การตั้งค่าของคุณได้ และได้คืนค่าเป็นค่าเริ่มต้นแล้ว</value>
   </data>
   <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
-    <value>Review your preferences in Settings.</value>
+    <value>ตรวจสอบค่ากำหนดของคุณในการตั้งค่า</value>
   </data>
   <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
-    <value>Settings reset</value>
+    <value>รีเซ็ตการตั้งค่าแล้ว</value>
   </data>
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
-    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+    <value>เริ่ม/หยุดเซสชันโฟกัส (Ctrl+Shift+F)</value>
   </data>
   <data name="SnoozeBreak_AutomationName" xml:space="preserve">
-    <value>snooze break</value>
+    <value>เลื่อนการพัก</value>
   </data>
   <data name="StartFocus_AutomationName" xml:space="preserve">
-    <value>start focus</value>
+    <value>เริ่มโฟกัส</value>
   </data>
   <data name="TakeBreak_AutomationName" xml:space="preserve">
-    <value>take break</value>
+    <value>พักตอนนี้</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
     <value>ตัวเลือกพักเพิ่มเติม</value>
@@ -2081,7 +2081,7 @@
     <value>แอปเต็มหน้าจอ</value>
   </data>
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
-    <value>Midnight Ink</value>
+    <value>หมึกเที่ยงคืน</value>
   </data>
   <data name="Shell_AppMenu_Name" xml:space="preserve">
     <value>เมนู Desk Pal</value>
