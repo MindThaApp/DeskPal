@@ -100,6 +100,9 @@ public sealed class SettingsHub
     // Tells every view to refresh without saving anything.
     public void RaiseChanged() => Changed?.Invoke();
 
+    public void RefreshSaveBlocked() =>
+        SaveBlocked = JsonFileStore.IsWriteProtected(AppData.SettingsPath) && !File.IsNewerVersion;
+
     // True when the latest Commit wrote the file, even if a later step of that Commit threw.
     public bool LastSaveSucceeded { get; private set; }
 

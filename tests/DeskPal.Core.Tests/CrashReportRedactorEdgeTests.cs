@@ -26,11 +26,10 @@ public sealed class CrashReportRedactorEdgeTests
         Assert.DoesNotContain("Alice", output, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("WORKSTATION-7", output, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("secret", output, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("DeskPal.dll", output, StringComparison.OrdinalIgnoreCase);
         Assert.Contains(CrashReportRedactor.UserToken, output);
         Assert.Contains(CrashReportRedactor.MachineToken, output);
-        Assert.Contains(CrashReportRedactor.ProfileToken, output);
-        Assert.Contains(CrashReportRedactor.AppToken, output);
-        Assert.Contains(".docx", output);
+        Assert.Contains(CrashReportRedactor.PathToken, output);
     }
 
     [Fact]
@@ -98,8 +97,8 @@ public sealed class CrashReportRedactorEdgeTests
         var output = MakeRedactor().Redact(@"Could not read \\fileserver01\finance\q4.xlsx")!;
         Assert.DoesNotContain("fileserver01", output);
         Assert.DoesNotContain("finance", output);
-        Assert.Contains(CrashReportRedactor.ServerToken, output);
-        Assert.Contains(CrashReportRedactor.ShareToken, output);
+        Assert.DoesNotContain("q4.xlsx", output);
+        Assert.Contains(CrashReportRedactor.PathToken, output);
     }
 
     [Theory]

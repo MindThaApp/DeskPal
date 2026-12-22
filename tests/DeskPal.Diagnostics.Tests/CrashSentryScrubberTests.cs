@@ -222,7 +222,7 @@ public sealed class CrashSentryScrubberTests
         var evt = new SentryEvent { Message = new SentryMessage { Message = "hello" } };
         var hint = new SentryHint();
         hint.AddAttachment([1, 2, 3], "screenshot.png");
-        hint.AddAttachment("log line"u8.ToArray(), CrashSentryScrubber.LogTailName);
+        hint.AddAttachment("log line for Alice at C:\\Users\\Alice\\secret.docx"u8.ToArray(), CrashSentryScrubber.LogTailName);
 
         var dropped = CrashSentryScrubber.FilterBeforeSend(
             evt, hint, CrashReportingMode.Never, redactor, static (_, _) => true, static _ => "{}");
@@ -233,6 +233,10 @@ public sealed class CrashSentryScrubberTests
         Assert.NotNull(sent);
         var kept = Assert.Single(hint.Attachments);
         Assert.Equal(CrashSentryScrubber.LogTailName, kept.FileName);
+        using var reader = new StreamReader(kept.Content.GetStream(), Encoding.UTF8);
+        var attachmentText = reader.ReadToEnd();
+        Assert.DoesNotContain("Alice", attachmentText, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("secret.docx", attachmentText, StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]
