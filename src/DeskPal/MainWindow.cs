@@ -539,9 +539,7 @@ public sealed class MainWindow : Window
     {
         if (_ctx.Hub.File.Details() is not { } details) return;
         var text = _guardText.Text + Environment.NewLine + Environment.NewLine + Loc.Format(details.Key, details.Args);
-        var package = new DataPackage();
-        package.SetText(text);
-        Clipboard.SetContent(package);
+        NoticeBar.CopyToClipboard(text);
     }
 
     // ---- title bar regions ----
