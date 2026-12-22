@@ -2179,7 +2179,10 @@ Le modifiche fatte ora non vengono salvate.</value>
     <value>Le tue serie sono state salvate da un Desk Pal più recente (versione {0}). Questa versione non le modificherà, quindi le pause registrate ora non vengono salvate. Il file più recente è conservato come {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal non è riuscito a leggere le tue serie ({0}). Il file resta com'è, quindi le pause registrate ora non vengono salvate. Chiudi le altre app che potrebbero usarlo, poi riavvia Desk Pal.</value>
+    <value>Desk Pal non riesce ancora ad aprire il file delle tue serie ({0}). Le tue pause vengono conservate e aggiunte appena si apre. Lascia Desk Pal aperto e chiudi le altre app che potrebbero usare il file.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>File delle serie: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>File delle serie: {0}

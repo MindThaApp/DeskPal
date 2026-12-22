@@ -633,6 +633,19 @@ public partial class App : Application
         }
     }
 
+    // On the way out, with the windows gone already: breaks that are only in memory get up to a second more to reach the file.
+    private void SaveStateForTheLastTime()
+    {
+        if (_restoring) return; // the restored file must stay as it is
+        SaveState();
+        for (var i = 0; i < 5 && (_statePending || _stateFile.IsUnreadable); i++)
+        {
+            Thread.Sleep(200);
+            SaveState();
+        }
+        if (_statePending || _stateFile.IsUnreadable) Logger.Log("state file still could not be written; the breaks of this run are lost");
+    }
+
     private bool _statePending;
     private bool _stateNoticeShown;
 
@@ -643,6 +656,13 @@ public partial class App : Application
         Logger.Log("state file could be read after all; newer version: " + _stateFile.IsNewerVersion);
         _scheduler.Adopt(saved);
         if (saved.Ui is { } ui) _ui.TakeFrom(ui);
+        // The notice said the file could not be opened; a newer file has its own line and gets its own notice.
+        if (_stateNoticeShown && !AppData.OffScreen)
+        {
+            _stateNoticeShown = false;
+            try { _ = AppNotificationManager.Default.RemoveByTagAndGroupAsync("state-notice", "state-notice"); }
+            catch (Exception ex) { Logger.Log("state notice not removed: " + ex.Message); }
+        }
         UpdateTray();
     }
 
@@ -1298,6 +1318,7 @@ public partial class App : Application
         _shuttingDown = true;
 
         HideAllWindows();
+        SaveStateForTheLastTime();
         _shutdownCts.Cancel();
         _tickTimer?.Stop();
         _tickTimer = null;

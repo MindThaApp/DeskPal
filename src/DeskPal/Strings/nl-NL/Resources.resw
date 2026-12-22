@@ -2179,7 +2179,10 @@ Wijzigingen die je nu maakt, worden niet opgeslagen.</value>
     <value>Je reeksen zijn opgeslagen door een nieuwere Desk Pal (versie {0}). Deze versie wijzigt ze niet, dus pauzes die je nu vastlegt, worden niet opgeslagen. Het nieuwere bestand blijft bewaard als {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal kon je reeksen niet lezen ({0}). Het bestand blijft zoals het is, dus pauzes die je nu vastlegt, worden niet opgeslagen. Sluit andere apps die het mogelijk gebruiken en start Desk Pal opnieuw.</value>
+    <value>Desk Pal kan je reeksenbestand nog niet openen ({0}). Je pauzes worden onthouden en toegevoegd zodra het opengaat. Laat Desk Pal draaien en sluit andere apps die het bestand mogelijk gebruiken.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>Reeksenbestand: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>Reeksenbestand: {0}

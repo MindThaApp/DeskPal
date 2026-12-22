@@ -23,6 +23,8 @@ public static class JsonFileStore
         public string? DamagedKeptAs { get; set; }
         public bool BackupUsed { get; set; }
         public bool BackupUnreadable { get; set; }
+        // How often a locked file is tried, 200 ms apart.
+        public int Attempts { get; init; } = ReadAttempts;
     }
 
     private static readonly JsonSerializerOptions Options = new()
@@ -51,7 +53,7 @@ public static class JsonFileStore
         {
             if (!File.Exists(path)) return MissingMain<T>(path, time, notes);
             string text;
-            try { text = ReadWithRetry(path); }
+            try { text = ReadWithRetry(path, notes.Attempts); }
             catch (FileNotFoundException) { return MissingMain<T>(path, time, notes); }
             catch (DirectoryNotFoundException) { return MissingMain<T>(path, time, notes); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -94,7 +96,7 @@ public static class JsonFileStore
         return RecoverFromBackup<T>(path, time, notes) ?? new T();
     }
 
-    private static string ReadWithRetry(string path)
+    private static string ReadWithRetry(string path, int attempts = ReadAttempts)
     {
         for (var attempt = 1; ; attempt++)
         {
@@ -104,8 +106,8 @@ public static class JsonFileStore
                 using var reader = new StreamReader(fs);
                 return reader.ReadToEnd();
             }
-            catch (Exception ex) when (attempt < ReadAttempts && ex is IOException and not FileNotFoundException and not DirectoryNotFoundException
-                                       || attempt < ReadAttempts && ex is UnauthorizedAccessException)
+            catch (Exception ex) when (attempt < attempts && ex is IOException and not FileNotFoundException and not DirectoryNotFoundException
+                                       || attempt < attempts && ex is UnauthorizedAccessException)
             {
                 Thread.Sleep(RetryDelayMs);
             }
@@ -118,7 +120,7 @@ public static class JsonFileStore
         var bak = path + ".bak";
         if (!File.Exists(bak)) return null;
         string text;
-        try { text = ReadWithRetry(bak); }
+        try { text = ReadWithRetry(bak, notes.Attempts); }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return null; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

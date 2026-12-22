@@ -2179,7 +2179,10 @@ Los cambios hechos ahora no se guardan.</value>
     <value>Tus rachas las guardó un Desk Pal más reciente (versión {0}). Esta versión no las cambiará, así que las pausas que registres ahora no se guardan. El archivo más reciente se conserva como {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal no pudo leer tus rachas ({0}). El archivo se deja como está, así que las pausas que registres ahora no se guardan. Cierra otras aplicaciones que puedan estar usándolo y reinicia Desk Pal.</value>
+    <value>Desk Pal todavía no puede abrir tu archivo de rachas ({0}). Tus pausas se conservan y se añaden en cuanto se abra. Deja Desk Pal abierto y cierra otras aplicaciones que puedan estar usando el archivo.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>Archivo de rachas: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>Archivo de rachas: {0}

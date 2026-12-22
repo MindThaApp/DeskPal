@@ -2179,7 +2179,10 @@
     <value>你的连续记录由更新版本的 Desk Pal 保存（版本 {0}）。此版本不会更改它们，因此现在记录的休息不会保存。较新的文件保留为 {1}。</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal 无法读取你的连续记录（{0}）。该文件保持原样，因此现在记录的休息不会保存。请关闭可能正在使用它的其他应用，然后重新启动 Desk Pal。</value>
+    <value>Desk Pal 暂时无法打开你的连续记录文件（{0}）。你的休息会先记住，文件一打开就会添加。请让 Desk Pal 保持运行，并关闭可能正在使用该文件的其他应用。</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>连续记录文件：{0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>连续记录文件：{0}

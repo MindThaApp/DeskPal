@@ -2185,7 +2185,10 @@ Changes made now are not saved.</value>
     <value>Your streaks were saved by a newer Desk Pal (version {0}). This version won't change them, so breaks you log now are not saved. The newer file is kept as {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal could not read your streaks ({0}). The file is left as it is, so breaks you log now are not saved. Close other apps that may be using it, then restart Desk Pal.</value>
+    <value>Desk Pal can't open your streaks file yet ({0}). Your breaks are kept and added as soon as it opens. Keep Desk Pal running, and close other apps that may be using the file.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>Streaks file: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>Streaks file: {0}

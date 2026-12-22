@@ -2175,7 +2175,10 @@ Perubahan yang dibuat sekarang tidak disimpan.</value>
     <value>Rangkaian Anda disimpan oleh Desk Pal yang lebih baru (versi {0}). Versi ini tidak akan mengubahnya, jadi jeda yang Anda catat sekarang tidak disimpan. File yang lebih baru disimpan sebagai {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal tidak dapat membaca rangkaian Anda ({0}). File dibiarkan apa adanya, jadi jeda yang Anda catat sekarang tidak disimpan. Tutup aplikasi lain yang mungkin menggunakannya, lalu mulai ulang Desk Pal.</value>
+    <value>Desk Pal belum dapat membuka file rangkaian Anda ({0}). Jeda Anda tetap dicatat dan ditambahkan begitu file terbuka. Biarkan Desk Pal berjalan, dan tutup aplikasi lain yang mungkin menggunakan file itu.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>File rangkaian: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>File rangkaian: {0}

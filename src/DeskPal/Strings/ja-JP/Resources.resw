@@ -2179,7 +2179,10 @@
     <value>連続記録は新しい Desk Pal で保存されています (バージョン {0})。このバージョンでは変更しないため、今記録した休憩は保存されません。新しいファイルは {1} として残しています。</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal は連続記録を読み取れませんでした ({0})。ファイルはそのまま残すため、今記録した休憩は保存されません。使用している可能性のある他のアプリを閉じてから、Desk Pal を再起動してください。</value>
+    <value>Desk Pal はまだ連続記録のファイルを開けません ({0})。休憩は覚えておき、ファイルが開けるようになりしだい追加します。Desk Pal を起動したままにし、ファイルを使用している可能性のある他のアプリを閉じてください。</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>連続記録のファイル: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>連続記録のファイル: {0}

@@ -2175,7 +2175,10 @@ Kopia: {3}
     <value>Dina streaks sparades av en nyare Desk Pal (version {0}). Den här versionen ändrar dem inte, så pauser du loggar nu sparas inte. Den nyare filen finns kvar som {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal kunde inte läsa dina streaks ({0}). Filen lämnas som den är, så pauser du loggar nu sparas inte. Stäng andra appar som kan använda den och starta sedan om Desk Pal.</value>
+    <value>Desk Pal kan inte öppna din streakfil än ({0}). Dina pauser sparas i minnet och läggs till så fort filen går att öppna. Låt Desk Pal vara igång och stäng andra appar som kan använda filen.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>Streakfil: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>Streakfil: {0}
