@@ -64,7 +64,12 @@ public sealed class CrashReportRedactorEdgeTests
 
     [Theory]
     [InlineData("Opened 'Quarterly plan.docx'")]
+    [InlineData("Opened \u201CQuarterly plan.docx\u201D")]
+    [InlineData("Saved \u2018secret notes.txt\u2019")]
     [InlineData("Saved report_2026.pdf")]
+    [InlineData("Saved my.secret.pdf")]
+    [InlineData("Read Q4.2026.xlsx")]
+    [InlineData("Attached holiday-2026[1].jpeg")]
     [InlineData("Read budget.xlsx")]
     [InlineData("Parsed notes.json")]
     [InlineData("Archived backup.zip")]
@@ -73,6 +78,18 @@ public sealed class CrashReportRedactorEdgeTests
     {
         var output = MakeRedactor().Redact(input)!;
         Assert.Contains(CrashReportRedactor.FileToken, output);
+        Assert.DoesNotContain("Quarterly", output);
+        Assert.DoesNotContain("secret", output);
+        Assert.DoesNotContain("holiday", output);
+    }
+
+    [Fact]
+    public void Redact_ScrubsEmailsWhilePreservingReleaseTag()
+    {
+        var output = MakeRedactor().Redact("User alice@contoso.com hit error in deskpal@1.3.6")!;
+        Assert.DoesNotContain("alice@contoso.com", output);
+        Assert.Contains(CrashReportRedactor.EmailToken, output);
+        Assert.Contains("deskpal@1.3.6", output);
     }
 
     [Fact]
@@ -87,6 +104,7 @@ public sealed class CrashReportRedactorEdgeTests
 
     [Theory]
     [InlineData(@"Error for Alice on WORKSTATION-7 at C:\Users\Alice\Desktop\tax.pdf from 10.1.2.3")]
+    [InlineData(@"User alice@contoso.com opened my.secret.pdf and 'Quarterly plan.docx'")]
     [InlineData(@"UNC \\corp-nas\hr\salaries.xlsx failed")]
     [InlineData(@"Plain message with no PII")]
     [InlineData(@"C:\Windows\System32\ntdll.dll Version=1.0.0.0")]
