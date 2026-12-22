@@ -194,15 +194,7 @@ public partial class App : Application
             }
         }
 
-        // A test copy (its own data root) registers nothing, so no registration outlives it.
-        if (NotificationRegistrationPolicy.ShouldRegister(AppData.OffScreen, AppData.TestDataRoot))
-        {
-            var manager = AppNotificationManager.Default;
-            manager.NotificationInvoked += OnNotificationInvoked;
-            manager.Register();
-            s_notificationsRegistered = true;
-        }
-        else if (!AppData.OffScreen) Logger.Log("notifications: not registered in a test copy");
+        RegisterNotifications();
 
         _icons = new TrayIcons();
         StartTrayIconCreation();
@@ -719,7 +711,8 @@ public partial class App : Application
 
     private async void PresentAsync(Nudge nudge)
     {
-        if (_settings.UseNudgeCard)
+        // Without Windows notifications the reminder appears in Desk Pal's own card, whatever the chosen style.
+        if (NotificationAvailability.UseInAppCard(_settings.UseNudgeCard, s_notifications))
         {
             try
             {
@@ -1109,12 +1102,45 @@ public partial class App : Application
         catch (Exception ex) { Logger.Log("pro refresh failed: " + ex.Message); }
     }
 
-    private static bool s_notificationsRegistered;
+    private static NotificationRegistration s_notifications = NotificationRegistration.NotYet;
+
+    // What Settings shows about Windows notifications.
+    internal static NotificationRegistration Notifications => s_notifications;
+
+    // Its own step: if Windows notifications cannot be set up, the rest of the start (tray, timers, reminders) still runs,
+    // and reminders appear in Desk Pal's own card instead.
+    private void RegisterNotifications()
+    {
+        // A test copy (its own data root) registers nothing, so no registration outlives it.
+        if (!NotificationRegistrationPolicy.ShouldRegister(AppData.OffScreen, AppData.TestDataRoot))
+        {
+            s_notifications = NotificationRegistration.TestCopy;
+            if (!AppData.OffScreen) Logger.Log("notifications: not registered in a test copy");
+            return;
+        }
+        AppNotificationManager? manager = null;
+        try
+        {
+            manager = AppNotificationManager.Default;
+            manager.NotificationInvoked += OnNotificationInvoked;
+            manager.Register();
+            s_notifications = NotificationRegistration.Registered;
+        }
+        catch (Exception ex)
+        {
+            try { if (manager is not null) manager.NotificationInvoked -= OnNotificationInvoked; }
+            catch (Exception inner) { Logger.Log("notifications: unsubscribe failed: " + ErrorDetails.Describe(inner)); }
+            var what = ErrorDetails.Describe(ex);
+            s_notifications = NotificationRegistration.Failed(ex.HResult, what);
+            Logger.Log("notifications: register failed, reminders stay in Desk Pal: " + what);
+            CrashReporting.CaptureCrash(ex, "NotificationRegister", handled: true);
+        }
+    }
 
     private static void ShowToast(AppNotification toast)
     {
         if (OffscreenGate.Blocked("toast")) return;
-        if (!s_notificationsRegistered)
+        if (!s_notifications.ToastsAvailable)
         {
             Logger.Log("notifications: toast skipped, not registered");
             return;
