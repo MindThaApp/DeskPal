@@ -2171,6 +2171,19 @@
 副本：{3}
 現在所做的變更不會儲存。</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>你的連續紀錄由較新版本的 Desk Pal 儲存（版本 {0}）。此版本不會變更它們，因此現在記錄的休息不會儲存。較新的檔案保留為 {1}。</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>Desk Pal 無法讀取你的連續紀錄（{0}）。該檔案保持原樣，因此現在記錄的休息不會儲存。請關閉可能正在使用它的其他應用程式，然後重新啟動 Desk Pal。</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>連續紀錄檔：{0}
+檔案中的版本：{1}
+此 Desk Pal 可讀取的最高版本：{2}
+副本：{3}
+現在記錄的休息不會儲存。</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>複製詳細資料</value>
   </data>

@@ -2175,6 +2175,19 @@ Ten Desk Pal odczytuje do wersji: {2}
 Kopia: {3}
 Zmiany wprowadzone teraz nie są zapisywane.</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>Twoje serie zapisała nowsza wersja Desk Pal (wersja {0}). Ta wersja ich nie zmieni, więc przerwy zapisane teraz nie zostaną zachowane. Nowszy plik jest przechowywany jako {1}.</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>Desk Pal nie mógł odczytać Twoich serii ({0}). Plik pozostaje bez zmian, więc przerwy zapisane teraz nie zostaną zachowane. Zamknij inne aplikacje, które mogą go używać, a potem uruchom ponownie Desk Pal.</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>Plik serii: {0}
+Wersja w pliku: {1}
+Ten Desk Pal odczytuje do wersji: {2}
+Kopia: {3}
+Przerwy zapisane teraz nie zostaną zachowane.</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Kopiuj szczegóły</value>
   </data>

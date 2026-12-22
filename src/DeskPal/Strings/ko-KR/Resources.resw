@@ -2175,6 +2175,19 @@
 사본: {3}
 지금 변경한 내용은 저장되지 않습니다.</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>연속 기록이 최신 Desk Pal에서 저장되었습니다(버전 {0}). 이 버전은 이를 변경하지 않으므로 지금 기록한 휴식은 저장되지 않습니다. 최신 파일은 {1}(으)로 보관됩니다.</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>Desk Pal이 연속 기록을 읽을 수 없습니다({0}). 파일은 그대로 두므로 지금 기록한 휴식은 저장되지 않습니다. 파일을 사용 중일 수 있는 다른 앱을 닫은 다음 Desk Pal을 다시 시작하세요.</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>연속 기록 파일: {0}
+파일의 버전: {1}
+이 Desk Pal이 읽을 수 있는 버전: {2}까지
+사본: {3}
+지금 기록한 휴식은 저장되지 않습니다.</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>세부 정보 복사</value>
   </data>

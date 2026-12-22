@@ -7,11 +7,12 @@ public sealed class SettingsHub
 {
     private readonly NudgeScheduler _scheduler;
 
-    public SettingsHub(DeskPalSettings settings, NudgeScheduler scheduler, SettingsFile file)
+    public SettingsHub(DeskPalSettings settings, NudgeScheduler scheduler, SettingsFile file, StateFile stateFile)
     {
         Settings = settings;
         _scheduler = scheduler;
         File = file;
+        StateFile = stateFile;
         SaveBlocked = JsonFileStore.IsWriteProtected(AppData.SettingsPath) && !file.IsNewerVersion;
         // Removing an allowed app is two steps (Remove with Undo): out of use at once, deleted from the settings when the toast
         // runs out. The delete is this app's own settings list, saved through Commit; if the save fails the app goes back in.
@@ -41,6 +42,9 @@ public sealed class SettingsHub
 
     // The settings file and its newer-version guard: when the file comes from a newer Desk Pal nothing is saved over it.
     public SettingsFile File { get; }
+
+    // The streaks and care points file, behind the same guard. The settings file's line comes first in the shell's one status line.
+    public StateFile StateFile { get; }
 
     public event Action? Changed;
 

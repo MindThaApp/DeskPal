@@ -2171,6 +2171,19 @@
 النسخة: {3}
 لن تُحفظ التغييرات التي تُجرى الآن.</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>حفظ إصدار أحدث من Desk Pal متتالياتك (الإصدار {0}). لن يغيّرها هذا الإصدار، لذلك لا تُحفظ الاستراحات التي تسجّلها الآن. الملف الأحدث محفوظ باسم {1}.</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>تعذّر على Desk Pal قراءة متتالياتك ({0}). تُرك الملف كما هو، لذلك لا تُحفظ الاستراحات التي تسجّلها الآن. أغلق التطبيقات الأخرى التي قد تستخدمه، ثم أعد تشغيل Desk Pal.</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>ملف المتتاليات: {0}
+الإصدار في الملف: {1}
+يقرأ Desk Pal هذا حتى الإصدار: {2}
+النسخة: {3}
+لن تُحفظ الاستراحات المسجّلة الآن.</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>نسخ التفاصيل</value>
   </data>

@@ -2171,6 +2171,19 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
 สำเนา: {3}
 การเปลี่ยนแปลงตอนนี้จะไม่ถูกบันทึก</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>สถิติต่อเนื่องของคุณถูกบันทึกโดย Desk Pal รุ่นใหม่กว่า (รุ่น {0}) รุ่นนี้จะไม่เปลี่ยนข้อมูลดังกล่าว การพักที่คุณบันทึกตอนนี้จึงไม่ถูกเก็บไว้ ไฟล์ใหม่กว่าเก็บไว้เป็น {1}</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>Desk Pal อ่านสถิติต่อเนื่องของคุณไม่ได้ ({0}) ไฟล์จะคงไว้ตามเดิม การพักที่คุณบันทึกตอนนี้จึงไม่ถูกเก็บไว้ ปิดแอปอื่นที่อาจใช้ไฟล์อยู่ แล้วเริ่ม Desk Pal ใหม่</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>ไฟล์สถิติต่อเนื่อง: {0}
+รุ่นในไฟล์: {1}
+Desk Pal นี้อ่านได้ถึงรุ่น: {2}
+สำเนา: {3}
+การพักที่บันทึกตอนนี้จะไม่ถูกเก็บไว้</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>คัดลอกรายละเอียด</value>
   </data>

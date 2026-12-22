@@ -2171,6 +2171,19 @@
 प्रति: {3}
 अभी किए गए बदलाव सहेजे नहीं जाते।</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>आपकी स्ट्रीक नए Desk Pal ने सहेजी थीं (संस्करण {0})। यह संस्करण उन्हें नहीं बदलेगा, इसलिए अभी दर्ज किए गए ब्रेक सहेजे नहीं जाते। नई फ़ाइल {1} के रूप में रखी गई है।</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>Desk Pal आपकी स्ट्रीक नहीं पढ़ सका ({0})। फ़ाइल जैसी है वैसी ही छोड़ी गई है, इसलिए अभी दर्ज किए गए ब्रेक सहेजे नहीं जाते। इसका उपयोग कर रहे अन्य ऐप बंद करें, फिर Desk Pal को फिर से शुरू करें।</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>स्ट्रीक फ़ाइल: {0}
+फ़ाइल में संस्करण: {1}
+यह Desk Pal इस संस्करण तक पढ़ता है: {2}
+प्रति: {3}
+अभी दर्ज किए गए ब्रेक सहेजे नहीं जाते।</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>विवरण कॉपी करें</value>
   </data>

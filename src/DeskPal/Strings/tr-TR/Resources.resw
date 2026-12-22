@@ -2175,6 +2175,19 @@ Bu Desk Pal'ın okuyabildiği en yüksek sürüm: {2}
 Kopya: {3}
 Şimdi yapılan değişiklikler kaydedilmez.</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>Serileriniz daha yeni bir Desk Pal tarafından kaydedildi (sürüm {0}). Bu sürüm onları değiştirmez, bu yüzden şimdi kaydettiğiniz molalar saklanmaz. Daha yeni dosya {1} olarak duruyor.</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>Desk Pal serilerinizi okuyamadı ({0}). Dosya olduğu gibi bırakılır, bu yüzden şimdi kaydettiğiniz molalar saklanmaz. Dosyayı kullanıyor olabilecek diğer uygulamaları kapatın, ardından Desk Pal'ı yeniden başlatın.</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>Seri dosyası: {0}
+Dosyadaki sürüm: {1}
+Bu Desk Pal'ın okuyabildiği en yüksek sürüm: {2}
+Kopya: {3}
+Şimdi kaydedilen molalar saklanmaz.</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Ayrıntıları kopyala</value>
   </data>
