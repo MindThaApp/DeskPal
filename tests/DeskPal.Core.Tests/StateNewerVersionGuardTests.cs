@@ -84,7 +84,131 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         Assert.Equal(SettingsSaveResult.SavedOverNewerFile, file.Save(new DeskPalState()));
         Assert.Equal(SettingsSaveResult.KeptNewerFile, file.Save(new DeskPalState()));
         Assert.Equal(newer, File.ReadAllBytes(StatePath + ".bak"));
-        Assert.Equal(("State_Newer_Status", "state.json.bak"), (file.StatusLine()!.Value.Key, (string)file.StatusLine()!.Value.Args[1]));
+        var copy = Assert.Single(Directory.GetFiles(_dir, "state.json.v99-*.json"));
+        Assert.Equal(("State_Newer_Status", Path.GetFileName(copy)), (file.StatusLine()!.Value.Key, (string)file.StatusLine()!.Value.Args[1]));
+
+        for (var restart = 0; restart < 2; restart++)
+        {
+            var next = Open();
+            next.Load();
+            for (var i = 0; i < 4; i++) Assert.Equal(SettingsSaveResult.Saved, next.Save(new DeskPalState { CarePoints = i }));
+            Assert.Equal(newer, File.ReadAllBytes(copy));
+        }
+        Assert.Single(Directory.GetFiles(_dir, "state.json.v99-*.json"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("{ half a file")]
+    public void ANewerBak_WithTheFileDamagedOrGone_IsReadAndNeverReplaced(string? main)
+    {
+        if (main is not null) Write(main);
+        File.WriteAllText(StatePath + ".bak", NewerJson);
+        var newer = File.ReadAllBytes(StatePath + ".bak");
+        for (var restart = 0; restart < 3; restart++)
+        {
+            var file = Open();
+            Assert.Equal(340, file.Load().CarePoints);
+            for (var i = 0; i < 4; i++) Assert.Equal(SettingsSaveResult.KeptNewerFile, file.Save(new DeskPalState()));
+            Assert.Equal(newer, File.ReadAllBytes(StatePath + ".bak"));
+            var copy = Assert.Single(Directory.GetFiles(_dir, "state.json.v99-*.json"));
+            Assert.Equal(newer, File.ReadAllBytes(copy));
+            Assert.Equal(("State_Newer_Status", Path.GetFileName(copy)), (file.StatusLine()!.Value.Key, (string)file.StatusLine()!.Value.Args[1]));
+            Assert.False(File.Exists(StatePath));
+        }
+    }
+
+    [Fact]
+    public void ANewerBak_ThatIsLocked_StopsTheSave()
+    {
+        Write("""{ "CarePoints": 1 }""");
+        File.WriteAllText(StatePath + ".bak", NewerJson);
+        var newer = File.ReadAllBytes(StatePath + ".bak");
+        var file = Open();
+        file.Load();
+        using (new FileStream(StatePath + ".bak", FileMode.Open, FileAccess.Read, FileShare.None))
+            Assert.Throws<IOException>(() => file.Save(new DeskPalState()));
+        Assert.Equal(newer, File.ReadAllBytes(StatePath + ".bak"));
+        for (var i = 0; i < 3; i++) Assert.Equal(SettingsSaveResult.Saved, file.Save(new DeskPalState()));
+        Assert.Equal(newer, File.ReadAllBytes(Assert.Single(Directory.GetFiles(_dir, "state.json.v99-*.json"))));
+    }
+
+    [Fact]
+    public void AFileThatAppearsAfterTheStart_IsCopiedBeforeTheFirstSave()
+    {
+        var file = Open();
+        file.Load();
+        var arrived = Write("""{ "CarePoints": 77 }""");
+        for (var i = 0; i < 3; i++) Assert.Equal(SettingsSaveResult.Saved, file.Save(new DeskPalState { CarePoints = i }));
+        Assert.Equal(arrived, File.ReadAllBytes(Assert.Single(Directory.GetFiles(_dir, "state.v0-*.json"))));
+    }
+
+    [Fact]
+    public void AMissingFile_WithADamagedBak_SaysWhereThatIsKept()
+    {
+        File.WriteAllText(StatePath + ".bak", "damaged");
+        var file = Open();
+        file.Load();
+        var kept = Assert.Single(Directory.GetFiles(_dir, "*bak-corrupt*"));
+        Assert.Equal(("State_Damaged_Status_Fresh", Path.GetFileName(kept)), (file.StatusLine()!.Value.Key, (string)file.StatusLine()!.Value.Args[0]));
+    }
+
+    // Locked at start and free later: the saved progress and what was counted meanwhile are both kept.
+    [Fact]
+    public void AFileThatCanBeReadLater_IsAddedToWhatWasCountedMeanwhile()
+    {
+        var today = DateOnly.FromDateTime(TimeProvider.System.GetLocalNow().Date);
+        var yesterday = today.AddDays(-1);
+        var saved = new DeskPalState { CarePoints = 340, StretchesCompleted = 12, CountersDate = today, StretchesToday = 2, WaterMlToday = 500 };
+        saved.Streaks.History.Add(new DayRecord { Date = yesterday, Stretches = 5 });
+        saved.Streaks.Bests = [9, 0, 0, 0];
+        JsonFileStore.Save(StatePath, saved);
+
+        var file = Open();
+        var raised = 0;
+        file.StatusChanged += () => raised++;
+        NudgeScheduler scheduler;
+        using (new FileStream(StatePath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            scheduler = new NudgeScheduler(TimeProvider.System, new DeskPalSettings(), file.Load());
+            Assert.Null(file.TryLoadAgain());
+        }
+        scheduler.Adopt(new DeskPalState { CarePoints = 3, StretchesCompleted = 1, CountersDate = today, StretchesToday = 1, WaterMlToday = 250 }); // stands for this run's breaks
+
+        scheduler.Adopt(file.TryLoadAgain()!);
+        Assert.Null(file.TryLoadAgain());
+        Assert.Null(file.StatusLine());
+        Assert.Equal(1, raised);
+        for (var i = 0; i < 3; i++) Assert.Equal(SettingsSaveResult.Saved, file.Save(scheduler.Snapshot()));
+
+        var after = Open().Load();
+        Assert.Equal((343, 13, 3, 750), (after.CarePoints, after.StretchesCompleted, after.StretchesToday, after.WaterMlToday));
+        Assert.Equal(5, Assert.Single(after.Streaks.History, d => d.Date == yesterday).Stretches);
+        Assert.Equal(9, after.Streaks.Bests[0]);
+    }
+
+    [Fact]
+    public void ALateRead_OfAnEarlierDay_PutsThatDayIntoTheHistory()
+    {
+        var today = DateOnly.FromDateTime(TimeProvider.System.GetLocalNow().Date);
+        var scheduler = new NudgeScheduler(TimeProvider.System, new DeskPalSettings(), new DeskPalState());
+        scheduler.Adopt(new DeskPalState { CountersDate = today, StretchesToday = 1 });
+        scheduler.Adopt(new DeskPalState { CountersDate = today.AddDays(-3), StretchesToday = 4 });
+        var state = scheduler.Snapshot();
+        Assert.Equal(1, state.StretchesToday);
+        Assert.Equal(4, Assert.Single(state.Streaks.History).Stretches);
+    }
+
+    [Fact]
+    public void ANewerFile_FoundOnTheLateTry_IsStillNeverSavedOver()
+    {
+        var before = Write(NewerJson);
+        var file = Open();
+        using (new FileStream(StatePath, FileMode.Open, FileAccess.Read, FileShare.None)) file.Load();
+        Assert.Equal(340, file.TryLoadAgain()!.CarePoints);
+        for (var i = 0; i < 3; i++) Assert.Equal(SettingsSaveResult.KeptNewerFile, file.Save(new DeskPalState()));
+        Assert.Equal(before, File.ReadAllBytes(StatePath));
+        Assert.Equal("State_Newer_Status", file.StatusLine()!.Value.Key);
     }
 
     [Fact]
@@ -240,7 +364,10 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         var app = TestRepo.ReadApp("App.xaml.cs");
         Assert.Contains("new StateFile(AppData.StatePath", app, StringComparison.Ordinal);
         Assert.Contains("_stateFile.CheckNewer() ? null", app, StringComparison.Ordinal);
-        Assert.Contains("StateFile.StatusLine()", TestRepo.ReadApp("MainWindow.cs"), StringComparison.Ordinal);
+        // The shell names both files when both have something to say, and tray-only runs get one notice.
+        Assert.Contains("new[] { _ctx.Hub.File.StatusLine(), _ctx.Hub.StateFile.StatusLine() }", TestRepo.ReadApp("MainWindow.cs"), StringComparison.Ordinal);
+        Assert.Contains("_stateFile.StatusChanged += () => _dq.TryEnqueue(ShowStateNotice);", app, StringComparison.Ordinal);
+        Assert.Contains("LoadStateAgain();", app, StringComparison.Ordinal);
     }
 
     [Fact]

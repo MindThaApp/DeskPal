@@ -206,10 +206,12 @@ public partial class App : Application
         _tickTimer.Tick += (_, _) => TickGuard.Run("scheduler", () => { _scheduler.Tick(); _link?.Tick(); _pro?.Reevaluate(); CheckTrialNotice(); UpdateTray(); });
         _tickTimer.Start();
         if (!AppData.IsDebugRun) OfferRestore();
+        _stateFile.StatusChanged += () => _dq.TryEnqueue(ShowStateNotice);
+        ShowStateNotice();
 
         _busyTimer = _dq.CreateTimer();
         _busyTimer.Interval = TimeSpan.FromSeconds(30);
-        _busyTimer.Tick += (_, _) => TickGuard.Run("busy", CheckBusy);
+        _busyTimer.Tick += (_, _) => TickGuard.Run("busy", () => { CheckBusy(); if (_statePending || _stateFile.IsUnreadable) SaveState(); });
         _busyTimer.Start();
         CheckBusy();
 
@@ -617,11 +619,52 @@ public partial class App : Application
     {
         try
         {
+            LoadStateAgain();
+            if (_stateFile.IsUnreadable) return; // the timer tries again; the counts stay in memory until then
             var snapshot = _scheduler.Snapshot();
             snapshot.Ui = _ui;
             _stateFile.Save(snapshot); // keeps a newer file as it is; the main window's status line says so
+            _statePending = false;
         }
-        catch (Exception ex) { Logger.Log("state save failed: " + ex.Message); }
+        catch (Exception ex)
+        {
+            _statePending = true; // tried again by the 30 second timer
+            Logger.Log("state save failed: " + ex.Message);
+        }
+    }
+
+    private bool _statePending;
+    private bool _stateNoticeShown;
+
+    // A state file that was locked at start is tried again before each save; what was counted since is added to it.
+    private void LoadStateAgain()
+    {
+        if (_restoring || _stateFile.TryLoadAgain() is not { } saved) return;
+        Logger.Log("state file could be read after all; newer version: " + _stateFile.IsNewerVersion);
+        _scheduler.Adopt(saved);
+        if (saved.Ui is { } ui) _ui.TakeFrom(ui);
+        UpdateTray();
+    }
+
+    // One quiet notice per run when the streaks file is not used or not saved: most runs never open the main window, where the
+    // status line is. The text is the same line.
+    private void ShowStateNotice()
+    {
+        if (_stateNoticeShown || _restoring || AppData.OffScreen || _stateFile.StatusLine() is not { } line) return;
+        _stateNoticeShown = true;
+        try
+        {
+            var toast = new AppNotificationBuilder()
+                .AddArgument("action", "open-main")
+                .AddText(Loc.Get("Home_StreakHeader.Text"))
+                .AddText(Loc.Format(line.Key, line.Args))
+                .AddButton(new AppNotificationButton(Loc.Get("About_DataFolder")).AddArgument("action", "open-data-folder"))
+                .BuildNotification();
+            toast.Tag = "state-notice";
+            toast.Group = "state-notice";
+            ShowToast(toast);
+        }
+        catch (Exception ex) { Logger.Log("state notice failed: " + ex.Message); }
     }
 
     private async void PresentAsync(Nudge nudge)
