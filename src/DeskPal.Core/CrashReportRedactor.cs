@@ -1,26 +1,36 @@
+using System.Buffers;
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
-using System.Text.RegularExpressions;
 
-namespace DeskPal.Core;
+namespace CrashPrivacy;
 
 /// <summary>
-/// Removes personal details from crash-report and feedback text before it leaves the device:
-/// <list type="bullet">
-/// <item>local, network, <c>file://</c>, Unix home (<c>/Users/&lt;name&gt;</c>, <c>/home/&lt;name&gt;</c>), JSON-escaped UNC,
-/// and relative backslash paths become <c>&lt;path&gt;</c>, while Windows and Program Files roots and deterministic build
-/// source-map paths (<c>/_/</c>, <c>/_p/</c>) stay intact;</item>
-/// <item>standalone OneDrive organisation names (<c>OneDrive - Contoso Corp</c>) become <c>OneDrive</c>;</item>
-/// <item>device names, serial numbers, volume labels, bare/quoted user file names, email addresses, IPv4/IPv6 addresses,
-/// bearer tokens, and user, machine and domain names become placeholders;</item>
-/// <item>exception types, module and package names, line numbers, assembly versions, web addresses and ordinary quoted words stay intact.</item>
-/// </list>
-/// Running it again over its own output changes nothing, and processing runs in linear time.
+/// Removes personal details from every text that leaves the device without the user seeing it first (exception messages, breadcrumbs,
+/// tags, extras, the log tail). One file without dependencies; <c>CrashReportRedactorTests.cs</c> travels with it.
+/// <para>
+/// The end of a path with spaces cannot be told, so it is not guessed: from the first path, user folder, network share, <c>file:</c>
+/// address, encoded path or document name on a line, everything to the end of that line becomes one fixed tag. A relative path or a
+/// bare file name has no clear start either; there the tag also takes the words before it, back to a character no name can hold
+/// (<c>" : &lt; &gt; | * ?</c>). The exception type, module, method and line number travel in their own fields
+/// (<see cref="RedactIdentifier"/>), so a report stays useful without the rest of a message.
+/// </para>
+/// <para>
+/// Kept: Windows and Program Files paths that are clean up to a program file extension, build source paths (<c>/_/src/...</c>),
+/// scheme and host of ordinary web addresses, type names, versions, normal sentences.
+/// </para>
+/// <para>
+/// The input is cut to a fixed length first, every line is read once from left to right, and a failure or a run that takes too long
+/// gives a fixed tag. The text itself is never returned as a fallback.
+/// </para>
 /// </summary>
-public sealed partial class CrashReportRedactor
+public class CrashReportRedactor
 {
+    /// <summary>Goes up when the rules get stricter, so reports an older build kept on disk are not sent (use it in the cache folder name).</summary>
+    public const int Version = 2;
+
     public const string PathToken = "<path>";
     public const string FileToken = "<file>";
     public const string DeviceToken = "<device>";
@@ -28,776 +38,667 @@ public sealed partial class CrashReportRedactor
     public const string LabelToken = "<label>";
     public const string UserToken = "<user>";
     public const string MachineToken = "<machine>";
-    public const string PcToken = MachineToken;
     public const string DomainToken = "<domain>";
     public const string EmailToken = "<email>";
     public const string IpToken = "<ip>";
-    public const string AppToken = "<app>";
-    public const string ProfileToken = "%USERPROFILE%";
+    public const string SecretToken = "<token>";
 
+    /// <summary>Stands for the part of a text beyond the length limit.</summary>
+    public const string CutToken = "<cut>";
+
+    /// <summary>Stands for a whole text that could not be cleaned.</summary>
+    public const string RemovedToken = "<removed>";
+
+    public const int MaxTextLength = 16 * 1024;
+    public const int MaxLogLength = 64 * 1024;
+
+    private const int MaxNameLength = 256;
     private const int MaxRemembered = 128;
-    private static readonly ConcurrentDictionary<string, Regex> Labels = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly ConcurrentDictionary<string, Regex> Serials = new(StringComparer.OrdinalIgnoreCase);
 
-    private static readonly HashSet<string> GenericLabels = new(StringComparer.OrdinalIgnoreCase)
-    {
+    private static readonly ConcurrentDictionary<string, string> Remembered = new(StringComparer.OrdinalIgnoreCase);
+
+    private static readonly HashSet<string> GenericLabels = Set(
         "Local Disk", "New Volume", "Windows", "OS", "System", "System Reserved", "Recovery", "Data", "Removable Disk",
-        "USB Drive", "Boot", "EFI", "ESP", "Basic data partition",
-    };
+        "USB Drive", "Boot", "EFI", "ESP", "Basic data partition");
 
-    private static readonly string[] BuiltInKeptFolderNames =
-    [
-        "Windows",
-        "Program Files",
-        "Program Files (x86)",
-    ];
+    private static readonly HashSet<string> DocumentExtensions = Set((
+        "jpg jpeg jfif png gif bmp tif tiff heic heif webp avif raw cr2 cr3 nef arw dng orf rw2 raf srw psd ai indd svg ico " +
+        "mp4 mov avi mkv wmv m4v 3gp mts m2ts mpg mpeg webm flv mp3 wav flac aac m4a ogg opus wma aif aiff " +
+        "doc docx docm dotx xls xlsx xlsm xltx ppt pptx pptm potx pdf txt rtf odt ods odp csv md pages numbers key epub one pub vsdx mpp " +
+        "dwg dxf dgn rvt ifc skp 3dm stl step stp blend " +
+        "zip rar 7z tar gz vhd vhdx img iso bak eml msg pst ost kdbx sqlite db json xml ini log tmp ics vcf url lnk htm html").Split(' '));
 
-    private const string DocumentExtensions =
-        "jpe?g|jfif|png|gif|bmp|tiff?|heic|heif|webp|avif|raw|cr2|cr3|nef|arw|dng|orf|rw2|raf|srw|psd|svg|ico|" +
-        "mp4|mov|avi|mkv|wmv|m4v|3gp|mts|m2ts|mpe?g|webm|flv|mp3|wav|flac|aac|m4a|ogg|opus|wma|aiff?|" +
-        "docx?|xlsx?|pptx?|pdf|txt|rtf|odt|ods|odp|csv|md|pages|numbers|key|epub|" +
-        "zip|rar|7z|tar|gz|vhdx?|img|iso|bak|eml|msg|pst|ost|kdbx|sqlite|db|json|xml|ini|log|tmp|ics";
+    // A kept Windows or Program Files path ends at one of these. A document in such a folder is not kept.
+    private static readonly HashSet<string> ProgramExtensions = Set("dll exe sys mui winmd pri ocx cpl drv com nls ttf ttc xbf manifest".Split(' '));
 
-    private const RegexOptions IgnoreCaseInvariant = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
+    private static readonly HashSet<string> PrivateFolders = Set(".", "..", "temp", "tmp", "systemtemp", "csc", "users", "home", "documents", "desktop", "downloads");
 
-    private static readonly Regex QuotedFileNamePattern = new(
-        @"(?<![\p{L}\p{N}_<>%])(?<q>['""])[^'""\r\n\\/:*?<>|]{1,180}\.(?<ext>" + DocumentExtensions + @")\k<q>",
-        IgnoreCaseInvariant);
+    // "x/y" in a normal sentence: both sides have to be one of these words, or numbers. Anything else counts as a path.
+    private static readonly HashSet<string> SlashWords = Set((
+        "and or he she his her him they them on off yes no true false read write input output in out i o n a start stop open close opened closed " +
+        "client server host port success failure pass fail min max width height left right up down before after with without tcp udp ip " +
+        "text plain html css json xml application image png jpeg svg audio video octet-stream " +
+        "file folder files folders day days week month year s sec min h hr hour ms kb mb gb tb kbit mbit b kib mib gib km m").Split(' '));
 
-    private static readonly Regex CurlyQuotedFileNamePattern = new(
-        @"(?<![\p{L}\p{N}_<>%])(?:(?<q>\u2018)[^\u2019\r\n\\/:*?<>|]{1,180}\.(?<ext>" + DocumentExtensions + @")(?<cq>\u2019)|(?<q>\u201C)[^\u201D\r\n\\/:*?<>|]{1,180}\.(?<ext>" + DocumentExtensions + @")(?<cq>\u201D))",
-        IgnoreCaseInvariant);
+    private static readonly string[] CodeRoots = ["System.", "Microsoft.", "Windows.", "WinRT.", "Sentry.", "Newtonsoft.", "Serilog.", "NLog."];
+    private static readonly string[] SourceRoots = ["/_/", "/_p/", "/_n/"];
+    private static readonly string[] KeptFolders = ["Windows", "Program Files (x86)", "Program Files"];
+    private static readonly string[] WebSchemes = ["https://", "http://", "wss://", "ws://"];
+    private static readonly string[] LocalSuffixes = ["local", "lan", "internal", "intranet", "corp", "home", "localdomain", "private", "arpa"];
+    private static readonly string[] SerialWords = ["number", "no.", "no ", "nr", "#"];
+    private static readonly SearchValues<char> Letters = SearchValues.Create("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ");
 
-    private static readonly Regex BareFileNamePattern = new(
-        @"(?<![\p{L}\p{N}_.<\-/:\\~%>])(?!System\.|Microsoft\.|Windows\.|WinRT\.|Sentry\.)[\p{L}\p{N}_\-+()\[\]~!#&@,]{1,64}(?:\.[\p{L}\p{N}_\-+()\[\]~!#&@,]{1,64}){0,8}\.(?<ext>" + DocumentExtensions + @")(?![\p{L}\p{N}_.])",
-        IgnoreCaseInvariant);
+    private readonly int _maxTextLength;
+    private readonly List<(string Word, string Token)> _names = [];
 
-    private readonly string[] _keptRoots;
-    private readonly Regex? _user;
-    private readonly Regex? _machine;
-    private readonly Regex? _domain;
-
-    public CrashReportRedactor(string? userName, string? machineName)
-        : this(userName, machineName, domainName: null)
+    /// <param name="userName">The Windows account name.</param>
+    /// <param name="machineName">The PC name.</param>
+    /// <param name="domainName">The domain or work group, when it is not the PC name.</param>
+    /// <param name="profileFolder">The user's folder; its last part can differ from the account name.</param>
+    /// <param name="maxTextLength">Longer texts are cut before anything else happens.</param>
+    public CrashReportRedactor(string? userName, string? machineName, string? domainName = null, string? profileFolder = null, int maxTextLength = MaxTextLength)
     {
+        _maxTextLength = maxTextLength;
+        AddName(userName, UserToken);
+        var folder = profileFolder?.Trim().TrimEnd('\\', '/');
+        AddName(folder?[(folder.LastIndexOfAny(['\\', '/']) + 1)..], UserToken);
+        AddName(machineName, MachineToken);
+        AddName(domainName, DomainToken);
+        // The longest first: "Anna Smith" before "Anna".
+        _names.Sort(static (a, b) => b.Word.Length.CompareTo(a.Word.Length));
     }
 
-    public CrashReportRedactor(string? userName, string? machineName, string? domainName)
-    {
-        _keptRoots = [];
-        _user = WordPattern(userName, 2);
-        _machine = WordPattern(machineName, 2);
-        _domain = string.Equals(domainName?.Trim(), machineName?.Trim(), StringComparison.OrdinalIgnoreCase)
-            ? null
-            : WordPattern(domainName, 2);
-    }
+    /// <summary>The names of this PC, its user and its domain.</summary>
+    public static CrashReportRedactor ForThisPc() =>
+        new(Read(static () => Environment.UserName), Read(static () => Environment.MachineName), Read(static () => Environment.UserDomainName),
+            Read(static () => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)));
 
-    public CrashReportRedactor(
-        string? userProfile,
-        string? userName,
-        string? machineName,
-        string? appDirectory,
-        IEnumerable<string>? keptRoots = null)
-    {
-        _keptRoots = [.. (keptRoots ?? [])
-            .Where(static r => !string.IsNullOrWhiteSpace(r))
-            .Select(static r => r.Trim().TrimEnd('\\', '/'))];
-
-        // Support callers that pass only userProfile (or leave userName blank): extract the profile folder leaf when it is a path.
-        var effectiveUser = !string.IsNullOrWhiteSpace(userName)
-            ? userName
-            : ExtractProfileUserName(userProfile);
-
-        _user = WordPattern(effectiveUser, 2);
-        _machine = WordPattern(machineName, 2);
-        _domain = null;
-        _ = appDirectory;
-    }
-
-    /// <summary>For this PC: its user name, PC name, domain name, and standard Windows/Program Files roots.</summary>
-    public static CrashReportRedactor ForThisPc() => ForThisPc(appDirectory: null);
-
-    /// <summary>For this PC: its profile, user name, machine name, app folder, and Windows/Program Files roots.</summary>
-    public static CrashReportRedactor ForThisPc(string? appDirectory)
-    {
-        string? domain;
-        try { domain = Environment.UserDomainName; }
-        catch (Exception ex) when (ex is PlatformNotSupportedException or InvalidOperationException) { domain = null; }
-
-        var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        var keptRoots = new[]
-        {
-            Environment.GetFolderPath(Environment.SpecialFolder.Windows),
-            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
-            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
-        };
-
-        var redactor = new CrashReportRedactor(userProfile, Environment.UserName, Environment.MachineName, appDirectory, keptRoots);
-        if (!string.IsNullOrWhiteSpace(domain) && !string.Equals(domain.Trim(), Environment.MachineName.Trim(), StringComparison.OrdinalIgnoreCase))
-        {
-            return new CrashReportRedactor(
-                userProfile,
-                Environment.UserName,
-                Environment.MachineName,
-                appDirectory,
-                keptRoots,
-                domain);
-        }
-
-        return redactor;
-    }
-
-    private CrashReportRedactor(
-        string? userProfile,
-        string? userName,
-        string? machineName,
-        string? appDirectory,
-        IEnumerable<string>? keptRoots,
-        string? domainName)
-        : this(userProfile, userName, machineName, appDirectory, keptRoots)
-    {
-        _domain = string.Equals(domainName?.Trim(), machineName?.Trim(), StringComparison.OrdinalIgnoreCase)
-            ? null
-            : WordPattern(domainName, 2);
-    }
+    /// <summary>One text may take this long; after that it is replaced by <see cref="RemovedToken"/>.</summary>
+    public TimeSpan TimeLimit { get; init; } = TimeSpan.FromSeconds(2);
 
     /// <summary>Remembers a volume label the app has read, so it is replaced in reports. Generic labels are skipped.</summary>
     public static void RememberLabel(string? label)
     {
-        var trimmed = label?.Trim();
-        if (string.IsNullOrEmpty(trimmed) || trimmed.Length < 2 || GenericLabels.Contains(trimmed) || Labels.Count >= MaxRemembered)
-            return;
-        if (WordPattern(trimmed, 2) is { } pattern)
-            Labels.TryAdd(trimmed, pattern);
+        if (label?.Trim() is { Length: >= 2 and <= MaxNameLength } name && !GenericLabels.Contains(name) && Remembered.Count < MaxRemembered)
+            Remembered.TryAdd(name, LabelToken);
     }
 
     /// <summary>Remembers a volume or disk serial number the app has read, so it is replaced in reports.</summary>
     public static void RememberSerial(string? serial)
     {
-        var trimmed = serial?.Trim();
-        if (string.IsNullOrEmpty(trimmed) || trimmed.Length < 4 || Serials.Count >= MaxRemembered)
-            return;
-        if (WordPattern(trimmed, 4) is { } pattern)
-            Serials.TryAdd(trimmed, pattern);
-        if (trimmed.Length == 8 && trimmed.All(char.IsAsciiHexDigit) && WordPattern(trimmed[..4] + "-" + trimmed[4..], 4) is { } dashed)
-            Serials.TryAdd(trimmed[..4] + "-" + trimmed[4..], dashed);
+        if (serial?.Trim() is not { Length: >= 4 and <= MaxNameLength } number || Remembered.Count >= MaxRemembered) return;
+        Remembered.TryAdd(number, SerialToken);
+        if (number.Length == 8 && number.All(char.IsAsciiHexDigit)) Remembered.TryAdd(number[..4] + "-" + number[4..], SerialToken);
     }
 
     /// <summary>Remembers a volume serial number read as a number.</summary>
     public static void RememberSerial(uint serial) => RememberSerial(serial.ToString("X8", CultureInfo.InvariantCulture));
 
-    /// <summary>The text with every personal part replaced (null and empty stay as they are).</summary>
+    /// <summary>For messages, breadcrumbs, tags, extras and every other free text. Null and empty stay as they are.</summary>
     [return: NotNullIfNotNull(nameof(text))]
-    public string? Redact(string? text)
-    {
-        if (string.IsNullOrEmpty(text))
-            return text;
-
-        var result = RedactPathsAndUris(text);
-        result = DeviceName().Replace(result, DeviceToken);
-        result = EmailAddress().Replace(result, EmailToken);
-        result = BearerToken().Replace(result, "Bearer <token>");
-        result = Ipv6().Replace(result, IpToken);
-        result = Ipv4().Replace(result, IpToken);
-        result = SerialAfterKeyword().Replace(result, static m => m.Groups["lead"].Value + SerialToken);
-        result = VolumeInDrive().Replace(result, static m => m.Groups["lead"].Value + LabelToken);
-        result = LabelAfterKeyword().Replace(result, static m => m.Groups["lead"].Value + LabelToken);
-        result = DashedSerial().Replace(result, SerialToken);
-        result = HexSerial().Replace(result, SerialToken);
-
-        foreach (var pattern in Serials.Values)
-            result = pattern.Replace(result, SerialToken);
-        foreach (var pattern in Labels.Values)
-            result = pattern.Replace(result, LabelToken);
-
-        // Names run before file-name patterns so dotted usernames such as j.md become <user>, not <file>.md.
-        if (_user is not null)
-            result = _user.Replace(result, UserToken);
-        if (_machine is not null)
-            result = _machine.Replace(result, MachineToken);
-        if (_domain is not null)
-            result = _domain.Replace(result, DomainToken);
-
-        result = QuotedFileNamePattern.Replace(result, static m => m.Groups["q"].Value + FileToken + "." + m.Groups["ext"].Value + m.Groups["q"].Value);
-        result = CurlyQuotedFileNamePattern.Replace(result, static m => m.Groups["q"].Value + FileToken + "." + m.Groups["ext"].Value + m.Groups["cq"].Value);
-        result = BareFileNamePattern.Replace(result, static m => FileToken + "." + m.Groups["ext"].Value);
-
-        return result;
-    }
+    public string? Redact(string? text) => Guarded(text, identifier: false, log: false);
 
     /// <summary>
-    /// For exception types, module and package names, and line numbers: redacts only paths and user/machine/domain names,
-    /// leaving dotted identifiers (<c>System.Text.Json.JsonException</c>, <c>Newtonsoft.Json</c>) and version numbers intact.
+    /// For exception types, modules, packages and methods: only paths and whole names are replaced, so a type name never changes and
+    /// reports keep their grouping.
     /// </summary>
     [return: NotNullIfNotNull(nameof(text))]
-    public string? RedactIdentifier(string? text)
-    {
-        if (string.IsNullOrEmpty(text))
-            return text;
+    public string? RedactIdentifier(string? text) => Guarded(text, identifier: true, log: false);
 
-        var result = RedactPathsAndUris(text);
-        if (_user is not null)
-            result = _user.Replace(result, UserToken);
-        if (_machine is not null)
-            result = _machine.Replace(result, MachineToken);
-        if (_domain is not null)
-            result = _domain.Replace(result, DomainToken);
-        return result;
+    /// <summary>For a log: the same rules line by line, and of a long log the end is kept, not the start.</summary>
+    [return: NotNullIfNotNull(nameof(text))]
+    public string? RedactLog(string? text) => Guarded(text, identifier: false, log: true);
+
+    [return: NotNullIfNotNull(nameof(text))]
+    private string? Guarded(string? text, bool identifier, bool log)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        try { return Clean(text, identifier, log); }
+        // Whatever went wrong, out of memory included: the text does not go out.
+        catch (Exception) { return RemovedToken; }
     }
 
-    private static string? ExtractProfileUserName(string? userProfile)
+    private string Clean(string text, bool identifier, bool log)
     {
-        if (string.IsNullOrWhiteSpace(userProfile))
-            return null;
-        var trimmed = userProfile.Trim().TrimEnd('\\', '/');
-        if (!trimmed.Contains('\\') && !trimmed.Contains('/'))
-            return null;
-        var leaf = Path.GetFileName(trimmed);
-        return string.IsNullOrWhiteSpace(leaf) || leaf.Equals("Public", StringComparison.OrdinalIgnoreCase) ? null : leaf;
-    }
-
-    private static Regex? WordPattern(string? word, int minLength)
-    {
-        var trimmed = word?.Trim();
-        if (string.IsNullOrEmpty(trimmed) || trimmed.Length < minLength)
-            return null;
-        return new Regex(@"(?<![\p{L}\p{N}<%])" + Regex.Escape(trimmed) + @"(?![\p{L}\p{N}>%])", IgnoreCaseInvariant);
-    }
-
-    private static bool IsSeparator(char c) => c is '\\' or '/';
-
-    private static bool IsNameStart(char c) =>
-        char.IsLetterOrDigit(c) || c is '_' or '$' or '-' or '.' or '~' or '{' or '(' or '[' or '!' or '#' or '&' or '@' or '+' or '%' or '=' or ',' or ';';
-
-    private static bool IsLooseNameChar(char c) =>
-        char.IsLetterOrDigit(c) || c is '_' or '$' or '~' or '.' or '{' or '}' or '(' or ')' or '-';
-
-    private static bool IsTerminator(string text, int p, bool inSingleQuotes)
-    {
-        char c = text[p];
-        if (c is '"' or '<' or '>' or '|' or '\r' or '\n' or '\t' or '\0' or '*' or '?')
-            return true;
-
-        char next = p + 1 < text.Length ? text[p + 1] : ' ';
-        if (c == '\'')
-            return inSingleQuotes && !char.IsLetterOrDigit(next);
-        if (c == ':')
-            return !char.IsLetterOrDigit(next);
-        return false;
-    }
-
-    private string RedactPathsAndUris(string text)
-    {
-        StringBuilder? builder = null;
-        int copied = 0;
-        int minLooseStart = 0;
-        int i = 0;
-
-        while (i < text.Length)
+        var started = Stopwatch.GetTimestamp();
+        var result = new StringBuilder(Math.Min(text.Length, MaxLogLength) + 16);
+        if (log && text.Length > MaxLogLength)
         {
-            if (TrySkipPreservedSpan(text, i, out int skipEnd))
-            {
-                minLooseStart = Math.Max(minLooseStart, skipEnd);
-                i = skipEnd;
-                continue;
-            }
+            var line = text.IndexOf('\n', text.Length - MaxLogLength);
+            if (line < 0) return CutToken;
+            result.Append(CutToken).Append('\n');
+            text = text[(line + 1)..];
+        }
+        var cut = !log && text.Length > _maxTextLength;
+        if (cut) text = text[..CutPosition(text)];
+        for (var start = 0; start < text.Length;)
+        {
+            CheckTime();
+            var end = text.AsSpan(start).IndexOfAny('\r', '\n');
+            end = end < 0 ? text.Length : start + end;
+            var line = text[start..end];
+            var cutLine = line.Length > _maxTextLength;
+            if (cutLine) line = line[..CutPosition(line)];
+            if (line.Length > 0) CleanLine(line, identifier, result);
+            if (cutLine) AppendCut();
+            if (end < text.Length) result.Append(text[end]);
+            start = end + 1;
+        }
+        CheckTime();
+        if (cut) AppendCut();
+        return result.ToString();
 
-            if (TryOneDriveFolder(text, i, out int odEnd, out bool odHasPath))
-            {
-                builder ??= new StringBuilder(text.Length);
-                builder.Append(text, copied, i - copied).Append(odHasPath ? PathToken : "OneDrive");
-                copied = odEnd;
-                minLooseStart = odEnd;
-                i = Math.Max(odEnd, i + 1);
-                continue;
-            }
-
-            int root = RootLength(text, i, out bool isDrivePath);
-            if (root > 0)
-            {
-                int end = PathEnd(text, i, root);
-                if (isDrivePath && IsKeptRoot(text.AsSpan(i, end - i)))
-                {
-                    minLooseStart = Math.Max(minLooseStart, end);
-                    i = Math.Max(end, i + 1);
-                    continue;
-                }
-
-                builder ??= new StringBuilder(text.Length);
-                builder.Append(text, copied, i - copied).Append(PathToken);
-                copied = end;
-                minLooseStart = end;
-                i = Math.Max(end, i + 1);
-                continue;
-            }
-
-            // Loose relative backslash path (for example Photos\2024\img.jpg) scanned linearly around the backslash.
-            if (text[i] == '\\' && i > minLooseStart && i + 1 < text.Length
-                && IsLooseNameChar(text[i - 1]) && IsLooseNameChar(text[i + 1]))
-            {
-                int left = i - 1;
-                while (left > minLooseStart && IsLooseTokenChar(text[left - 1]))
-                    left--;
-
-                // Do not swallow an already-emitted token or opening delimiter.
-                if (left == 0 || !IsLooseTokenBlockedBefore(text[left - 1]))
-                {
-                    int right = i + 2;
-                    while (right < text.Length && !char.IsWhiteSpace(text[right]) && !IsTerminator(text, right, inSingleQuotes: false))
-                        right++;
-
-                    right = TrimTrailingPunctuation(text, left, right);
-                    if (right > i + 1)
-                    {
-                        builder ??= new StringBuilder(text.Length);
-                        builder.Append(text, copied, left - copied).Append(PathToken);
-                        copied = right;
-                        minLooseStart = right;
-                        i = right;
-                        continue;
-                    }
-                }
-            }
-
-            i++;
+        void CheckTime()
+        {
+            if (Stopwatch.GetElapsedTime(started) >= TimeLimit) throw new TimeoutException();
         }
 
-        if (builder is null)
-            return text;
-
-        builder.Append(text, copied, text.Length - copied);
-        return builder.ToString();
+        void AppendCut()
+        {
+            if (result.Length > 0 && result[^1] != '\n') result.Append(' ');
+            result.Append(CutToken);
+        }
     }
 
-    private static bool IsLooseTokenChar(char c) =>
-        !char.IsWhiteSpace(c) && c is not ('"' or '\'' or '<' or '>' or '|' or '*' or '?' or ':');
-
-    private static bool IsLooseTokenBlockedBefore(char c) => c is '<' or '>' or '%';
-
-    private static bool TrySkipPreservedSpan(string text, int i, out int skipEnd)
+    // Where a text that is too long ends: at white space (half a word could be half a name), and before a known name that starts
+    // in front of that point and ends behind it. 0 when there is no such place.
+    private int CutPosition(string text)
     {
-        skipEnd = 0;
-
-        // Skip existing placeholders (<path>, <user>, ...) and %USERPROFILE% so re-running stays idempotent.
-        if (text[i] == '<')
+        var cut = _maxTextLength;
+        while (cut > 0 && !char.IsWhiteSpace(text[cut])) cut--;
+        var words = _names.Select(static n => n.Word).Concat(Remembered.Keys).ToList();
+        for (var moved = true; moved && cut > 0;)
         {
-            int limit = Math.Min(text.Length, i + 24);
-            for (int k = i + 1; k < limit; k++)
+            moved = false;
+            foreach (var word in words)
             {
-                char c = text[k];
-                if (c == '>')
-                {
-                    skipEnd = k + 1;
-                    return true;
-                }
-                if (char.IsWhiteSpace(c) || IsSeparator(c))
-                    break;
+                var from = Math.Max(0, cut - word.Length + 1);
+                var at = text.IndexOf(word, from, Math.Min(text.Length, cut + word.Length) - from, StringComparison.OrdinalIgnoreCase);
+                if (at < 0 || at >= cut) continue;
+                cut = at;
+                moved = true;
             }
         }
-        else if (text.AsSpan(i).StartsWith(ProfileToken, StringComparison.Ordinal))
-        {
-            skipEnd = i + ProfileToken.Length;
-            return true;
-        }
-
-        // Preserve non-file web URLs (https://..., http://..., ftp://..., etc.).
-        if (TryWebUrlEnd(text, i, out int urlEnd))
-        {
-            skipEnd = urlEnd;
-            return true;
-        }
-
-        // Preserve deterministic source-map prefixes (/_/..., /_p/...).
-        char previous = i > 0 ? text[i - 1] : ' ';
-        if (text[i] == '/'
-            && (i == 0 || char.IsWhiteSpace(previous) || previous is '"' or '\'' or '(' or '[' or '{' or '=' or ',' or ';' or '|' or '*')
-            && (text.AsSpan(i).StartsWith("/_/", StringComparison.Ordinal) || text.AsSpan(i).StartsWith("/_p/", StringComparison.Ordinal)))
-        {
-            int p = i + 3;
-            while (p < text.Length && !char.IsWhiteSpace(text[p]) && !IsTerminator(text, p, inSingleQuotes: false))
-                p++;
-            skipEnd = p;
-            return true;
-        }
-
-        return false;
-    }
-
-    private static bool TryWebUrlEnd(string text, int i, out int urlEnd)
-    {
-        urlEnd = 0;
-        if (!char.IsAsciiLetter(text[i]))
-            return false;
-        if (i > 0 && (char.IsLetterOrDigit(text[i - 1]) || text[i - 1] is '_' or '+' or '-' or '.' or ':' or '/' or '\\'))
-            return false;
-
-        int p = i + 1;
-        int limit = Math.Min(text.Length, i + 24);
-        while (p < limit && (char.IsAsciiLetterOrDigit(text[p]) || text[p] is '+' or '-' or '.'))
-            p++;
-
-        int schemeLength = p - i;
-        if (schemeLength < 2 || p + 2 >= text.Length || text[p] != ':' || text[p + 1] != '/' || text[p + 2] != '/')
-            return false;
-
-        if (text.AsSpan(i, schemeLength).Equals("file", StringComparison.OrdinalIgnoreCase))
-            return false;
-
-        int q = p + 3;
-        while (q < text.Length && !char.IsWhiteSpace(text[q]) && text[q] is not ('"' or '\'' or '<' or '>' or '|' or ')' or ']' or '\r' or '\n' or '\t' or '\0'))
-            q++;
-
-        urlEnd = q;
-        return true;
-    }
-
-    private static bool TryOneDriveFolder(string text, int i, out int end, out bool hasPath)
-    {
-        end = 0;
-        hasPath = false;
-
-        if (!text.AsSpan(i).StartsWith("OneDrive - ", StringComparison.OrdinalIgnoreCase))
-            return false;
-
-        char previous = i > 0 ? text[i - 1] : ' ';
-        if (i > 0 && (char.IsLetterOrDigit(previous) || previous is '_' or '-' or '\\' or '/'))
-            return false;
-
-        int orgStart = i + "OneDrive - ".Length;
-        if (orgStart >= text.Length || !char.IsLetter(text[orgStart]))
-            return false;
-
-        bool inSingleQuotes = i > 0 && text[i - 1] == '\'';
-        int p = orgStart;
-        bool sawSeparator = false;
-        while (p < text.Length && !IsTerminator(text, p, inSingleQuotes))
-        {
-            if (IsSeparator(text[p]))
-            {
-                sawSeparator = true;
-                break;
-            }
-            if (text[p] is '\r' or '\n')
-                break;
-            p++;
-        }
-
-        if (sawSeparator)
-        {
-            hasPath = true;
-            end = PathEnd(text, i, p - i);
-            return true;
-        }
-
-        // Standalone "OneDrive - <Org>" without slashes: require an uppercase initial so English prose like "OneDrive - failed" stays intact.
-        if (!char.IsUpper(text[orgStart]))
-            return false;
-
-        int q = orgStart;
-        while (q < text.Length)
-        {
-            while (q < text.Length && !char.IsWhiteSpace(text[q]) && text[q] is not ('"' or '\'' or '<' or '>' or '|' or ',' or ';' or ')' or ']' or '\r' or '\n' or '\t' or '\0'))
-                q++;
-
-            int nextWord = q;
-            while (nextWord < text.Length && text[nextWord] is ' ' or '\t')
-                nextWord++;
-
-            if (nextWord < text.Length && (char.IsUpper(text[nextWord]) || text[nextWord] == '&'))
-            {
-                q = nextWord + 1;
-                continue;
-            }
-            break;
-        }
-
-        while (q > orgStart && text[q - 1] is '.' or ',' or ';')
-            q--;
-
-        if (q <= orgStart)
-            return false;
-
-        end = q;
-        return true;
-    }
-
-    /// <summary>The length of the path root starting at <paramref name="i"/>, or 0 when no path starts there.</summary>
-    private static int RootLength(string text, int i, out bool isDrivePath)
-    {
-        isDrivePath = false;
-        char c = text[i];
-        char previous = i > 0 ? text[i - 1] : ' ';
-
-        // file://... and file:///X:/...
-        if ((c is 'f' or 'F')
-            && text.AsSpan(i).StartsWith("file://", StringComparison.OrdinalIgnoreCase)
-            && !char.IsLetterOrDigit(previous) && previous is not '_')
-        {
-            int p = i + 7;
-            while (p < text.Length && text[p] == '/')
-                p++;
-            if (p + 2 < text.Length && char.IsAsciiLetter(text[p]) && text[p + 1] == ':' && IsSeparator(text[p + 2]))
-                return p + 3 - i;
-            return p < text.Length && (IsNameStart(text[p]) || text[p] == '%') ? p - i : 0;
-        }
-
-        // X:\ or X:/ or X:// (drive letter directly behind a word like "openedC:\..." still counts, except real 2+ letter schemes "://").
-        if (char.IsAsciiLetter(c) && i + 2 < text.Length && text[i + 1] == ':' && IsSeparator(text[i + 2])
-            && previous is not '%' and not '_'
-            && !(text[i + 2] == '/' && i + 3 < text.Length && text[i + 3] == '/' && char.IsLetterOrDigit(previous)))
-        {
-            isDrivePath = true;
-            return text[i + 2] == '/' && i + 3 < text.Length && text[i + 3] == '/' ? 4 : 3;
-        }
-
-        bool fresh = i == 0 || char.IsWhiteSpace(previous) || previous is '"' or '\'' or '(' or '[' or '{' or '=' or ',' or ';' or '|' or '*' or ':';
-        if (!fresh)
-            return 0;
-
-        if (c == '/')
-        {
-            if (previous == ':')
-                return 0;
-
-            // //server/share...
-            if (i + 2 < text.Length && text[i + 1] == '/' && IsNameStart(text[i + 2]) && text[i + 2] != '_')
-                return HasSeparatorInToken(text, i + 2, '/') ? 2 : 0;
-
-            // /Users/<name> or /home/<name>
-            if (text.AsSpan(i).StartsWith("/Users/", StringComparison.OrdinalIgnoreCase) && i + 7 < text.Length && (IsNameStart(text[i + 7]) || text[i + 7] == '%'))
-                return 7;
-            if (text.AsSpan(i).StartsWith("/home/", StringComparison.OrdinalIgnoreCase) && i + 6 < text.Length && (IsNameStart(text[i + 6]) || text[i + 6] == '%'))
-                return 6;
-
-            return 0;
-        }
-
-        if (c != '\\')
-            return 0;
-
-        int run = 0;
-        while (i + run < text.Length && text[i + run] == '\\')
-            run++;
-        int after = i + run;
-        if (after >= text.Length)
-            return 0;
-
-        if (run >= 2)
-        {
-            // \\?\ and \\.\ (including doubled backslashes in escaped text), with the drive that may follow.
-            if (text[after] is '?' or '.' && after + 1 < text.Length && text[after + 1] == '\\')
-                return DevicePrefixEnd(text, after + 1) - i;
-            // \\server\share and \\\\server\\share
-            return IsNameStart(text[after]) && text[after] != '.' ? run : 0;
-        }
-
-        // \??\C:\...
-        if (text.AsSpan(after).StartsWith(@"??\", StringComparison.Ordinal))
-            return DevicePrefixEnd(text, after + 2) - i;
-
-        // \Users\<name> or \home\<name> (including truncated names)
-        if (text.AsSpan(i).StartsWith(@"\Users\", StringComparison.OrdinalIgnoreCase) && i + 7 < text.Length && IsNameStart(text[i + 7]))
-            return 7;
-        if (text.AsSpan(i).StartsWith(@"\home\", StringComparison.OrdinalIgnoreCase) && i + 6 < text.Length && IsNameStart(text[i + 6]))
-            return 6;
-
-        // \Device\HarddiskVolume3\..., \folder\file.jpg
-        return IsNameStart(text[after]) && HasSecondSeparator(text, after) ? 1 : 0;
-    }
-
-    private static bool HasSeparatorInToken(string text, int p, char sep)
-    {
-        for (; p < text.Length && !char.IsWhiteSpace(text[p]) && !IsTerminator(text, p, inSingleQuotes: false); p++)
-        {
-            if (text[p] == sep && p + 1 < text.Length && IsNameStart(text[p + 1]))
-                return true;
-        }
-        return false;
-    }
-
-    private static int DevicePrefixEnd(string text, int p)
-    {
-        while (p < text.Length && text[p] == '\\')
-            p++;
-        if (p + 1 < text.Length && char.IsAsciiLetter(text[p]) && text[p + 1] == ':')
-            p += 2;
-        return p;
-    }
-
-    private static bool HasSecondSeparator(string text, int p)
-    {
-        for (; p < text.Length && !char.IsWhiteSpace(text[p]) && !IsTerminator(text, p, inSingleQuotes: false); p++)
-        {
-            if (IsSeparator(text[p]) && p + 1 < text.Length && IsNameStart(text[p + 1]))
-                return true;
-        }
-        return false;
-    }
-
-    private static int PathEnd(string text, int start, int root)
-    {
-        bool inSingleQuotes = start > 0 && text[start - 1] == '\'';
-        int p = start + root;
-        while (p < text.Length && !IsTerminator(text, p, inSingleQuotes) && !TryWebUrlEnd(text, p, out _) && RootLength(text, p, out _) == 0)
-            p++;
-
-        int lastSeparator = -1;
-        for (int k = p - 1; k >= start; k--)
-        {
-            if (IsSeparator(text[k]))
-            {
-                lastSeparator = k;
-                break;
-            }
-        }
-
-        int tailStart = Math.Max(lastSeparator + 1, start + root);
-        string tail = text[tailStart..p];
-
-        int cut = tail.Length;
-        bool device = text.AsSpan(start, root).Contains(@".\", StringComparison.Ordinal);
-        if (tail.Length > 0 && char.IsWhiteSpace(tail[0]))
-            cut = 0;
-        else if (device && tail.IndexOfAny([' ', '\t']) is >= 0 and var space)
-            cut = space;
-        else if (tail.Any(static c => char.IsWhiteSpace(c) || c == '\''))
-        {
-            Match? last = null;
-            foreach (Match m in ExtensionInText().Matches(tail))
-                last = m;
-            if (last is not null)
-                cut = last.Index + last.Length;
-        }
-
-        cut = TrimTrailingTailPunctuation(tail, cut);
-        return Math.Max(tailStart + cut, start + root);
-    }
-
-    private static int TrimTrailingTailPunctuation(string tail, int cut)
-    {
-        while (cut > 0)
-        {
-            char c = tail[cut - 1];
-            if (char.IsWhiteSpace(c) || c is '.' or ',' or ';')
-            {
-                cut--;
-                continue;
-            }
-            if (c == ')' && CountChars(tail.AsSpan(0, cut), ')') > CountChars(tail.AsSpan(0, cut), '('))
-            {
-                cut--;
-                continue;
-            }
-            if (c == ']' && CountChars(tail.AsSpan(0, cut), ']') > CountChars(tail.AsSpan(0, cut), '['))
-            {
-                cut--;
-                continue;
-            }
-            break;
-        }
+        while (cut > 0 && char.IsWhiteSpace(text[cut - 1])) cut--;
         return cut;
     }
 
-    private static int TrimTrailingPunctuation(string text, int start, int end)
+    /// <summary>Cleans one line (no line breaks in it) into <paramref name="result"/>.</summary>
+    protected virtual void CleanLine(string line, bool identifier, StringBuilder result)
     {
-        while (end > start)
+        var start = FindPrivate(line, identifier, out var tag);
+        var head = start < 0 ? line : line[..start];
+        if (!identifier)
         {
-            char c = text[end - 1];
-            if (c is '.' or ',' or ';')
-            {
-                end--;
-                continue;
-            }
-            if (c == ')' && CountChars(text.AsSpan(start, end - start), ')') > CountChars(text.AsSpan(start, end - start), '('))
-            {
-                end--;
-                continue;
-            }
-            if (c == ']' && CountChars(text.AsSpan(start, end - start), ']') > CountChars(text.AsSpan(start, end - start), '['))
-            {
-                end--;
-                continue;
-            }
-            break;
+            head = MaskAfter(head, "serial", SerialToken, ref tag);
+            head = MaskAfter(head, "volume label", LabelToken, ref tag);
+            head = MaskAfter(head, "volume in drive", LabelToken, ref tag);
+            head = MaskEmails(head);
+            head = MaskBearer(head);
+            head = MaskIpAddresses(head);
+            head = MaskSerials(head);
         }
-        return end;
+        foreach (var (word, token) in _names) head = MaskWord(head, word, token, identifier);
+        if (!identifier)
+            foreach (var (word, token) in Remembered) head = MaskWord(head, word, token, identifier: false);
+        result.Append(head).Append(tag);
     }
 
-    private static int CountChars(ReadOnlySpan<char> span, char ch)
+    // ---- the first private place on a line ----
+
+    // One pass from left to right. Returns where the private part starts (-1: nowhere) and the tag that replaces it and all that follows.
+    // segment: the start of the text since the last character no name can hold, or since the last thing that is known to be harmless.
+    // token: the start of the current word.
+    private static int FindPrivate(string s, bool identifier, out string tag)
     {
-        int count = 0;
-        foreach (char c in span)
+        tag = PathToken;
+        int segment = 0, token = 0;
+        for (var i = 0; i < s.Length; i++)
         {
-            if (c == ch)
-                count++;
+            var c = s[i];
+            if (char.IsWhiteSpace(c)) { token = i + 1; continue; }
+            if (IsBackslash(c)) return BackslashStart(s, i, segment);
+            var wordStart = i == 0 || !char.IsLetterOrDigit(s[i - 1]);
+            int end;
+            switch (c)
+            {
+                case '"' or '<' or '>' or '|' or '*' or '?' or ':':
+                    segment = token = i + 1;
+                    continue;
+
+                case '/' or '\uff0f' or '\u2215' or '\u2044':
+                    if (i == token || s[i - 1] is '\'' or '=' or ',' or ';' or '(' or '[' or '{')
+                    {
+                        if (i + 1 == s.Length || char.IsWhiteSpace(s[i + 1])) continue; // "yes / no"
+                        if (!TrySourcePath(s, i, out end)) return i;
+                    }
+                    else if (!TryHarmlessSlash(s, token, out end)) return SkipSpaces(s, segment);
+                    segment = token = end;
+                    i = end - 1;
+                    continue;
+
+                case '%' when i + 2 < s.Length && char.IsAsciiHexDigit(s[i + 1]) && char.IsAsciiHexDigit(s[i + 2]):
+                case '&' when i + 2 < s.Length && s[i + 1] == '#' && (char.IsAsciiDigit(s[i + 2]) || s[i + 2] is 'x' or 'X'):
+                    return token;
+
+                case '.' when !identifier && i > token && TryDocumentName(s, token, i, out end, out var extension):
+                    if (extension is not null)
+                    {
+                        tag = FileToken + "." + extension;
+                        return SkipSpaces(s, segment);
+                    }
+                    i = end - 1;
+                    continue;
+
+                case 'o' or 'O' when IsOneDriveOrganisation(s, i):
+                    tag = "OneDrive " + PathToken;
+                    return i;
+
+                case 'f' or 'F' when wordStart && StartsWith(s, i, "file:") && i + 5 < s.Length && !char.IsWhiteSpace(s[i + 5]):
+                    return i;
+
+                case 'h' or 'H' or 'w' or 'W' when wordStart && WebSchemeLength(s, i) is > 0 and var scheme:
+                    if (!TryWebHost(s, i + scheme, out end)) return end;
+                    segment = token = end;
+                    i = end - 1;
+                    continue;
+            }
+            if (!char.IsAsciiLetter(c) || i + 2 >= s.Length || s[i + 1] != ':' || !(IsBackslash(s[i + 2]) || s[i + 2] == '/')) continue;
+            // "path:/home" and "app://local": no drive. The slash comes next and starts a path of its own. "openedC:\" is a drive.
+            if (!wordStart && !(char.IsAsciiLetterUpper(c) && char.IsLower(s[i - 1]))) continue;
+            if (!TryProgramPath(s, i, out end)) return i;
+            segment = token = end;
+            i = end - 1;
         }
-        return count;
+        tag = "";
+        return -1;
     }
 
-    private bool IsKeptRoot(ReadOnlySpan<char> path)
-    {
-        foreach (var root in _keptRoots)
-        {
-            if (path.StartsWith(root, StringComparison.OrdinalIgnoreCase)
-                && (path.Length == root.Length || IsSeparator(path[root.Length])))
-            {
-                return true;
-            }
-        }
+    private static bool IsBackslash(char c) => c is '\\' or '\uff3c' or '\u29f5' or '\u2216' or '\u29f9';
 
-        if (path.Length >= 3 && char.IsAsciiLetter(path[0]) && path[1] == ':' && IsSeparator(path[2]))
+    private static bool StartsWith(string s, int at, string what) => string.Compare(s, at, what, 0, what.Length, StringComparison.OrdinalIgnoreCase) == 0;
+
+    private static int SkipSpaces(string s, int at)
+    {
+        while (at < s.Length && char.IsWhiteSpace(s[at])) at++;
+        return at;
+    }
+
+    private static int WebSchemeLength(string s, int at)
+    {
+        foreach (var scheme in WebSchemes)
+            if (StartsWith(s, at, scheme)) return scheme.Length;
+        return 0;
+    }
+
+    // A backslash at the start of a word begins a rooted or network path. Any other one is inside a relative path, whose first folder
+    // can hold spaces.
+    private static int BackslashStart(string s, int at, int segment)
+    {
+        if (at == segment) return at;
+        var before = s[at - 1];
+        var rooted = before is '=' or ',' or ';' or '(' or '[' or '{'
+            || char.IsWhiteSpace(before) && at + 1 < s.Length && !char.IsWhiteSpace(s[at + 1])
+            || before == '\'' && (at < 2 || !char.IsLetterOrDigit(s[at - 2]));
+        return rooted ? at : Math.Min(SkipSpaces(s, segment), at);
+    }
+
+    // C:\Windows\... and C:\Program Files\... up to a program file extension, with nothing on the way that leads to a user's files.
+    private static bool TryProgramPath(string s, int drive, out int end)
+    {
+        end = 0;
+        var folder = 0;
+        foreach (var root in KeptFolders)
         {
-            var rest = path[3..];
-            foreach (var folder in BuiltInKeptFolderNames)
+            var after = drive + 3 + root.Length;
+            if (after < s.Length && s[after] is '\\' or '/' && StartsWith(s, drive + 3, root)) folder = after + 1;
+        }
+        if (folder == 0) return false;
+        for (var i = folder; i < s.Length && i - drive < 512; i++)
+        {
+            var c = s[i];
+            if (c is '\\' or '/')
             {
-                if (rest.StartsWith(folder, StringComparison.OrdinalIgnoreCase)
-                    && (rest.Length == folder.Length || IsSeparator(rest[folder.Length])))
+                var name = s[folder..i];
+                if (name.Length == 0 || PrivateFolders.Contains(name) || name.StartsWith("OneDrive", StringComparison.OrdinalIgnoreCase)) return false;
+                folder = i + 1;
+            }
+            else if (c == '.')
+            {
+                var after = i + 1;
+                while (after < s.Length && char.IsAsciiLetterOrDigit(s[after])) after++;
+                if (after == i + 1) return false;
+                if (after == s.Length || IsPathEnd(s, after))
                 {
-                    return true;
+                    end = after;
+                    return ProgramExtensions.Contains(s[(i + 1)..after]);
                 }
+                i = after - 1;
             }
+            else if (!char.IsLetterOrDigit(c) && c is not (' ' or '_' or '-' or '(' or ')' or '+' or '~' or '{' or '}' or '[' or ']' or '&' or '#' or '@' or '!' or ',')) return false;
         }
-
         return false;
     }
 
-    [GeneratedRegex(@"\.[A-Za-z0-9]{1,8}(?=$|[\s,;)\]']|\.(?:\s|$))", RegexOptions.CultureInvariant)]
-    private static partial Regex ExtensionInText();
+    private static bool IsPathEnd(string s, int at) =>
+        char.IsWhiteSpace(s[at]) || s[at] is '"' or '\'' or ',' or ';' or ')' or ']' or ':' or '|' or '>'
+        || s[at] == '.' && (at + 1 == s.Length || char.IsWhiteSpace(s[at + 1]));
 
-    [GeneratedRegex(@"\b(?:PhysicalDrive\d+|HarddiskVolume(?:ShadowCopy)?\d+|Harddisk\d+(?:Partition\d+)?|CdRom\d+|Volume\{[0-9a-f\-]{36}\})",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex DeviceName();
+    // /_/src/Project/File.cs: a path the build has mapped. It has no spaces, and it is not kept when it goes through a user's folder.
+    private static bool TrySourcePath(string s, int at, out int end)
+    {
+        end = at;
+        if (!Array.Exists(SourceRoots, r => string.CompareOrdinal(s, at, r, 0, r.Length) == 0)) return false;
+        var folder = at + 1;
+        for (end = at + 1; end < s.Length; end++)
+        {
+            var c = s[end];
+            if (c != '/' && (char.IsAsciiLetterOrDigit(c) || c is '.' or '_' or '-' or '+' or '`')) continue;
+            if (PrivateFolders.Contains(s[folder..end])) return false;
+            if (c != '/') return IsPathEnd(s, end);
+            folder = end + 1;
+        }
+        return true;
+    }
 
-    [GeneratedRegex(@"(?<lead>\bserial(?:\s*(?:number|no\.?|#)\s*(?:is\b|[:=])?|\s*(?:is\b|[:=]))\s*)[^\s,;)'""]{2,}",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex SerialAfterKeyword();
+    // "and/or", "24/7", "12/22/2026": known words or numbers on both sides.
+    private static bool TryHarmlessSlash(string s, int token, out int end)
+    {
+        var start = token;
+        while (start < s.Length && start - token < 4 && s[start] is '(' or '[' or '\'') start++;
+        end = start;
+        while (end < s.Length && end - start < 32 && (char.IsAsciiLetterOrDigit(s[end]) || s[end] is '/' or '-')) end++;
+        if (end < s.Length && !char.IsWhiteSpace(s[end]) && s[end] is not ('.' or ',' or ';' or ':' or '!' or '?' or ')' or ']' or '\'' or '"' or '<' or '|')) return false;
+        // A full stop inside the word: a file name.
+        if (end + 1 < s.Length && s[end] == '.' && !char.IsWhiteSpace(s[end + 1])) return false;
+        var parts = s[start..end].Split('/');
+        return parts.Length is 2 or 3 && Array.TrueForAll(parts, IsShortNumber)
+            || parts.Length == 2 && Array.TrueForAll(parts, static p => SlashWords.Contains(p) || IsShortNumber(p));
+    }
 
-    [GeneratedRegex(@"(?<lead>\bvolume\s+in\s+drive\s+[a-z]:?\s+is\s+)[^\r\n]+",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex VolumeInDrive();
+    private static bool IsShortNumber(string s) => s.Length is > 0 and <= 4 && s.All(char.IsAsciiDigit);
 
-    [GeneratedRegex(@"(?<lead>\b(?:volume\s+)?label\s*(?:is\b|[:=])\s*)(?:""[^""]*""|'[^']*'|[^\r\n,;)]+)",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex LabelAfterKeyword();
+    // A document extension at this full stop. extension is null when the word is a type or assembly name such as Newtonsoft.Json; end
+    // is then the end of that word.
+    private static bool TryDocumentName(string s, int token, int dot, out int end, out string? extension)
+    {
+        extension = null;
+        end = dot + 1;
+        while (end < s.Length && end - dot <= 8 && char.IsAsciiLetterOrDigit(s[end])) end++;
+        if (end == dot + 1 || end < s.Length && IsWordChar(s[end])) return false;
+        var found = s[(dot + 1)..end];
+        if (!DocumentExtensions.Contains(found)) return false;
+        for (var skipped = 0; skipped < 4 && s[token] is '\'' or '(' or '[' or '{'; skipped++) token++;
+        if (char.IsAsciiLetterUpper(found[0]) && Array.Exists(CodeRoots, r => string.CompareOrdinal(s, token, r, 0, r.Length) == 0))
+        {
+            while (end < s.Length && (char.IsAsciiLetterOrDigit(s[end]) || s[end] is '.' or '_' or '+' or '`')) end++;
+            return true;
+        }
+        extension = found.ToLowerInvariant();
+        return true;
+    }
 
-    [GeneratedRegex(@"(?<![\w\-])[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}(?![\w\-])", RegexOptions.CultureInvariant)]
-    private static partial Regex DashedSerial();
+    // "OneDrive - Contoso": the organisation. "OneDrive - sync paused" looks the same, so it goes too.
+    private static bool IsOneDriveOrganisation(string s, int at)
+    {
+        if (!StartsWith(s, at, "OneDrive")) return false;
+        at = SkipSpaces(s, at + 8);
+        if (StartsWith(s, at, "for Business")) at = SkipSpaces(s, at + 12);
+        return at < s.Length && s[at] is '-' or '\u2010' or '\u2011' or '\u2012' or '\u2013' or '\u2014' or '\u2212' && SkipSpaces(s, at + 1) < s.Length;
+    }
 
-    [GeneratedRegex(@"(?<![\w\-])(?=[0-9A-Fa-f]{0,7}[0-9])(?=[0-9A-Fa-f]{0,7}[A-Fa-f])[0-9A-Fa-f]{8}(?![\w\-])", RegexOptions.CultureInvariant)]
-    private static partial Regex HexSerial();
+    // True for a public host name with nothing behind it but a slash. Otherwise end is where the private part starts: behind the host,
+    // or at the host when that is itself private (a name and password, a local name, an IP address, a company's document site).
+    private static bool TryWebHost(string s, int host, out int end)
+    {
+        end = host;
+        while (end < s.Length && (char.IsAsciiLetterOrDigit(s[end]) || s[end] is '.' or '-')) end++;
+        var name = s[host..end].TrimEnd('.', '-');
+        var labels = name.Split('.');
+        var ordinary = name.Equals("localhost", StringComparison.OrdinalIgnoreCase)
+            || labels.Length > 1 && Array.TrueForAll(labels, static l => l.Length > 0) && labels[^1].Length > 1 && labels[^1].All(char.IsAsciiLetter)
+                && !LocalSuffixes.Contains(labels[^1], StringComparer.OrdinalIgnoreCase)
+                && !name.Contains("sharepoint", StringComparison.OrdinalIgnoreCase);
+        if (end < s.Length && s[end] == ':')
+        {
+            var port = end + 1;
+            while (port < s.Length && char.IsAsciiDigit(s[port])) port++;
+            if (port > end + 1) end = port;
+        }
+        if (!ordinary || end < s.Length && s[end] == '@') { end = host; return false; }
+        if (end < s.Length && s[end] == '/') end++;
+        if (end == s.Length || char.IsWhiteSpace(s[end]) || s[end] is '"' or '\'' or ')' or ']' or '>' or '<' or ',' or ';' or '|') return true;
+        // A colon that ends the sentence part: "https://example.com: timed out". Any other one can stand between a name and a password.
+        if (s[end] != ':') return false;
+        if (end + 1 == s.Length || char.IsWhiteSpace(s[end + 1])) return true;
+        end = host;
+        return false;
+    }
 
-    [GeneratedRegex(@"(?<![\w<])[\w.+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}(?![\w.>])",
-        RegexOptions.CultureInvariant)]
-    private static partial Regex EmailAddress();
+    // ---- what can stand in the rest of the line ----
 
-    [GeneratedRegex(@"\bBearer\s+[A-Za-z0-9\-._~+/]+=*", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex BearerToken();
+    private static bool IsWordChar(char c) => char.IsLetterOrDigit(c) || c == '_';
 
-    [GeneratedRegex(@"(?<![\w.=])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\w.]*\w)",
-        RegexOptions.CultureInvariant)]
-    private static partial Regex Ipv4();
+    // "Serial number: X", "volume label is X", "volume in drive C is X": all that follows goes.
+    private static string MaskAfter(string s, string keyword, string token, ref string tag)
+    {
+        for (var from = 0; from < s.Length && (from = s.IndexOf(keyword, from, StringComparison.OrdinalIgnoreCase)) >= 0;)
+        {
+            var at = from + keyword.Length;
+            if (from > 0 && IsWordChar(s[from - 1])) { from = at; continue; }
+            at = SkipSpaces(s, at);
+            var clear = false;
+            if (ReferenceEquals(token, SerialToken))
+                foreach (var word in SerialWords)
+                    if (StartsWith(s, at, word)) { at = SkipSpaces(s, at + word.Length); clear = true; break; }
+            if (keyword.EndsWith("drive", StringComparison.Ordinal) && at < s.Length && char.IsAsciiLetter(s[at])) at = SkipSpaces(s, at + 1);
+            for (var more = true; more && at < s.Length;)
+            {
+                more = false;
+                if (s[at] is ':' or '=') { at++; more = clear = true; }
+                else if (StartsWith(s, at, "is ")) { at += 3; more = clear = true; }
+                at = SkipSpaces(s, at);
+            }
+            if (clear && (at < s.Length || tag.Length > 0))
+            {
+                tag = "";
+                return s[..at] + token;
+            }
+            from = at;
+        }
+        return s;
+    }
 
-    [GeneratedRegex(@"(?<![\w:])(?:(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}|(?:[0-9a-f]{1,4}:){1,6}(?::[0-9a-f]{1,4}){1,6}|(?:[0-9a-f]{1,4}:){1,7}:|:(?::[0-9a-f]{1,4}){1,7})(?![\w:])",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex Ipv6();
+    private static string MaskEmails(string s)
+    {
+        var result = new Replacer(s);
+        for (var at = s.IndexOf('@'); at >= 0;)
+        {
+            var start = at;
+            while (start > result.Copied && (char.IsLetterOrDigit(s[start - 1]) || s[start - 1] is '.' or '_' or '+' or '-')) start--;
+            var end = at + 1;
+            while (end < s.Length && (char.IsLetterOrDigit(s[end]) || s[end] is '.' or '-')) end++;
+            var next = end;
+            while (end > at + 1 && s[end - 1] is '.' or '-') end--;
+            // app@1.3.6-beta2 is a release, not an address.
+            var domain = s.AsSpan(at + 1, end - at - 1);
+            var release = domain.Length > 0 && char.IsAsciiDigit(domain[0]) && domain[(domain.LastIndexOf('.') + 1)..].ContainsAnyExcept(Letters);
+            if (start < at && domain.Length > 0 && !release)
+            {
+                if (start > result.Copied && s[start - 1] == '<')
+                {
+                    // The name in front of the address goes too: Anna Smith <anna@example.com>
+                    start--;
+                    if (end < s.Length && s[end] == '>') end++;
+                    var name = start;
+                    while (name > result.Copied && char.IsWhiteSpace(s[name - 1])) name--;
+                    if (name > result.Copied && s[name - 1] == '"') name--;
+                    while (name > result.Copied && s[name - 1] is not (':' or ';' or '"' or '<' or '>')) name--;
+                    if (name > result.Copied && s[name - 1] == '"') name--;
+                    start = Math.Min(start, SkipSpaces(s, name));
+                }
+                result.Replace(start, end, EmailToken);
+            }
+            next = Math.Max(next, end);
+            at = next < s.Length ? s.IndexOf('@', next) : -1;
+        }
+        return result.ToString();
+    }
+
+    private static string MaskBearer(string s)
+    {
+        var result = new Replacer(s);
+        for (var from = 0; from < s.Length && (from = s.IndexOf("bearer ", from, StringComparison.OrdinalIgnoreCase)) >= 0;)
+        {
+            var start = SkipSpaces(s, from + 7);
+            var end = start;
+            while (end < s.Length && !char.IsWhiteSpace(s[end])) end++;
+            if (end > start) result.Replace(start, end, SecretToken);
+            from = end;
+        }
+        return result.ToString();
+    }
+
+    private static string MaskIpAddresses(string s)
+    {
+        var result = new Replacer(s);
+        for (var i = 0; i < s.Length;)
+        {
+            if (!(char.IsAsciiHexDigit(s[i]) || s[i] == ':') || i > 0 && (IsWordChar(s[i - 1]) || s[i - 1] == '.')) { i++; continue; }
+            var end = i;
+            while (end < s.Length && (char.IsAsciiHexDigit(s[end]) || s[end] is ':' or '.')) end++;
+            var next = end;
+            if (end == s.Length || !IsWordChar(s[end]))
+            {
+                while (end > i && (s[end - 1] == '.' || s[end - 1] == ':' && !(end > i + 1 && s[end - 2] == ':'))) end--;
+                var length = AddressLength(s, i, end);
+                if (length > 0) result.Replace(i, i + length, IpToken);
+            }
+            i = next;
+        }
+        return result.ToString();
+    }
+
+    // The length of the IPv4, IPv6 or MAC address that fills s[start..end] (a port may follow an IPv4 address), or 0.
+    private static int AddressLength(string s, int start, int end)
+    {
+        if (end - start is < 3 or > 64) return 0;
+        var text = s[start..end];
+        var groups = text.Split(':');
+        if (groups.Length <= 2)
+        {
+            var parts = groups[0].Split('.');
+            if (parts.Length != 4 || !Array.TrueForAll(parts, static p => p.Length <= 3 && IsShortNumber(p) && int.Parse(p, CultureInfo.InvariantCulture) < 256)) return 0;
+            // 13.0.0.0 is a version (no device has that address), and so is anything behind the word "version".
+            return parts[1] == "0" && parts[2] == "0" && parts[3] == "0" || IsAfterVersionWord(s, start) ? 0 : groups[0].Length;
+        }
+        var address = text.Contains("::", StringComparison.Ordinal)
+            ? groups.Length <= 9 && text.Any(char.IsAsciiHexDigit) && Array.TrueForAll(groups, static g => g.Length <= 4 || g.Contains('.'))
+            : groups.Length == 8 && Array.TrueForAll(groups, static g => g.Length is > 0 and <= 4)
+                || groups.Length == 6 && Array.TrueForAll(groups, static g => g.Length == 2);
+        return address ? text.Length : 0;
+    }
+
+    private static bool IsAfterVersionWord(string s, int at)
+    {
+        var low = Math.Max(0, at - 12);
+        while (at > low && s[at - 1] is ' ' or '=' or ':') at--;
+        var before = s.AsSpan(low, at - low);
+        return before.EndsWith("version", StringComparison.OrdinalIgnoreCase) || before.EndsWith("build", StringComparison.OrdinalIgnoreCase)
+            || before.EndsWith(" ver", StringComparison.OrdinalIgnoreCase) || before.EndsWith(" v", StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Words that are a volume serial (1A2B-3C4D, 1A2B3C4D), a Windows account number (S-1-5-21-...) or a disk (PhysicalDrive1).
+    private static string MaskSerials(string s)
+    {
+        var result = new Replacer(s);
+        for (var i = 0; i < s.Length;)
+        {
+            if (!IsWordChar(s[i])) { i++; continue; }
+            var end = i;
+            while (end < s.Length && (IsWordChar(s[end]) || s[end] == '-')) end++;
+            var word = s.AsSpan(i, end - i);
+            var token =
+                word.StartsWith("S-1-", StringComparison.OrdinalIgnoreCase) && word.Length > 8 ? UserToken
+                : word.Length == 9 && word[4] == '-' && IsHexNumber(word[..4]) && IsHexNumber(word[5..]) && word.ContainsAnyInRange('0', '9') ? SerialToken
+                // Not an error code: 8007000E, C000027B.
+                : word.Length == 8 && IsHexNumber(word) && word.ContainsAnyInRange('0', '9') && word.ContainsAny(Letters)
+                    && !word.StartsWith("800", StringComparison.Ordinal) && !word.StartsWith("C00", StringComparison.OrdinalIgnoreCase) ? SerialToken
+                : IsNumbered(word, "PhysicalDrive") || IsNumbered(word, "HarddiskVolume") || IsNumbered(word, "CdRom") ? DeviceToken
+                : null;
+            if (token is not null) result.Replace(i, end, token);
+            i = end;
+        }
+        return result.ToString();
+
+        static bool IsHexNumber(ReadOnlySpan<char> word)
+        {
+            foreach (var c in word)
+                if (!char.IsAsciiHexDigit(c)) return false;
+            return true;
+        }
+
+        static bool IsNumbered(ReadOnlySpan<char> word, string name) =>
+            word.Length > name.Length && word.StartsWith(name, StringComparison.OrdinalIgnoreCase) && char.IsAsciiDigit(word[name.Length]);
+    }
+
+    // A whole word, whatever stands around it but letters and digits. In an identifier only a name on its own: an account called
+    // "System" must not change System.IO.IOException.
+    private static string MaskWord(string s, string word, string token, bool identifier)
+    {
+        var result = new Replacer(s);
+        for (var from = 0; from < s.Length && (from = s.IndexOf(word, from, StringComparison.OrdinalIgnoreCase)) >= 0;)
+        {
+            var end = from + word.Length;
+            var before = from > 0 ? s[from - 1] : ' ';
+            var after = end < s.Length ? s[end] : ' ';
+            if (char.IsLetterOrDigit(before) || char.IsLetterOrDigit(after) || identifier && (IsNamePart(before) || IsNamePart(after))) { from++; continue; }
+            // <OwnerUser>, and a tag that is already there when the account is called "user".
+            if (before == '<' && after == '>' && from > result.Copied) { from--; end++; }
+            result.Replace(from, end, token);
+            from = end;
+        }
+        return result.ToString();
+
+        static bool IsNamePart(char c) => c is '.' or '_' or '+' or '`' or '<' or '>' or '[' or ']' or ',' or '(' or ')';
+    }
+
+    private void AddName(string? name, string token)
+    {
+        if (name?.Trim() is not { Length: >= 2 and <= MaxNameLength } word) return;
+        Add(word);
+        // The same name written with separate accents. A name with half a character in it cannot be converted.
+        try { Add(word.Normalize(NormalizationForm.FormD)); Add(word.Normalize(NormalizationForm.FormC)); }
+        catch (ArgumentException) { }
+
+        void Add(string text)
+        {
+            if (!_names.Exists(n => n.Word.Equals(text, StringComparison.OrdinalIgnoreCase))) _names.Add((text, token));
+        }
+    }
+
+    private static string? Read(Func<string> value)
+    {
+        try { return value(); }
+        catch (Exception) { return null; }
+    }
+
+    private static HashSet<string> Set(params string[] words) => new(words, StringComparer.OrdinalIgnoreCase);
+
+    // Copies a text from left to right with parts replaced; without a replacement it gives the same text back.
+    private struct Replacer(string text)
+    {
+        private StringBuilder? _result;
+
+        public int Copied { get; private set; }
+
+        public void Replace(int start, int end, string token)
+        {
+            (_result ??= new StringBuilder(text.Length)).Append(text, Copied, start - Copied).Append(token);
+            Copied = end;
+        }
+
+        public override readonly string ToString() =>
+            _result is null ? text : new StringBuilder().Append(_result).Append(text, Copied, text.Length - Copied).ToString();
+    }
 }

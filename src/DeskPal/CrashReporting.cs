@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using CrashPrivacy;
 using DeskPal.Core;
 using Sentry;
 using Sentry.Protocol;
@@ -11,7 +12,7 @@ namespace DeskPal;
 /// On (the default): reports go out as they happen. Off (Never): the SDK is never started and nothing is kept. Reports that were
 /// queued while the old "ask first" setting was in force are never sent; they stay in the app's own pending folder until the user turns reporting off. Every event passes <see cref="BeforeSend"/>:
 /// paths, the user name and the PC name are replaced, the server name and user details are dropped, and only our own redacted
-/// log tail stays attached. No performance tracing.
+/// log tail stays attached. No performance tracing, and nothing is sent at a start or an exit.
 /// </summary>
 internal sealed class CrashReporting
 {
@@ -37,9 +38,8 @@ internal sealed class CrashReporting
     private static readonly object Gate = new();
     private static readonly object ChainGate = new();
     private static Task _chain = Task.CompletedTask;
-    private static readonly CrashReportRedactor Redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
+    private static readonly CrashReportRedactor Redactor = CrashReportRedactor.ForThisPc();
     private static readonly CrashReportOutbox Outbox = new(new PendingCrashReports(Path.Combine(AppData.Dir, "CrashReports", "pending")));
-    private static readonly string OutboxFolder = Path.Combine(AppData.Dir, "CrashReports", "Outbox");
     private static IDisposable? _sdk;
     private static CrashReportingMode _mode = CrashReportingMode.Never;
     private static bool _shutDown;
@@ -77,11 +77,13 @@ internal sealed class CrashReporting
             {
                 // Nothing kept: what waited for consent and what the SDK had cached go too.
                 Outbox.DiscardPending();
-                TryDeleteFolder(OutboxFolder);
+                CrashReportCache.RemoveAll(AppData.Dir);
                 return;
             }
 
-            try { _sdk = StartSdk(mode); }
+            // Reports an older build could not send were cleaned with older rules, so they never go out.
+            CrashReportCache.RemoveOlder(AppData.Dir);
+            try { _sdk = StartSdk(); }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException or UnauthorizedAccessException)
             {
                 Logger.Log("crash reporting failed to start: " + ex.GetType().Name);
@@ -101,16 +103,15 @@ internal sealed class CrashReporting
     }
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private static IDisposable StartSdk(CrashReportingMode mode) => SentrySdk.Init(options =>
+    private static IDisposable StartSdk() => SentrySdk.Init(options =>
     {
         var version = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0";
         CrashSentryScrubber.ConfigureOptions(
             options,
             Dsn,
-            mode,
             CrashReportRelease.Release(version, BetaTag),
             CrashReportRelease.Environment(DevBuild || AppData.IsDebugRun),
-            OutboxFolder,
+            CrashReportCache.Folder(AppData.Dir),
             BeforeSend,
             RedactBreadcrumb);
     });
@@ -180,7 +181,7 @@ internal sealed class CrashReporting
                 queue.Enqueue(line);
                 if (queue.Count > LogTailLines) queue.Dequeue();
             }
-            return Redactor.Redact(string.Join(Environment.NewLine, queue)) ?? string.Empty;
+            return Redactor.RedactLog(string.Join(Environment.NewLine, queue));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -208,15 +209,5 @@ internal sealed class CrashReporting
             evt.WriteTo(writer, null);
         }
         return Encoding.UTF8.GetString(buffer.ToArray());
-    }
-
-    // Only the SDK cache folder this app created.
-    private static void TryDeleteFolder(string folder)
-    {
-        try
-        {
-            if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 }

@@ -1,15 +1,18 @@
 using System.Net;
 using System.Text;
+using CrashPrivacy;
 using DeskPal.Core;
 using Sentry;
+using Sentry.Extensibility;
 using Sentry.Protocol;
+using Sentry.Protocol.Envelopes;
 
 namespace DeskPal.Diagnostics.Tests;
 
 public sealed class CrashSentryScrubberTests
 {
     private static CrashReportRedactor MakeRedactor() =>
-        new(@"C:\Users\Alice", "Alice", "WORKSTATION-7", @"C:\Apps\DeskPal", [@"C:\Windows", @"C:\Program Files"]);
+        new("Alice", "WORKSTATION-7");
 
     [Fact]
     public async Task ConfigureOptions_EnforcesPrivacyHardeningAndDropsTransactionsAndFeedback()
@@ -22,7 +25,6 @@ public sealed class CrashSentryScrubberTests
         CrashSentryScrubber.ConfigureOptions(
             options,
             "https://public@example.invalid/1",
-            CrashReportingMode.Always,
             "deskpal@1.3.6",
             "beta",
             Path.Combine(Path.GetTempPath(), "dp-outbox-test-" + Guid.NewGuid().ToString("N")),
@@ -37,7 +39,7 @@ public sealed class CrashSentryScrubberTests
         Assert.False(options.SendDefaultPii);
         Assert.False(options.IsEnvironmentUser);
         Assert.Equal(string.Empty, options.ServerName);
-        Assert.True(options.AutoSessionTracking); // Always: the same as before the hardening
+        Assert.False(options.AutoSessionTracking);
         Assert.False(options.SendClientReports);
         Assert.Equal(ReportAssembliesMode.None, options.ReportAssembliesMode);
         Assert.False(options.EnableLogs);
@@ -85,7 +87,7 @@ public sealed class CrashSentryScrubberTests
             },
             Request = new SentryRequest { Url = "https://example.invalid/secret?token=abc" },
         };
-        evt.SetFingerprint(["Alice", @"C:\Users\Alice\secret.docx"]);
+        evt.SetFingerprint(["{{ default }}", "System.Text.Json.JsonException", "Alice", @"C:\Users\Alice\secret.docx"]);
         evt.Modules["Private.Plugin"] = "1.0.0";
         evt.DebugImages = [new DebugImage { CodeFile = @"C:\Users\Alice\secret.dll", DebugFile = @"C:\Users\Alice\secret.pdb" }];
 
@@ -129,7 +131,10 @@ public sealed class CrashSentryScrubberTests
                 {
                     Type = "AppDomain.UnhandledException",
                     Description = @"Failed for Alice on WORKSTATION-7",
+                    Source = @"C:\Users\Alice\src",
+                    HelpLink = "file:///C:/Users/Alice/help.htm",
                     Data = { ["file"] = @"C:\Users\Alice\tax.pdf" },
+                    Meta = { ["file"] = @"C:\Users\Alice\tax.pdf" },
                 },
                 Stacktrace = new SentryStackTrace { Frames = [frame] },
             },
@@ -154,7 +159,7 @@ public sealed class CrashSentryScrubberTests
         Assert.Null(evt.User.IpAddress);
         Assert.Empty(evt.User.Other);
         Assert.Null(evt.Request.Url);
-        Assert.Equal(["Alice", @"C:\Users\Alice\secret.docx"], evt.Fingerprint); // grouping must not change
+        Assert.Equal(["{{ default }}", "System.Text.Json.JsonException", "<user>", "<path>"], evt.Fingerprint);
         Assert.Empty(evt.Modules);
         Assert.Empty(evt.DebugImages);
 
@@ -172,7 +177,11 @@ public sealed class CrashSentryScrubberTests
         Assert.DoesNotContain("secret", ex.Value);
         Assert.DoesNotContain("Alice", ex.Module);
         Assert.DoesNotContain("Alice", ex.Mechanism!.Description);
+        Assert.Equal("AppDomain.UnhandledException", ex.Mechanism.Type);
+        Assert.Equal("<path>", ex.Mechanism.Source);
+        Assert.Equal("<path>", ex.Mechanism.HelpLink);
         Assert.Empty(ex.Mechanism.Data);
+        Assert.Empty(ex.Mechanism.Meta);
 
         var scrubbedFrame = Assert.Single(ex.Stacktrace!.Frames);
         Assert.DoesNotContain("Alice", scrubbedFrame.FileName);
@@ -260,15 +269,137 @@ public sealed class CrashSentryScrubberTests
         Assert.Equal("Newtonsoft.Json", Assert.Single(ex.Stacktrace!.Frames).Package);
     }
 
-    [Theory]
-    [InlineData(CrashReportingMode.Always, true)]
-    [InlineData(CrashReportingMode.Ask, false)]
-    public void ConfigureOptions_TracksSessionsOnlyWhenAlways(CrashReportingMode mode, bool expected)
+    [Fact]
+    public void Scrub_CleansTheNamesOfTagsExtrasAndBreadcrumbValues()
     {
-        var options = new SentryOptions();
-        CrashSentryScrubber.ConfigureOptions(options, "https://public@example.invalid/1", mode, "deskpal@1.3.6", "beta",
-            Path.Combine(Path.GetTempPath(), "dp-outbox-test-" + Guid.NewGuid().ToString("N")), static (e, _) => e, static b => b);
-        Assert.Equal(expected, options.AutoSessionTracking);
+        var evt = new SentryEvent();
+        evt.SetTag("source", "TrayIcon");
+        evt.SetTag("Alice-key", "v1");
+        evt.SetTag(@"C:\Users\Alice\key", "v2");
+        evt.SetExtra("detail", new { Path = @"C:\Users\Alice\x.pdf" });
+        evt.SetExtra(@"C:\Users\Alice\extra", "e");
+        evt.AddBreadcrumb(new Breadcrumb("ok", "default", new Dictionary<string, string> { [@"C:\Users\Alice\dk"] = "d" }));
+
+        CrashSentryScrubber.Scrub(evt, MakeRedactor());
+
+        Assert.Equal(["removed", "removed-2", "source"], evt.Tags.Keys.Order());
+        Assert.Equal("TrayIcon", evt.Tags["source"]);
+        Assert.Equal(["v1", "v2"], new[] { evt.Tags["removed"], evt.Tags["removed-2"] }.Order());
+        Assert.Equal(["detail", "removed"], evt.Extra.Keys.Order());
+        Assert.DoesNotContain("Alice", (string)evt.Extra["detail"]!);
+        Assert.Equal("removed", Assert.Single(Assert.Single(evt.Breadcrumbs).Data!).Key);
+    }
+
+    [Fact]
+    public void ScrubBreadcrumb_KeepsACleanOneWithItsTime()
+    {
+        var crumb = new Breadcrumb("open main window", "default", null, "deskpal");
+        Assert.Same(crumb, CrashSentryScrubber.ScrubBreadcrumb(crumb, MakeRedactor()));
+    }
+
+    [Fact]
+    public void FilterBeforeSend_WhenCleaningRunsOutOfMemory_DropsTheEvent()
+    {
+        var evt = new SentryEvent { Message = new SentryMessage { Message = "Alice" } };
+        var hint = new SentryHint();
+        hint.Attachments.Add(new SentryAttachment(AttachmentType.Default, new FailingContent(), CrashSentryScrubber.LogTailName, "text/plain"));
+        Assert.Null(CrashSentryScrubber.FilterBeforeSend(
+            evt, hint, CrashReportingMode.Always, MakeRedactor(), static (_, _) => true, static _ => "{}"));
+    }
+
+    private static IDisposable StartSdk(string cacheFolder, ITransport transport) => SentrySdk.Init(options =>
+    {
+        CrashSentryScrubber.ConfigureOptions(options, "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@localhost.invalid/1", "deskpal@1.3.6", "debug", cacheFolder,
+            static (e, h) => CrashSentryScrubber.FilterBeforeSend(e, h, CrashReportingMode.Always, MakeRedactor(), static (_, _) => true, static _ => "{}"),
+            static b => CrashSentryScrubber.ScrubBreadcrumb(b, MakeRedactor()));
+        options.Transport = transport;
+    });
+
+    [Fact]
+    public async Task AStartAndAnExitSendNothing_AndACrashSendsOneCleanReport()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "dp-outbox-test-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var transport = new MemoryTransport();
+            using (StartSdk(CrashReportCache.Folder(root), transport)) await SentrySdk.FlushAsync(TimeSpan.FromSeconds(3));
+            Assert.Empty(transport.Sent);
+
+            using (StartSdk(CrashReportCache.Folder(root), transport))
+            {
+                var inner = new IOException(@"Cannot open C:\Users\Alice\x.pdf") { HelpLink = "file:///C:/Users/Alice/help.htm" };
+                SentrySdk.CaptureException(new AggregateException(@"Failed at D:\Bella Jones\y", inner));
+                await SentrySdk.FlushAsync(TimeSpan.FromSeconds(3));
+            }
+            var report = Assert.Single(transport.Sent);
+            Assert.Contains("System.IO.IOException", report);
+            Assert.DoesNotContain("Alice", report, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("Bella", report, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("help.htm", report, StringComparison.OrdinalIgnoreCase);
+        }
+        finally { TryDelete(root); }
+    }
+
+    [Fact]
+    public async Task AReportAnOlderBuildKeptIsNeverSent()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "dp-outbox-test-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var offline = new MemoryTransport { Offline = true };
+            var oldFolder = Path.Combine(root, "CrashReports", "Outbox");
+            using (SentrySdk.Init(o =>
+            {
+                o.Dsn = "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@localhost.invalid/1";
+                o.CacheDirectoryPath = oldFolder;
+                o.AutoSessionTracking = false;
+                o.Transport = offline;
+            }))
+            {
+                SentrySdk.CaptureException(new IOException(@"Cannot open C:\Users\Alice\x.pdf"));
+                await SentrySdk.FlushAsync(TimeSpan.FromSeconds(1));
+            }
+            Assert.NotEmpty(Directory.EnumerateFiles(oldFolder, "*.envelope", SearchOption.AllDirectories));
+
+            // The same two steps as the app's start.
+            var transport = new MemoryTransport();
+            CrashReportCache.RemoveOlder(root);
+            using (StartSdk(CrashReportCache.Folder(root), transport))
+            {
+                await Task.Delay(1000);
+                await SentrySdk.FlushAsync(TimeSpan.FromSeconds(3));
+            }
+            Assert.Empty(transport.Sent);
+            Assert.False(Directory.Exists(oldFolder));
+        }
+        finally { TryDelete(root); }
+    }
+
+    private static void TryDelete(string folder)
+    {
+        try { Directory.Delete(folder, recursive: true); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    private sealed class FailingContent : IAttachmentContent
+    {
+        public Stream GetStream() => throw new OutOfMemoryException();
+    }
+
+    // Nothing leaves the process: what would be sent is kept in memory.
+    private sealed class MemoryTransport : ITransport
+    {
+        private readonly List<string> _sent = [];
+        public bool Offline { get; init; }
+        public List<string> Sent { get { lock (_sent) return [.. _sent]; } }
+
+        public async Task SendEnvelopeAsync(Envelope envelope, CancellationToken cancellationToken = default)
+        {
+            if (Offline) throw new HttpRequestException("offline");
+            using var stream = new MemoryStream();
+            await envelope.SerializeAsync(stream, null, cancellationToken);
+            lock (_sent) _sent.Add(Encoding.UTF8.GetString(stream.ToArray()));
+        }
     }
 
     private sealed class RecordingHandler : HttpMessageHandler

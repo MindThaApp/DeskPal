@@ -83,7 +83,7 @@ public class ModalAndSentryAuditTests
     [Fact]
     public void CrashReportRedactor_PreservesDeterministicPathMapPaths_WhileScrubbingLocalPaths()
     {
-        var redactor = new CrashReportRedactor("alice", "WORKSTATION", @"C:\Users\alice", @"C:\Program Files\DeskPal");
+        var redactor = new CrashPrivacy.CrashReportRedactor("alice", "WORKSTATION");
         Assert.Equal("/_/src/DeskPal/CrashReporting.cs", redactor.Redact("/_/src/DeskPal/CrashReporting.cs"));
         var scrubbed = redactor.Redact(@"Error in C:\Users\alice\source\DeskPal\Foo.cs on WORKSTATION");
         Assert.NotNull(scrubbed);

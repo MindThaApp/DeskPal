@@ -35,17 +35,59 @@ public sealed class CrashReportQueueTests : IDisposable
 
     [Theory]
     [InlineData(CrashReportingMode.Always, true)]
-    [InlineData(CrashReportingMode.Ask, false)]
-    [InlineData(CrashReportingMode.Never, false)]
-    public void SessionTrackingOnlyWhenAlways(CrashReportingMode mode, bool expected) =>
-        Assert.Equal(expected, CrashReportGate.TracksSessions(mode));
-
-    [Theory]
-    [InlineData(CrashReportingMode.Always, true)]
     [InlineData(CrashReportingMode.Ask, true)]
     [InlineData(CrashReportingMode.Never, false)]
     public void ReporterStartsUnlessOff(CrashReportingMode mode, bool expected) =>
         Assert.Equal(expected, CrashReportGate.StartsReporter(mode));
+
+    // --- CrashReportCache ---
+
+    private string CacheFile(string folder)
+    {
+        var dir = Path.Combine(_root, "CrashReports", folder);
+        Directory.CreateDirectory(dir);
+        var file = Path.Combine(dir, "report.envelope");
+        File.WriteAllText(file, "x");
+        return file;
+    }
+
+    [Fact]
+    public void ReportsOfAnOlderBuildAreRemovedAndNothingElseIs()
+    {
+        var old = CacheFile("Outbox");
+        var others = new[] { CacheFile("pending"), CacheFile("Outbox-copy"), CacheFile("Outbox (2)"), CacheFile("OutboxOld") };
+        var current = Path.Combine(CrashReportCache.Folder(_root), "report.envelope");
+        Directory.CreateDirectory(CrashReportCache.Folder(_root));
+        File.WriteAllText(current, "x");
+        Assert.NotEqual(Path.GetDirectoryName(old), CrashReportCache.Folder(_root));
+
+        CrashReportCache.RemoveOlder(_root);
+
+        Assert.False(File.Exists(old));
+        Assert.True(File.Exists(current));
+        Assert.All(others, f => Assert.True(File.Exists(f)));
+
+        CrashReportCache.RemoveAll(_root);
+
+        Assert.False(File.Exists(current));
+        Assert.All(others, f => Assert.True(File.Exists(f)));
+    }
+
+    [Fact]
+    public void ALinkedCacheFolderIsNotFollowed()
+    {
+        var target = Path.Combine(_root, "elsewhere");
+        Directory.CreateDirectory(target);
+        var file = Path.Combine(target, "mine.txt");
+        File.WriteAllText(file, "x");
+        Directory.CreateDirectory(Path.Combine(_root, "CrashReports"));
+        try { Directory.CreateSymbolicLink(Path.Combine(_root, "CrashReports", "Outbox"), target); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; } // no right to make links here
+
+        CrashReportCache.RemoveAll(_root);
+
+        Assert.True(File.Exists(file));
+    }
 
     // --- PendingCrashReports ---
 
