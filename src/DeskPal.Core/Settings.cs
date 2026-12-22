@@ -161,6 +161,14 @@ public sealed class DeskPalSettings
 
 public sealed class DeskPalState
 {
+    // Raise this when an older build must not save over the file (see StateFile). Files from before this existed are version 1.
+    public const int CurrentVersion = 1;
+
+    public int StateVersion { get; set; } = CurrentVersion;
+    // Fields this build does not know, kept when the state is saved.
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public Dictionary<string, System.Text.Json.JsonElement>? Extra { get; set; }
+
     public List<Hold> Holds { get; set; } = [];
     public int StretchesCompleted { get; set; }
     public string? LastStretchId { get; set; }
@@ -195,6 +203,9 @@ public sealed class MainWindowUi
     public int Y { get; set; }
     public int Width { get; set; }
     public int Height { get; set; }
+    // Fields this build does not know, kept when the state is saved.
+    [System.Text.Json.Serialization.JsonExtensionData]
+    public Dictionary<string, System.Text.Json.JsonElement>? Extra { get; set; }
 }
 
 // Numbers for the hand-logged water count shown on the tray panel.

@@ -47,11 +47,14 @@ public sealed class NudgeScheduler : ICommandRouter
     private readonly Dictionary<string, DateTimeOffset> _holdStarts = [];
     public const int MaxLogEntries = 300;
     private readonly StreakBook _book;
+    // What the loaded state holds that this build does not know; it goes back into every snapshot.
+    private readonly Dictionary<string, System.Text.Json.JsonElement>? _stateExtra;
 
     public NudgeScheduler(TimeProvider time, DeskPalSettings settings, DeskPalState? state = null)
     {
         _time = time;
         _settings = settings;
+        _stateExtra = state?.Extra;
         _library = new StretchLibrary(state?.LastStretchId);
         StretchesCompleted = state?.StretchesCompleted ?? 0;
         _countersDate = state?.CountersDate ?? default;
@@ -66,8 +69,8 @@ public sealed class NudgeScheduler : ICommandRouter
         RollDay(now);
         ApplyDue(now);
         if (state is not null)
-            foreach (var h in state.Holds)
-                if (h.Until > now && !IsMachineSource(h.Source)) _holds.Add(h);
+            foreach (var h in state.Holds ?? [])
+                if (h is not null && h.Until > now && !IsMachineSource(h.Source)) _holds.Add(h);
         if (state is not null && state.CountersDate == _countersDate)
         {
             _log.AddRange((state.BreakLog ?? []).Take(MaxLogEntries));
@@ -229,6 +232,7 @@ public sealed class NudgeScheduler : ICommandRouter
             RollDay(Now);
             return new DeskPalState
             {
+                Extra = _stateExtra,
                 Holds = _holds.Where(h => !IsMachineSource(h.Source)).ToList(),
                 StretchesCompleted = StretchesCompleted,
                 LastStretchId = _library.LastId,

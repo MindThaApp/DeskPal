@@ -70,6 +70,13 @@ public static class JsonFileStore
         }
     }
 
+    // Reads a file without setting anything aside or changing what may be saved; null when it is missing or not usable.
+    internal static T? ReadOnly<T>(string path) where T : class
+    {
+        try { return JsonSerializer.Deserialize<T>(ReadWithRetry(path), Options); }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException or IOException or UnauthorizedAccessException) { return null; }
+    }
+
     // The main file is absent (first run, or it vanished or was lost mid-replace): the last good copy may still be the .bak.
     private static T MissingMain<T>(string path, TimeProvider time) where T : class, new()
     {
