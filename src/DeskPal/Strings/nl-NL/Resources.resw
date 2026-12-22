@@ -2188,6 +2188,16 @@ Deze Desk Pal leest tot versie: {2}
 Kopie: {3}
 Pauzes die je nu vastlegt, worden niet opgeslagen.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal kon je reeksen niet lezen omdat het bestand beschadigd was. De back-up van de laatste keer opslaan is gebruikt, dus je nieuwste pauzes kunnen ontbreken. Het beschadigde bestand blijft bewaard als {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal kon je reeksen niet lezen omdat het bestand beschadigd was. Er was geen bruikbare back-up, dus je reeksen beginnen opnieuw. Het beschadigde bestand blijft bewaard als {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Reeksenbestand: {0}
+Beschadigd bestand bewaard als: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Details kopiëren</value>
   </data>

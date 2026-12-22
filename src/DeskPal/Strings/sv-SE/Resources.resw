@@ -2184,6 +2184,16 @@ Den här Desk Pal läser upp till version: {2}
 Kopia: {3}
 Pauser som loggas nu sparas inte.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal kunde inte läsa dina streaks eftersom filen var skadad. Säkerhetskopian från senaste sparningen användes, så dina senaste pauser kan saknas. Den skadade filen finns kvar som {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal kunde inte läsa dina streaks eftersom filen var skadad. Det fanns ingen användbar säkerhetskopia, så dina streaks börjar om. Den skadade filen finns kvar som {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Streakfil: {0}
+Skadad fil sparad som: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Kopiera detaljer</value>
   </data>

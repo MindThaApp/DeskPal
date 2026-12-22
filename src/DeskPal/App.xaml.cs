@@ -148,10 +148,11 @@ public partial class App : Application
         if (_stateFile.IsNewerVersion)
             Logger.Log($"state file is from a newer Desk Pal (version {_stateFile.FileVersion}); never saving over it; copy: {_stateFile.BackupPath ?? _stateFile.BackupError}");
         if (_stateFile.IsUnreadable) Logger.Log("state file could not be read; running on defaults and not saving over it");
+        if (_stateFile.DamagedKeptAs is { } damaged) Logger.Log($"state file was damaged and kept as {damaged}; backup used: {_stateFile.BackupUsed}");
         _ui = state.Ui ??= new MainWindowUi();
-        if (_stateFile.IsNewerVersion || _stateFile.IsUnreadable)
+        if (_stateFile.IsNewerVersion || _stateFile.IsUnreadable || _stateFile.DamagedKeptAs is not null)
         {
-            // There is a state file, so this is not a first run: the setup must not start again and save its choices over the settings.
+            // There was a state file, so this is not a first run: the setup must not start again and save its choices over the settings.
             _ui.FirstRunShown = true;
             if (string.IsNullOrEmpty(_ui.WhatsNewSeen)) _ui.WhatsNewSeen = AppVersion;
         }

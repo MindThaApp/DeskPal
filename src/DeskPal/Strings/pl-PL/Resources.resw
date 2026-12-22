@@ -2188,6 +2188,16 @@ Ten Desk Pal odczytuje do wersji: {2}
 Kopia: {3}
 Przerwy zapisane teraz nie zostaną zachowane.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal nie mógł odczytać Twoich serii, ponieważ plik był uszkodzony. Użyto kopii zapasowej z ostatniego zapisu, więc może brakować najnowszych przerw. Uszkodzony plik jest przechowywany jako {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal nie mógł odczytać Twoich serii, ponieważ plik był uszkodzony. Nie było przydatnej kopii zapasowej, więc serie zaczynają się od nowa. Uszkodzony plik jest przechowywany jako {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Plik serii: {0}
+Uszkodzony plik zachowany jako: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Kopiuj szczegóły</value>
   </data>

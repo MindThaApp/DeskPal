@@ -2188,6 +2188,16 @@ Ce Desk Pal lit jusqu'à la version : {2}
 Copie : {3}
 Les pauses notées maintenant ne sont pas enregistrées.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal n'a pas pu lire vos séries car le fichier était endommagé. La sauvegarde du dernier enregistrement a été utilisée, vos dernières pauses peuvent donc manquer. Le fichier endommagé est conservé sous {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal n'a pas pu lire vos séries car le fichier était endommagé. Aucune sauvegarde n'était utilisable, vos séries repartent donc de zéro. Le fichier endommagé est conservé sous {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Fichier des séries : {0}
+Fichier endommagé conservé sous : {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copier les détails</value>
   </data>

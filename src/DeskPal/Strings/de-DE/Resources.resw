@@ -2188,6 +2188,16 @@ Dieser Desk Pal liest bis Version: {2}
 Kopie: {3}
 Jetzt erfasste Pausen werden nicht gespeichert.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal konnte deine Serien nicht lesen, weil die Datei beschädigt war. Die Sicherung vom letzten Speichern wurde verwendet, daher können deine neuesten Pausen fehlen. Die beschädigte Datei liegt unter {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal konnte deine Serien nicht lesen, weil die Datei beschädigt war. Es gab keine brauchbare Sicherung, daher beginnen deine Serien neu. Die beschädigte Datei liegt unter {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Seriendatei: {0}
+Beschädigte Datei aufbewahrt als: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Details kopieren</value>
   </data>

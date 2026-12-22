@@ -2184,6 +2184,16 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
 สำเนา: {3}
 การพักที่บันทึกตอนนี้จะไม่ถูกเก็บไว้</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal อ่านสถิติต่อเนื่องของคุณไม่ได้เพราะไฟล์เสียหาย ระบบใช้ข้อมูลสำรองจากการบันทึกครั้งล่าสุด การพักล่าสุดของคุณจึงอาจหายไป ไฟล์ที่เสียหายเก็บไว้เป็น {0}</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal อ่านสถิติต่อเนื่องของคุณไม่ได้เพราะไฟล์เสียหาย ไม่มีข้อมูลสำรองที่ใช้ได้ สถิติต่อเนื่องของคุณจึงเริ่มใหม่ ไฟล์ที่เสียหายเก็บไว้เป็น {0}</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>ไฟล์สถิติต่อเนื่อง: {0}
+ไฟล์ที่เสียหายเก็บไว้เป็น: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>คัดลอกรายละเอียด</value>
   </data>

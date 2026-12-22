@@ -2194,6 +2194,16 @@ This Desk Pal reads up to version: {2}
 Copy: {3}
 Breaks logged now are not saved.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal could not read your streaks because the file was damaged. The backup from the last save was used, so your latest breaks may be missing. The damaged file is kept as {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal could not read your streaks because the file was damaged. There was no usable backup, so your streaks start again. The damaged file is kept as {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Streaks file: {0}
+Damaged file kept as: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copy details</value>
   </data>

@@ -2184,6 +2184,16 @@ Desk Pal ini membaca hingga versi: {2}
 Salinan: {3}
 Jeda yang dicatat sekarang tidak disimpan.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal tidak dapat membaca rangkaian Anda karena filenya rusak. Cadangan dari penyimpanan terakhir digunakan, jadi jeda terbaru Anda mungkin hilang. File yang rusak disimpan sebagai {0}.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Desk Pal tidak dapat membaca rangkaian Anda karena filenya rusak. Tidak ada cadangan yang dapat digunakan, jadi rangkaian Anda dimulai lagi. File yang rusak disimpan sebagai {0}.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>File rangkaian: {0}
+File rusak disimpan sebagai: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Salin detail</value>
   </data>

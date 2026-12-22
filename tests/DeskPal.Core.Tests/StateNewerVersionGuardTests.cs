@@ -151,6 +151,57 @@ public sealed class StateNewerVersionGuardTests : IDisposable
     }
 
     [Fact]
+    public void ADamagedFile_WithABackup_SaysTheBackupWasUsed_AndNamesTheKeptFile()
+    {
+        var first = Open();
+        first.Load();
+        first.Save(new DeskPalState { CarePoints = 340 });
+        first.Save(new DeskPalState { CarePoints = 341 });
+        var before = Write("{ half a file");
+        var file = Open();
+        Assert.Equal(340, file.Load().CarePoints);
+        var kept = Assert.Single(Directory.GetFiles(_dir, "*.corrupt-*"));
+        Assert.Equal(before, File.ReadAllBytes(kept));
+        Assert.Equal(("State_Damaged_Status_Backup", Path.GetFileName(kept)), (file.StatusLine()!.Value.Key, (string)file.StatusLine()!.Value.Args[0]));
+        Assert.Equal(("State_Damaged_Details", kept), (file.Details()!.Value.Key, (string)file.Details()!.Value.Args[1]));
+
+        // It saves as usual, and the next start has nothing to say.
+        Assert.Equal(SettingsSaveResult.Saved, file.Save(new DeskPalState { CarePoints = 342 }));
+        var next = Open();
+        Assert.Equal(342, next.Load().CarePoints);
+        Assert.Null(next.StatusLine());
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("also damaged")]
+    [InlineData("null")]
+    public void ADamagedFile_WithoutAUsableBackup_SaysTheStreaksStartAgain(string? backup)
+    {
+        Write("{ half a file");
+        if (backup is not null) File.WriteAllText(StatePath + ".bak", backup);
+        var file = Open();
+        Assert.Equal(0, file.Load().CarePoints);
+        var kept = Assert.Single(Directory.GetFiles(_dir, "state.corrupt-*"));
+        Assert.Equal(("State_Damaged_Status_Fresh", Path.GetFileName(kept)), (file.StatusLine()!.Value.Key, (string)file.StatusLine()!.Value.Args[0]));
+    }
+
+    [Fact]
+    public void ADamagedFile_WithALockedBackup_NamesTheBackup_AndSavesNothing()
+    {
+        Write("{ half a file");
+        var bak = StatePath + ".bak";
+        File.WriteAllText(bak, """{ "CarePoints": 340 }""");
+        var before = File.ReadAllBytes(bak);
+        var file = Open();
+        using (new FileStream(bak, FileMode.Open, FileAccess.Read, FileShare.None)) file.Load();
+        Assert.Equal(("State_Unreadable_Status", "state.json.bak"), (file.StatusLine()!.Value.Key, (string)file.StatusLine()!.Value.Args[0]));
+        Assert.Throws<IOException>(() => file.Save(new DeskPalState()));
+        Assert.Equal(before, File.ReadAllBytes(bak));
+        Assert.Equal(340, Open().Load().CarePoints);
+    }
+
+    [Fact]
     public void AMissingFile_IsEmpty_AndTheFirstSaveWritesTheVersion()
     {
         var file = Open();
@@ -200,7 +251,7 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         foreach (var dir in dirs)
         {
             var strings = System.Xml.Linq.XDocument.Load(Path.Combine(dir, "Resources.resw")).Root!.Elements("data").ToLookup(e => (string)e.Attribute("name")!, e => (string)e.Element("value")!);
-            foreach (var (key, count) in new[] { ("State_Newer_Status", 2), ("State_Unreadable_Status", 1), ("State_File_Details", 4) })
+            foreach (var (key, count) in new[] { ("State_Newer_Status", 2), ("State_Unreadable_Status", 1), ("State_File_Details", 4), ("State_Damaged_Status_Backup", 1), ("State_Damaged_Status_Fresh", 1), ("State_Damaged_Details", 2) })
             {
                 var text = Assert.Single(strings[key]);
                 for (var i = 0; i < count; i++) Assert.Contains("{" + i + "}", text, StringComparison.Ordinal);

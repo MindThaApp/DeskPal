@@ -2188,6 +2188,16 @@
 副本：{3}
 现在记录的休息不会保存。</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>文件已损坏，Desk Pal 无法读取你的连续记录。已使用上次保存的备份，因此最近的休息可能缺失。损坏的文件保留为 {0}。</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>文件已损坏，Desk Pal 无法读取你的连续记录。没有可用的备份，因此连续记录将重新开始。损坏的文件保留为 {0}。</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>连续记录文件：{0}
+损坏的文件保留为：{1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>复制详细信息</value>
   </data>

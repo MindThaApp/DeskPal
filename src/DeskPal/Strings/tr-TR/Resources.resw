@@ -2188,6 +2188,16 @@ Bu Desk Pal'ın okuyabildiği en yüksek sürüm: {2}
 Kopya: {3}
 Şimdi kaydedilen molalar saklanmaz.</value>
   </data>
+  <data name="State_Damaged_Status_Backup" xml:space="preserve">
+    <value>Dosya hasarlı olduğu için Desk Pal serilerinizi okuyamadı. Son kayıttaki yedek kullanıldı, bu yüzden en son molalarınız eksik olabilir. Hasarlı dosya {0} olarak saklanıyor.</value>
+  </data>
+  <data name="State_Damaged_Status_Fresh" xml:space="preserve">
+    <value>Dosya hasarlı olduğu için Desk Pal serilerinizi okuyamadı. Kullanılabilir bir yedek yoktu, bu yüzden serileriniz yeniden başlıyor. Hasarlı dosya {0} olarak saklanıyor.</value>
+  </data>
+  <data name="State_Damaged_Details" xml:space="preserve">
+    <value>Seri dosyası: {0}
+Hasarlı dosyanın saklandığı ad: {1}</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Ayrıntıları kopyala</value>
   </data>

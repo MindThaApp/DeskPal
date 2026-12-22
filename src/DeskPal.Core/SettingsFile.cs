@@ -36,6 +36,13 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
     // True when the last Load could not read the file: the run holds defaults, and the store refuses to save them over it.
     public bool IsUnreadable { get; private set; }
 
+    // Set when the last Load found the file damaged: where it was kept, and whether the .bak was used instead.
+    public string? DamagedKeptAs { get; private set; }
+    public bool BackupUsed { get; private set; }
+
+    // True when the file that could not be read is the .bak, needed because the file itself is damaged or gone.
+    protected bool BackupUnreadable { get; private set; }
+
     // True when a newer file slipped in between the check and the write: it was replaced, and is kept as the .bak.
     public bool RaceKept { get; private set; }
 
@@ -77,7 +84,11 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
             IsUnreadable = true;
             return new T();
         }
-        var value = JsonFileStore.Load<T>(Path, time);
+        var notes = new JsonFileStore.LoadNotes();
+        var value = JsonFileStore.Load<T>(Path, time, notes);
+        DamagedKeptAs = notes.DamagedKeptAs;
+        BackupUsed = notes.BackupUsed;
+        BackupUnreadable = notes.BackupUnreadable;
         IsUnreadable = JsonFileStore.IsWriteProtected(Path);
         return value;
     }
@@ -218,9 +229,11 @@ public sealed class StateFile(string path, TimeProvider time, int currentVersion
     public override (string Key, object[] Args)? StatusLine() => IsNewerVersion
         // The newer bytes are in the file itself, or in the .bak when the file appeared in the instant before a save.
         ? ("State_Newer_Status", [FileVersion ?? 0, System.IO.Path.GetFileName(RaceKept && BackupPath is not null ? BackupPath : Path)])
-        : IsUnreadable ? ("State_Unreadable_Status", [System.IO.Path.GetFileName(Path)]) : null;
+        : IsUnreadable ? ("State_Unreadable_Status", [System.IO.Path.GetFileName(BackupUnreadable ? Path + ".bak" : Path)])
+        : DamagedKeptAs is not null ? (BackupUsed ? "State_Damaged_Status_Backup" : "State_Damaged_Status_Fresh", [System.IO.Path.GetFileName(DamagedKeptAs)])
+        : null;
 
     public override (string Key, object[] Args)? Details() => IsNewerVersion || IsUnreadable
-        ? ("State_File_Details", [System.IO.Path.GetFullPath(Path), FileVersion?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "-", CurrentVersion, BackupPath ?? BackupError ?? "-"])
-        : null;
+        ? ("State_File_Details", [System.IO.Path.GetFullPath(Path), FileVersion?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "-", CurrentVersion, BackupPath ?? DamagedKeptAs ?? BackupError ?? "-"])
+        : DamagedKeptAs is not null ? ("State_Damaged_Details", [System.IO.Path.GetFullPath(Path), DamagedKeptAs]) : null;
 }
