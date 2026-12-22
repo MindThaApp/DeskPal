@@ -213,17 +213,17 @@
     <value>Отправлять отчёты о сбоях: {0} (меняется в настройках)</value>
   </data>
   <data name="About_Licence" xml:space="preserve">
-    <value>Licence: {0}</value>
+    <value>Лицензия: {0}</value>
     <comment>{0} is the licence state in words, for example Free or Pro trial</comment>
   </data>
   <data name="About_Privacy" xml:space="preserve">
-    <value>Privacy policy</value>
+    <value>Политика конфиденциальности</value>
   </data>
   <data name="About_DataFolder" xml:space="preserve">
-    <value>Open data folder</value>
+    <value>Открыть папку данных</value>
   </data>
   <data name="About_DataFolder_Tip" xml:space="preserve">
-    <value>Opens the folder where Desk Pal keeps its settings and logs.</value>
+    <value>Открывает папку, в которой Desk Pal хранит настройки и журналы.</value>
   </data>
   <data name="Crash_Consent" xml:space="preserve">
     <value>Отправлять отчёты о сбоях, чтобы мы быстро исправляли проблемы. В них никогда нет ваших файлов и того, что вы вводите.</value>
@@ -888,7 +888,7 @@
     <value>Пробный период Pro на 7 дней начался. Приятного пользования!</value>
   </data>
   <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
-    <value>Couldn't save your trial start. Please try again.</value>
+    <value>Не удалось сохранить начало пробного периода. Попробуйте снова.</value>
     <comment>Shown when starting the Pro trial fails because settings could not be saved. English placeholder until translated.</comment>
   </data>
   <data name="Pro_Msg_Thanks" xml:space="preserve">
@@ -1357,201 +1357,201 @@
     <value>Хи-хи, привет!</value>
   </data>
   <data name="About_WhatsNew" xml:space="preserve">
-    <value>What's new</value>
+    <value>Что нового</value>
   </data>
   <data name="WhatsNew_Title" xml:space="preserve">
-    <value>What's new</value>
+    <value>Что нового</value>
   </data>
   <data name="WhatsNew_ShowMe" xml:space="preserve">
-    <value>Show me</value>
+    <value>Показать</value>
   </data>
   <data name="WhatsNew_Done" xml:space="preserve">
-    <value>Got it</value>
+    <value>Понятно</value>
   </data>
   <data name="WhatsNew_Card1_Title" xml:space="preserve">
-    <value>Tray icon that matches your taskbar</value>
+    <value>Значок в трее под стиль панели задач</value>
   </data>
   <data name="WhatsNew_Card1_Body" xml:space="preserve">
-    <value>Bloop in the tray now follows your light or dark taskbar and your accent colour.</value>
+    <value>Блуп в трее теперь подстраивается под светлую или тёмную панель задач и цвет акцента.</value>
   </data>
   <data name="WhatsNew_Card2_Title" xml:space="preserve">
-    <value>Make it look the way you like</value>
+    <value>Настройте внешний вид под себя</value>
   </data>
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
-    <value>Settings has a new Appearance section: theme, accent, text size, corners, density and motion.</value>
+    <value>В Настройках появился новый раздел «Внешний вид»: тема, акцент, размер текста, скругление, плотность и анимация.</value>
   </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
-    <value>Water (ml)</value>
+    <value>Вода (мл)</value>
   </data>
   <data name="Quick_WaterAdd_Tip" xml:space="preserve">
-    <value>Add a glass: +{0} ml</value>
+    <value>Добавить стакан: +{0} мл</value>
   </data>
   <data name="Quick_WaterUndo" xml:space="preserve">
-    <value>Undo</value>
+    <value>Отменить</value>
   </data>
   <data name="Quick_WaterAccessible" xml:space="preserve">
-    <value>Water: {1} of {2} ml today. Add a glass, {0} ml.</value>
+    <value>Вода: {1} из {2} мл сегодня. Добавить стакан, {0} мл.</value>
   </data>
   <data name="Settings_WaterGoal" xml:space="preserve">
-    <value>Daily water goal</value>
+    <value>Дневная норма воды</value>
   </data>
   <data name="Settings_WaterGoalSub" xml:space="preserve">
-    <value>The amount the water ring on the tray panel fills towards.</value>
+    <value>Объём, до которого заполняется кольцо воды на панели в трее.</value>
   </data>
   <data name="Settings_WaterGoalMl" xml:space="preserve">
-    <value>{0} ml</value>
+    <value>{0} мл</value>
     <comment>{0} = millilitres</comment>
   </data>
   <data name="Settings_Search" xml:space="preserve">
-    <value>Search settings</value>
+    <value>Поиск настроек</value>
   </data>
   <data name="Settings_NoMatch" xml:space="preserve">
-    <value>No settings match your search.</value>
+    <value>Нет настроек по вашему запросу.</value>
   </data>
   <data name="Settings_ResetHours" xml:space="preserve">
-    <value>Reset working hours</value>
+    <value>Сбросить рабочие часы</value>
   </data>
   <data name="Settings_ResetHoursAccessible" xml:space="preserve">
-    <value>Reset working days and hours to the defaults</value>
+    <value>Сбросить рабочие дни и часы к значениям по умолчанию</value>
   </data>
   <data name="Settings_ResetHoursTip" xml:space="preserve">
-    <value>Puts the working days and hours back to Monday to Friday, 09:00 to 17:30. Nothing else changes.</value>
+    <value>Возвращает рабочие дни и часы к графику с понедельника по пятницу, с 09:00 до 17:30. Больше ничего не меняется.</value>
   </data>
   <data name="Pro_Chip_Trial" xml:space="preserve">
-    <value>Trial: {0} days left</value>
+    <value>Пробный: осталось {0} дн.</value>
     <comment>{0} = days left in the trial (2 to 7)</comment>
   </data>
   <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
-    <value>Trial: last day</value>
+    <value>Пробный: последний день</value>
   </data>
   <data name="Pro_Chip_Ended" xml:space="preserve">
-    <value>Trial ended</value>
+    <value>Пробный период окончен</value>
   </data>
   <data name="Pro_Chip_Tip" xml:space="preserve">
-    <value>Your Desk Pal Evolution trial. Select it to see what Pro adds and what always stays free.</value>
+    <value>Ваш пробный период Desk Pal Evolution. Выберите, чтобы увидеть возможности Pro и что всегда остаётся бесплатным.</value>
   </data>
   <data name="Pro_Toast_Title" xml:space="preserve">
-    <value>Your Pro trial ends within a day</value>
+    <value>Ваш пробный период Pro закончится в течение дня</value>
   </data>
   <data name="Pro_Toast_Body" xml:space="preserve">
-    <value>Your choices are saved. Reminders, streaks and everything else you use today stay free.</value>
+    <value>Ваши настройки сохранены. Напоминания, серии и всё, чем вы пользуетесь сейчас, останутся бесплатными.</value>
   </data>
   <data name="Pro_Toast_Button" xml:space="preserve">
-    <value>See Pro</value>
+    <value>Открыть Pro</value>
   </data>
   <data name="Pro_Expiry_Title" xml:space="preserve">
-    <value>Your Pro trial has ended</value>
+    <value>Ваш пробный период Pro закончился</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>Now off: your own look. Your choices are saved and come back if you get Pro.</value>
+    <value>Сейчас отключено: собственное оформление. Настройки сохранены и вернутся при покупке Pro.</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
-    <value>Still free: all reminders, quiet times, goal rings, streaks, Bloop and Sprout, the garden's four stages and 7 days of history.</value>
+    <value>По-прежнему бесплатно: все напоминания, тихие часы, кольца целей, серии, Bloop и Sprout, четыре стадии сада и 7 дней истории.</value>
   </data>
   <data name="Pro_Expiry_Dismiss" xml:space="preserve">
-    <value>Got it</value>
+    <value>Понятно</value>
   </data>
   <data name="Tour_Title" xml:space="preserve">
-    <value>Explore Desk Pal</value>
+    <value>Знакомство с Desk Pal</value>
   </data>
   <data name="Tour_Open" xml:space="preserve">
-    <value>Explore Desk Pal</value>
+    <value>Знакомство с Desk Pal</value>
   </data>
   <data name="Tour_Open_Tip" xml:space="preserve">
-    <value>A short guided tour of the app, one stop at a time</value>
+    <value>Короткий обзор приложения, шаг за шагом</value>
   </data>
   <data name="Settings_Section_Help" xml:space="preserve">
-    <value>Help</value>
+    <value>Справка</value>
   </data>
   <data name="Settings_TourSub" xml:space="preserve">
-    <value>A short tour of what Desk Pal does and where to find it.</value>
+    <value>Короткий обзор того, что умеет Desk Pal и где всё находится.</value>
   </data>
   <data name="Tour_Step" xml:space="preserve">
-    <value>Stop {0} of {1}</value>
+    <value>Шаг {0} из {1}</value>
   </data>
   <data name="Tour_Next" xml:space="preserve">
-    <value>Next</value>
+    <value>Далее</value>
   </data>
   <data name="Tour_Back" xml:space="preserve">
-    <value>Back</value>
+    <value>Назад</value>
   </data>
   <data name="Tour_Done" xml:space="preserve">
-    <value>Done</value>
+    <value>Готово</value>
   </data>
   <data name="Tour_ShowMe" xml:space="preserve">
-    <value>Show me</value>
+    <value>Показать</value>
   </data>
   <data name="Tour_Skip" xml:space="preserve">
-    <value>Skip</value>
+    <value>Пропустить</value>
   </data>
   <data name="Tour_Back_Tip" xml:space="preserve">
-    <value>Go back to the previous stop</value>
+    <value>Вернуться к предыдущему шагу</value>
   </data>
   <data name="Tour_ShowMe_Tip" xml:space="preserve">
-    <value>Open this part of Desk Pal in the main window</value>
+    <value>Открыть этот раздел Desk Pal в главном окне</value>
   </data>
   <data name="Tour_Skip_Tip" xml:space="preserve">
-    <value>End the tour</value>
+    <value>Завершить обзор</value>
   </data>
   <data name="Tour_welcome_Title" xml:space="preserve">
-    <value>Hi, I'm Bloop</value>
+    <value>Привет, я Блуп</value>
   </data>
   <data name="Tour_welcome_Body" xml:space="preserve">
-    <value>I live in your tray and nudge you to rest your eyes, stretch and walk. This tour takes about a minute and shows where everything is.</value>
+    <value>Я живу в трее и напоминаю дать отдых глазам, размяться и пройтись. Обзор займёт около минуты и покажет, где всё находится.</value>
   </data>
   <data name="Tour_tray_Title" xml:space="preserve">
-    <value>Find me in the tray</value>
+    <value>Найдите меня в трее</value>
   </data>
   <data name="Tour_tray_Body" xml:space="preserve">
-    <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
+    <value>Нажмите на мой значок рядом с часами, чтобы открыть быструю панель: поставить напоминания на паузу, сделать перерыв или открыть приложение. Если значка не видно, загляните под стрелку скрытых значков.</value>
   </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
   <data name="Tour_bloop_Body" xml:space="preserve">
-    <value>Choose how Bloop looks, from flat to a live 3D model, and turn Bloop's sounds on or off.</value>
+    <value>Выберите внешний вид Блупа — от плоского до живой 3D-модели — и включите или отключите его звуки.</value>
   </data>
   <data name="Tour_garden_Title" xml:space="preserve">
-    <value>Garden</value>
+    <value>Сад</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
+    <value>Небольшой сад, который растёт, когда вы заботитесь о себе. Не пропускайте перерывы и смотрите, как он цветёт.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
-    <value>Working hours</value>
+    <value>Рабочие часы</value>
   </data>
   <data name="Tour_hours_Body" xml:space="preserve">
-    <value>Set when your day starts and ends so Bloop stays quiet outside it.</value>
+    <value>Укажите начало и конец вашего дня, чтобы в нерабочее время Блуп не беспокоил.</value>
   </data>
   <data name="Tour_appearance_Title" xml:space="preserve">
-    <value>Make it yours</value>
+    <value>Под свой вкус</value>
   </data>
   <data name="Tour_appearance_Body" xml:space="preserve">
-    <value>Theme, text size, motion and how Bloop is drawn. Everything here is yours to adjust.</value>
+    <value>Тема, размер текста, анимация и способ отрисовки Блупа. Всё здесь можно настроить.</value>
   </data>
   <data name="Tour_language_Title" xml:space="preserve">
-    <value>Your language</value>
+    <value>Ваш язык</value>
   </data>
   <data name="Tour_language_Body" xml:space="preserve">
-    <value>Desk Pal speaks 20 languages. Switch any time; you get a moment to change back if it does not look right.</value>
+    <value>Desk Pal говорит на 20 языках. Переключайтесь в любое время; у вас будет минута, чтобы вернуться, если что-то выглядит не так.</value>
   </data>
   <data name="Tour_privacy_Title" xml:space="preserve">
-    <value>Privacy</value>
+    <value>Конфиденциальность</value>
   </data>
   <data name="Tour_privacy_Body" xml:space="preserve">
-    <value>Your data stays on this PC. Crash reports are optional and never include your files or what you type.</value>
+    <value>Ваши данные остаются на этом ПК. Отчёты о сбоях отправляются по желанию и никогда не содержат ваши файлы или вводимый текст.</value>
   </data>
   <data name="Tour_pro_Title" xml:space="preserve">
     <value>Desk Pal Evolution</value>
   </data>
   <data name="Tour_pro_Body" xml:space="preserve">
-    <value>One purchase unlocks every Pro feature, now and later. Your trial and licence status live here.</value>
+    <value>Одна покупка открывает все функции Pro, сейчас и в будущем. Здесь отображается статус пробного периода и лицензии.</value>
   </data>
   <data name="Tour_welcome-end_Title" xml:space="preserve">
-    <value>You're all set</value>
+    <value>Всё готово</value>
   </data>
   <data name="Tour_welcome-end_Body" xml:space="preserve">
-    <value>That is the tour. Open it again any time from About, What's new or Settings. Bloop will take it from here.</value>
+    <value>На этом всё. Вы можете снова открыть обзор в разделах «О программе», «Что нового» или «Настройки». Дальше Блуп всё возьмёт на себя.</value>
   </data>
   <data name="SendFeedback" xml:space="preserve">
     <value>Отправить отзыв</value>
@@ -1764,115 +1764,115 @@
     <value>Открыть настройки</value>
   </data>
   <data name="SnoozeBreak_HelpText" xml:space="preserve">
-    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+    <value>Откладывает напоминание о перерыве на 5, 10 или 15 минут.</value>
   </data>
   <data name="SnoozeBreak_Tooltip" xml:space="preserve">
-    <value>Snooze break reminder</value>
+    <value>Отложить напоминание о перерыве</value>
   </data>
   <data name="StartFocus_HelpText" xml:space="preserve">
-    <value>Begins a focused work timer and tracks your daily streak.</value>
+    <value>Запускает таймер сосредоточенной работы и учитывает ежедневную серию.</value>
   </data>
   <data name="StartFocus_Tooltip" xml:space="preserve">
-    <value>Start a Pomodoro focus session</value>
+    <value>Начать сеанс фокуса Pomodoro</value>
   </data>
   <data name="TakeBreak_HelpText" xml:space="preserve">
-    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+    <value>Запускает отсчёт перерыва с напоминаниями для глаз и разминкой.</value>
   </data>
   <data name="TakeBreak_Tooltip" xml:space="preserve">
-    <value>Start a wellness break now</value>
+    <value>Начать перерыв для здоровья сейчас</value>
   </data>
   <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
-    <value>Keep the companion character visible above other windows.</value>
+    <value>Удерживать персонажа поверх других окон.</value>
   </data>
   <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
-    <value>Always on top</value>
+    <value>Поверх всех окон</value>
   </data>
   <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
-    <value>Minutes of work before suggesting a break.</value>
+    <value>Минуты работы перед предложением перерыва.</value>
   </data>
   <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
-    <value>Break interval (minutes)</value>
+    <value>Интервал перерывов (мин)</value>
   </data>
   <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
-    <value>Length of a Pomodoro focus session.</value>
+    <value>Длительность сеанса фокуса Pomodoro.</value>
   </data>
   <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
-    <value>Focus duration (minutes)</value>
+    <value>Длительность фокуса (мин)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don't have permission to access this file or folder.</value>
+    <value>У вас нет прав доступа к этому файлу или папке.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
-    <value>Check folder permissions or sign in with an administrator account.</value>
+    <value>Проверьте права доступа к папке или войдите под учётной записью администратора.</value>
   </data>
   <data name="Error_AccessDenied_Title" xml:space="preserve">
-    <value>Access denied</value>
+    <value>Доступ запрещён</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn't enough free space on the destination drive to complete this operation.</value>
+    <value>На целевом диске недостаточно свободного места для завершения этой операции.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
-    <value>Free up disk space or choose another drive.</value>
+    <value>Освободите место на диске или выберите другой диск.</value>
   </data>
   <data name="Error_DiskFull_Title" xml:space="preserve">
-    <value>Not enough disk space</value>
+    <value>Недостаточно места на диске</value>
   </data>
   <data name="Error_DpFocusAssist_Message" xml:space="preserve">
-    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+    <value>Включён Помощник по фокусировке Windows, поэтому уведомления о перерывах приостановлены.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
+    <value>Отключите Помощник по фокусировке или снимите флажок «Учитывать Помощник по фокусировке Windows» в Настройках.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
-    <value>Notifications silenced</value>
+    <value>Уведомления отключены</value>
   </data>
   <data name="Error_FileInUse_Message" xml:space="preserve">
-    <value>Another app is currently using this file.</value>
+    <value>Этот файл сейчас используется другим приложением.</value>
   </data>
   <data name="Error_FileInUse_Recovery" xml:space="preserve">
-    <value>Close the other app and try again.</value>
+    <value>Закройте другое приложение и повторите попытку.</value>
   </data>
   <data name="Error_FileInUse_Title" xml:space="preserve">
-    <value>File is in use</value>
+    <value>Файл используется</value>
   </data>
   <data name="Error_FileNotFound_Message" xml:space="preserve">
-    <value>This file has been moved or deleted since it was last listed.</value>
+    <value>Этот файл был перемещён или удалён после последнего отображения в списке.</value>
   </data>
   <data name="Error_FileNotFound_Recovery" xml:space="preserve">
-    <value>Browse to the new location or check the Recycle Bin.</value>
+    <value>Укажите новое расположение или проверьте Корзину.</value>
   </data>
   <data name="Error_FileNotFound_Title" xml:space="preserve">
-    <value>File not found</value>
+    <value>Файл не найден</value>
   </data>
   <data name="Error_GpuFallback_Message" xml:space="preserve">
-    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+    <value>Совместимый GPU не обнаружен, поэтому обработка переведена на ЦП.</value>
   </data>
   <data name="Error_GpuFallback_Recovery" xml:space="preserve">
-    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+    <value>Производительность может снизиться. Обновите драйверы GPU или выберите модель поменьше.</value>
   </data>
   <data name="Error_GpuFallback_Title" xml:space="preserve">
-    <value>Running on CPU</value>
+    <value>Работа на ЦП</value>
   </data>
   <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
-    <value>Your settings file could not be read and has been restored to defaults.</value>
+    <value>Не удалось прочитать файл настроек; восстановлены значения по умолчанию.</value>
   </data>
   <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
-    <value>Review your preferences in Settings.</value>
+    <value>Проверьте свои предпочтения в Настройках.</value>
   </data>
   <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
-    <value>Settings reset</value>
+    <value>Настройки сброшены</value>
   </data>
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
-    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+    <value>Начать/остановить сеанс фокуса (Ctrl+Shift+F)</value>
   </data>
   <data name="SnoozeBreak_AutomationName" xml:space="preserve">
-    <value>snooze break</value>
+    <value>отложить перерыв</value>
   </data>
   <data name="StartFocus_AutomationName" xml:space="preserve">
-    <value>start focus</value>
+    <value>начать фокус</value>
   </data>
   <data name="TakeBreak_AutomationName" xml:space="preserve">
-    <value>take break</value>
+    <value>сделать перерыв</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
     <value>Другие варианты паузы</value>

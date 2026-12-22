@@ -213,17 +213,17 @@
     <value>Crashrapporten verzenden: {0} (te wijzigen in Instellingen)</value>
   </data>
   <data name="About_Licence" xml:space="preserve">
-    <value>Licence: {0}</value>
+    <value>Licentie: {0}</value>
     <comment>{0} is the licence state in words, for example Free or Pro trial</comment>
   </data>
   <data name="About_Privacy" xml:space="preserve">
-    <value>Privacy policy</value>
+    <value>Privacybeleid</value>
   </data>
   <data name="About_DataFolder" xml:space="preserve">
-    <value>Open data folder</value>
+    <value>Gegevensmap openen</value>
   </data>
   <data name="About_DataFolder_Tip" xml:space="preserve">
-    <value>Opens the folder where Desk Pal keeps its settings and logs.</value>
+    <value>Opent de map waarin Desk Pal zijn instellingen en logboeken bewaart.</value>
   </data>
   <data name="Crash_Consent" xml:space="preserve">
     <value>Crashrapporten verzenden zodat we problemen snel kunnen oplossen. Ze bevatten nooit je bestanden of wat je typt.</value>
@@ -888,7 +888,7 @@
     <value>Je Pro-proefperiode van 7 dagen is begonnen. Veel plezier!</value>
   </data>
   <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
-    <value>Couldn't save your trial start. Please try again.</value>
+    <value>Kon de start van je proefperiode niet opslaan. Probeer het opnieuw.</value>
     <comment>Shown when starting the Pro trial fails because settings could not be saved. English placeholder until translated.</comment>
   </data>
   <data name="Pro_Msg_Thanks" xml:space="preserve">
@@ -1357,201 +1357,201 @@
     <value>Hihi, hoi!</value>
   </data>
   <data name="About_WhatsNew" xml:space="preserve">
-    <value>What's new</value>
+    <value>Wat is er nieuw</value>
   </data>
   <data name="WhatsNew_Title" xml:space="preserve">
-    <value>What's new</value>
+    <value>Wat is er nieuw</value>
   </data>
   <data name="WhatsNew_ShowMe" xml:space="preserve">
-    <value>Show me</value>
+    <value>Laat zien</value>
   </data>
   <data name="WhatsNew_Done" xml:space="preserve">
-    <value>Got it</value>
+    <value>Begrepen</value>
   </data>
   <data name="WhatsNew_Card1_Title" xml:space="preserve">
-    <value>Tray icon that matches your taskbar</value>
+    <value>Systeemvakpictogram dat bij je taakbalk past</value>
   </data>
   <data name="WhatsNew_Card1_Body" xml:space="preserve">
-    <value>Bloop in the tray now follows your light or dark taskbar and your accent colour.</value>
+    <value>Bloop in het systeemvak volgt nu je lichte of donkere taakbalk en je accentkleur.</value>
   </data>
   <data name="WhatsNew_Card2_Title" xml:space="preserve">
-    <value>Make it look the way you like</value>
+    <value>Pas het aan naar jouw smaak</value>
   </data>
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
-    <value>Settings has a new Appearance section: theme, accent, text size, corners, density and motion.</value>
+    <value>Instellingen heeft een nieuw onderdeel Uiterlijk: thema, accent, tekstgrootte, hoeken, dichtheid en beweging.</value>
   </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
     <value>Water (ml)</value>
   </data>
   <data name="Quick_WaterAdd_Tip" xml:space="preserve">
-    <value>Add a glass: +{0} ml</value>
+    <value>Glas toevoegen: +{0} ml</value>
   </data>
   <data name="Quick_WaterUndo" xml:space="preserve">
-    <value>Undo</value>
+    <value>Ongedaan maken</value>
   </data>
   <data name="Quick_WaterAccessible" xml:space="preserve">
-    <value>Water: {1} of {2} ml today. Add a glass, {0} ml.</value>
+    <value>Water: {1} van {2} ml vandaag. Glas toevoegen, {0} ml.</value>
   </data>
   <data name="Settings_WaterGoal" xml:space="preserve">
-    <value>Daily water goal</value>
+    <value>Dagelijks waterdoel</value>
   </data>
   <data name="Settings_WaterGoalSub" xml:space="preserve">
-    <value>The amount the water ring on the tray panel fills towards.</value>
+    <value>De hoeveelheid waar de waterring op het systeemvakpaneel naartoe vult.</value>
   </data>
   <data name="Settings_WaterGoalMl" xml:space="preserve">
     <value>{0} ml</value>
     <comment>{0} = millilitres</comment>
   </data>
   <data name="Settings_Search" xml:space="preserve">
-    <value>Search settings</value>
+    <value>Instellingen zoeken</value>
   </data>
   <data name="Settings_NoMatch" xml:space="preserve">
-    <value>No settings match your search.</value>
+    <value>Geen instellingen komen overeen met je zoekopdracht.</value>
   </data>
   <data name="Settings_ResetHours" xml:space="preserve">
-    <value>Reset working hours</value>
+    <value>Werktijden herstellen</value>
   </data>
   <data name="Settings_ResetHoursAccessible" xml:space="preserve">
-    <value>Reset working days and hours to the defaults</value>
+    <value>Werkdagen en -tijden terugzetten naar standaardwaarden</value>
   </data>
   <data name="Settings_ResetHoursTip" xml:space="preserve">
-    <value>Puts the working days and hours back to Monday to Friday, 09:00 to 17:30. Nothing else changes.</value>
+    <value>Zet werkdagen en -tijden terug naar maandag t/m vrijdag, 09:00 tot 17:30. Verder verandert er niets.</value>
   </data>
   <data name="Pro_Chip_Trial" xml:space="preserve">
-    <value>Trial: {0} days left</value>
+    <value>Proef: nog {0} dagen</value>
     <comment>{0} = days left in the trial (2 to 7)</comment>
   </data>
   <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
-    <value>Trial: last day</value>
+    <value>Proef: laatste dag</value>
   </data>
   <data name="Pro_Chip_Ended" xml:space="preserve">
-    <value>Trial ended</value>
+    <value>Proefperiode afgelopen</value>
   </data>
   <data name="Pro_Chip_Tip" xml:space="preserve">
-    <value>Your Desk Pal Evolution trial. Select it to see what Pro adds and what always stays free.</value>
+    <value>Je proefperiode van Desk Pal Evolution. Selecteer om te zien wat Pro toevoegt en wat altijd gratis blijft.</value>
   </data>
   <data name="Pro_Toast_Title" xml:space="preserve">
-    <value>Your Pro trial ends within a day</value>
+    <value>Je Pro-proefperiode eindigt binnen een dag</value>
   </data>
   <data name="Pro_Toast_Body" xml:space="preserve">
-    <value>Your choices are saved. Reminders, streaks and everything else you use today stay free.</value>
+    <value>Je keuzes blijven bewaard. Herinneringen, reeksen en alles wat je vandaag gebruikt blijft gratis.</value>
   </data>
   <data name="Pro_Toast_Button" xml:space="preserve">
-    <value>See Pro</value>
+    <value>Bekijk Pro</value>
   </data>
   <data name="Pro_Expiry_Title" xml:space="preserve">
-    <value>Your Pro trial has ended</value>
+    <value>Je Pro-proefperiode is afgelopen</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>Now off: your own look. Your choices are saved and come back if you get Pro.</value>
+    <value>Nu uit: je eigen uiterlijk. Je keuzes zijn bewaard en keren terug als je Pro neemt.</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
-    <value>Still free: all reminders, quiet times, goal rings, streaks, Bloop and Sprout, the garden's four stages and 7 days of history.</value>
+    <value>Nog steeds gratis: alle herinneringen, rustige tijden, doelringen, reeksen, Bloop en Sprout, de vier fasen van de tuin en 7 dagen geschiedenis.</value>
   </data>
   <data name="Pro_Expiry_Dismiss" xml:space="preserve">
-    <value>Got it</value>
+    <value>Begrepen</value>
   </data>
   <data name="Tour_Title" xml:space="preserve">
-    <value>Explore Desk Pal</value>
+    <value>Ontdek Desk Pal</value>
   </data>
   <data name="Tour_Open" xml:space="preserve">
-    <value>Explore Desk Pal</value>
+    <value>Ontdek Desk Pal</value>
   </data>
   <data name="Tour_Open_Tip" xml:space="preserve">
-    <value>A short guided tour of the app, one stop at a time</value>
+    <value>Een korte rondleiding door de app, stap voor stap</value>
   </data>
   <data name="Settings_Section_Help" xml:space="preserve">
     <value>Help</value>
   </data>
   <data name="Settings_TourSub" xml:space="preserve">
-    <value>A short tour of what Desk Pal does and where to find it.</value>
+    <value>Een korte rondleiding over wat Desk Pal doet en waar je het vindt.</value>
   </data>
   <data name="Tour_Step" xml:space="preserve">
-    <value>Stop {0} of {1}</value>
+    <value>Stap {0} van {1}</value>
   </data>
   <data name="Tour_Next" xml:space="preserve">
-    <value>Next</value>
+    <value>Volgende</value>
   </data>
   <data name="Tour_Back" xml:space="preserve">
-    <value>Back</value>
+    <value>Vorige</value>
   </data>
   <data name="Tour_Done" xml:space="preserve">
-    <value>Done</value>
+    <value>Klaar</value>
   </data>
   <data name="Tour_ShowMe" xml:space="preserve">
-    <value>Show me</value>
+    <value>Laat zien</value>
   </data>
   <data name="Tour_Skip" xml:space="preserve">
-    <value>Skip</value>
+    <value>Overslaan</value>
   </data>
   <data name="Tour_Back_Tip" xml:space="preserve">
-    <value>Go back to the previous stop</value>
+    <value>Terug naar de vorige stap</value>
   </data>
   <data name="Tour_ShowMe_Tip" xml:space="preserve">
-    <value>Open this part of Desk Pal in the main window</value>
+    <value>Open dit onderdeel van Desk Pal in het hoofdvenster</value>
   </data>
   <data name="Tour_Skip_Tip" xml:space="preserve">
-    <value>End the tour</value>
+    <value>Rondleiding beëindigen</value>
   </data>
   <data name="Tour_welcome_Title" xml:space="preserve">
-    <value>Hi, I'm Bloop</value>
+    <value>Hoi, ik ben Bloop</value>
   </data>
   <data name="Tour_welcome_Body" xml:space="preserve">
-    <value>I live in your tray and nudge you to rest your eyes, stretch and walk. This tour takes about a minute and shows where everything is.</value>
+    <value>Ik woon in je systeemvak en geef je een seintje om je ogen te laten rusten, te rekken en te wandelen. Deze rondleiding duurt ongeveer een minuut en laat zien waar alles zit.</value>
   </data>
   <data name="Tour_tray_Title" xml:space="preserve">
-    <value>Find me in the tray</value>
+    <value>Vind me in het systeemvak</value>
   </data>
   <data name="Tour_tray_Body" xml:space="preserve">
-    <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
+    <value>Klik op mijn pictogram naast de klok voor het snelpaneel: pauzeer herinneringen, neem nu een pauze of open de app. Zie je het niet? Kijk bij het pijltje voor verborgen pictogrammen.</value>
   </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
   <data name="Tour_bloop_Body" xml:space="preserve">
-    <value>Choose how Bloop looks, from flat to a live 3D model, and turn Bloop's sounds on or off.</value>
+    <value>Kies hoe Bloop eruitziet, van plat tot een levend 3D-model, en zet Bloops geluiden aan of uit.</value>
   </data>
   <data name="Tour_garden_Title" xml:space="preserve">
-    <value>Garden</value>
+    <value>Tuin</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
+    <value>Een kleine tuin die groeit als je goed voor jezelf zorgt. Houd je pauzes vol en zie hem bloeien.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
-    <value>Working hours</value>
+    <value>Werktijden</value>
   </data>
   <data name="Tour_hours_Body" xml:space="preserve">
-    <value>Set when your day starts and ends so Bloop stays quiet outside it.</value>
+    <value>Stel in wanneer je dag begint en eindigt, zodat Bloop daarbuiten stil blijft.</value>
   </data>
   <data name="Tour_appearance_Title" xml:space="preserve">
-    <value>Make it yours</value>
+    <value>Maak het eigen</value>
   </data>
   <data name="Tour_appearance_Body" xml:space="preserve">
-    <value>Theme, text size, motion and how Bloop is drawn. Everything here is yours to adjust.</value>
+    <value>Thema, tekstgrootte, beweging en hoe Bloop wordt getekend. Alles hier pas je zelf aan.</value>
   </data>
   <data name="Tour_language_Title" xml:space="preserve">
-    <value>Your language</value>
+    <value>Jouw taal</value>
   </data>
   <data name="Tour_language_Body" xml:space="preserve">
-    <value>Desk Pal speaks 20 languages. Switch any time; you get a moment to change back if it does not look right.</value>
+    <value>Desk Pal spreekt 20 talen. Wissel wanneer je wilt; je krijgt even de tijd om terug te gaan als het niet goed lijkt.</value>
   </data>
   <data name="Tour_privacy_Title" xml:space="preserve">
     <value>Privacy</value>
   </data>
   <data name="Tour_privacy_Body" xml:space="preserve">
-    <value>Your data stays on this PC. Crash reports are optional and never include your files or what you type.</value>
+    <value>Je gegevens blijven op deze pc. Crashrapporten zijn optioneel en bevatten nooit je bestanden of wat je typt.</value>
   </data>
   <data name="Tour_pro_Title" xml:space="preserve">
     <value>Desk Pal Evolution</value>
   </data>
   <data name="Tour_pro_Body" xml:space="preserve">
-    <value>One purchase unlocks every Pro feature, now and later. Your trial and licence status live here.</value>
+    <value>Één aankoop ontgrendelt elke Pro-functie, nu en later. Je proefperiode en licentiestatus staan hier.</value>
   </data>
   <data name="Tour_welcome-end_Title" xml:space="preserve">
-    <value>You're all set</value>
+    <value>Je bent helemaal klaar</value>
   </data>
   <data name="Tour_welcome-end_Body" xml:space="preserve">
-    <value>That is the tour. Open it again any time from About, What's new or Settings. Bloop will take it from here.</value>
+    <value>Dat was de rondleiding. Open hem elk moment opnieuw via Over, Wat is er nieuw of Instellingen. Bloop neemt het vanaf hier over.</value>
   </data>
   <data name="SendFeedback" xml:space="preserve">
     <value>Feedback verzenden</value>
@@ -1764,115 +1764,115 @@
     <value>Instellingen openen</value>
   </data>
   <data name="SnoozeBreak_HelpText" xml:space="preserve">
-    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+    <value>Stelt de pauzeherinnering 5, 10 of 15 minuten uit.</value>
   </data>
   <data name="SnoozeBreak_Tooltip" xml:space="preserve">
-    <value>Snooze break reminder</value>
+    <value>Pauzeherinnering uitstellen</value>
   </data>
   <data name="StartFocus_HelpText" xml:space="preserve">
-    <value>Begins a focused work timer and tracks your daily streak.</value>
+    <value>Start een focustimer en houdt je dagelijkse reeks bij.</value>
   </data>
   <data name="StartFocus_Tooltip" xml:space="preserve">
-    <value>Start a Pomodoro focus session</value>
+    <value>Pomodoro-focussessie starten</value>
   </data>
   <data name="TakeBreak_HelpText" xml:space="preserve">
-    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+    <value>Start het aftellen van je pauze met oogrust- en rekherinneringen.</value>
   </data>
   <data name="TakeBreak_Tooltip" xml:space="preserve">
-    <value>Start a wellness break now</value>
+    <value>Nu een welzijnspauze starten</value>
   </data>
   <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
-    <value>Keep the companion character visible above other windows.</value>
+    <value>Houd het metgezelpersonage zichtbaar boven andere vensters.</value>
   </data>
   <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
-    <value>Always on top</value>
+    <value>Altijd op voorgrond</value>
   </data>
   <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
-    <value>Minutes of work before suggesting a break.</value>
+    <value>Aantal minuten werk voordat een pauze wordt voorgesteld.</value>
   </data>
   <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
-    <value>Break interval (minutes)</value>
+    <value>Pauze-interval (minuten)</value>
   </data>
   <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
-    <value>Length of a Pomodoro focus session.</value>
+    <value>Duur van een Pomodoro-focussessie.</value>
   </data>
   <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
-    <value>Focus duration (minutes)</value>
+    <value>Focusduur (minuten)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don't have permission to access this file or folder.</value>
+    <value>Je hebt geen machtiging om dit bestand of deze map te openen.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
-    <value>Check folder permissions or sign in with an administrator account.</value>
+    <value>Controleer de mapmachtigingen of meld je aan met een administratoraccount.</value>
   </data>
   <data name="Error_AccessDenied_Title" xml:space="preserve">
-    <value>Access denied</value>
+    <value>Toegang geweigerd</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn't enough free space on the destination drive to complete this operation.</value>
+    <value>Er is onvoldoende vrije ruimte op het doelstation om deze bewerking te voltooien.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
-    <value>Free up disk space or choose another drive.</value>
+    <value>Maak schijfruimte vrij of kies een ander station.</value>
   </data>
   <data name="Error_DiskFull_Title" xml:space="preserve">
-    <value>Not enough disk space</value>
+    <value>Onvoldoende schijfruimte</value>
   </data>
   <data name="Error_DpFocusAssist_Message" xml:space="preserve">
-    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+    <value>Windows Focushulp is actief, dus pauzemeldingen zijn gepauzeerd.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
+    <value>Schakel Focushulp uit of zet 'Windows Focushulp respecteren' uit in Instellingen.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
-    <value>Notifications silenced</value>
+    <value>Meldingen gedempt</value>
   </data>
   <data name="Error_FileInUse_Message" xml:space="preserve">
-    <value>Another app is currently using this file.</value>
+    <value>Een andere app gebruikt dit bestand momenteel.</value>
   </data>
   <data name="Error_FileInUse_Recovery" xml:space="preserve">
-    <value>Close the other app and try again.</value>
+    <value>Sluit de andere app en probeer het opnieuw.</value>
   </data>
   <data name="Error_FileInUse_Title" xml:space="preserve">
-    <value>File is in use</value>
+    <value>Bestand is in gebruik</value>
   </data>
   <data name="Error_FileNotFound_Message" xml:space="preserve">
-    <value>This file has been moved or deleted since it was last listed.</value>
+    <value>Dit bestand is verplaatst of verwijderd sinds het voor het laatst werd weergegeven.</value>
   </data>
   <data name="Error_FileNotFound_Recovery" xml:space="preserve">
-    <value>Browse to the new location or check the Recycle Bin.</value>
+    <value>Blader naar de nieuwe locatie of controleer de Prullenbak.</value>
   </data>
   <data name="Error_FileNotFound_Title" xml:space="preserve">
-    <value>File not found</value>
+    <value>Bestand niet gevonden</value>
   </data>
   <data name="Error_GpuFallback_Message" xml:space="preserve">
-    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+    <value>Er is geen compatibele GPU gedetecteerd, dus de verwerking is teruggevallen op je CPU.</value>
   </data>
   <data name="Error_GpuFallback_Recovery" xml:space="preserve">
-    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+    <value>De prestaties kunnen trager zijn. Werk GPU-stuurprogramma's bij of kies een kleiner model.</value>
   </data>
   <data name="Error_GpuFallback_Title" xml:space="preserve">
-    <value>Running on CPU</value>
+    <value>Actief op CPU</value>
   </data>
   <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
-    <value>Your settings file could not be read and has been restored to defaults.</value>
+    <value>Je instellingenbestand kon niet worden gelezen en is hersteld naar de standaardwaarden.</value>
   </data>
   <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
-    <value>Review your preferences in Settings.</value>
+    <value>Controleer je voorkeuren in Instellingen.</value>
   </data>
   <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
-    <value>Settings reset</value>
+    <value>Instellingen hersteld</value>
   </data>
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
-    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+    <value>Focussessie starten/stoppen (Ctrl+Shift+F)</value>
   </data>
   <data name="SnoozeBreak_AutomationName" xml:space="preserve">
-    <value>snooze break</value>
+    <value>pauze uitstellen</value>
   </data>
   <data name="StartFocus_AutomationName" xml:space="preserve">
-    <value>start focus</value>
+    <value>focus starten</value>
   </data>
   <data name="TakeBreak_AutomationName" xml:space="preserve">
-    <value>take break</value>
+    <value>pauze nemen</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
     <value>Meer pauzeopties</value>
