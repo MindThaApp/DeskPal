@@ -108,10 +108,35 @@ public sealed partial class CrashReportRedactor
             return text;
         }
 
+        var result = RedactIdentifier(text, withEmail: true);
+
+        // Names that stand alone (no folder in front) and network addresses.
+        result = QuotedFileName.Replace(result, m => m.Groups["q"].Value + FileToken + "." + m.Groups["x"].Value + m.Groups["q"].Value);
+        result = CurlyQuotedFileName.Replace(result, m => m.Groups["q"].Value + FileToken + "." + m.Groups["x"].Value + m.Groups["cq"].Value);
+        result = BareFileName.Replace(result, FileToken + ".${x}");
+        result = Ipv4.Replace(result, IpToken);
+        result = Ipv6.Replace(result, IpToken);
+
+        return result;
+    }
+
+    /// <summary>
+    /// For type names, assembly names and package names (<c>System.Text.Json.JsonException</c>, <c>Newtonsoft.Json</c>): only folders
+    /// and the user and machine name are replaced. Dotted names must not be mistaken for file names (".Json" is not a document).
+    /// </summary>
+    [return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(text))]
+    public string? RedactIdentifier(string? text) => string.IsNullOrEmpty(text) ? text : RedactIdentifier(text, withEmail: false);
+
+    private string RedactIdentifier(string text, bool withEmail)
+    {
         var result = ReplacePrefixes(text);
         result = RedactPaths(result);
         result = RedactEscapedUncPaths(result);
-        result = Email.Replace(result, EmailToken);
+        if (withEmail)
+        {
+            result = Email.Replace(result, EmailToken);
+        }
+
         if (_user is not null)
         {
             result = _user.Replace(result, UserToken);
@@ -121,13 +146,6 @@ public sealed partial class CrashReportRedactor
         {
             result = _machine.Replace(result, MachineToken);
         }
-
-        // Names that stand alone (no folder in front) and network addresses.
-        result = QuotedFileName.Replace(result, m => m.Groups["q"].Value + FileToken + "." + m.Groups["x"].Value + m.Groups["q"].Value);
-        result = CurlyQuotedFileName.Replace(result, m => m.Groups["q"].Value + FileToken + "." + m.Groups["x"].Value + m.Groups["cq"].Value);
-        result = BareFileName.Replace(result, FileToken + ".${x}");
-        result = Ipv4.Replace(result, IpToken);
-        result = Ipv6.Replace(result, IpToken);
 
         return result;
     }

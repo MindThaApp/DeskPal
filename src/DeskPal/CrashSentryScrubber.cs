@@ -113,7 +113,6 @@ internal static class CrashSentryScrubber
         evt.ServerName = null;
         evt.User = new SentryUser();
         evt.Request = new SentryRequest();
-        evt.Fingerprint = [];
         evt.Modules.Clear();
         evt.DebugImages?.Clear();
 
@@ -157,10 +156,10 @@ internal static class CrashSentryScrubber
         foreach (var exception in evt.SentryExceptions ?? [])
         {
             exception.Value = Redactor.Redact(exception.Value);
-            exception.Type = Redactor.Redact(exception.Type);
+            exception.Type = Redactor.RedactIdentifier(exception.Type);
             if (!string.IsNullOrEmpty(exception.Module))
             {
-                exception.Module = Redactor.Redact(exception.Module);
+                exception.Module = Redactor.RedactIdentifier(exception.Module);
             }
 
             if (exception.Mechanism is { } mechanism)
@@ -195,7 +194,7 @@ internal static class CrashSentryScrubber
                 frame.FileName = Redactor.Redact(frame.FileName);
                 frame.AbsolutePath = Redactor.Redact(frame.AbsolutePath);
                 frame.ContextLine = Redactor.Redact(frame.ContextLine);
-                frame.Package = Redactor.Redact(frame.Package);
+                frame.Package = Redactor.RedactIdentifier(frame.Package);
                 frame.PreContext.Clear();
                 frame.PostContext.Clear();
                 frame.Vars.Clear();

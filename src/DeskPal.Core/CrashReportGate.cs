@@ -32,7 +32,7 @@ public static class CrashReportGate
     };
 
     /// <summary>Session tracking is disabled so no launch or exit pings are sent without a crash.</summary>
-    public static bool TracksSessions(CrashReportingMode _) => false;
+    public static bool TracksSessions(CrashReportingMode mode) => mode == CrashReportingMode.Always;
 
     public static bool StartsReporter(CrashReportingMode mode) => mode != CrashReportingMode.Never;
 }
