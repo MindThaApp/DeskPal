@@ -187,6 +187,49 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         Assert.Equal(9, after.Streaks.Bests[0]);
     }
 
+    // The lock lasted past midnight and that day was paused by hand: it must not break the streak.
+    [Fact]
+    public void ALateRead_KeepsAPausedDayPaused()
+    {
+        var yesterday = DateOnly.FromDateTime(TimeProvider.System.GetLocalNow().Date).AddDays(-1);
+        var everyDay = new DeskPalSettings();
+        everyDay.WorkingHours.Days = Enum.GetValues<DayOfWeek>();
+        var run = new DeskPalState();
+        run.Streaks.History.Add(new DayRecord { Date = yesterday, Stretches = 1, Relaxed = true });
+        var scheduler = new NudgeScheduler(TimeProvider.System, everyDay, run);
+        scheduler.Adopt(new DeskPalState { CountersDate = yesterday, StretchesToday = 2 });
+        var day = Assert.Single(scheduler.Snapshot().Streaks.History);
+        Assert.Equal(3, day.Stretches);
+        Assert.True(day.Relaxed);
+    }
+
+    // Both files, their backups included, are loaded on the UI thread before anything shows.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void LockedFiles_HoldTheStartForLessThanASecond(bool damagedWithLockedBackups)
+    {
+        var settingsPath = Path.Combine(_dir, "settings.json");
+        var held = new List<FileStream>();
+        try
+        {
+            foreach (var path in new[] { settingsPath, StatePath })
+            {
+                File.WriteAllText(path, damagedWithLockedBackups ? "{ half a file" : "{}");
+                File.WriteAllText(path + ".bak", "{}");
+                held.Add(new FileStream(damagedWithLockedBackups ? path + ".bak" : path, FileMode.Open, FileAccess.Read, FileShare.None));
+            }
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            new SettingsFile(settingsPath, TimeProvider.System).Load();
+            var state = Open();
+            state.Load();
+            Assert.True(watch.Elapsed < TimeSpan.FromSeconds(1), watch.Elapsed.ToString());
+            Assert.True(state.IsUnreadable);
+            Assert.Equal("State_Unreadable_Status", state.StatusLine()!.Value.Key);
+        }
+        finally { held.ForEach(h => h.Dispose()); }
+    }
+
     [Fact]
     public void ALateRead_OfAnEarlierDay_PutsThatDayIntoTheHistory()
     {
@@ -223,7 +266,7 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         Assert.Equal(before, File.ReadAllBytes(StatePath));
         Assert.Single(Directory.GetFiles(_dir));
         Assert.Equal("State_Unreadable_Status", file.StatusLine()!.Value.Key);
-        Assert.Equal("State_File_Details", file.Details()!.Value.Key);
+        Assert.Equal("State_Unreadable_Details", file.Details()!.Value.Key);
 
         // The next start reads it as usual.
         var next = Open();
@@ -238,7 +281,7 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         var before = Write(NewerJson);
         var file = Open();
         var held = new FileStream(StatePath, FileMode.Open, FileAccess.Read, FileShare.None);
-        var release = new Thread(() => { Thread.Sleep(300); held.Dispose(); });
+        var release = new Thread(() => { Thread.Sleep(60); held.Dispose(); });
         release.Start();
         var state = file.Load();
         release.Join();
@@ -368,6 +411,9 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         Assert.Contains("new[] { _ctx.Hub.File.StatusLine(), _ctx.Hub.StateFile.StatusLine() }", TestRepo.ReadApp("MainWindow.cs"), StringComparison.Ordinal);
         Assert.Contains("_stateFile.StatusChanged += () => _dq.TryEnqueue(ShowStateNotice);", app, StringComparison.Ordinal);
         Assert.Contains("LoadStateAgain();", app, StringComparison.Ordinal);
+        // Quitting tries to save once more, before the timers and the tray go.
+        var shutdown = app[app.IndexOf("private void Shutdown(", StringComparison.Ordinal)..];
+        Assert.InRange(shutdown.IndexOf("SaveStateForTheLastTime();", StringComparison.Ordinal), 0, shutdown.IndexOf("_tickTimer?.Stop();", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -378,7 +424,7 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         foreach (var dir in dirs)
         {
             var strings = System.Xml.Linq.XDocument.Load(Path.Combine(dir, "Resources.resw")).Root!.Elements("data").ToLookup(e => (string)e.Attribute("name")!, e => (string)e.Element("value")!);
-            foreach (var (key, count) in new[] { ("State_Newer_Status", 2), ("State_Unreadable_Status", 1), ("State_File_Details", 4), ("State_Damaged_Status_Backup", 1), ("State_Damaged_Status_Fresh", 1), ("State_Damaged_Details", 2) })
+            foreach (var (key, count) in new[] { ("State_Newer_Status", 2), ("State_Unreadable_Status", 1), ("State_Unreadable_Details", 1), ("State_File_Details", 4), ("State_Damaged_Status_Backup", 1), ("State_Damaged_Status_Fresh", 1), ("State_Damaged_Details", 2) })
             {
                 var text = Assert.Single(strings[key]);
                 for (var i = 0; i < count; i++) Assert.Contains("{" + i + "}", text, StringComparison.Ordinal);

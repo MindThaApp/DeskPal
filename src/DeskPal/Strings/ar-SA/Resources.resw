@@ -2175,7 +2175,10 @@
     <value>حفظ إصدار أحدث من Desk Pal متتالياتك (الإصدار {0}). لن يغيّرها هذا الإصدار، لذلك لا تُحفظ الاستراحات التي تسجّلها الآن. الملف الأحدث محفوظ باسم {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>تعذّر على Desk Pal قراءة متتالياتك ({0}). تُرك الملف كما هو، لذلك لا تُحفظ الاستراحات التي تسجّلها الآن. أغلق التطبيقات الأخرى التي قد تستخدمه، ثم أعد تشغيل Desk Pal.</value>
+    <value>لا يستطيع Desk Pal فتح ملف متتالياتك بعد ({0}). تُحفظ استراحاتك مؤقتًا وتُضاف بمجرد فتح الملف. أبقِ Desk Pal قيد التشغيل، وأغلق التطبيقات الأخرى التي قد تستخدم الملف.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>ملف المتتاليات: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>ملف المتتاليات: {0}

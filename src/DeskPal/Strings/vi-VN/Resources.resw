@@ -2175,7 +2175,10 @@ Các thay đổi bây giờ sẽ không được lưu.</value>
     <value>Chuỗi ngày của bạn được lưu bởi Desk Pal mới hơn (phiên bản {0}). Phiên bản này sẽ không thay đổi chúng, nên các lần nghỉ bạn ghi bây giờ không được lưu. Tệp mới hơn được giữ là {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal không đọc được chuỗi ngày của bạn ({0}). Tệp được giữ nguyên, nên các lần nghỉ bạn ghi bây giờ không được lưu. Hãy đóng các ứng dụng khác có thể đang dùng tệp, rồi khởi động lại Desk Pal.</value>
+    <value>Desk Pal chưa mở được tệp chuỗi ngày của bạn ({0}). Các lần nghỉ của bạn được ghi nhớ và sẽ được thêm ngay khi mở được tệp. Hãy để Desk Pal chạy và đóng các ứng dụng khác có thể đang dùng tệp.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>Tệp chuỗi ngày: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>Tệp chuỗi ngày: {0}

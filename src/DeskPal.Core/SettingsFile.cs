@@ -23,8 +23,9 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
 {
     private const int SaveAttempts = 3;
 
-    // How often a locked file is tried at start, 200 ms apart.
-    protected virtual int LoadAttempts => 6;
+    // How often a locked file is tried at start, 200 ms apart. The app loads both files on the UI thread before anything shows, so
+    // with every file and backup locked the waits together stay under a second.
+    protected virtual int LoadAttempts => 4;
 
     private string BakPath => Path + ".bak";
     private bool _missingAtLoad;
@@ -95,7 +96,7 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
             IsUnreadable = true;
             return new T();
         }
-        var notes = new JsonFileStore.LoadNotes();
+        var notes = new JsonFileStore.LoadNotes { Attempts = LoadAttempts };
         var value = JsonFileStore.Load<T>(Path, time, notes);
         DamagedKeptAs = notes.DamagedKeptAs;
         BackupUsed = notes.BackupUsed;
@@ -277,8 +278,8 @@ public sealed class StateFile(string path, TimeProvider time, int currentVersion
     protected override DeskPalState ForNewerFile() => JsonFileStore.ReadOnly<DeskPalState>(Path) ?? new DeskPalState();
     protected override DeskPalState ForNewerBackup(DeskPalState loaded) => loaded;
 
-    // Five seconds: sign-in is when other programs hold files, and without the state every break of the run would start from nothing.
-    protected override int LoadAttempts => 25;
+    // One short wait: the app tries again every 30 seconds and before each save, and adds what was counted meanwhile.
+    protected override int LoadAttempts => 2;
 
     public override (string Key, object[] Args)? StatusLine() => IsNewerVersion
         // The newer bytes are in the file itself, or (after a race, or when the file is damaged or gone) in the copy of the .bak.
@@ -287,7 +288,9 @@ public sealed class StateFile(string path, TimeProvider time, int currentVersion
         : DamagedKeptAs is not null ? (BackupUsed ? "State_Damaged_Status_Backup" : "State_Damaged_Status_Fresh", [System.IO.Path.GetFileName(DamagedKeptAs)])
         : null;
 
-    public override (string Key, object[] Args)? Details() => IsNewerVersion || IsUnreadable
+    public override (string Key, object[] Args)? Details() => IsUnreadable && !IsNewerVersion
+        ? ("State_Unreadable_Details", [System.IO.Path.GetFullPath(BackupUnreadable ? Path + ".bak" : Path)])
+        : IsNewerVersion
         ? ("State_File_Details", [System.IO.Path.GetFullPath(Path), FileVersion?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "-", CurrentVersion, BackupPath ?? DamagedKeptAs ?? BackupError ?? "-"])
         : DamagedKeptAs is not null ? ("State_Damaged_Details", [System.IO.Path.GetFullPath(Path), DamagedKeptAs]) : null;
 }

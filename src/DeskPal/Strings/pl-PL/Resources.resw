@@ -2179,7 +2179,10 @@ Zmiany wprowadzone teraz nie są zapisywane.</value>
     <value>Twoje serie zapisała nowsza wersja Desk Pal (wersja {0}). Ta wersja ich nie zmieni, więc przerwy zapisane teraz nie zostaną zachowane. Nowszy plik jest przechowywany jako {1}.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal nie mógł odczytać Twoich serii ({0}). Plik pozostaje bez zmian, więc przerwy zapisane teraz nie zostaną zachowane. Zamknij inne aplikacje, które mogą go używać, a potem uruchom ponownie Desk Pal.</value>
+    <value>Desk Pal nie może jeszcze otworzyć pliku serii ({0}). Twoje przerwy są zapamiętywane i zostaną dodane, gdy tylko plik się otworzy. Pozostaw Desk Pal uruchomiony i zamknij inne aplikacje, które mogą używać pliku.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>Plik serii: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>Plik serii: {0}

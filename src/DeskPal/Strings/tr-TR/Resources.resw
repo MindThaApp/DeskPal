@@ -2179,7 +2179,10 @@ Kopya: {3}
     <value>Serileriniz daha yeni bir Desk Pal tarafından kaydedildi (sürüm {0}). Bu sürüm onları değiştirmez, bu yüzden şimdi kaydettiğiniz molalar saklanmaz. Daha yeni dosya {1} olarak duruyor.</value>
   </data>
   <data name="State_Unreadable_Status" xml:space="preserve">
-    <value>Desk Pal serilerinizi okuyamadı ({0}). Dosya olduğu gibi bırakılır, bu yüzden şimdi kaydettiğiniz molalar saklanmaz. Dosyayı kullanıyor olabilecek diğer uygulamaları kapatın, ardından Desk Pal'ı yeniden başlatın.</value>
+    <value>Desk Pal seri dosyanızı henüz açamıyor ({0}). Molalarınız akılda tutulur ve dosya açılır açılmaz eklenir. Desk Pal'ı açık bırakın ve dosyayı kullanıyor olabilecek diğer uygulamaları kapatın.</value>
+  </data>
+  <data name="State_Unreadable_Details" xml:space="preserve">
+    <value>Seri dosyası: {0}</value>
   </data>
   <data name="State_File_Details" xml:space="preserve">
     <value>Seri dosyası: {0}

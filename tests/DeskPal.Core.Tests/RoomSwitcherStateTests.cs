@@ -146,7 +146,7 @@ public sealed class RoomSwitcherStateTests
         keys.Add(Eval(surface: ShellSurface.Settings, readOnly: true).StatusKey);
         foreach (var m in ShellRoutes.AppMenu) keys.Add(m.LabelKey);
         foreach (var (_, label) in ShellRoutes.Shortcuts) keys.Add(label);
-        foreach (var k in new[] { "Settings_Newer_Status", "Settings_Newer_StatusNoCopy", "Settings_Newer_Details", "State_Newer_Status", "State_Unreadable_Status", "State_File_Details", "State_Damaged_Status_Backup", "State_Damaged_Status_Fresh", "State_Damaged_Details", "Common_CopyDetails", "Common_CopyDetails_Tip" })
+        foreach (var k in new[] { "Settings_Newer_Status", "Settings_Newer_StatusNoCopy", "Settings_Newer_Details", "State_Newer_Status", "State_Unreadable_Status", "State_Unreadable_Details", "State_File_Details", "State_Damaged_Status_Backup", "State_Damaged_Status_Fresh", "State_Damaged_Details", "Common_CopyDetails", "Common_CopyDetails_Tip" })
             keys.Add(k);
         // Keys the shell asks for by literal in its own files.
         var shell = string.Join("\n", new[] { TestRepo.App("MainWindow.cs") }
