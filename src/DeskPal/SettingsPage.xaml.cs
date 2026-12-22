@@ -1284,13 +1284,19 @@ public sealed partial class SettingsPage : Page
 
         toggle.Toggled += (_, _) =>
         {
-            if (_loading) return;
+            if (_loading || toggle.IsOn == isOn()) return;
             setOn(toggle.IsOn);
             _hub.Commit(true);
         };
+        // Only a change from what is shown saves; a late or repeated report of the same selection does not.
+        int ShownIndex()
+        {
+            var index = Array.IndexOf(values, get());
+            return custom && (index < 0 || customOpen) ? values.Length : index;
+        }
         combo.SelectionChanged += (_, _) =>
         {
-            if (_loading || combo.SelectedIndex < 0) return;
+            if (!SettingsChoiceSave.ShouldSave(combo.SelectedIndex, ShownIndex(), true, _loading)) return;
             if (combo.SelectedIndex < values.Length)
             {
                 customOpen = false;
@@ -1302,7 +1308,9 @@ public sealed partial class SettingsPage : Page
         box.ValueChanged += (_, e) =>
         {
             if (_loading || double.IsNaN(e.NewValue)) return;
-            set((int)Math.Clamp(e.NewValue, box.Minimum, box.Maximum));
+            var v = (int)Math.Clamp(e.NewValue, box.Minimum, box.Maximum);
+            if (v == get()) return;
+            set(v);
             _hub.Commit(true);
         };
         reset.Click += (_, _) =>
@@ -1340,7 +1348,7 @@ public sealed partial class SettingsPage : Page
         foreach (var g in goals) combo.Items.Add(Loc.Format("Settings_WaterGoalMl", g) + (g == DeskPalSettings.RecommendedWaterGoalMl ? Loc.Get("Settings_RecommendedTag") : ""));
         combo.SelectionChanged += (_, _) =>
         {
-            if (_loading || combo.SelectedIndex < 0) return;
+            if (!SettingsChoiceSave.ShouldSave(combo.SelectedIndex, Math.Max(0, Array.IndexOf(goals, _s.WaterGoalMl)), true, _loading)) return;
             _s.WaterGoalMl = goals[combo.SelectedIndex];
             _hub.Commit(false);
         };
@@ -1353,7 +1361,8 @@ public sealed partial class SettingsPage : Page
     private void AddNudgeStyle()
     {
         var radios = AddChoice(Loc.Get("Settings_NudgeStyle"), Loc.Get("Settings_NudgeStyleSub"), [Loc.Get("Settings_Style_Card"), Loc.Get("Settings_Style_Toast")],
-            () => _s.UseNudgeCard ? 0 : 1, i => { _s.UseNudgeCard = i == 0; _hub.Commit(false); }, out var content);
+            () => _s.UseNudgeCard ? 0 : 1, i => { _s.UseNudgeCard = i == 0; _hub.Commit(false); }, out var content,
+            () => NotificationAvailability.StyleChoiceEnabled(App.Notifications));
         var line = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         AutomationProperties.SetAutomationId(line, "SettingsNotificationsStatus");
         AutomationProperties.SetLiveSetting(line, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
@@ -1379,15 +1388,17 @@ public sealed partial class SettingsPage : Page
     private void AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set) =>
         AddChoice(name, sub, options, get, set, out _);
 
-    private RadioButtons AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set, out StackPanel content)
+    // available: false while the choice is turned off; a selection shown then is never saved.
+    private RadioButtons AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set, out StackPanel content, Func<bool>? available = null)
     {
         var radios = new RadioButtons { MaxColumns = Math.Min(options.Length, 3) };
         AutomationProperties.SetName(radios, name);
         foreach (var o in options) radios.Items.Add(new TextBlock { Text = o, TextWrapping = TextWrapping.Wrap });
         _choiceGroups.Add((radios, options.Length));
+        // RadioButtons reports its first selection late, after the load guard is lifted: only a real change saves.
         radios.SelectionChanged += (_, _) =>
         {
-            if (_loading || radios.SelectedIndex < 0) return;
+            if (!SettingsChoiceSave.ShouldSave(radios.SelectedIndex, get(), available?.Invoke() ?? true, _loading)) return;
             set(radios.SelectedIndex);
         };
         _syncs.Add(() => radios.SelectedIndex = get());
@@ -1406,7 +1417,7 @@ public sealed partial class SettingsPage : Page
         AutomationProperties.SetName(toggle, name);
         toggle.Toggled += (_, _) =>
         {
-            if (!_loading) set(toggle.IsOn);
+            if (!_loading && toggle.IsOn != get()) set(toggle.IsOn);
         };
         _syncs.Add(() => toggle.IsOn = get());
         toggle.HorizontalAlignment = HorizontalAlignment.Right;
@@ -1471,6 +1482,7 @@ public sealed partial class SettingsPage : Page
             if (_loading) return;
             var s = TimeOnly.FromTimeSpan(start.Time);
             var e = TimeOnly.FromTimeSpan(end.Time);
+            if (s == _s.WorkingHours.Start && e == _s.WorkingHours.End) return;
             if (e > s)
             {
                 _s.WorkingHours.Start = s;
