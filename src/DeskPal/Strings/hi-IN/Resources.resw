@@ -688,6 +688,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>ऐप क्रैश होने पर रिपोर्ट भेजकर समस्याएँ ठीक करने में मदद करें</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>फ़िलहाल बंद: Desk Pal अभी आपकी सेटिंग्स फ़ाइल नहीं खोल पा रहा है, इसलिए उसे आपकी पसंद पता नहीं है। फ़ाइल खुलते ही आपकी सहेजी हुई पसंद वापस आ जाएगी।</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>बंद है क्योंकि आपकी सेटिंग्स फ़ाइल खराब थी और आपकी पसंद पढ़ी नहीं जा सकी। क्रैश रिपोर्ट भेजने के लिए इसे चालू करें।</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>बंद है क्योंकि Desk Pal को कोई सहेजी हुई पसंद नहीं मिली। क्रैश रिपोर्ट भेजने के लिए इसे चालू करें।</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>अनुमति प्राप्त ऐप</value>
   </data>

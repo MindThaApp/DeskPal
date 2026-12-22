@@ -688,6 +688,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>Hjälp till att åtgärda problem genom att skicka en rapport när appen kraschar</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>Av tills vidare: Desk Pal kan inte öppna din inställningsfil än och känner därför inte till ditt val. Ditt sparade val kommer tillbaka så snart filen går att öppna.</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>Av eftersom din inställningsfil var skadad och ditt val inte kunde läsas. Slå på detta för att skicka kraschrapporter.</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>Av eftersom Desk Pal inte hittade något sparat val. Slå på detta för att skicka kraschrapporter.</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>Appar du har tillåtit</value>
   </data>

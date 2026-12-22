@@ -688,6 +688,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>ساعد في إصلاح المشكلات بإرسال تقرير عند تعطل التطبيق</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>متوقف مؤقتًا: لا يستطيع Desk Pal فتح ملف الإعدادات بعد، لذلك لا يعرف اختيارك. يعود اختيارك المحفوظ بمجرد فتح الملف.</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>متوقف لأن ملف الإعدادات كان تالفًا وتعذّرت قراءة اختيارك. شغّل هذا الخيار لإرسال تقارير الأعطال.</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>متوقف لأن Desk Pal لم يجد اختيارًا محفوظًا. شغّل هذا الخيار لإرسال تقارير الأعطال.</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>التطبيقات المسموح لها</value>
   </data>

@@ -701,6 +701,15 @@
   <data name="Settings_CrashReportsSub" xml:space="preserve">
     <value>Uygulama çöktüğünde rapor göndererek sorunların giderilmesine yardım et</value>
   </data>
+  <data name="Settings_CrashReports_Locked" xml:space="preserve">
+    <value>Şimdilik kapalı: Desk Pal ayar dosyanızı henüz açamıyor, bu yüzden seçiminizi bilmiyor. Dosya açılır açılmaz kayıtlı seçiminiz geri gelir.</value>
+  </data>
+  <data name="Settings_CrashReports_Damaged" xml:space="preserve">
+    <value>Ayar dosyanız bozuk olduğu ve seçiminiz okunamadığı için kapalı. Kilitlenme raporları göndermek için bunu açın.</value>
+  </data>
+  <data name="Settings_CrashReports_Missing" xml:space="preserve">
+    <value>Desk Pal kayıtlı bir seçim bulamadığı için kapalı. Kilitlenme raporları göndermek için bunu açın.</value>
+  </data>
   <data name="Settings_AppsAllowed" xml:space="preserve">
     <value>İzin verdiğin uygulamalar</value>
   </data>

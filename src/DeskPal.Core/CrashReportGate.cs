@@ -16,6 +16,22 @@ public enum CrashReportingMode
     Never,
 }
 
+/// <summary>Why crash reports are off although the user did not turn them off: the saved choice is not known.</summary>
+public enum CrashChoiceGap
+{
+    /// <summary>The choice is the user's own, or the default of a first run.</summary>
+    None,
+
+    /// <summary>The settings file cannot be opened now. The choice comes back when it can (see <see cref="SettingsFile.TryResume"/>).</summary>
+    Locked,
+
+    /// <summary>The settings file was damaged.</summary>
+    Damaged,
+
+    /// <summary>There were settings before, but no choice in them.</summary>
+    Missing,
+}
+
 public enum CrashGateDecision
 {
     Send,

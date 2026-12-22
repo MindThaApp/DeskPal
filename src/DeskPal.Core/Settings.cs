@@ -64,6 +64,8 @@ public sealed class DeskPalSettings
     public bool AnimateTray { get; set; } = true;
     public bool InteractionSounds { get; set; } = true;
     public CrashReportingMode CrashReports { get; set; } = CrashReportingMode.Always;
+    // Set while reports are off only because the saved choice could not be read. Saved, so Settings can still say so after a restart.
+    public CrashChoiceGap CrashChoiceGap { get; set; }
     // Set once when an older "ask first" setting moved to On: Home shows the one-time note with the untick option until dismissed.
     public bool CrashNoticePending { get; set; }
 
@@ -104,6 +106,13 @@ public sealed class DeskPalSettings
         NudgeKind.Water => Water == WaterMode.Hourly ? HourlyWaterMinutes : MovementMinutes,
         _ => RecommendedMovementMinutes,
     });
+
+    // The user's own choice, from the setup, the tray menu or Settings.
+    public void ChooseCrashReports(bool on)
+    {
+        CrashReports = on ? CrashReportingMode.Always : CrashReportingMode.Never;
+        CrashChoiceGap = CrashChoiceGap.None;
+    }
 
     // Brings a loaded file up to date and repairs out-of-range values. Returns true when something changed.
     public bool Migrate()
