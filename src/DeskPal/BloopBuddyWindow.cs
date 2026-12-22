@@ -144,6 +144,7 @@ internal sealed class BloopBuddyWindow : Window
     {
         Title = Loc.Get("Buddy_Title");
         SystemBackdrop = new ClearBackdrop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
 
         _body.RenderTransformOrigin = new Windows.Foundation.Point(0.5, 0.5);
         _body.RenderTransform = new TransformGroup { Children = { _shape, _drift } };

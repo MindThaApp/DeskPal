@@ -85,6 +85,7 @@ internal sealed class TourWindow : Window
         _flow = flow;
         Title = Loc.Get("Tour_Title");
         SystemBackdrop = new MicaBackdrop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
 
         _back = IconButton("", Loc.Get("Tour_Back"), Loc.Get("Tour_Back_Tip"));
         _show = IconButton("", Loc.Get("Tour_ShowMe"), Loc.Get("Tour_ShowMe_Tip"));

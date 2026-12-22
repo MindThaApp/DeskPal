@@ -29,6 +29,7 @@ public sealed class ApprovalCardWindow : Window
     {
         Title = Loc.Get("Approval_Title");
         SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
         _hwnd = WindowNative.GetWindowHandle(this);
 
         var allow = new Button { Content = Loc.Get("Approval_Allow"), Style = DpStyles.Primary, MinWidth = 96 };

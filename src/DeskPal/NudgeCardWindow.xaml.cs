@@ -53,6 +53,7 @@ public sealed partial class NudgeCardWindow : Window
     {
         _router = router;
         InitializeComponent();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
         Appearance.Register(this, Root, Appearance.Role.Surface);
         Keys.Wire(Root, () => Keys.Invoke(SnoozeButton), () => Keys.Invoke(DoneButton));
         Keys.Annotate(DoneButton, Loc.Get("Nudge_Done.Content"), "Enter");

@@ -75,6 +75,7 @@ public sealed class MainWindow : Window
 
         Title = Loc.Get("Main_Title");
         SystemBackdrop = new MicaBackdrop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico");
         AppWindow.SetIcon(iconPath);
         ApplyTaskbarIcon(WindowNative.GetWindowHandle(this), iconPath);

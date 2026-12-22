@@ -34,6 +34,7 @@ internal sealed class LanguageKeepWindow : Window
 
         Title = Loc.Get("Language_Keep_Title");
         SystemBackdrop = new MicaBackdrop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
 
         var secondary = (Style)Application.Current.Resources["SecondaryTextStyle"];
         var panel = new StackPanel { Spacing = 6, Padding = new Thickness(28, 24, 28, 24) };

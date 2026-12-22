@@ -53,6 +53,7 @@ internal sealed class WhatsNewWindow : Window
         _navigate = navigate;
         Title = Loc.Get("WhatsNew_Title");
         SystemBackdrop = new MicaBackdrop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
 
         _title = new TextBlock { Text = Loc.Get("WhatsNew_Title"), FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
         WhatsNewGroup? group = null;

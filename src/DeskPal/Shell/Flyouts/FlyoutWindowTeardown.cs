@@ -183,6 +183,39 @@ internal static class FlyoutWindowTeardown
         catch { }
     }
 
+    /// <summary>
+    /// Closes every open tooltip under <paramref name="xamlRoot"/> while its tree is still alive. A tooltip left open until the
+    /// XAML core shuts down keeps its input handlers on a root that is already gone, and its destructor then ends the process
+    /// with an access violation in Microsoft.UI.Xaml.dll (Tab to a button, then Alt+F4). Tooltip popups are not light-dismiss,
+    /// so <see cref="CloseOpenPopups"/> does not reach them.
+    /// </summary>
+    public static void CloseOpenToolTips(XamlRoot? xamlRoot)
+    {
+        if (xamlRoot is null) return;
+        try
+        {
+            var popups = VisualTreeHelper.GetOpenPopupsForXamlRoot(xamlRoot);
+            for (var i = popups.Count - 1; i >= 0; i--)
+            {
+                if (popups[i].Child is ToolTip { IsOpen: true } tip)
+                {
+                    try { tip.IsOpen = false; } catch { }
+                }
+            }
+        }
+        catch { }
+    }
+
+    /// <summary>
+    /// Every window calls this once from its constructor: its tooltips are closed in the last steps of closing (the closing
+    /// notification and Closed), never later. It changes nothing else about how the window closes.
+    /// </summary>
+    public static void CloseToolTipsWhenClosing(Window window)
+    {
+        try { window.AppWindow.Closing += (_, _) => CloseOpenToolTips(window.Content?.XamlRoot); } catch { }
+        window.Closed += (_, _) => CloseOpenToolTips(window.Content?.XamlRoot);
+    }
+
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hWnd, int attribute, ref int value, int size);
 

@@ -14,6 +14,7 @@ public sealed class SettingsWindow : Window
     {
         Title = Loc.Get("Settings_WindowTitle");
         SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
         var page = new SettingsPage(hub, () => WinRT.Interop.WindowNative.GetWindowHandle(this));
         Content = page;
         Appearance.Register(this, page, Appearance.Role.Chrome);

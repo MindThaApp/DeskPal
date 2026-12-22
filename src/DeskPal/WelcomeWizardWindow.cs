@@ -54,6 +54,7 @@ internal sealed class WelcomeWizardWindow : Window
         Title = Loc.Get("Wizard_WindowTitle");
         AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "deskpal.ico"));
         SystemBackdrop = new MicaBackdrop();
+        Portal.Shell.Flyouts.FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
 
         _hero = new WelcomeHero(hub);
         _pages = [LanguagePage(appliedLanguage), DayPage(), TryPage()];
