@@ -29,6 +29,15 @@ public sealed class ResourceKeyAndSelectableTextTests
     }
 
     [Fact]
+    public void HeadingsLabelsAndCountdowns_AreSelectable_ButNotTabStops()
+    {
+        var appearance = TestRepo.ReadApp("Appearance.cs");
+        Assert.Contains("IsHeadingOrLabel(TextBlock", appearance, StringComparison.Ordinal);
+        Assert.Contains("t.IsTabStop = false", appearance, StringComparison.Ordinal);
+        Assert.Contains("t.IsTextSelectionEnabled = true", appearance, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void StatusLinesVersionAndCommit_AreSelectable_AndNothingTurnsSelectionOff()
     {
         Assert.Contains("versionText.IsTextSelectionEnabled = true", TestRepo.ReadApp("MainPages.cs"), StringComparison.Ordinal);

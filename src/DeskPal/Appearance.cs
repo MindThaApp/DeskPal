@@ -143,6 +143,16 @@ internal static class Appearance
         d is Microsoft.UI.Xaml.Controls.Primitives.ButtonBase or Microsoft.UI.Xaml.Controls.Primitives.SelectorItem
             or NavigationViewItem or MenuFlyoutItemBase;
 
+    // Selectable text is a Tab stop; headings, labels and countdowns stay selectable with the mouse but are skipped by Tab.
+    internal static bool IsHeadingOrLabel(TextBlock t)
+    {
+        if (t.FontWeight.Weight >= 600) return true;
+        var res = Application.Current?.Resources;
+        foreach (var key in new[] { "TitleTextBlockStyle", "SubtitleTextBlockStyle", "BodyStrongTextBlockStyle" })
+            if (t.Style is { } s && res is not null && res.TryGetValue(key, out var v) && ReferenceEquals(v, s)) return true;
+        return t.TextWrapping == TextWrapping.NoWrap && (t.Text?.Length ?? 0) <= 24;
+    }
+
     private static void ScaleTree(DependencyObject d, int step, bool selectable = true)
     {
         if (d is TextBlock || IsLeaf(d))
@@ -152,7 +162,11 @@ internal static class Appearance
             if (d is TextBlock t)
             {
                 if (Math.Abs(t.FontSize - target) > 0.01) t.FontSize = target;
-                if (selectable && !t.IsTextSelectionEnabled) t.IsTextSelectionEnabled = true;
+                if (selectable && !t.IsTextSelectionEnabled)
+                {
+                    t.IsTextSelectionEnabled = true;
+                    if (IsHeadingOrLabel(t)) t.IsTabStop = false;
+                }
             }
             else if (d is Control c && Math.Abs(c.FontSize - target) > 0.01) c.FontSize = target;
         }
