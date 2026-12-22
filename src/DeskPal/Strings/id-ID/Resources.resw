@@ -2411,4 +2411,97 @@ Perubahan yang dibuat sekarang tidak disimpan.</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Roda gigi membuka Pengaturan. Perubahan langsung berlaku dan Kembalikan semula membatalkannya.</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, jam</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, menit</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>Pilih jam untuk {0}.</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>Pilih menit untuk {0}.</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>Tutup pengaturan dan simpan pilihan Anda saat ini.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Terapkan jam kerja dan ritme pengingat yang disarankan.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Kembali ke langkah sebelumnya.</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>Lanjut ke langkah berikutnya.</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>Selesaikan pengaturan dan buka Desk Pal.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Tampilkan contoh pengingat peregangan sekarang.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Sentuh Bloop dengan ramah.</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>Ketuk atau tekan Enter untuk menyapa Bloop.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Izinkan aplikasi ini mengontrol Desk Pal.</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>Tolak akses kontrol untuk saat ini.</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Buka {0} di Desk Pal.</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Ketuk, elus, atau tekan Enter untuk berinteraksi dengan Bloop.</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ketuk, elus, atau tekan Enter untuk berinteraksi dengan Bloop.</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Ketuk atau tekan Enter untuk menyemangati Sprout.</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ketuk atau tekan Enter untuk menyemangati Sprout.</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Klik atau tekan Enter untuk menutup petunjuk istirahat mata.</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Klik atau tekan Enter untuk menutup.</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>Tutup pemberitahuan ini.</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>Buka detail privasi laporan kerusakan di browser.</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>Lompat ke bagian di Pengaturan.</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>Aktifkan {0} di atas untuk mengubah frekuensinya.</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Memeriksa Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>Diperluas</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>Diciutkan</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>Klik, seret, atau tekan Enter untuk berinteraksi dengan Bloop.</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>Kode kesalahan: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
 </root>

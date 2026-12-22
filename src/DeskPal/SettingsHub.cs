@@ -66,6 +66,8 @@ public sealed class SettingsHub
     // True when settings could not be read/written cleanly and changes may not persist.
     // A newer file is its own state with its own status line (SettingsFile.StatusLine), not "could not save".
     public bool SaveBlocked { get; private set; }
+    public DeskPal.Models.PortalErrorCode? LastSaveErrorCode { get; private set; }
+    public string? LastSaveErrorDetail { get; private set; }
 
     // System tray icon status, updated by App so pages can show a Retry action when creation exhausts.
     public bool TrayIconCreated { get; private set; }
@@ -102,10 +104,27 @@ public sealed class SettingsHub
     {
         var saved = true;
         LastSaveSucceeded = false;
-        try { saved = File.Save(Settings) == SettingsSaveResult.Saved; }
-        catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); SaveFailed?.Invoke(); }
+        try
+        {
+            saved = File.Save(Settings) == SettingsSaveResult.Saved;
+            if (saved)
+            {
+                LastSaveErrorCode = null;
+                LastSaveErrorDetail = null;
+            }
+        }
+        catch (Exception ex)
+        {
+            saved = false;
+            LastSaveErrorCode = PortalErrorInfo.FromException(ex) ?? DeskPal.Models.PortalErrorCode.FileInUse;
+            LastSaveErrorDetail = ex.Message;
+            Logger.Log("settings save failed: " + ex.Message);
+            SaveFailed?.Invoke();
+        }
         LastSaveSucceeded = saved;
         SaveBlocked = !File.IsNewerVersion && (!saved || JsonFileStore.IsWriteProtected(AppData.SettingsPath));
+        if (SaveBlocked && LastSaveErrorCode is null)
+            LastSaveErrorCode = DeskPal.Models.PortalErrorCode.AccessDenied;
         if (reminders) _scheduler.ApplySettings();
         Changed?.Invoke();
         return saved;

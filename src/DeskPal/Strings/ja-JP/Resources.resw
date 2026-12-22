@@ -2415,4 +2415,97 @@
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>歯車で設定を開きます。変更はすぐに反映され、「元に戻す」で取り消せます。</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}、時</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}、分</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>{0} の時を選択します。</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>{0} の分を選択します。</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>セットアップを閉じて現在の選択を保持します。</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>推奨の勤務時間とリマインダー間隔を適用します。</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>前のステップに戻ります。</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>次のステップに進みます。</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>セットアップを完了して Desk Pal を開きます。</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>ストレッチリマインダーのサンプルを今すぐ表示します。</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Bloop を軽くタップします。</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>タップまたは Enter キーで Bloop に挨拶します。</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>このアプリによる Desk Pal の操作を許可します。</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>今は操作アクセスを拒否します。</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Desk Pal で {0} を開きます。</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>タップ、なでる、または Enter キーで Bloop とふれあいます。</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>タップ、なでる、または Enter キーで Bloop とふれあいます。</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>タップまたは Enter キーで Sprout を元気づけます。</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>タップまたは Enter キーで Sprout を元気づけます。</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>クリックまたは Enter キーで目の休憩合図を閉じます。</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>クリックまたは Enter キーで閉じます。</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>この通知を閉じます。</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>クラッシュレポートのプライバシー詳細をブラウザーで開きます。</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>設定のセクションへ移動します。</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>頻度を変更するには上の {0} をオンにしてください。</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Automation Portal を確認中...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>展開済み</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>折りたたみ済み</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>クリック、ドラッグ、または Enter キーで Bloop とふれあいます。</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>エラーコード: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>その他</value>
+  </data>
 </root>

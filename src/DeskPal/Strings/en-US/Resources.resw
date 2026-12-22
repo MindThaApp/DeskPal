@@ -2421,4 +2421,97 @@ Changes made now are not saved.</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>The gear opens Settings. Changes apply right away and Revert undoes them.</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, hour</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, minute</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>Choose the hour for {0}.</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>Choose the minute for {0}.</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>Close setup and keep your current choices.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Apply recommended working hours and reminder rhythm.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Return to the previous step.</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>Continue to the next step.</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>Finish setup and open Desk Pal.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Show a sample stretch reminder now.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Give Bloop a friendly tap.</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>Tap or press Enter to say hi to Bloop.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Allow this app to control Desk Pal.</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>Decline control access for now.</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Open {0} in Desk Pal.</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tap, pet, or press Enter to interact with Bloop.</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tap, pet, or press Enter to interact with Bloop.</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tap or press Enter to cheer up Sprout.</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tap or press Enter to cheer up Sprout.</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Click or press Enter to dismiss the eye break cue.</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Click or press Enter to dismiss.</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>Dismiss this notice.</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>Open crash-report privacy details in your browser.</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>Jump to a section in Settings.</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>Turn on {0} above to change its frequency.</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Checking for Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>Expanded</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>Collapsed</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>Click, drag, or press Enter to interact with Bloop.</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>Error code: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>More</value>
+  </data>
 </root>

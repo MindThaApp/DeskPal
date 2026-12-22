@@ -149,18 +149,20 @@ internal sealed class DayRibbonView : Canvas
     {
         var left = x(span.Position);
         var width = Math.Max(6, x(span.EndPosition) - left);
+        var hitWidth = Math.Max(24, width);
         const double h = 24;
         var hatch = new Canvas { Width = width, Height = h, Clip = new RectangleGeometry { Rect = new Windows.Foundation.Rect(0, 0, width, h) } };
         for (var hx = -h; hx < width; hx += 7)
             hatch.Children.Add(new Line { X1 = hx, Y1 = h, X2 = hx + h, Y2 = 0, Style = Res<Style>("DpRibbonHatchStyle") });
-        var box = new Border { Width = width, Height = h, Style = Res<Style>("DpRibbonSpanStyle"), Child = hatch };
-        var button = new Button { Style = Res<Style>("DpBeadButtonStyle"), Content = box, Tag = "span-" + span.From.Ticks, CornerRadius = new CornerRadius(5) };
+        var box = new Border { Width = width, Height = h, Style = Res<Style>("DpRibbonSpanStyle"), Child = hatch, HorizontalAlignment = HorizontalAlignment.Center };
+        var button = new Button { Style = Res<Style>("DpBeadButtonStyle"), Width = hitWidth, Height = h, Content = box, Tag = "span-" + span.From.Ticks, CornerRadius = new CornerRadius(5) };
         var when = Loc.Format("Ribbon_Span_When", RegionTime.Short(span.From), RegionTime.Short(span.To));
         var name = Loc.Format("Ribbon_Span_Name", span.Reason, when);
         AutomationProperties.SetName(button, name);
+        AutomationProperties.SetHelpText(button, name);
         ToolTipService.SetToolTip(button, name);
         button.Flyout = Details(span.Reason, when, Loc.Get(span.Active ? "Ribbon_Outcome_HoldRunning" : "Ribbon_Outcome_HoldDone"));
-        SetLeft(button, left);
+        SetLeft(button, left - (hitWidth - width) / 2);
         SetTop(button, TrackY - h / 2);
         Children.Add(button);
         _items.Add(button);
@@ -241,6 +243,7 @@ internal sealed class DayRibbonView : Canvas
         var outcome = Loc.Get(bead.State switch { BeadState.Done => "Ribbon_Outcome_Done", BeadState.Skipped => "Ribbon_Outcome_Skipped", _ => "Ribbon_Outcome_Upcoming" });
         var name = Loc.Format("Ribbon_Bead_Name", family, when, outcome);
         AutomationProperties.SetName(button, name);
+        AutomationProperties.SetHelpText(button, name);
         AutomationProperties.SetItemStatus(button, outcome);
         ToolTipService.SetToolTip(button, name);
         button.Flyout = Details(family + " · " + kindName(bead.Kind), Loc.Format("Ribbon_Flyout_When", when), Loc.Format("Ribbon_Flyout_Outcome", outcome));

@@ -316,9 +316,9 @@ internal sealed class WeeklyTrendsView : UserControl
             {
                 Text = day.HasRecord ? Loc.Format("Trends_Percent", day.ComplianceScore) : "—",
                 FontSize = 12,
-                Opacity = day.HasRecord ? 0.9 : 0.5,
                 HorizontalAlignment = HorizontalAlignment.Center,
             };
+            if (!day.HasRecord) pctLabel.Style = DpStyles.Secondary;
             Typography.SetNumeralAlignment(pctLabel, FontNumeralAlignment.Tabular);
 
             var bar = new Border
@@ -329,7 +329,6 @@ internal sealed class WeeklyTrendsView : UserControl
                 Margin = new Thickness(6, 0, 6, 0),
                 CornerRadius = new CornerRadius(3),
                 Style = (Style)Application.Current.Resources[barStyleKey],
-                Opacity = day.HasRecord ? 1.0 : 0.35,
             };
             _chartBars.Add(bar);
 
@@ -344,10 +343,10 @@ internal sealed class WeeklyTrendsView : UserControl
             {
                 Text = day.Date.ToString("ddd", culture),
                 FontSize = 12,
-                Opacity = day.Date == trends.WindowEnd ? 1.0 : 0.75,
                 FontWeight = day.Date == trends.WindowEnd ? FontWeights.SemiBold : FontWeights.Normal,
                 HorizontalAlignment = HorizontalAlignment.Center,
             };
+            if (day.Date != trends.WindowEnd) dayLabel.Style = DpStyles.Secondary;
 
             var column = new StackPanel
             {

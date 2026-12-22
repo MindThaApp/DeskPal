@@ -2411,4 +2411,97 @@ Các thay đổi bây giờ sẽ không được lưu.</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Bánh răng mở Cài đặt. Thay đổi có hiệu lực ngay và Khôi phục sẽ hoàn tác chúng.</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, giờ</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, phút</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>Chọn giờ cho {0}.</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>Chọn phút cho {0}.</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>Đóng thiết lập và giữ các lựa chọn hiện tại của bạn.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Áp dụng giờ làm việc và nhịp nhắc nhở được đề xuất.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Quay lại bước trước.</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>Tiếp tục sang bước tiếp theo.</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>Hoàn tất thiết lập và mở Desk Pal.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Hiển thị lời nhắc giãn cơ mẫu ngay bây giờ.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Chạm nhẹ thân thiện vào Bloop.</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>Chạm hoặc nhấn Enter để chào Bloop.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Cho phép ứng dụng này điều khiển Desk Pal.</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>Từ chối quyền điều khiển lúc này.</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Mở {0} trong Desk Pal.</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Chạm, vuốt hoặc nhấn Enter để tương tác với Bloop.</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Chạm, vuốt hoặc nhấn Enter để tương tác với Bloop.</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Chạm hoặc nhấn Enter để cổ vũ Sprout.</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Chạm hoặc nhấn Enter để cổ vũ Sprout.</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Nhấp hoặc nhấn Enter để đóng gợi ý nghỉ mắt.</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Nhấp hoặc nhấn Enter để đóng.</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>Đóng thông báo này.</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>Mở chi tiết quyền riêng tư của báo cáo sự cố trong trình duyệt.</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>Chuyển đến một mục trong Cài đặt.</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>Bật {0} ở trên để thay đổi tần suất.</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Đang kiểm tra Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>Đã mở rộng</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>Đã thu gọn</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>Nhấp, kéo hoặc nhấn Enter để tương tác với Bloop.</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>Mã lỗi: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
 </root>

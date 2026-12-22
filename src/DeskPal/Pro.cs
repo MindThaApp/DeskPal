@@ -52,19 +52,25 @@ internal static class Pro
     public static bool SummaryDue => _licence is { ExpirySummaryDue: true };
 }
 
-// The shared Pro mark: a violet to pink to orange gradient with white bold text. In high contrast Appearance.DefineBrushes
-// supplies the system highlight colours under DpProBackgroundBrush / DpProForegroundBrush.
+// The shared Pro mark: a violet to pink to amber gradient with white bold text (each stop >= 4.5:1 with white).
+// In high contrast Appearance.DefineBrushes supplies the system highlight colours under DpProBackgroundBrush / DpProForegroundBrush.
 internal static class ProMark
 {
+    private static Windows.UI.Color Hex(string rgb)
+    {
+        var h = rgb.TrimStart('#');
+        return Windows.UI.Color.FromArgb(255, Convert.ToByte(h[..2], 16), Convert.ToByte(h[2..4], 16), Convert.ToByte(h[4..6], 16));
+    }
+
     public static Brush Gradient() => new LinearGradientBrush
     {
         StartPoint = new Windows.Foundation.Point(0, 0),
         EndPoint = new Windows.Foundation.Point(1, 0),
         GradientStops =
         {
-            new GradientStop { Color = Windows.UI.Color.FromArgb(255, 0x7B, 0x5C, 0xFF), Offset = 0 },
-            new GradientStop { Color = Windows.UI.Color.FromArgb(255, 0xE0, 0x45, 0x7B), Offset = 0.55 },
-            new GradientStop { Color = Windows.UI.Color.FromArgb(255, 0xFF, 0x9A, 0x3D), Offset = 1 },
+            new GradientStop { Color = Hex(DpPalette.ProStop1), Offset = 0 },
+            new GradientStop { Color = Hex(DpPalette.ProStop2), Offset = 0.55 },
+            new GradientStop { Color = Hex(DpPalette.ProStop3), Offset = 1 },
         },
     };
 }

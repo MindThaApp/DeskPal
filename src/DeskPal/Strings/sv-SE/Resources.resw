@@ -2411,4 +2411,97 @@ Kopia: {3}
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Kugghjulet öppnar Inställningar. Ändringar gäller direkt och Återställ ångrar dem.</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, timme</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, minut</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>Välj timme för {0}.</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>Välj minut för {0}.</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>Stäng installationen och behåll dina nuvarande val.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Tillämpa rekommenderade arbetstider och påminnelserytm.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Gå tillbaka till föregående steg.</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>Fortsätt till nästa steg.</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>Slutför installationen och öppna Desk Pal.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Visa ett exempel på en stretchpåminnelse nu.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Ge Bloop ett vänligt tryck.</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>Tryck eller tryck på Enter för att säga hej till Bloop.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Tillåt att den här appen styr Desk Pal.</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>Neka styråtkomst för tillfället.</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Öppna {0} i Desk Pal.</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tryck, klappa eller tryck på Enter för att interagera med Bloop.</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tryck, klappa eller tryck på Enter för att interagera med Bloop.</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tryck eller tryck på Enter för att muntra upp Sprout.</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tryck eller tryck på Enter för att muntra upp Sprout.</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Klicka eller tryck på Enter för att stänga ögonpaus-signalen.</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Klicka eller tryck på Enter för att stänga.</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>Stäng den här aviseringen.</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>Öppna sekretessinformation om kraschrapporter i webbläsaren.</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>Hoppa till ett avsnitt i Inställningar.</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>Aktivera {0} ovan för att ändra frekvensen.</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Kontrollerar Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>Expanderad</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>Hopfälld</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>Klicka, dra eller tryck på Enter för att interagera med Bloop.</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>Felkod: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mer</value>
+  </data>
 </root>

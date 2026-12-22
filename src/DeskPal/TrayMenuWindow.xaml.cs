@@ -74,8 +74,8 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
 
     public void ShowPanel(TrayAnchor anchor)
     {
-        _pauseSub.Visibility = Visibility.Collapsed;
-        _styleSub.Visibility = Visibility.Collapsed;
+        SetExpanded(_pauseToggle, _pauseChevron, _pauseSub, false);
+        SetExpanded(_styleToggle, _styleChevron, _styleSub, false);
         Refresh();
         _host.Show(anchor);
         (Rows.Children.FirstOrDefault() as Control)?.Focus(FocusState.Programmatic);
@@ -106,7 +106,9 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
         _pauseToggle.Visibility = day.PauseResume.Visible ? Visibility.Visible : Visibility.Collapsed;
         if (!day.PauseResume.Visible) _pauseSub.Visibility = Visibility.Collapsed;
         _stretchNow.IsEnabled = day.StretchNow.Enabled;
-        ToolTipService.SetToolTip(_stretchNow, day.StretchNow.Enabled ? null : Loc.Get(day.StretchNow.DisabledReasonKey ?? DayState.BreakShowingReason));
+        var stretchTip = day.StretchNow.Enabled ? Loc.Get("Tray_StretchNow") : Loc.Get(day.StretchNow.DisabledReasonKey ?? DayState.BreakShowingReason);
+        ToolTipService.SetToolTip(_stretchNow, stretchTip);
+        AutomationProperties.SetHelpText(_stretchNow, stretchTip);
 
         var current = settings.AvatarStyle is "soft3d" or "3d" ? settings.AvatarStyle : "flat";
         foreach (var (key, button, trail) in _styles) SetChecked(button, trail, key == current);
@@ -119,7 +121,16 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
     {
         trail.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         var name = AutomationProperties.GetHelpText(button);
-        AutomationProperties.SetName(button, Loc.Format(on ? "Tray_On" : "Tray_Off", name));
+        var stateLabel = Loc.Format(on ? "Tray_On" : "Tray_Off", name);
+        AutomationProperties.SetName(button, stateLabel);
+        ToolTipService.SetToolTip(button, stateLabel);
+    }
+
+    private static void SetExpanded(Button button, FontIcon chevron, StackPanel sub, bool open)
+    {
+        sub.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        chevron.Glyph = open ? ChevronUp : ChevronDown;
+        AutomationProperties.SetItemStatus(button, Loc.Get(open ? "Tray_Expanded" : "Tray_Collapsed"));
     }
 
     private (string, Button, FontIcon) StyleRow(string key, string text)
@@ -131,13 +142,11 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
     private (Button, FontIcon) AddExpander(string glyph, string text, StackPanel sub)
     {
         var (button, trail) = AddRow(glyph, text, () => { }, keepOpen: true);
-        trail.Glyph = ChevronDown;
         trail.Visibility = Visibility.Visible;
+        SetExpanded(button, trail, sub, false);
         button.Click += (_, _) => TickGuard.Run("tray-menu-expand", () =>
         {
-            var open = sub.Visibility == Visibility.Collapsed;
-            sub.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-            trail.Glyph = open ? ChevronUp : ChevronDown;
+            SetExpanded(button, trail, sub, sub.Visibility == Visibility.Collapsed);
             _host.Relayout();
         });
         Rows.Children.Add(sub);
@@ -179,6 +188,7 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
         };
         AutomationProperties.SetName(button, text);
         AutomationProperties.SetHelpText(button, text);
+        ToolTipService.SetToolTip(button, text);
         button.Click += (_, _) => TickGuard.Run("tray-menu-row", () =>
         {
             if (!keepOpen) _host?.Hide();

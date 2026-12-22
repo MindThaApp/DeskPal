@@ -164,6 +164,13 @@ internal static class Appearance
         }
     }
 
+    public static void ScaleFlyout(FrameworkElement root)
+    {
+        if (Loc.IsRightToLeft) root.FlowDirection = FlowDirection.RightToLeft;
+        try { ScaleTree(root, Current.TextStep); }
+        catch (Exception ex) { Logger.Log("flyout text scale failed: " + ex.Message); }
+    }
+
     public static int TextStep => Current.TextStep;
     public static double BaseSize => 14 + Current.TextStep;
     // The user's text size as a factor of the default (1.0 at the default step), for sizes that must grow with the text.

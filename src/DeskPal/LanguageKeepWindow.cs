@@ -2,6 +2,7 @@ using DeskPal.Core;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
@@ -88,10 +89,14 @@ internal sealed class LanguageKeepWindow : Window
     // A button with the new-language text and, when it differs, the previous-language text under it.
     private Button Choice(string key, string? old)
     {
+        var primary = Loc.Get(key);
         var text = new StackPanel { Spacing = 2, HorizontalAlignment = HorizontalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = Loc.Get(key), FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center });
-        if (!string.IsNullOrEmpty(old) && old != Loc.Get(key)) text.Children.Add(new TextBlock { Text = old, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Style = DpStyles.Secondary });
-        return new Button { Content = text, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 64 };
+        text.Children.Add(new TextBlock { Text = primary, FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center });
+        var hasOld = !string.IsNullOrEmpty(old) && old != primary;
+        if (hasOld) text.Children.Add(new TextBlock { Text = old, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Style = DpStyles.Secondary });
+        var button = new Button { Content = text, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 64 };
+        AutomationProperties.SetName(button, hasOld ? $"{primary} ({old})" : primary);
+        return button;
     }
 
     public void ShowPrompt(TimeSpan remaining)

@@ -415,6 +415,8 @@ public sealed partial class HomePage : Page, IDisposable
         panel.Children.Add(CrashConsentUi.Build(_ctx.Hub, () => _ctx.Navigate("settings#" + Loc.Get("Settings_Section_Privacy"))));
         var done = new Button { Content = Loc.Get("Crash_NoticeDone"), HorizontalAlignment = HorizontalAlignment.Left };
         AutomationProperties.SetName(done, Loc.Get("Crash_NoticeDone"));
+        ToolTipService.SetToolTip(done, Loc.Get("Crash_NoticeDone_Tip"));
+        AutomationProperties.SetHelpText(done, Loc.Get("Crash_NoticeDone_Tip"));
         var card = new Border
         {
             Padding = new Thickness(16),
@@ -474,9 +476,12 @@ public sealed partial class HomePage : Page, IDisposable
         if (NextUpResumeButton.Visibility == Visibility.Visible)
         {
             var label = Loc.Get(action.LabelKey ?? "Common_Resume");
+            var tip = Loc.Get(_nextUpEndsFocus ? "Today_EndFocus_Tip" : "Quick_Tile_Pause_Tip");
             NextUpResumeButton.Content = label;
             WrapButtonLabel(NextUpResumeButton);
             AutomationProperties.SetName(NextUpResumeButton, label);
+            ToolTipService.SetToolTip(NextUpResumeButton, tip);
+            AutomationProperties.SetHelpText(NextUpResumeButton, tip);
         }
         NextUpSettingsButton.Visibility = day.SettingsAction.Visible ? Visibility.Visible : Visibility.Collapsed;
         if (day.SettingsAction.Visible)
@@ -789,7 +794,16 @@ public sealed partial class HomePage : Page, IDisposable
 
     private void OnToggleSound(object sender, RoutedEventArgs e) => _ctx.Hub.InteractionSounds = !_ctx.Hub.InteractionSounds;
 
-    private void OnSproutPressed(object sender, PointerRoutedEventArgs e) => _viewport?.SproutHappy();
+    private void OnSproutClick(object sender, RoutedEventArgs e) => _viewport?.SproutHappy();
+
+    private void OnStageKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key is Windows.System.VirtualKey.Enter or Windows.System.VirtualKey.Space)
+        {
+            e.Handled = true;
+            TickGuard.Run("home-stage-poke", Poke);
+        }
+    }
 
     private void Celebrate()
     {
@@ -891,6 +905,7 @@ public sealed partial class HomePage : Page, IDisposable
 
     private void ConfigureStatusBars()
     {
+        InfoBarHelper.SetMessage(TipBar, Loc.Get("Home_TipBar.Title"), Loc.Get("Home_TipBar.Message"));
         var searchLabel = Loc.Get("Nav_Search");
         var searchTip = Loc.Get("Nav_Search_Tip");
         TipSearchButton.Content = searchLabel;
@@ -899,15 +914,13 @@ public sealed partial class HomePage : Page, IDisposable
         AutomationProperties.SetHelpText(TipSearchButton, searchTip);
         AutomationProperties.SetAcceleratorKey(TipSearchButton, "Ctrl+K");
 
-        TrayFailedBar.Title = Loc.Get("Home_TrayFailed_Title");
-        TrayFailedBar.Message = Loc.Get("Home_TrayFailed_Body");
+        var (trayMsg, trayDetails) = InfoBarHelper.DescribeError(Loc.Get("Home_TrayFailed_Title"), Loc.Get("Home_TrayFailed_Body"));
+        InfoBarHelper.SetMessage(TrayFailedBar, Loc.Get("Home_TrayFailed_Title"), trayMsg, trayDetails, copyButtonAutomationId: "HomeTrayCopyDetailsButton");
         TrayRetryButton.Content = Loc.Get("Common_Retry");
         ToolTipService.SetToolTip(TrayRetryButton, Loc.Get("Common_Retry_Tip"));
         AutomationProperties.SetName(TrayRetryButton, Loc.Get("Common_Retry"));
         AutomationProperties.SetHelpText(TrayRetryButton, Loc.Get("Common_Retry_Tip"));
 
-        SaveBlockedBar.Title = Loc.Get("SaveBlocked_Title");
-        SaveBlockedBar.Message = Loc.Get("SaveBlocked_Body");
         SaveRetryButton.Content = Loc.Get("Common_Retry");
         ToolTipService.SetToolTip(SaveRetryButton, Loc.Get("Common_Retry_Tip"));
         AutomationProperties.SetName(SaveRetryButton, Loc.Get("Common_Retry"));
@@ -916,9 +929,9 @@ public sealed partial class HomePage : Page, IDisposable
         ToolTipService.SetToolTip(SaveFolderLink, Loc.Get("About_DataFolder_Tip"));
         AutomationProperties.SetName(SaveFolderLink, Loc.Get("About_DataFolder"));
         AutomationProperties.SetHelpText(SaveFolderLink, Loc.Get("About_DataFolder_Tip"));
+        UpdateSaveBlockedBar();
 
-        RestoreBar.Title = Loc.Get("Restore_Title");
-        RestoreBar.Message = Loc.Get("Restore_Body");
+        InfoBarHelper.SetMessage(RestoreBar, Loc.Get("Restore_Title"), Loc.Get("Restore_Body"));
         RestoreButton.Content = Loc.Get("Restore_Button");
         ToolTipService.SetToolTip(RestoreButton, Loc.Get("Restore_Button"));
         AutomationProperties.SetName(RestoreButton, Loc.Get("Restore_Button"));
@@ -935,6 +948,17 @@ public sealed partial class HomePage : Page, IDisposable
         AutomationProperties.SetHelpText(NextUpSettingsButton, Loc.Get("Home_OpenSettingsTip"));
     }
 
+    private void UpdateSaveBlockedBar()
+    {
+        var (msg, details) = InfoBarHelper.DescribeError(
+            Loc.Get("SaveBlocked_Title"),
+            Loc.Get("SaveBlocked_Body"),
+            _ctx.Hub.LastSaveErrorCode,
+            _ctx.Hub.LastSaveErrorDetail);
+        SaveFolderLink.Padding = new Thickness(0);
+        InfoBarHelper.SetMessage(SaveBlockedBar, Loc.Get("SaveBlocked_Title"), msg, details, extraAction: SaveFolderLink, copyButtonAutomationId: "HomeSaveCopyDetailsButton");
+    }
+
     private void RefreshStatusBars()
     {
         if (!_ctx.Hub.TrayIconFailed) _trayBarDismissed = false;
@@ -944,6 +968,7 @@ public sealed partial class HomePage : Page, IDisposable
 
         if (!_ctx.Hub.SaveBlocked) _saveBarDismissed = false;
         var showSave = _ctx.Hub.SaveBlocked && !_saveBarDismissed;
+        if (showSave) UpdateSaveBlockedBar();
         SaveBlockedBar.IsOpen = showSave;
         SaveBlockedBar.Visibility = showSave ? Visibility.Visible : Visibility.Collapsed;
 

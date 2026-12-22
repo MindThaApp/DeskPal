@@ -30,13 +30,17 @@ internal static class CommandPaletteFlyout
             PaletteCommand? chosen = null;
 
             var box = new TextBox { PlaceholderText = Loc.Get("Palette_Search"), FontSize = 14 };
+            ToolTipService.SetToolTip(box, Loc.Get("Shell_Palette_Tip"));
             AutomationProperties.SetName(box, Loc.Get("Palette_SearchName"));
+            AutomationProperties.SetHelpText(box, Loc.Get("Shell_Palette_Tip"));
             AutomationProperties.SetAutomationId(box, "CommandPaletteSearchBox");
 
             var list = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 280, IsItemClickEnabled = true };
+            ToolTipService.SetToolTip(list, Loc.Get("Palette_ListName"));
             AutomationProperties.SetName(list, Loc.Get("Palette_ListName"));
+            AutomationProperties.SetHelpText(list, Loc.Get("Palette_ListName"));
 
-            var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary };
+            var empty = new TextBlock { Text = Loc.Get("Palette_Empty"), FontSize = 14, TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary, IsTextSelectionEnabled = true };
             var clear = new Button { Content = Loc.Get("Common_ClearSearch"), HorizontalAlignment = HorizontalAlignment.Left };
             ToolTipService.SetToolTip(clear, Loc.Get("Common_ClearSearch_Tip"));
             AutomationProperties.SetName(clear, Loc.Get("Common_ClearSearch"));
@@ -96,10 +100,14 @@ internal static class CommandPaletteFlyout
                         row.Children.Add(key);
                     }
                     var item = new ListViewItem { Content = row, HorizontalContentAlignment = HorizontalAlignment.Stretch, Tag = c };
+                    var itemHelp = string.IsNullOrEmpty(c.Shortcut) ? c.Title : $"{c.Title} ({c.Shortcut})";
                     AutomationProperties.SetName(item, c.Title);
+                    AutomationProperties.SetHelpText(item, itemHelp);
+                    ToolTipService.SetToolTip(item, itemHelp);
                     if (!string.IsNullOrEmpty(c.Shortcut)) AutomationProperties.SetAcceleratorKey(item, c.Shortcut);
                     list.Items.Add(item);
                 }
+                Appearance.ScaleFlyout(panel);
                 if (list.Items.Count > 0) list.SelectedIndex = 0;
                 emptyPanel.Visibility = CommandPalette.IsEmptySearch(shown.Count, box.Text) ? Visibility.Visible : Visibility.Collapsed;
             }
@@ -142,6 +150,7 @@ internal static class CommandPaletteFlyout
             list.ItemClick += (_, e) => TickGuard.Run("palette-click", () => Pick(e.ClickedItem));
             flyout.Opened += (_, _) =>
             {
+                Appearance.ScaleFlyout(panel);
                 box.Focus(FocusState.Keyboard);
                 Motion.Fade(panel, 0, 1, 150, isOpen: true);
             };

@@ -102,7 +102,9 @@
 
                     <!-- Bloop and Sprout stand on the desk (the existing stage: 3D, 2D picture, gestures, Sprout tap) -->
                     <Grid x:Name="StageCanvas" Grid.ColumnSpan="3" HorizontalAlignment="Center" FlowDirection="LeftToRight" VerticalAlignment="Bottom" Margin="0,0,0,42">
-                        <Grid x:Name="Stage" Width="320" Height="320" Background="Transparent" x:Uid="Home_Stage">
+                        <Grid x:Name="Stage" Width="320" Height="320" Background="Transparent" x:Uid="Home_Stage"
+                              IsTabStop="True" UseSystemFocusVisuals="True" FocusVisualPrimaryBrush="{ThemeResource DpIdentityLinkBrush}" FocusVisualMargin="-2"
+                              KeyDown="OnStageKeyDown">
                             <Image x:Name="Avatar" />
                         </Grid>
                         <Image x:Name="SproutImage" Width="96" Height="96" HorizontalAlignment="Right" VerticalAlignment="Bottom"
@@ -110,9 +112,9 @@
                         <!-- Wider than the stage so the 3D Sprout stands beside Bloop; Bloop stays centred at x = 160. -->
                         <SwapChainPanel x:Name="LivePanel" Width="400" Height="320" HorizontalAlignment="Left" VerticalAlignment="Top"
                                         Margin="0,0,-80,0" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False" />
-                        <Border x:Name="SproutHit" Width="80" Height="120" HorizontalAlignment="Left" VerticalAlignment="Top"
-                                Margin="300,140,-80,0" Background="Transparent" Visibility="Collapsed"
-                                PointerPressed="OnSproutPressed" x:Uid="Home_SproutHit" />
+                        <Button x:Name="SproutHit" Width="80" Height="120" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                Margin="300,140,-80,0" Style="{StaticResource DpBeadButtonStyle}" Visibility="Collapsed"
+                                Click="OnSproutClick" x:Uid="Home_SproutHit" />
                     </Grid>
 
                     <!-- greeting, the one status line, the dock -->

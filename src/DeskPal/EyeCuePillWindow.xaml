@@ -5,10 +5,17 @@
     <Window.SystemBackdrop>
         <local:SoftCardBackdrop />
     </Window.SystemBackdrop>
-    <Grid x:Name="Root" x:Uid="Eye_PillRoot" Padding="16,0" PointerPressed="OnPressed">
-        <StackPanel VerticalAlignment="Center" Spacing="6">
-            <TextBlock x:Name="LabelText" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Typography.NumeralAlignment="Tabular" />
-            <ProgressBar x:Name="Bar" x:Uid="Eye_PillBar" Minimum="0" Maximum="100" Height="4" />
-        </StackPanel>
+    <Grid x:Name="Root" KeyDown="OnRootKeyDown">
+        <Button x:Name="DismissButton" x:Uid="Eye_PillRoot"
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center"
+                Background="Transparent" BorderThickness="0" Padding="16,0"
+                UseSystemFocusVisuals="True" FocusVisualPrimaryBrush="{ThemeResource DpIdentityLinkBrush}"
+                Click="OnDismissClick">
+            <StackPanel VerticalAlignment="Center" Spacing="6">
+                <TextBlock x:Name="LabelText" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Typography.NumeralAlignment="Tabular" />
+                <ProgressBar x:Name="Bar" x:Uid="Eye_PillBar" Minimum="0" Maximum="100" Height="4" />
+            </StackPanel>
+        </Button>
     </Grid>
 </Window>

@@ -90,6 +90,8 @@ internal sealed class TourWindow : Window
         _show = IconButton("", Loc.Get("Tour_ShowMe"), Loc.Get("Tour_ShowMe_Tip"));
         _skip = IconButton("", Loc.Get("Tour_Skip"), Loc.Get("Tour_Skip_Tip"));
         Keys.Annotate(_skip, Loc.Get("Tour_Skip_Tip"), "Esc");
+        _nextIcon.Glyph = "";
+        AutomationProperties.SetAccessibilityView(_nextIcon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         _next = new Button
         {
             Style = DpStyles.Primary,
@@ -166,13 +168,15 @@ internal sealed class TourWindow : Window
 
     private static Button IconButton(string glyph, string label, string tip)
     {
+        var icon = new FontIcon { Glyph = glyph, FontSize = 14 };
+        AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         var b = new Button
         {
             Content = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
                 Spacing = 8,
-                Children = { new FontIcon { Glyph = glyph, FontSize = 14 }, new TextBlock { Text = label } },
+                Children = { icon, new TextBlock { Text = label } },
             },
         };
         ToolTipService.SetToolTip(b, tip);

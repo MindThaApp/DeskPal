@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using Microsoft.UI.Text;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Shell.Flyouts;
 using Windows.Graphics;
@@ -31,7 +32,11 @@ public sealed class ApprovalCardWindow : Window
         _hwnd = WindowNative.GetWindowHandle(this);
 
         var allow = new Button { Content = Loc.Get("Approval_Allow"), Style = DpStyles.Primary, MinWidth = 96 };
+        AutomationProperties.SetName(allow, Loc.Get("Approval_Allow"));
+        AutomationProperties.SetHelpText(allow, Loc.Get("Approval_Allow_Tip"));
+        ToolTipService.SetToolTip(allow, Loc.Get("Approval_Allow_Tip"));
         var notNow = new Button { Content = Loc.Get("Approval_NotNow"), MinWidth = 96 };
+        AutomationProperties.SetName(notNow, Loc.Get("Approval_NotNow"));
         allow.Click += (_, _) => TickGuard.Run("approval-allow", () => Finish(true));
         notNow.Click += (_, _) => TickGuard.Run("approval-not-now", () => Finish(false));
 
@@ -48,7 +53,7 @@ public sealed class ApprovalCardWindow : Window
         Appearance.Register(this, panel, Appearance.Role.Chrome);
         // Granting access never happens from a stray Enter: Esc declines, Allow needs a deliberate click or Space on it.
         Keys.Wire(panel, () => Keys.Invoke(notNow), null);
-        Keys.Annotate(notNow, Loc.Get("Approval_NotNow"), "Esc");
+        Keys.Annotate(notNow, Loc.Get("Approval_NotNow_Tip"), "Esc");
 
         var presenter = OverlappedPresenter.Create();
         presenter.IsResizable = false;

@@ -109,11 +109,21 @@ public sealed partial class EyeCuePillWindow : Window
         Finished?.Invoke(false);
     }
 
-    private void OnPressed(object sender, PointerRoutedEventArgs e)
+    private void OnDismissClick(object sender, RoutedEventArgs e)
     {
         if (!_active) return;
         Dismiss();
         Finished?.Invoke(true);
+    }
+
+    private void OnRootKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == Windows.System.VirtualKey.Escape && _active)
+        {
+            e.Handled = true;
+            Dismiss();
+            Finished?.Invoke(true);
+        }
     }
 
     private void OnTimer()

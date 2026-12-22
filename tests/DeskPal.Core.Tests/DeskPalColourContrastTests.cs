@@ -376,4 +376,36 @@ public class DeskPalColourContrastTests
             Assert.True(Ratio(b[DpPalette.DeskEdge], b[DpPalette.Wall]) >= 3.0, theme + " desk edge " + light);
         }
     }
+
+    [Fact]
+    public void ProMarkGradient_EveryStop_Reaches4Point5ContrastWithWhiteText()
+    {
+        foreach (var stop in new[] { DpPalette.ProStop1, DpPalette.ProStop2, DpPalette.ProStop3 })
+        {
+            var ratio = Ratio(DpPalette.ProForeground, stop);
+            Assert.True(ratio >= 4.5, $"ProMark stop {stop} has {ratio:F2}:1 contrast with {DpPalette.ProForeground}, expected >= 4.5:1");
+        }
+        var pro = TestRepo.ReadApp("Pro.cs");
+        Assert.Contains("DpPalette.ProStop1", pro, StringComparison.Ordinal);
+        Assert.Contains("DpPalette.ProStop2", pro, StringComparison.Ordinal);
+        Assert.Contains("DpPalette.ProStop3", pro, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TrendsWizardAndQuickPanel_DoNotDimTextOrBarsWithOpacity()
+    {
+        var trends = TestRepo.ReadApp("WeeklyTrendsView.cs");
+        Assert.DoesNotContain("Opacity =", trends, StringComparison.Ordinal);
+
+        var quick = TestRepo.ReadApp("QuickPanelWindow.xaml.cs");
+        Assert.DoesNotContain("0.45", quick, StringComparison.Ordinal);
+        Assert.Contains("QuickTileHiddenStyle", quick, StringComparison.Ordinal);
+
+        var wizard = TestRepo.ReadApp("WelcomeWizardWindow.cs");
+        Assert.DoesNotContain("0.35", wizard, StringComparison.Ordinal);
+        Assert.DoesNotContain("Opacity='0.85'", wizard, StringComparison.Ordinal);
+        Assert.Contains("DpTourDotActiveStyle", wizard, StringComparison.Ordinal);
+        Assert.Contains("DpTourDotInactiveStyle", wizard, StringComparison.Ordinal);
+        Assert.Contains("DpStyles.Secondary", wizard, StringComparison.Ordinal);
+    }
 }

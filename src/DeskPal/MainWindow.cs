@@ -60,6 +60,8 @@ public sealed class MainWindow : Window
     private ShellRoom _room = ShellRoom.Today;
     private ShellSurface _surface = ShellSurface.None;
     private ShellPanel _panelKind = ShellPanel.None;
+    private Control? _surfaceReturnFocus;
+    private Control? _panelReturnFocus;
     private string _view = "today";
     private RoomSwitcherState _state;
     private bool _quit;
@@ -354,22 +356,29 @@ public sealed class MainWindow : Window
         var oldRoom = _room;
         var oldSurface = _surface;
         var oldPanel = _panelKind;
+        var focused = !AppData.OffScreen && _root.XamlRoot is not null ? FocusManager.GetFocusedElement(_root.XamlRoot) as Control : null;
         if (ShellRoutes.RoomOf(target) is { } room)
         {
             _room = room;
             _surface = ShellSurface.None;
             _panelKind = ShellPanel.None;
+            _surfaceReturnFocus = null;
+            _panelReturnFocus = null;
         }
         else if (ShellRoutes.PanelOf(target) is not ShellPanel.None and var panel)
         {
             // A panel opens beside the room that is on screen; opened from Settings it brings the room back first.
+            if (oldPanel == ShellPanel.None) _panelReturnFocus = focused;
             _panelKind = panel;
             _surface = ShellSurface.None;
+            _surfaceReturnFocus = null;
         }
         else
         {
+            if (oldSurface == ShellSurface.None) _surfaceReturnFocus = focused;
             _surface = ShellRoutes.SurfaceOf(target);
             _panelKind = ShellPanel.None;
+            _panelReturnFocus = null;
         }
         var direction = _surface != ShellSurface.None || oldSurface != ShellSurface.None || _panelKind != ShellPanel.None || oldPanel != ShellPanel.None
             ? 0 : Math.Sign((int)_room - (int)oldRoom);
@@ -378,6 +387,8 @@ public sealed class MainWindow : Window
         ApplyState(animate: true);
         if (ShellRoutes.RoomOf(target) is ShellRoom.Today) _home.ShowSection(target.Section);
         if (target.Section is { } section && _surface == ShellSurface.Settings) _settingsPage?.ScrollToSection(section);
+        else if (!AppData.OffScreen && oldSurface == ShellSurface.None && _surface == ShellSurface.Settings)
+            DispatcherQueue.TryEnqueue(() => _settingsPage?.FocusInitial());
     }
 
     private static string RoomView(ShellRoom room) => room switch { ShellRoom.Bloop => "bloop", ShellRoom.Garden => "garden", _ => "today" };
@@ -388,6 +399,7 @@ public sealed class MainWindow : Window
         _surface = ShellSurface.None;
         Show(RoomView(_room), 0);
         ApplyState(animate: true);
+        RestoreFocus(ref _surfaceReturnFocus);
     }
 
     private void ClosePanel()
@@ -396,6 +408,15 @@ public sealed class MainWindow : Window
         _panelKind = ShellPanel.None;
         ShowPanel(animate: true);
         ApplyState(animate: true);
+        RestoreFocus(ref _panelReturnFocus);
+    }
+
+    private static void RestoreFocus(ref Control? target)
+    {
+        var control = target;
+        target = null;
+        if (!AppData.OffScreen && control is { IsLoaded: true, IsEnabled: true, Visibility: Visibility.Visible })
+            control.Focus(FocusState.Programmatic);
     }
 
     // The panel host: Pro or About body, slid in 8 px from the right with a fade (Motion tokens; Reduced or Off snaps).
@@ -539,9 +560,7 @@ public sealed class MainWindow : Window
     {
         if (_ctx.Hub.File.Details() is not { } details) return;
         var text = _guardText.Text + Environment.NewLine + Environment.NewLine + Loc.Format(details.Key, details.Args);
-        var package = new DataPackage();
-        package.SetText(text);
-        Clipboard.SetContent(package);
+        InfoBarHelper.CopyDetails(text);
     }
 
     // ---- title bar regions ----

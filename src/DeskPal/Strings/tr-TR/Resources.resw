@@ -2415,4 +2415,97 @@ Kopya: {3}
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Dişli Ayarlar'ı açar. Değişiklikler hemen uygulanır, Eski haline getir onları geri alır.</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, saat</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, dakika</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>{0} için saati seçin.</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>{0} için dakikayı seçin.</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>Kurulumu kapatın ve geçerli seçimlerinizi koruyun.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Önerilen çalışma saatlerini ve hatırlatıcı ritmini uygulayın.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Önceki adıma dönün.</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>Sonraki adıma devam edin.</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>Kurulumu bitirin ve Desk Pal'ı açın.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Şimdi örnek bir esneme hatırlatıcısı gösterin.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Bloop'a dostça dokunun.</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>Bloop'a merhaba demek için dokunun veya Enter'a basın.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Bu uygulamanın Desk Pal'ı kontrol etmesine izin verin.</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>Şimdilik kontrol erişimini reddedin.</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Desk Pal içinde {0} öğesini açın.</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bloop ile etkileşime geçmek için dokunun, okşayın veya Enter'a basın.</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bloop ile etkileşime geçmek için dokunun, okşayın veya Enter'a basın.</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sprout'u neşelendirmek için dokunun veya Enter'a basın.</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sprout'u neşelendirmek için dokunun veya Enter'a basın.</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Göz molası ipucunu kapatmak için tıklayın veya Enter'a basın.</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kapatmak için tıklayın veya Enter'a basın.</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>Bu bildirimi kapatın.</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>Çökme raporu gizlilik ayrıntılarını tarayıcıda açın.</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>Ayarlar'daki bir bölüme atlayın.</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>Sıklığını değiştirmek için yukarıdan {0} öğesini açın.</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Automation Portal denetleniyor...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>Genişletildi</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>Daraltıldı</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>Bloop ile etkileşime geçmek için tıklayın, sürükleyin veya Enter'a basın.</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>Hata kodu: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
 </root>

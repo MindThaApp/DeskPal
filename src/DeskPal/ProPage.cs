@@ -71,6 +71,8 @@ public sealed class ProPage : Page
 
         // Stacked, so long translations never push a button off the card.
         foreach (var b in new[] { _try, _buy, _restore, _openStore }) b.MinWidth = 180;
+        AutomationProperties.SetAccessibilityView(_busy, AccessibilityView.Raw);
+        AutomationProperties.SetName(_busy, Loc.Get("Pro_Status_Working"));
         var buttons = new StackPanel { Spacing = 8, Children = { _try, _buy, _restore, _openStore, _busy } };
         _busy.HorizontalAlignment = HorizontalAlignment.Left;
         var statusCard = Card(new StackPanel
@@ -178,10 +180,16 @@ public sealed class ProPage : Page
         return vm.StatusFormatArg is { } arg ? Loc.Format(vm.StatusKey, arg) : Loc.Get(vm.StatusKey);
     }
 
-    private void ShowMessage(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null)
+    private void ShowMessage(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null, DeskPal.Models.PortalErrorCode? errorCode = null, string? detail = null)
     {
         _messageBar.Severity = severity;
-        _messageBar.Message = text;
+        string display = text;
+        string? copyDetails = null;
+        if (severity is InfoBarSeverity.Error or InfoBarSeverity.Warning)
+        {
+            (display, copyDetails) = InfoBarHelper.DescribeError(Loc.Get("Pro_Title"), text, errorCode, detail);
+        }
+        InfoBarHelper.SetMessage(_messageBar, "", display, copyDetails, copyButtonAutomationId: "ProMessageCopyDetailsButton");
         if (onAction is not null && actionLabel is not null)
         {
             var action = new Button { Content = actionLabel };
@@ -204,7 +212,7 @@ public sealed class ProPage : Page
             if (licence.TryStartTrial(out var saveFailed))
                 ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_TrialStarted"));
             else if (saveFailed)
-                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_TrialSaveFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => TickGuard.Run("pro-retry-trial", StartTrial));
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_TrialSaveFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => TickGuard.Run("pro-retry-trial", StartTrial), DeskPal.Models.PortalErrorCode.FileInUse);
         }
         Update();
     }
@@ -260,7 +268,7 @@ public sealed class ProPage : Page
             {
                 if (ex is not null) Logger.Log("pro purchase failed: " + ex.Message);
                 SetWorking(false);
-                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync(), PortalErrorInfo.FromException(ex), ex?.Message);
             });
     }
 
@@ -294,7 +302,7 @@ public sealed class ProPage : Page
             {
                 if (ex is not null) Logger.Log("pro restore failed: " + ex.Message);
                 SetWorking(false);
-                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync(), PortalErrorInfo.FromException(ex), ex?.Message);
             });
     }
 

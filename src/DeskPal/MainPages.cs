@@ -119,6 +119,8 @@ public sealed class BloopPage : Page
         };
         AutomationProperties.SetAutomationId(stage, "BloopStage");
         AutomationProperties.SetName(stage, Loc.Get("Custom_PreviewName"));
+        ToolTipService.SetToolTip(stage, Loc.Get("Custom_PreviewName"));
+        AutomationProperties.SetHelpText(stage, Loc.Get("Custom_PreviewName"));
 
         // ---- the look tiles: Flat, Soft 3D, 3D; the note is the tooltip, never a line under the tile ----
         var row = new Grid { ColumnSpacing = 12 };
@@ -176,6 +178,8 @@ public sealed class BloopPage : Page
         // ---- sounds ----
         var sounds = new ToggleSwitch { Header = Loc.Get("Bloop_Sounds"), OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), IsOn = ctx.Hub.InteractionSounds };
         AutomationProperties_SetName(sounds, Loc.Get("Bloop_Sounds"));
+        ToolTipService.SetToolTip(sounds, Loc.Get("Settings_BloopSoundsSub"));
+        AutomationProperties.SetHelpText(sounds, Loc.Get("Settings_BloopSoundsSub"));
         AutomationProperties.SetAutomationId(sounds, "BloopSounds");
         sounds.Toggled += (_, _) => ctx.Hub.InteractionSounds = sounds.IsOn;
         var soundsCard = Card(sounds);
@@ -356,10 +360,13 @@ public sealed class GardenPage : Page
             {
                 ToolTipService.SetToolTip(card, $"{label} — {Loc.Get("Garden_CurrentStage")}");
                 AutomationProperties.SetName(card, $"{label} ({Loc.Get("Garden_CurrentStage")})");
+                AutomationProperties.SetHelpText(card, Loc.Get("Garden_CurrentStage"));
             }
             else
             {
+                ToolTipService.SetToolTip(card, label);
                 AutomationProperties.SetName(card, label);
+                AutomationProperties.SetHelpText(card, Loc.Get("Garden_Intro"));
             }
             Grid.SetColumn(card, idx);
             stageCards.Add((stage, card, badge));
@@ -456,11 +463,13 @@ public sealed class GardenPage : Page
                 {
                     ToolTipService.SetToolTip(card, $"{label} — {Loc.Get("Garden_CurrentStage")}");
                     AutomationProperties.SetName(card, $"{label} ({Loc.Get("Garden_CurrentStage")})");
+                    AutomationProperties.SetHelpText(card, Loc.Get("Garden_CurrentStage"));
                 }
                 else
                 {
                     ToolTipService.SetToolTip(card, label);
                     AutomationProperties.SetName(card, label);
+                    AutomationProperties.SetHelpText(card, Loc.Get("Garden_Intro"));
                 }
             }
         }
@@ -524,13 +533,15 @@ public sealed class AboutPage : Page
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(tour, Loc.Get("Tour_Open"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(tour, Loc.Get("Tour_Open_Tip"));
         tour.Click += (_, _) => TickGuard.Run("about-tour", () => TourWindow.Open());
+        var feedbackIcon = new FontIcon { Glyph = "\uED15", FontSize = 14 };
+        AutomationProperties.SetAccessibilityView(feedbackIcon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         var feedback = new Button
         {
             Content = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
                 Spacing = 8,
-                Children = { new FontIcon { Glyph = "\uED15", FontSize = 14 }, new TextBlock { Text = Loc.Get("SendFeedback") } },
+                Children = { feedbackIcon, new TextBlock { Text = Loc.Get("SendFeedback") } },
             },
             HorizontalAlignment = HorizontalAlignment.Left,
         };

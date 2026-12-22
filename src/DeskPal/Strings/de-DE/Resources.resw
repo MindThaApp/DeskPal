@@ -2415,4 +2415,97 @@ Jetzt vorgenommene Änderungen werden nicht gespeichert.</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Das Zahnrad öffnet die Einstellungen. Änderungen gelten sofort, Zurücksetzen macht sie rückgängig.</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, Stunde</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, Minute</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>Stunde für {0} wählen.</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>Minute für {0} wählen.</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>Einrichtung schließen und aktuelle Auswahl behalten.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Empfohlene Arbeitszeiten und Erinnerungsrhythmus übernehmen.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Zum vorherigen Schritt zurückkehren.</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>Zum nächsten Schritt weitergehen.</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>Einrichtung abschließen und Desk Pal öffnen.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Jetzt eine Beispiel-Dehnungserinnerung anzeigen.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Bloop freundlich antippen.</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>Tippen oder Enter drücken, um Bloop zu grüßen.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Dieser App erlauben, Desk Pal zu steuern.</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>Steuerungszugriff vorerst ablehnen.</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>{0} in Desk Pal öffnen.</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tippen, streicheln oder Enter drücken, um mit Bloop zu interagieren.</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tippen, streicheln oder Enter drücken, um mit Bloop zu interagieren.</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tippen oder Enter drücken, um Sprout aufzumuntern.</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tippen oder Enter drücken, um Sprout aufzumuntern.</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Klicken oder Enter drücken, um den Augenpausen-Hinweis zu schließen.</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Klicken oder Enter drücken zum Schließen.</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>Diesen Hinweis schließen.</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>Datenschutzdetails zu Absturzberichten im Browser öffnen.</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>Zu einem Abschnitt in den Einstellungen springen.</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>{0} oben aktivieren, um die Häufigkeit zu ändern.</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Suche nach Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>Erweitert</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>Zugeklappt</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>Klicken, ziehen oder Enter drücken, um mit Bloop zu interagieren.</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>Fehlercode: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
 </root>

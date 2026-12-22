@@ -2415,4 +2415,97 @@
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Шестерёнка открывает настройки. Изменения применяются сразу, а «Вернуть как было» отменяет их.</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, час</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, минута</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>Выберите час для параметра «{0}».</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>Выберите минуту для параметра «{0}».</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>Закрыть настройку и сохранить текущий выбор.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Применить рекомендуемые рабочие часы и ритм напоминаний.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Вернуться к предыдущему шагу.</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>Перейти к следующему шагу.</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>Завершить настройку и открыть Desk Pal.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Показать пример напоминания о разминке сейчас.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Дружески коснуться Bloop.</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>Нажмите или нажмите Enter, чтобы поздороваться с Bloop.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Разрешить этому приложению управлять Desk Pal.</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>Пока отклонить доступ к управлению.</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Открыть «{0}» в Desk Pal.</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Коснитесь, погладьте или нажмите Enter, чтобы взаимодействовать с Bloop.</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Коснитесь, погладьте или нажмите Enter, чтобы взаимодействовать с Bloop.</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Коснитесь или нажмите Enter, чтобы подбодрить Sprout.</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Коснитесь или нажмите Enter, чтобы подбодрить Sprout.</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Нажмите или нажмите Enter, чтобы закрыть подсказку перерыва для глаз.</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Нажмите или нажмите Enter, чтобы закрыть.</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>Закрыть это уведомление.</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>Открыть сведения о конфиденциальности отчётов о сбоях в браузере.</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>Перейти к разделу в Параметрах.</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>Включите «{0}» выше, чтобы изменить частоту.</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Проверка Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>Развёрнуто</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>Свёрнуто</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>Нажмите, перетащите или нажмите Enter, чтобы взаимодействовать с Bloop.</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>Код ошибки: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Ещё</value>
+  </data>
 </root>

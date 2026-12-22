@@ -22,6 +22,7 @@ public sealed partial class SettingsPage : Page
     private readonly List<(Grid Grid, List<ToggleButton> Buttons)> _dayGrids = [];
     private bool _loading;
     private string? _pendingSection;
+    private bool _focusInitialPending;
     private readonly Func<nint>? _windowHandle;
 
     public SettingsPage(SettingsHub hub, Func<nint>? windowHandle = null)
@@ -51,7 +52,13 @@ public sealed partial class SettingsPage : Page
             if (_pendingSection is { } sec)
             {
                 _pendingSection = null;
+                _focusInitialPending = false;
                 ScrollToSection(sec);
+            }
+            else if (_focusInitialPending)
+            {
+                _focusInitialPending = false;
+                Search.Focus(FocusState.Programmatic);
             }
         };
         Unloaded += (_, _) =>
@@ -361,6 +368,8 @@ public sealed partial class SettingsPage : Page
         }
         SectionPicker.SelectedIndex = 0;
         AutomationProperties.SetName(SectionPicker, Loc.Get("Settings_SectionsAccessible"));
+        ToolTipService.SetToolTip(SectionPicker, Loc.Get("Settings_SectionsAccessible_Tip"));
+        AutomationProperties.SetHelpText(SectionPicker, Loc.Get("Settings_SectionsAccessible_Tip"));
         SectionPicker.SelectionChanged += (_, _) =>
         {
             var index = SectionPicker.SelectedIndex;
@@ -379,6 +388,8 @@ public sealed partial class SettingsPage : Page
         AutomationProperties.SetAcceleratorKey(Search, "Ctrl+F");
         AutomationProperties.SetAutomationId(Search, "SettingsSearchBox");
         AutomationProperties.SetName(Sections, Loc.Get("Settings_SectionsAccessible"));
+        ToolTipService.SetToolTip(Sections, Loc.Get("Settings_SectionsAccessible_Tip"));
+        AutomationProperties.SetHelpText(Sections, Loc.Get("Settings_SectionsAccessible_Tip"));
         Search.TextChanged += (_, _) => ApplyFilter(Search.Text);
         Search.QuerySubmitted += (_, _) => ApplyFilter(Search.Text);
         var find = new Microsoft.UI.Xaml.Input.KeyboardAccelerator { Key = Windows.System.VirtualKey.F, Modifiers = Windows.System.VirtualKeyModifiers.Control };
@@ -476,6 +487,12 @@ public sealed partial class SettingsPage : Page
                 Grid.SetRow(dayButtons[i], twoRowDays ? i / 4 : 0);
             }
         }
+    }
+
+    public void FocusInitial()
+    {
+        if (IsLoaded) Search.Focus(FocusState.Programmatic);
+        else _focusInitialPending = true;
     }
 
     // Scrolls to the section with this heading text (used by the tour's "Show me").
@@ -814,8 +831,6 @@ public sealed partial class SettingsPage : Page
     {
         var bar = new InfoBar
         {
-            Title = Loc.Get("SaveBlocked_Title"),
-            Message = Loc.Get("SaveBlocked_Body"),
             Severity = InfoBarSeverity.Warning,
             IsClosable = true,
             IsOpen = false,
@@ -823,7 +838,16 @@ public sealed partial class SettingsPage : Page
             Margin = new Thickness(0, 4, 0, 4),
         };
         AutomationProperties.SetAutomationId(bar, "SettingsSaveBlockedBar");
-        AutomationProperties.SetLiveSetting(bar, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        void UpdateSaveBlockedContent()
+        {
+            var (msg, details) = InfoBarHelper.DescribeError(
+                Loc.Get("SaveBlocked_Title"),
+                Loc.Get("SaveBlocked_Body"),
+                _hub.LastSaveErrorCode,
+                _hub.LastSaveErrorDetail);
+            InfoBarHelper.SetMessage(bar, Loc.Get("SaveBlocked_Title"), msg, details, copyButtonAutomationId: "SettingsSaveCopyDetailsButton");
+        }
+        UpdateSaveBlockedContent();
         var retry = new Button { Content = Loc.Get("Common_Retry") };
         ToolTipService.SetToolTip(retry, Loc.Get("Common_Retry_Tip"));
         AutomationProperties.SetName(retry, Loc.Get("Common_Retry"));
@@ -837,6 +861,7 @@ public sealed partial class SettingsPage : Page
         {
             if (!_hub.SaveBlocked) dismissed = false;
             var show = _hub.SaveBlocked && !dismissed;
+            if (show) UpdateSaveBlockedContent();
             bar.IsOpen = show;
             bar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         });
@@ -855,10 +880,14 @@ public sealed partial class SettingsPage : Page
         AutomationProperties.SetLiveSetting(note, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
         note.Closed += (_, _) => { note.Visibility = Visibility.Collapsed; note.ActionButton = null; };
         var backupCommand = new VisualFirstCommand();
-        void Say(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null)
+        void Say(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null, DeskPal.Models.PortalErrorCode? errorCode = null, string? rawDetail = null)
         {
             note.Severity = severity;
-            note.Message = text;
+            var display = text;
+            string? copyDetails = null;
+            if (severity is InfoBarSeverity.Error or InfoBarSeverity.Warning)
+                (display, copyDetails) = InfoBarHelper.DescribeError(Loc.Get("Settings_Section_Backup"), text, errorCode, rawDetail);
+            InfoBarHelper.SetMessage(note, "", display, copyDetails, copyButtonAutomationId: "SettingsBackupCopyDetailsButton");
             if (onAction is not null && actionLabel is not null)
             {
                 var action = new Button { Content = actionLabel };
@@ -873,7 +902,7 @@ public sealed partial class SettingsPage : Page
             note.Visibility = Visibility.Visible;
             note.IsOpen = true;
         }
-        Task Run(Func<Action<InfoBarSeverity, string, string?, string?, Action?>, Task> work, string what, InfoBarSeverity failSeverity, string failKey, Func<Task> retryAction)
+        Task Run(Func<Action<InfoBarSeverity, string, string?, string?, Action?, DeskPal.Models.PortalErrorCode?, string?>, Task> work, string what, InfoBarSeverity failSeverity, string failKey, Func<Task> retryAction)
             => backupCommand.RunAsync(
                 applyVisual: () => { export.IsEnabled = import.IsEnabled = false; },
                 yieldFrame: static async () => await Task.Yield(),
@@ -883,7 +912,7 @@ public sealed partial class SettingsPage : Page
                 {
                     if (ex is not null) Logger.Log($"settings {what} failed: " + ex.Message);
                     export.IsEnabled = import.IsEnabled = true;
-                    Say(failSeverity, Loc.Get(failKey), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryAction());
+                    Say(failSeverity, Loc.Get(failKey), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryAction(), PortalErrorInfo.FromException(ex), ex?.Message);
                 });
         Task StartExport() => Run(ExportAsync, "export", InfoBarSeverity.Error, "Settings_ExportFailed", StartExport);
         Task StartImport() => Run((say) => ImportAsync(say, StartImport), "import", InfoBarSeverity.Warning, "Settings_ImportFailed", StartImport);
@@ -895,7 +924,7 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(note);
     }
 
-    private async Task ExportAsync(Action<InfoBarSeverity, string, string?, string?, Action?> say)
+    private async Task ExportAsync(Action<InfoBarSeverity, string, string?, string?, Action?, DeskPal.Models.PortalErrorCode?, string?> say)
     {
         var picker = new Windows.Storage.Pickers.FileSavePicker { SuggestedFileName = "DeskPal-settings" };
         picker.FileTypeChoices.Add(Loc.Get("Settings_FileType"), [".json"]);
@@ -905,15 +934,15 @@ public sealed partial class SettingsPage : Page
         // Places without a file system path (some cloud or library locations) cannot be written here.
         if (string.IsNullOrEmpty(file.Path))
         {
-            say(InfoBarSeverity.Error, Loc.Get("Settings_ExportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = ExportAsync(say));
+            say(InfoBarSeverity.Error, Loc.Get("Settings_ExportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = ExportAsync(say), DeskPal.Models.PortalErrorCode.AccessDenied, null);
             return;
         }
         var json = SettingsTransfer.Export(_s);
         var path = await Task.Run(() => SettingsTransfer.WriteExportFile(file.Path, json));
-        say(InfoBarSeverity.Success, Loc.Format("Settings_ExportDone", Path.GetFileName(path)), null, null, null);
+        say(InfoBarSeverity.Success, Loc.Format("Settings_ExportDone", Path.GetFileName(path)), null, null, null, null, null);
     }
 
-    private async Task ImportAsync(Action<InfoBarSeverity, string, string?, string?, Action?> say, Func<Task> retryImport)
+    private async Task ImportAsync(Action<InfoBarSeverity, string, string?, string?, Action?, DeskPal.Models.PortalErrorCode?, string?> say, Func<Task> retryImport)
     {
         var picker = new Windows.Storage.Pickers.FileOpenPicker();
         picker.FileTypeFilter.Add(".json");
@@ -922,7 +951,7 @@ public sealed partial class SettingsPage : Page
         if (file is null) return;
         if (string.IsNullOrEmpty(file.Path))
         {
-            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport());
+            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport(), DeskPal.Models.PortalErrorCode.AccessDenied, null);
             return;
         }
         var path = file.Path;
@@ -933,19 +962,19 @@ public sealed partial class SettingsPage : Page
         });
         if (json is null || !SettingsTransfer.TryImport(json, _s, out var candidate, Pro.IsUnlocked))
         {
-            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport());
+            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport(), DeskPal.Models.PortalErrorCode.SettingsCorrupted, null);
             return;
         }
         if (_hub.File.StatusLine() is { } newer)
         {
             // The settings file is from a newer Desk Pal: nothing is saved over it, so an import cannot be kept either.
-            say(InfoBarSeverity.Warning, Loc.Format(newer.Key, newer.Args), null, null, null);
+            say(InfoBarSeverity.Warning, Loc.Format(newer.Key, newer.Args), null, null, null, null, null);
             return;
         }
         if (JsonFileStore.IsWriteProtected(AppData.SettingsPath))
         {
             say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
+                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()), DeskPal.Models.PortalErrorCode.AccessDenied, null);
             return;
         }
 
@@ -956,7 +985,7 @@ public sealed partial class SettingsPage : Page
         {
             Logger.Log("settings backup before import failed: " + ex.Message);
             say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
+                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()), PortalErrorInfo.FromException(ex), ex.Message);
             return;
         }
 
@@ -966,19 +995,19 @@ public sealed partial class SettingsPage : Page
         switch (outcome)
         {
             case ImportOutcome.Applied:
-                say(InfoBarSeverity.Success, Loc.Get("Settings_ImportDoneKept"), null, null, null);
+                say(InfoBarSeverity.Success, Loc.Get("Settings_ImportDoneKept"), null, null, null, null, null);
                 await Task.Run(() => SettingsTransfer.PruneBackups(AppData.SettingsPath));
                 break;
             case ImportOutcome.RollbackFailed:
                 say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportRollbackFailed"), Loc.Get("Common_Restart"), Loc.Get("Common_Restart_Tip"),
-                    () => TickGuard.Run("settings-rollback-restart", () => _hub.RestartApp?.Invoke()));
+                    () => TickGuard.Run("settings-rollback-restart", () => _hub.RestartApp?.Invoke()), PortalErrorInfo.FromException(error), error?.Message);
                 break;
             case ImportOutcome.NotSaved:
                 say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                    () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
+                    () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()), PortalErrorInfo.FromException(error), error?.Message);
                 break;
             default:
-                say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport());
+                say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport(), PortalErrorInfo.FromException(error), error?.Message);
                 break;
         }
     }
@@ -1011,6 +1040,8 @@ public sealed partial class SettingsPage : Page
 
         var statusRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         var busy = new ProgressRing { Width = 16, Height = 16, IsActive = true, Visibility = Visibility.Visible };
+        AutomationProperties.SetAccessibilityView(busy, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+        AutomationProperties.SetName(busy, Loc.Get("Settings_AutomationChecking"));
         var status = Secondary("");
         AutomationProperties.SetAutomationId(status, "SettingsAutomationStatusText");
         statusRow.Children.Add(busy);
@@ -1097,6 +1128,7 @@ public sealed partial class SettingsPage : Page
                 var path = Secondary(app);
                 path.TextWrapping = TextWrapping.NoWrap;
                 path.TextTrimming = TextTrimming.CharacterEllipsis;
+                ToolTipService.SetToolTip(path, app);
                 name.Children.Add(path);
                 var remove = new Button { Content = Loc.Get("Settings_Remove") };
                 ToolTipService.SetToolTip(remove, Loc.Get("Settings_RemoveApp_Tip"));
@@ -1194,6 +1226,8 @@ public sealed partial class SettingsPage : Page
 
         var toggle = new ToggleSwitch { OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), MinWidth = 0 };
         AutomationProperties.SetName(toggle, Loc.Format("Settings_ReminderOnOff", name));
+        ToolTipService.SetToolTip(toggle, reason);
+        AutomationProperties.SetHelpText(toggle, reason);
         var combo = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
         AutomationProperties.SetName(combo, Loc.Format("Settings_Frequency", name));
         foreach (var v in values) combo.Items.Add(Label(v));
@@ -1260,12 +1294,17 @@ public sealed partial class SettingsPage : Page
             var on = isOn();
             toggle.IsOn = on;
             combo.IsEnabled = on;
+            var freqTip = on ? reason : Loc.Format("Settings_ReminderDisabled_Tip", name);
+            ToolTipService.SetToolTip(combo, freqTip);
+            AutomationProperties.SetHelpText(combo, freqTip);
             var v = get();
             var index = Array.IndexOf(values, v);
             var showCustom = custom && (index < 0 || customOpen);
             combo.SelectedIndex = showCustom ? values.Length : index;
             box.Visibility = showCustom ? Visibility.Visible : Visibility.Collapsed;
             box.IsEnabled = on;
+            ToolTipService.SetToolTip(box, freqTip);
+            AutomationProperties.SetHelpText(box, freqTip);
             box.Value = v;
             reset.Visibility = isDefault() ? Visibility.Collapsed : Visibility.Visible;
         });
@@ -1276,7 +1315,10 @@ public sealed partial class SettingsPage : Page
     {
         var goals = DeskPalSettings.WaterGoalChoices;
         var combo = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
+        var waterGoalSub = Loc.Get("Settings_WaterGoalSub");
         AutomationProperties.SetName(combo, Loc.Get("Settings_WaterGoal"));
+        ToolTipService.SetToolTip(combo, waterGoalSub);
+        AutomationProperties.SetHelpText(combo, waterGoalSub);
         foreach (var g in goals) combo.Items.Add(Loc.Format("Settings_WaterGoalMl", g) + (g == DeskPalSettings.RecommendedWaterGoalMl ? Loc.Get("Settings_RecommendedTag") : ""));
         combo.SelectionChanged += (_, _) =>
         {
@@ -1285,13 +1327,15 @@ public sealed partial class SettingsPage : Page
             _hub.Commit(false);
         };
         _syncs.Add(() => combo.SelectedIndex = Math.Max(0, Array.IndexOf(goals, _s.WaterGoalMl)));
-        Root.Children.Add(Card(TitleBlock(Loc.Get("Settings_WaterGoal"), Loc.Get("Settings_WaterGoalSub")), combo));
+        Root.Children.Add(Card(TitleBlock(Loc.Get("Settings_WaterGoal"), waterGoalSub), combo));
     }
 
     private void AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set)
     {
         var radios = new RadioButtons { MaxColumns = Math.Min(options.Length, 3) };
         AutomationProperties.SetName(radios, name);
+        ToolTipService.SetToolTip(radios, sub);
+        AutomationProperties.SetHelpText(radios, sub);
         foreach (var o in options) radios.Items.Add(new TextBlock { Text = o, TextWrapping = TextWrapping.Wrap });
         _choiceGroups.Add((radios, options.Length));
         radios.SelectionChanged += (_, _) =>
@@ -1311,6 +1355,8 @@ public sealed partial class SettingsPage : Page
     {
         var toggle = new ToggleSwitch { OnContent = Loc.Get("Common_On"), OffContent = Loc.Get("Common_Off"), MinWidth = 0 };
         AutomationProperties.SetName(toggle, name);
+        ToolTipService.SetToolTip(toggle, sub);
+        AutomationProperties.SetHelpText(toggle, sub);
         toggle.Toggled += (_, _) =>
         {
             if (!_loading) set(toggle.IsOn);
@@ -1326,7 +1372,11 @@ public sealed partial class SettingsPage : Page
         var start = new TimePicker { Header = Loc.Get("Settings_Start"), ClockIdentifier = "24HourClock", MinuteIncrement = 5 };
         var end = new TimePicker { Header = Loc.Get("Settings_End"), ClockIdentifier = "24HourClock", MinuteIncrement = 5 };
         AutomationProperties.SetName(start, Loc.Get("Settings_DayStart"));
+        ToolTipService.SetToolTip(start, Loc.Get("Settings_DayStart"));
+        AutomationProperties.SetHelpText(start, Loc.Get("Settings_DayStart"));
         AutomationProperties.SetName(end, Loc.Get("Settings_DayEnd"));
+        ToolTipService.SetToolTip(end, Loc.Get("Settings_DayEnd"));
+        AutomationProperties.SetHelpText(end, Loc.Get("Settings_DayEnd"));
         var times = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
         times.Children.Add(start);
         times.Children.Add(end);
@@ -1340,6 +1390,7 @@ public sealed partial class SettingsPage : Page
         for (var idx = 0; idx < Week.Length; idx++)
         {
             var d = Week[idx];
+            var fullDay = System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(d);
             var b = new ToggleButton
             {
                 Content = System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat.GetAbbreviatedDayName(d),
@@ -1347,7 +1398,9 @@ public sealed partial class SettingsPage : Page
                 Padding = new Thickness(4, 6, 4, 6),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
             };
-            AutomationProperties.SetName(b, System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(d));
+            AutomationProperties.SetName(b, fullDay);
+            ToolTipService.SetToolTip(b, fullDay);
+            AutomationProperties.SetHelpText(b, fullDay);
             b.Click += (_, _) =>
             {
                 if (_loading) return;

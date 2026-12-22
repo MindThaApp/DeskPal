@@ -2415,4 +2415,97 @@ Wijzigingen die je nu maakt, worden niet opgeslagen.</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Het tandwiel opent Instellingen. Wijzigingen gelden meteen en Terugdraaien maakt ze ongedaan.</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, uur</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, minuut</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>Kies het uur voor {0}.</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>Kies de minuut voor {0}.</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>Sluit de installatie en behoud je huidige keuzes.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Pas aanbevolen werktijden en herinneringsritme toe.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Keer terug naar de vorige stap.</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>Ga door naar de volgende stap.</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>Voltooi de installatie en open Desk Pal.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Toon nu een voorbeeld van een rekherinnering.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Geef Bloop een vriendelijk tikje.</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>Tik of druk op Enter om Bloop gedag te zeggen.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Sta deze app toe Desk Pal te bedienen.</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>Weiger bedieningstoegang voorlopig.</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Open {0} in Desk Pal.</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tik, aai of druk op Enter om met Bloop te interageren.</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tik, aai of druk op Enter om met Bloop te interageren.</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tik of druk op Enter om Sprout op te vrolijken.</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tik of druk op Enter om Sprout op te vrolijken.</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Klik of druk op Enter om de oogpauze-melding te sluiten.</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Klik of druk op Enter om te sluiten.</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>Sluit deze melding.</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>Open privacygegevens van crashrapporten in je browser.</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>Ga naar een sectie in Instellingen.</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>Schakel {0} hierboven in om de frequentie te wijzigen.</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>Controleren op Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>Uitgevouwen</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>Ingevouwen</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>Klik, sleep of druk op Enter om met Bloop te interageren.</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>Foutcode: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Meer</value>
+  </data>
 </root>

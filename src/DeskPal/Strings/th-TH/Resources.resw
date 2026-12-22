@@ -2411,4 +2411,97 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>เฟืองเปิดการตั้งค่า การเปลี่ยนแปลงมีผลทันทีและย้อนกลับจะยกเลิกให้</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}, ชั่วโมง</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}, นาที</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>เลือกชั่วโมงสำหรับ {0}</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>เลือกนาทีสำหรับ {0}</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>ปิดการตั้งค่าและเก็บตัวเลือกปัจจุบันของคุณไว้</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>ใช้เวลาทำงานและจังหวะการเตือนที่แนะนำ</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>กลับไปยังขั้นตอนก่อนหน้า</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>ไปยังขั้นตอนถัดไป</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>เสร็จสิ้นการตั้งค่าและเปิด Desk Pal</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>แสดงตัวอย่างการเตือนยืดเส้นตอนนี้</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>แตะทักทาย Bloop เบาๆ</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>แตะหรือกด Enter เพื่อทักทาย Bloop</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>อนุญาตให้แอปนี้ควบคุม Desk Pal</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>ปฏิเสธการเข้าถึงการควบคุมไว้ก่อน</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>เปิด {0} ใน Desk Pal</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>แตะ ลูบ หรือกด Enter เพื่อโต้ตอบกับ Bloop</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>แตะ ลูบ หรือกด Enter เพื่อโต้ตอบกับ Bloop</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>แตะหรือกด Enter เพื่อเชียร์ Sprout</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>แตะหรือกด Enter เพื่อเชียร์ Sprout</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>คลิกหรือกด Enter เพื่อปิดสัญญาณพักสายตา</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คลิกหรือกด Enter เพื่อปิด</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>ปิดประกาศนี้</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>เปิดรายละเอียดความเป็นส่วนตัวของรายงานข้อขัดข้องในเบราว์เซอร์</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>ข้ามไปยังส่วนต่างๆ ในการตั้งค่า</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>เปิด {0} ด้านบนเพื่อเปลี่ยนความถี่</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>กำลังตรวจสอบ Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>ขยายอยู่</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>ยุบอยู่</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>คลิก ลาก หรือกด Enter เพื่อโต้ตอบกับ Bloop</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>รหัสข้อผิดพลาด: {0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>เพิ่มเติม</value>
+  </data>
 </root>

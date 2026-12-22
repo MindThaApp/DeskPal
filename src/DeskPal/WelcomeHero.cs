@@ -43,7 +43,20 @@ internal sealed class WelcomeHero : Grid
         Children.Add(_bubble);
         // A tap or click on Bloop gets the same little greeting as the button.
         _stage.AddHandler(UIElement.PointerPressedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler((_, _) => Say()), true);
+        _stage.IsTabStop = true;
+        _stage.UseSystemFocusVisuals = true;
+        _stage.FocusVisualMargin = new Thickness(-2);
+        _stage.KeyDown += (_, e) =>
+        {
+            if (e.Key is Windows.System.VirtualKey.Enter or Windows.System.VirtualKey.Space)
+            {
+                e.Handled = true;
+                TickGuard.Run("welcome-hero-poke", Poke);
+            }
+        };
         AutomationProperties.SetName(_stage, Loc.Get("Wizard_Hero_Name"));
+        AutomationProperties.SetHelpText(_stage, Loc.Get("Wizard_Hero_Tip"));
+        ToolTipService.SetToolTip(_stage, Loc.Get("Wizard_Hero_Tip"));
         Loaded += (_, _) => _ = StartAsync();
     }
 

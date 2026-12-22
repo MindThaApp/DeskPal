@@ -144,6 +144,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         StatusText.Text = HomeInfo.StatusLine(_day, now);
         ToolTipService.SetToolTip(StatusText, _day.MoreHolds > 0 ? HomeInfo.MoreHoldsTooltip(_day) : null);
         SubText.Text = HomeInfo.Greeting(DateTime.Now.Hour);
+        ToolTipService.SetToolTip(SubText, SubText.Text);
         UpdateStatusAction();
         var goals = DailyGoals.For(_ctx.Hub.Settings);
         SetStat(_stats[0], s.StretchesToday, goals.Stretches);
@@ -427,19 +428,21 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
             var id = list[i];
             var hidden = Tiles.IsHidden(id);
             var icon = new FontIcon { Glyph = TileGlyph(id, paused), FontSize = 22, HorizontalAlignment = HorizontalAlignment.Center };
+            if (hidden) icon.Style = DpStyles.SecondaryIcon;
             AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
             var label = new TextBlock { Text = TileLabel(id, paused), FontSize = 13, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                 TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
+            if (hidden) label.Style = DpStyles.Secondary;
             var selected = _edit && id == _selected;
+            var tileStyleKey = selected ? "QuickTileSelectedStyle" : hidden ? "QuickTileHiddenStyle" : "QuickTileStyle";
             var tile = new Button
             {
                 Content = new StackPanel { Spacing = 8, VerticalAlignment = VerticalAlignment.Center, Children = { icon, label } },
-                Style = (Style)Application.Current.Resources[selected ? "QuickTileSelectedStyle" : "QuickTileStyle"],
+                Style = (Style)Application.Current.Resources[tileStyleKey],
                 HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Center,
                 Padding = new Thickness(10, 12, 10, 12),
                 BorderThickness = new Thickness(selected ? 2 : 1),
-                Opacity = hidden ? 0.45 : 1,
                 Tag = id,
                 IsEnabled = id is not (TrayTileSettings.Stretch or TrayTileSettings.Eye) || _day.StretchNow.Enabled,
             };

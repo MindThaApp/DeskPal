@@ -25,6 +25,8 @@ internal static class CrashConsentUi
             IsChecked = s.CrashReports != CrashReportingMode.Never,
         };
         AutomationProperties.SetName(check, Loc.Get("Crash_Consent"));
+        AutomationProperties.SetHelpText(check, Loc.Get("Crash_OffHint"));
+        ToolTipService.SetToolTip(check, Loc.Get("Crash_OffHint"));
         check.Click += (_, _) =>
         {
             s.CrashReports = check.IsChecked == true ? CrashReportingMode.Always : CrashReportingMode.Never;
@@ -57,6 +59,8 @@ internal static class CrashConsentUi
             Padding = new Thickness(0),
         };
         AutomationProperties.SetName(link, Loc.Get("Crash_WhatsSent"));
+        AutomationProperties.SetHelpText(link, Loc.Get("Crash_WhatsSent_Tip"));
+        ToolTipService.SetToolTip(link, Loc.Get("Crash_WhatsSent_Tip"));
         var links = new StackPanel
         {
             Orientation = Orientation.Horizontal,

@@ -75,13 +75,15 @@ internal sealed class WhatsNewWindow : Window
         _done = new Button { Content = Loc.Get("WhatsNew_Done"), Style = DpStyles.Primary, HorizontalAlignment = HorizontalAlignment.Right };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(_done, Loc.Get("WhatsNew_Done"));
         _done.Click += (_, _) => Close();
+        var tourIcon = new FontIcon { Glyph = "\uE82F", FontSize = 14 };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAccessibilityView(tourIcon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         var tour = new Button
         {
             Content = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
                 Spacing = 8,
-                Children = { new FontIcon { Glyph = "\uE82F", FontSize = 14 }, new TextBlock { Text = Loc.Get("Tour_Open") } },
+                Children = { tourIcon, new TextBlock { Text = Loc.Get("Tour_Open") } },
             },
             HorizontalAlignment = HorizontalAlignment.Left,
         };
@@ -136,11 +138,17 @@ internal sealed class WhatsNewWindow : Window
     private UIElement BuildCard(string key, string? page)
     {
         var stack = new StackPanel { Spacing = 4 };
-        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Title"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        var title = Loc.Get(key + "_Title");
+        stack.Children.Add(new TextBlock { Text = title, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Body"), TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary });
         if (page is not null)
         {
             var show = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("WhatsNew_ShowMe"), Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0) };
+            var showName = $"{Loc.Get("WhatsNew_ShowMe")}: {title}";
+            var showTip = Loc.Format("WhatsNew_ShowMe_Tip", title);
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(show, showName);
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(show, showTip);
+            ToolTipService.SetToolTip(show, showTip);
             show.Click += (_, _) => TickGuard.Run("whatsnew-show", () => { _navigate(page); Close(); });
             stack.Children.Add(show);
         }

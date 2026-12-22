@@ -24,6 +24,8 @@ internal sealed class LanguagePicker : ListView
         SelectionMode = ListViewSelectionMode.Single;
         MaxHeight = 330;
         AutomationProperties.SetName(this, Loc.Get("Language_PickerAccessible"));
+        ToolTipService.SetToolTip(this, Loc.Get("Language_PickerAccessible"));
+        AutomationProperties.SetHelpText(this, Loc.Get("Language_PickerAccessible"));
 
         var userTag = Loc.WindowsLanguages().FirstOrDefault();
         var region = Loc.WindowsRegion();
@@ -96,8 +98,11 @@ internal sealed class LanguagePicker : ListView
         grid.Children.Add(flag);
         grid.Children.Add(names);
         var item = new ListViewItem { Content = grid };
-        AutomationProperties.SetName(item, language.NativeName == language.EnglishName
-            ? language.NativeName : language.NativeName + ", " + language.EnglishName);
+        var label = language.NativeName == language.EnglishName
+            ? language.NativeName : language.NativeName + ", " + language.EnglishName;
+        AutomationProperties.SetName(item, label);
+        ToolTipService.SetToolTip(item, label);
+        AutomationProperties.SetHelpText(item, label);
         return item;
     }
 }

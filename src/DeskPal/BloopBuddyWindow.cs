@@ -152,6 +152,18 @@ internal sealed class BloopBuddyWindow : Window
         _body.Children.Add(_avatar);
         _body.Children.Add(_live);
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(_body, Loc.Get("Buddy_Title"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(_body, Loc.Get("Buddy_Tip"));
+        ToolTipService.SetToolTip(_body, Loc.Get("Buddy_Tip"));
+        _body.IsTabStop = true;
+        _body.UseSystemFocusVisuals = true;
+        _body.KeyDown += (_, e) =>
+        {
+            if (e.Key is Windows.System.VirtualKey.Enter or Windows.System.VirtualKey.Space)
+            {
+                e.Handled = true;
+                TickGuard.Run("bloop-buddy-poke", Poke);
+            }
+        };
         _body.PointerPressed += OnPressed;
         _body.PointerReleased += OnReleased;
         _body.PointerCaptureLost += OnCaptureLost;

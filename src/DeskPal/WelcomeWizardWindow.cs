@@ -38,6 +38,7 @@ internal sealed class WelcomeWizardWindow : Window
     private readonly FrameworkElement[] _pages;
     private readonly WelcomeHero _hero;
     private readonly Grid _content = new();
+    private readonly Control[] _stepFocus = new Control[Pages];
     private int _page = -1;
     private bool _closeHandled;
     private bool _finishedClicked;
@@ -64,10 +65,17 @@ internal sealed class WelcomeWizardWindow : Window
         }
 
         _skip.Content = Loc.Get("Wizard_Skip");
+        AutomationProperties.SetName(_skip, Loc.Get("Wizard_Skip"));
         _skip.Click += (_, _) => Close();
         _recommended.Content = Loc.Get("Wizard_Recommended");
+        AutomationProperties.SetName(_recommended, Loc.Get("Wizard_Recommended"));
+        ToolTipService.SetToolTip(_recommended, Loc.Get("Wizard_Recommended_Tip"));
+        AutomationProperties.SetHelpText(_recommended, Loc.Get("Wizard_Recommended_Tip"));
         _recommended.Click += (_, _) => TickGuard.Run("wizard-recommended", ApplyRecommended);
         _back.Content = Loc.Get("Wizard_Back");
+        AutomationProperties.SetName(_back, Loc.Get("Wizard_Back"));
+        ToolTipService.SetToolTip(_back, Loc.Get("Wizard_Back_Tip"));
+        AutomationProperties.SetHelpText(_back, Loc.Get("Wizard_Back_Tip"));
         _back.Click += (_, _) => Go(_page - 1);
         _next.Style = DpStyles.Primary;
         _next.MinWidth = 110;
@@ -93,7 +101,7 @@ internal sealed class WelcomeWizardWindow : Window
 
         for (var i = 0; i < Pages; i++)
         {
-            _dot[i] = (Border)XamlReader.Load("<Border xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' Height='8' Width='8' CornerRadius='4' Background='{ThemeResource AccentFillColorDefaultBrush}' />");
+            _dot[i] = new Border { Height = 8, Width = 8, CornerRadius = new CornerRadius(4), Style = (Style)Application.Current.Resources["DpTourDotInactiveStyle"] };
             _dots.Children.Add(_dot[i]);
         }
         AutomationProperties.SetAccessibilityView(_dots, AccessibilityView.Raw);
@@ -131,8 +139,8 @@ internal sealed class WelcomeWizardWindow : Window
 #endif
         // Esc is Skip, Enter is Next (a focused button or list keeps its own Enter).
         Keys.Wire(root, Close, () => Keys.Invoke(_next));
-        Keys.Annotate(_next, Loc.Get("Wizard_Next"), "Enter");
-        Keys.Annotate(_skip, Loc.Get("Wizard_Skip"), "Esc");
+        Keys.Annotate(_next, Loc.Get("Wizard_Next_Tip"), "Enter");
+        Keys.Annotate(_skip, Loc.Get("Wizard_Skip_Tip"), "Esc");
 
         PlaceWindow();
         if (AppWindow.Presenter is OverlappedPresenter p2) { p2.IsMaximizable = false; p2.IsResizable = false; }
@@ -148,7 +156,7 @@ internal sealed class WelcomeWizardWindow : Window
         root.Loaded += (_, _) =>
         {
             FitFooter();
-            _next.Focus(FocusState.Programmatic);
+            if (!AppData.OffScreen) _stepFocus[_page].Focus(FocusState.Programmatic);
         };
         Go(Math.Clamp(startPage, 0, Pages - 1));
     }
@@ -175,7 +183,6 @@ internal sealed class WelcomeWizardWindow : Window
         r["ListViewItemForegroundSelected"] = black;
         r["CheckBoxCheckBackgroundFillChecked"] = cyan;
         r["CheckBoxCheckGlyphForegroundChecked"] = black;
-        foreach (var d in _dot) d.Background = cyan;
         root.RequestedTheme = ElementTheme.Dark;
     }
 #endif
@@ -222,12 +229,15 @@ internal sealed class WelcomeWizardWindow : Window
         for (var i = 0; i < _pages.Length; i++) _pages[i].Visibility = i == _page ? Visibility.Visible : Visibility.Collapsed;
         _back.Visibility = _page == 0 ? Visibility.Collapsed : Visibility.Visible;
         _next.Content = Loc.Get(_page == Pages - 1 ? "Wizard_Finish" : "Wizard_Next");
-        Keys.Annotate(_next, (string)_next.Content, "Enter");
+        AutomationProperties.SetName(_next, (string)_next.Content);
+        var nextTip = Loc.Get(_page == Pages - 1 ? "Wizard_Finish_Tip" : "Wizard_Next_Tip");
+        AutomationProperties.SetHelpText(_next, "");
+        Keys.Annotate(_next, nextTip, "Enter");
         for (var i = 0; i < Pages; i++)
         {
             // The current step is a longer pill, so it is not told apart by shade alone.
             _dot[i].Width = i == _page ? 24 : 8;
-            _dot[i].Opacity = i == _page ? 1 : 0.35;
+            _dot[i].Style = (Style)Application.Current.Resources[i == _page ? "DpTourDotActiveStyle" : "DpTourDotInactiveStyle"];
         }
         AutomationProperties.SetName(_host, Loc.Format("Wizard_Step", _page + 1, Pages));
         FitFooter();
@@ -238,7 +248,7 @@ internal sealed class WelcomeWizardWindow : Window
         }
         AnimateIn(_pages[_page], _page > previous ? 1 : -1);
         if (_page == 0) _hero.Wave();
-        _next.Focus(FocusState.Programmatic);
+        if (!AppData.OffScreen) _stepFocus[_page].Focus(FocusState.Programmatic);
     }
 
     // The new step fades in while it slides the last few pixels into place; instant when animation is off.
@@ -293,14 +303,7 @@ internal sealed class WelcomeWizardWindow : Window
         else Go(Pages - 1);
     }
 
-    // Body text for hints: the window's own primary text colour at 85 %, at least 4.5:1 on the wizard's background in light
-    // and dark (the secondary brush measured about 3.5:1 on the light Mica tint). Theme resource, so it follows this window.
-    private static TextBlock Muted(string text)
-    {
-        var t = (TextBlock)XamlReader.Load("<TextBlock xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TextWrapping='Wrap' Opacity='0.85' Foreground='{ThemeResource TextFillColorPrimaryBrush}' />");
-        t.Text = text;
-        return t;
-    }
+    private static TextBlock Muted(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary };
 
     private static StackPanel PageShell(string titleKey, string? subKey)
     {
@@ -337,6 +340,7 @@ internal sealed class WelcomeWizardWindow : Window
         };
         panel.Children.Add(picker);
         panel.Children.Add(more);
+        _stepFocus[0] = picker;
         return panel;
     }
 
@@ -383,6 +387,8 @@ internal sealed class WelcomeWizardWindow : Window
 
         var rhythm = new ComboBox { Header = Loc.Get("Wizard_Rhythm_Label"), MinWidth = 260 };
         AutomationProperties.SetName(rhythm, Loc.Get("Wizard_Rhythm_Label"));
+        ToolTipService.SetToolTip(rhythm, Loc.Get("Wizard_Rhythm_Note"));
+        AutomationProperties.SetHelpText(rhythm, Loc.Get("Wizard_Rhythm_Note"));
         var rhythmLoading = true;
         void FillRhythm()
         {
@@ -408,6 +414,7 @@ internal sealed class WelcomeWizardWindow : Window
         };
         panel.Children.Add(rhythm);
         panel.Children.Add(Muted(Loc.Get("Wizard_Rhythm_Note")));
+        _stepFocus[1] = start.InitialFocusControl;
         loading = false;
         _refreshDay = () =>
         {
@@ -450,13 +457,23 @@ internal sealed class WelcomeWizardWindow : Window
         private readonly ComboBox _hour = Field(), _minute = Field();
         private bool _quiet;
         public StackPanel Panel { get; } = new() { Orientation = Orientation.Horizontal, Spacing = 6 };
+        public Control InitialFocusControl => _hour;
         public event Action? Changed;
 
         public TimeFields(string name, TimeOnly value)
         {
             for (var h = 0; h < 24; h++) _hour.Items.Add(new ComboBoxItem { Tag = h, Content = h.ToString("00") });
-            AutomationProperties.SetName(_hour, name);
-            AutomationProperties.SetName(_minute, name);
+            var hourName = Loc.Format("Wizard_TimeHour", name);
+            var hourTip = Loc.Format("Wizard_TimeHour_Tip", name);
+            AutomationProperties.SetName(_hour, hourName);
+            AutomationProperties.SetHelpText(_hour, hourTip);
+            ToolTipService.SetToolTip(_hour, hourTip);
+
+            var minuteName = Loc.Format("Wizard_TimeMinute", name);
+            var minuteTip = Loc.Format("Wizard_TimeMinute_Tip", name);
+            AutomationProperties.SetName(_minute, minuteName);
+            AutomationProperties.SetHelpText(_minute, minuteTip);
+            ToolTipService.SetToolTip(_minute, minuteTip);
             var colon = new TextBlock { Text = ":", VerticalAlignment = VerticalAlignment.Center, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
             AutomationProperties.SetAccessibilityView(colon, AccessibilityView.Raw);
             Panel.Children.Add(_hour);
@@ -491,8 +508,8 @@ internal sealed class WelcomeWizardWindow : Window
     private FrameworkElement TryPage()
     {
         var panel = PageShell("Wizard_Try_Title", "Wizard_Try_Sub");
-        var stretch = TryButton("", "Wizard_Try_Stretch");
-        var poke = TryButton("", "Wizard_Try_Poke");
+        var stretch = TryButton("", "Wizard_Try_Stretch", "Wizard_Try_Stretch_Tip");
+        var poke = TryButton("", "Wizard_Try_Poke", "Wizard_Try_Poke_Tip");
         var result = new TextBlock { TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
         AutomationProperties.SetLiveSetting(result, AutomationLiveSetting.Polite);
         stretch.Click += (_, _) => TickGuard.Run("wizard-try-stretch", () =>
@@ -514,17 +531,22 @@ internal sealed class WelcomeWizardWindow : Window
         var strip = (Border)XamlReader.Load("<Border xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' CornerRadius='8' Padding='16,12' BorderThickness='1' Background='{ThemeResource CardBackgroundFillColorDefaultBrush}' BorderBrush='{ThemeResource CardStrokeColorDefaultBrush}' />");
         strip.Child = CrashConsentUi.Build(_hub);
         panel.Children.Add(strip);
+        _stepFocus[2] = stretch;
         return panel;
     }
 
     // Inviting but secondary: accent outline, accent icon and text on the normal button fill. Finish stays the only filled accent.
-    private static Button TryButton(string glyph, string textKey)
+    private static Button TryButton(string glyph, string textKey, string tipKey)
     {
         var b = (Button)XamlReader.Load("<Button xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' HorizontalAlignment='Left' BorderBrush='{ThemeResource AccentFillColorDefaultBrush}' BorderThickness='1.5'><StackPanel Orientation='Horizontal' Spacing='8'><FontIcon FontSize='14' Foreground='{ThemeResource AccentTextFillColorPrimaryBrush}' /><TextBlock Foreground='{ThemeResource AccentTextFillColorPrimaryBrush}' /></StackPanel></Button>");
         var row = (StackPanel)b.Content;
-        ((FontIcon)row.Children[0]).Glyph = glyph;
+        var icon = (FontIcon)row.Children[0];
+        icon.Glyph = glyph;
+        AutomationProperties.SetAccessibilityView(icon, AccessibilityView.Raw);
         ((TextBlock)row.Children[1]).Text = Loc.Get(textKey);
         AutomationProperties.SetName(b, Loc.Get(textKey));
+        AutomationProperties.SetHelpText(b, Loc.Get(tipKey));
+        ToolTipService.SetToolTip(b, Loc.Get(tipKey));
         return b;
     }
 

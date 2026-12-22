@@ -2411,4 +2411,97 @@
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>齒輪可開啟設定。變更立即生效，「還原」可復原它們。</value>
   </data>
+  <data name="Wizard_TimeHour" xml:space="preserve">
+    <value>{0}，小時</value>
+  </data>
+  <data name="Wizard_TimeMinute" xml:space="preserve">
+    <value>{0}，分鐘</value>
+  </data>
+  <data name="Wizard_TimeHour_Tip" xml:space="preserve">
+    <value>選擇{0}的小時。</value>
+  </data>
+  <data name="Wizard_TimeMinute_Tip" xml:space="preserve">
+    <value>選擇{0}的分鐘。</value>
+  </data>
+  <data name="Wizard_Skip_Tip" xml:space="preserve">
+    <value>關閉設定並保留您目前的選擇。</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>套用建議的工作時間與提醒節奏。</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>返回上一步。</value>
+  </data>
+  <data name="Wizard_Next_Tip" xml:space="preserve">
+    <value>繼續下一步。</value>
+  </data>
+  <data name="Wizard_Finish_Tip" xml:space="preserve">
+    <value>完成設定並開啟 Desk Pal。</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>立即顯示一個伸展提醒範例。</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>友善地輕點一下 Bloop。</value>
+  </data>
+  <data name="Wizard_Hero_Tip" xml:space="preserve">
+    <value>點選或按 Enter 向 Bloop 打招呼。</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>允許此應用程式控制 Desk Pal。</value>
+  </data>
+  <data name="Approval_NotNow_Tip" xml:space="preserve">
+    <value>暫時拒絕控制存取。</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>在 Desk Pal 中開啟{0}。</value>
+  </data>
+  <data name="Home_Stage.AutomationProperties.HelpText" xml:space="preserve">
+    <value>點選、輕撫或按 Enter 與 Bloop 互動。</value>
+  </data>
+  <data name="Home_Stage.ToolTipService.ToolTip" xml:space="preserve">
+    <value>點選、輕撫或按 Enter 與 Bloop 互動。</value>
+  </data>
+  <data name="Home_SproutHit.AutomationProperties.HelpText" xml:space="preserve">
+    <value>點選或按 Enter 為 Sprout 打氣。</value>
+  </data>
+  <data name="Home_SproutHit.ToolTipService.ToolTip" xml:space="preserve">
+    <value>點選或按 Enter 為 Sprout 打氣。</value>
+  </data>
+  <data name="Eye_PillRoot.AutomationProperties.HelpText" xml:space="preserve">
+    <value>按一下或按 Enter 關閉護眼休息提示。</value>
+  </data>
+  <data name="Eye_PillRoot.ToolTipService.ToolTip" xml:space="preserve">
+    <value>按一下或按 Enter 關閉。</value>
+  </data>
+  <data name="Crash_NoticeDone_Tip" xml:space="preserve">
+    <value>關閉此通知。</value>
+  </data>
+  <data name="Crash_WhatsSent_Tip" xml:space="preserve">
+    <value>在瀏覽器中開啟當機報告隱私權詳細資料。</value>
+  </data>
+  <data name="Settings_SectionsAccessible_Tip" xml:space="preserve">
+    <value>跳至設定中的某個區段。</value>
+  </data>
+  <data name="Settings_ReminderDisabled_Tip" xml:space="preserve">
+    <value>在上方開啟{0}以變更其頻率。</value>
+  </data>
+  <data name="Settings_AutomationChecking" xml:space="preserve">
+    <value>正在檢查 Automation Portal...</value>
+  </data>
+  <data name="Tray_Expanded" xml:space="preserve">
+    <value>已展開</value>
+  </data>
+  <data name="Tray_Collapsed" xml:space="preserve">
+    <value>已收合</value>
+  </data>
+  <data name="Buddy_Tip" xml:space="preserve">
+    <value>按一下、拖曳或按 Enter 與 Bloop 互動。</value>
+  </data>
+  <data name="Error_CodeLabel" xml:space="preserve">
+    <value>錯誤代碼：{0}</value>
+  </data>
+  <data name="Nudge_More.AutomationProperties.HelpText" xml:space="preserve">
+    <value>更多</value>
+  </data>
 </root>

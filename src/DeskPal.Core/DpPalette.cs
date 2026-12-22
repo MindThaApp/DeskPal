@@ -46,6 +46,12 @@ public static class DpPalette
     public const string ToastText = "DpToastTextBrush";
     public const string ToastAction = "DpToastActionBrush";
 
+    // Pro badge / chip gradient stops: darkened so white text meets >= 4.5:1 across every stop.
+    public const string ProStop1 = "#5B3CE0";
+    public const string ProStop2 = "#B52359";
+    public const string ProStop3 = "#9E4B00";
+    public const string ProForeground = "#FFFFFF";
+
     public const string SysPrefix = "sys:";
     public const string Highlight = "sys:SystemColorHighlightColor";
     public const string HighlightText = "sys:SystemColorHighlightTextColor";

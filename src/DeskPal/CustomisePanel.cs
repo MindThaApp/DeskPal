@@ -36,6 +36,7 @@ internal sealed partial class CustomisePanel : UserControl
     {
         _ctx = ctx;
         AutomationProperties.SetName(_bloop, Loc.Get("Custom_PreviewName"));
+        AutomationProperties.SetAccessibilityView(_sprout, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         AutomationProperties.SetAutomationId(_note, "CustomiseStatusText");
 
         var colourRow = new List<UIElement>();
@@ -169,7 +170,7 @@ internal sealed partial class CustomisePanel : UserControl
             var label = AutomationProperties.GetName(button);
             var tip = state.SavesImmediately ? label : label + ". " + Loc.Get("Custom_Tile_PreviewOnly");
             ToolTipService.SetToolTip(button, tip);
-            AutomationProperties.SetHelpText(button, state.SavesImmediately ? "" : Loc.Get("Custom_Tile_PreviewOnly"));
+            AutomationProperties.SetHelpText(button, state.SavesImmediately ? label : Loc.Get("Custom_Tile_PreviewOnly"));
         }
         _note.Text = Loc.Get(state.StatusKey);
         _note.Visibility = state.ShowStatusLine ? Visibility.Visible : Visibility.Collapsed;
