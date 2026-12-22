@@ -2415,4 +2415,43 @@ Los cambios hechos ahora no se guardan.</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>El engranaje abre Ajustes. Los cambios se aplican al instante y Revertir los deshace.</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}, hora</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}, minuto</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>Elige la hora para {0}.</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>Elige los minutos para {0}.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Usa el horario laboral y el ritmo de pausas recomendados.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Volver al paso anterior.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Prueba ahora un recordatorio de estiramiento.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Saluda a Bloop para ver cómo reacciona.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Permite que esta aplicación controle Desk Pal.</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>Conservar este idioma</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>Volver al idioma anterior</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>Muéstrame: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Abre {0} en Desk Pal.</value>
+  </data>
 </root>

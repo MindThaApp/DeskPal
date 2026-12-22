@@ -2,6 +2,7 @@ using DeskPal.Core;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
@@ -67,8 +68,8 @@ internal sealed class LanguageKeepWindow : Window
         Content = panel;
         Appearance.Register(this, panel, Appearance.Role.Chrome);
         Keys.Wire(panel, () => Keys.Invoke(backButton), () => Keys.Invoke(keepButton));
-        Keys.Annotate(keepButton, Loc.Get("Language_Keep_Button"), "Enter");
-        Keys.Annotate(backButton, Loc.Get("Language_GoBack_Button"), "Esc");
+        Keys.Annotate(keepButton, Loc.Get("Language_Keep_Button_Tip"), "Enter");
+        Keys.Annotate(backButton, Loc.Get("Language_GoBack_Button_Tip"), "Esc");
 
         AppWindow.Resize(new SizeInt32(520, 470));
         if (AppWindow.Presenter is OverlappedPresenter p)
@@ -88,10 +89,13 @@ internal sealed class LanguageKeepWindow : Window
     // A button with the new-language text and, when it differs, the previous-language text under it.
     private Button Choice(string key, string? old)
     {
+        var label = Loc.Get(key);
         var text = new StackPanel { Spacing = 2, HorizontalAlignment = HorizontalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = Loc.Get(key), FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center });
-        if (!string.IsNullOrEmpty(old) && old != Loc.Get(key)) text.Children.Add(new TextBlock { Text = old, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Style = DpStyles.Secondary });
-        return new Button { Content = text, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 64 };
+        text.Children.Add(new TextBlock { Text = label, FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center });
+        if (!string.IsNullOrEmpty(old) && old != label) text.Children.Add(new TextBlock { Text = old, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Style = DpStyles.Secondary });
+        var button = new Button { Content = text, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 64 };
+        AutomationProperties.SetName(button, label);
+        return button;
     }
 
     public void ShowPrompt(TimeSpan remaining)

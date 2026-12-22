@@ -2411,4 +2411,43 @@ Perubahan yang dibuat sekarang tidak disimpan.</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Roda gigi membuka Pengaturan. Perubahan langsung berlaku dan Kembalikan semula membatalkannya.</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}, jam</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}, menit</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>Pilih jam untuk {0}.</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>Pilih menit untuk {0}.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Gunakan jam kerja dan ritme istirahat yang direkomendasikan.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Kembali ke langkah sebelumnya.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Coba pengingat jeda peregangan sekarang.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Sapa Bloop untuk melihat reaksinya.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Izinkan aplikasi ini mengontrol Desk Pal.</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>Pertahankan bahasa ini</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>Kembali ke bahasa sebelumnya</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>Tunjukkan: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Buka {0} di Desk Pal.</value>
+  </data>
 </root>

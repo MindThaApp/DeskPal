@@ -2415,4 +2415,43 @@ Zmiany wprowadzone teraz nie są zapisywane.</value>
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>Zębatka otwiera Ustawienia. Zmiany działają od razu, a Cofnij zmiany je anuluje.</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}, godzina</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}, minuta</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>Wybierz godzinę dla: {0}.</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>Wybierz minuty dla: {0}.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>Użyj zalecanych godzin pracy i rytmu przerw.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>Wróć do poprzedniego kroku.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>Wypróbuj teraz przypomnienie o rozciąganiu.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Pomachaj do Bloopa, aby zobaczyć jego reakcję.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>Zezwól tej aplikacji na sterowanie Desk Pal.</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>Zostaw ten język</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>Wróć do poprzedniego języka</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>Pokaż mi: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Otwórz {0} w Desk Pal.</value>
+  </data>
 </root>

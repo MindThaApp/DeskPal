@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using Microsoft.UI.Text;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Shell.Flyouts;
 using Windows.Graphics;
@@ -32,6 +33,12 @@ public sealed class ApprovalCardWindow : Window
 
         var allow = new Button { Content = Loc.Get("Approval_Allow"), Style = DpStyles.Primary, MinWidth = 96 };
         var notNow = new Button { Content = Loc.Get("Approval_NotNow"), MinWidth = 96 };
+        AutomationProperties.SetName(allow, Loc.Get("Approval_Allow"));
+        ToolTipService.SetToolTip(allow, Loc.Get("Approval_Allow_Tip"));
+        AutomationProperties.SetHelpText(allow, Loc.Get("Approval_Allow_Tip"));
+        AutomationProperties.SetAutomationId(allow, "ApprovalAllowButton");
+        AutomationProperties.SetName(notNow, Loc.Get("Approval_NotNow"));
+        AutomationProperties.SetAutomationId(notNow, "ApprovalNotNowButton");
         allow.Click += (_, _) => TickGuard.Run("approval-allow", () => Finish(true));
         notNow.Click += (_, _) => TickGuard.Run("approval-not-now", () => Finish(false));
 

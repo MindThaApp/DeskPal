@@ -2411,4 +2411,43 @@
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>गियर सेटिंग खोलता है। बदलाव तुरंत लागू होते हैं और «पहले जैसा करें» उन्हें वापस ले लेता है।</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}, घंटा</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}, मिनट</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>{0} के लिए घंटा चुनें।</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>{0} के लिए मिनट चुनें।</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>अनुशंसित कार्य समय और ब्रेक ताल का उपयोग करें।</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>पिछले चरण पर वापस जाएँ।</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>अभी स्ट्रेच ब्रेक रिमाइंडर आज़माएँ।</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>Bloop की प्रतिक्रिया देखने के लिए उसे हाय कहें।</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>इस ऐप को Desk Pal नियंत्रित करने की अनुमति दें।</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>यह भाषा रखें</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>पिछली भाषा पर वापस जाएँ</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>दिखाइए: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>Desk Pal में {0} खोलें।</value>
+  </data>
 </root>

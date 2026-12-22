@@ -2411,4 +2411,43 @@
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>齒輪可開啟設定。變更立即生效，「還原」可復原它們。</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}，小時</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}，分鐘</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>選擇{0}的小時。</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>選擇{0}的分鐘。</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>套用建議的工作時間與休息節奏。</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>返回上一步。</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>立即體驗伸展休息提醒。</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>向 Bloop 打招呼，看看牠的反應。</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>允許此應用程式控制 Desk Pal。</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>保留此語言</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>還原為上一個語言</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>帶我看看：{0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>在 Desk Pal 中開啟「{0}」。</value>
+  </data>
 </root>
