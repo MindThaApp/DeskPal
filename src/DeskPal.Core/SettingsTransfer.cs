@@ -399,7 +399,8 @@ public static class SettingsTransfer
             return true;
         }
         File.Move(path, temp, overwrite: false);
-        File.Move(aside, path, overwrite: false);
+        try { File.Move(aside, path, overwrite: false); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { throw new IOException($"{Path.GetFileName(path)} is kept as {aside}. {ex.Message}", ex); }
         return false;
     }
 

@@ -135,9 +135,10 @@ public static class JsonFileStore
         }
         catch (Exception ex) when (ex is JsonException or NotSupportedException)
         {
-            try { CopyAside(bak, time); }
+            try { var kept = CopyAside(bak, time); notes.DamagedKeptAs ??= kept; }
             catch (Exception cex) when (cex is IOException or UnauthorizedAccessException)
             {
+                notes.BackupUnreadable = true; // the line then names the .bak
                 Protected[Key(path)] = 0; // could not keep a copy of the damaged backup: leave it alone
             }
             return null;
@@ -269,9 +270,10 @@ public static class JsonFileStore
         return target;
     }
 
-    private static void CopyAside(string bakPath, TimeProvider time)
+    private static string CopyAside(string bakPath, TimeProvider time)
     {
         var target = UniqueAside(Path.GetDirectoryName(bakPath)!, Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(bakPath)), "bak-corrupt", time);
         File.Copy(bakPath, target, overwrite: false);
+        return target;
     }
 }

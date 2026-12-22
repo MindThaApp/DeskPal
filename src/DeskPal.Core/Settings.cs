@@ -193,6 +193,17 @@ public sealed class DeskPalState
 // Main window bits that live in state.json next to the counters; the app copies them onto every snapshot it saves.
 public sealed class MainWindowUi
 {
+    // Fills in what was saved when the state could only be read after the start; what happened since then stays.
+    public void TakeFrom(MainWindowUi saved)
+    {
+        FirstRunShown |= saved.FirstRunShown;
+        CloseHintShown |= saved.CloseHintShown;
+        DiscoverTipSeen |= saved.DiscoverTipSeen;
+        if (string.IsNullOrEmpty(WhatsNewSeen)) WhatsNewSeen = saved.WhatsNewSeen ?? "";
+        if (Width == 0) (X, Y, Width, Height) = (saved.X, saved.Y, saved.Width, saved.Height);
+        Extra ??= saved.Extra;
+    }
+
     public bool FirstRunShown { get; set; }
     public bool CloseHintShown { get; set; }
     // The one-time tip about search, longer pauses and the water card has been dismissed.

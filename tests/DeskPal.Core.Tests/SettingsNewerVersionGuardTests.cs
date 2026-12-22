@@ -184,20 +184,46 @@ public sealed class SettingsNewerVersionGuardTests : IDisposable
         Assert.True(file.IsNewerVersion);
         Assert.True(file.RaceKept);
 
-        // The status line names the .bak and the version; Copy details holds its full path.
+        // The status line names the version and the copy no later save replaces; Copy details holds its full path.
+        var copy = Assert.Single(Directory.GetFiles(_dir, "settings.json.v99-*.json"));
+        Assert.Equal(newer, File.ReadAllBytes(copy));
         var line = file.StatusLine();
         Assert.NotNull(line);
         Assert.Equal("Settings_Newer_StatusRaced", line!.Value.Key);
-        Assert.Equal([99, "settings.json.bak"], line.Value.Args);
+        Assert.Equal([99, Path.GetFileName(copy)], line.Value.Args);
         var details = file.Details();
         Assert.NotNull(details);
-        Assert.Contains(Path.GetFullPath(bak), details!.Value.Args.Select(a => a.ToString()));
+        Assert.Contains(Path.GetFullPath(copy), details!.Value.Args.Select(a => a.ToString()));
 
         // Later saves cannot turn our own file into the .bak and lose the newer bytes.
         settings.StretchMinutes = 90;
         Assert.Equal(SettingsSaveResult.KeptNewerFile, file.Save(settings));
         Assert.Equal(newer, File.ReadAllBytes(bak));
         Assert.Equal(1, raised);
+
+        // After two restarts with several saves each the .bak has moved on, and the newer bytes are still there.
+        for (var restart = 0; restart < 2; restart++)
+        {
+            var next = new SettingsFile(SettingsPath, Time);
+            var again = next.Load();
+            for (var i = 0; i < 4; i++) Assert.Equal(SettingsSaveResult.Saved, next.Save(again));
+            Assert.Equal(newer, File.ReadAllBytes(copy));
+            Assert.Single(Directory.GetFiles(_dir, "settings.json.v99-*.json"));
+        }
+    }
+
+    // A .bak kept by a build that made no copy yet is copied before the first save that would replace it.
+    [Fact]
+    public void ANewerBak_FromAnEarlierRun_IsCopiedBeforeItIsReplaced()
+    {
+        File.WriteAllText(SettingsPath, """{ "SettingsVersion": 4, "StretchMinutes": 45 }""");
+        File.WriteAllText(SettingsPath + ".bak", NewerJson);
+        var newer = File.ReadAllBytes(SettingsPath + ".bak");
+        var file = new SettingsFile(SettingsPath, Time);
+        var settings = file.Load();
+        Assert.Equal(45, settings.StretchMinutes);
+        for (var i = 0; i < 4; i++) Assert.Equal(SettingsSaveResult.Saved, file.Save(settings));
+        Assert.Equal(newer, File.ReadAllBytes(Assert.Single(Directory.GetFiles(_dir, "settings.json.v99-*.json"))));
     }
 
     [Fact]
