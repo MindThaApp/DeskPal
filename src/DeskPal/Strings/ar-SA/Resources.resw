@@ -2411,4 +2411,43 @@
   <data name="Tour_gear_Body" xml:space="preserve">
     <value>يفتح الترس الإعدادات. تُطبَّق التغييرات فورًا وتتراجع عنها «استعادة».</value>
   </data>
+  <data name="Wizard_Time_Hour" xml:space="preserve">
+    <value>{0}، الساعة</value>
+  </data>
+  <data name="Wizard_Time_Minute" xml:space="preserve">
+    <value>{0}، الدقيقة</value>
+  </data>
+  <data name="Wizard_Time_Hour_Tip" xml:space="preserve">
+    <value>اختر الساعة لـ {0}.</value>
+  </data>
+  <data name="Wizard_Time_Minute_Tip" xml:space="preserve">
+    <value>اختر الدقائق لـ {0}.</value>
+  </data>
+  <data name="Wizard_Recommended_Tip" xml:space="preserve">
+    <value>استخدام ساعات العمل وإيقاع الاستراحات الموصى بها.</value>
+  </data>
+  <data name="Wizard_Back_Tip" xml:space="preserve">
+    <value>الرجوع إلى الخطوة السابقة.</value>
+  </data>
+  <data name="Wizard_Try_Stretch_Tip" xml:space="preserve">
+    <value>جرّب تذكير التمدد الآن.</value>
+  </data>
+  <data name="Wizard_Try_Poke_Tip" xml:space="preserve">
+    <value>لوّح لـ Bloop لترى كيف يتفاعل.</value>
+  </data>
+  <data name="Approval_Allow_Tip" xml:space="preserve">
+    <value>السماح لهذا التطبيق بالتحكم في Desk Pal.</value>
+  </data>
+  <data name="Language_Keep_Button_Tip" xml:space="preserve">
+    <value>الاحتفاظ بهذه اللغة</value>
+  </data>
+  <data name="Language_GoBack_Button_Tip" xml:space="preserve">
+    <value>العودة إلى اللغة السابقة</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Accessible" xml:space="preserve">
+    <value>أرني: {0}</value>
+  </data>
+  <data name="WhatsNew_ShowMe_Tip" xml:space="preserve">
+    <value>افتح {0} في Desk Pal.</value>
+  </data>
 </root>

@@ -64,10 +64,17 @@ internal sealed class WelcomeWizardWindow : Window
         }
 
         _skip.Content = Loc.Get("Wizard_Skip");
+        AutomationProperties.SetName(_skip, Loc.Get("Wizard_Skip"));
         _skip.Click += (_, _) => Close();
         _recommended.Content = Loc.Get("Wizard_Recommended");
+        AutomationProperties.SetName(_recommended, Loc.Get("Wizard_Recommended"));
+        ToolTipService.SetToolTip(_recommended, Loc.Get("Wizard_Recommended_Tip"));
+        AutomationProperties.SetHelpText(_recommended, Loc.Get("Wizard_Recommended_Tip"));
         _recommended.Click += (_, _) => TickGuard.Run("wizard-recommended", ApplyRecommended);
         _back.Content = Loc.Get("Wizard_Back");
+        AutomationProperties.SetName(_back, Loc.Get("Wizard_Back"));
+        ToolTipService.SetToolTip(_back, Loc.Get("Wizard_Back_Tip"));
+        AutomationProperties.SetHelpText(_back, Loc.Get("Wizard_Back_Tip"));
         _back.Click += (_, _) => Go(_page - 1);
         _next.Style = DpStyles.Primary;
         _next.MinWidth = 110;
@@ -131,6 +138,7 @@ internal sealed class WelcomeWizardWindow : Window
 #endif
         // Esc is Skip, Enter is Next (a focused button or list keeps its own Enter).
         Keys.Wire(root, Close, () => Keys.Invoke(_next));
+        AutomationProperties.SetName(_next, Loc.Get("Wizard_Next"));
         Keys.Annotate(_next, Loc.Get("Wizard_Next"), "Enter");
         Keys.Annotate(_skip, Loc.Get("Wizard_Skip"), "Esc");
 
@@ -221,8 +229,11 @@ internal sealed class WelcomeWizardWindow : Window
         _page = target;
         for (var i = 0; i < _pages.Length; i++) _pages[i].Visibility = i == _page ? Visibility.Visible : Visibility.Collapsed;
         _back.Visibility = _page == 0 ? Visibility.Collapsed : Visibility.Visible;
-        _next.Content = Loc.Get(_page == Pages - 1 ? "Wizard_Finish" : "Wizard_Next");
-        Keys.Annotate(_next, (string)_next.Content, "Enter");
+        var nextLabel = Loc.Get(_page == Pages - 1 ? "Wizard_Finish" : "Wizard_Next");
+        _next.Content = nextLabel;
+        AutomationProperties.SetName(_next, nextLabel);
+        AutomationProperties.SetHelpText(_next, string.Empty);
+        Keys.Annotate(_next, nextLabel, "Enter");
         for (var i = 0; i < Pages; i++)
         {
             // The current step is a longer pill, so it is not told apart by shade alone.
@@ -455,8 +466,16 @@ internal sealed class WelcomeWizardWindow : Window
         public TimeFields(string name, TimeOnly value)
         {
             for (var h = 0; h < 24; h++) _hour.Items.Add(new ComboBoxItem { Tag = h, Content = h.ToString("00") });
-            AutomationProperties.SetName(_hour, name);
-            AutomationProperties.SetName(_minute, name);
+            var hourName = Loc.Format("Wizard_Time_Hour", name);
+            var hourTip = Loc.Format("Wizard_Time_Hour_Tip", name);
+            var minuteName = Loc.Format("Wizard_Time_Minute", name);
+            var minuteTip = Loc.Format("Wizard_Time_Minute_Tip", name);
+            AutomationProperties.SetName(_hour, hourName);
+            ToolTipService.SetToolTip(_hour, hourTip);
+            AutomationProperties.SetHelpText(_hour, hourTip);
+            AutomationProperties.SetName(_minute, minuteName);
+            ToolTipService.SetToolTip(_minute, minuteTip);
+            AutomationProperties.SetHelpText(_minute, minuteTip);
             var colon = new TextBlock { Text = ":", VerticalAlignment = VerticalAlignment.Center, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
             AutomationProperties.SetAccessibilityView(colon, AccessibilityView.Raw);
             Panel.Children.Add(_hour);
@@ -523,8 +542,12 @@ internal sealed class WelcomeWizardWindow : Window
         var b = (Button)XamlReader.Load("<Button xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' HorizontalAlignment='Left' BorderBrush='{ThemeResource AccentFillColorDefaultBrush}' BorderThickness='1.5'><StackPanel Orientation='Horizontal' Spacing='8'><FontIcon FontSize='14' Foreground='{ThemeResource AccentTextFillColorPrimaryBrush}' /><TextBlock Foreground='{ThemeResource AccentTextFillColorPrimaryBrush}' /></StackPanel></Button>");
         var row = (StackPanel)b.Content;
         ((FontIcon)row.Children[0]).Glyph = glyph;
-        ((TextBlock)row.Children[1]).Text = Loc.Get(textKey);
-        AutomationProperties.SetName(b, Loc.Get(textKey));
+        var label = Loc.Get(textKey);
+        var tip = Loc.Get(textKey + "_Tip");
+        ((TextBlock)row.Children[1]).Text = label;
+        AutomationProperties.SetName(b, label);
+        ToolTipService.SetToolTip(b, tip);
+        AutomationProperties.SetHelpText(b, tip);
         return b;
     }
 

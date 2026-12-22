@@ -17,7 +17,7 @@ public sealed class SettingsWindow : Window
         var page = new SettingsPage(hub, () => WinRT.Interop.WindowNative.GetWindowHandle(this));
         Content = page;
         Appearance.Register(this, page, Appearance.Role.Chrome);
-        Keys.Wire(page, () => AppWindow.Hide(), null);
+        Keys.Wire(page, () => { if (!page.CloseLanguageSheetIfOpen()) AppWindow.Hide(); }, null);
         AppWindow.Resize(new SizeInt32(820, 900));
         AppWindow.Closing += (_, e) =>
         {
