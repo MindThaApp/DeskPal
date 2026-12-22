@@ -14,6 +14,36 @@ public class AutomationPortalPanelStateTests
         int eventsSkippedToday = 0) =>
         new(isChecking, isInstalled, shareEvents, allowControl, approvedAppCount, eventsSkippedToday);
 
+    // The settings file is locked at start: both values are unknown, so the section says so and neither toggle can be used.
+    [Theory]
+    [InlineData(false, true, AutomationPortalPrimaryAction.OpenPortal)]
+    [InlineData(false, false, AutomationPortalPrimaryAction.GetPortal)]
+    [InlineData(true, false, AutomationPortalPrimaryAction.None)]
+    public void SettingsUnreadable_NamesTheCause_AndDisablesBothToggles(bool checking, bool installed, AutomationPortalPrimaryAction action)
+    {
+        var state = AutomationPortalPanelState.Evaluate(
+            Input(isChecking: checking, isInstalled: installed) with { SettingsUnreadable = true });
+
+        Assert.Equal(AutomationPortalPanelKind.SettingsUnreadable, state.Kind);
+        Assert.Equal("Settings_CrashReports_Locked", state.StatusKey);
+        Assert.False(state.ShowBusy && !checking);
+        Assert.Equal(action, state.PrimaryAction);
+        Assert.Equal(action != AutomationPortalPrimaryAction.None, state.PortalActionButton.Visible);
+        foreach (var toggle in new[] { state.ShareEventsToggle, state.AllowControlToggle })
+        {
+            Assert.True(toggle.Visible);
+            Assert.False(toggle.Enabled);
+            Assert.Equal("Settings_CrashReports_Locked", toggle.DisabledReasonKey);
+        }
+        Assert.False(state.ShowApprovedApps);
+        Assert.False(state.ShowSkippedSummary);
+    }
+
+    [Fact]
+    public void SettingsReadable_KeepsTheOffState() =>
+        Assert.Equal(AutomationPortalPanelKind.Off,
+            AutomationPortalPanelState.Evaluate(Input() with { SettingsUnreadable = false }).Kind);
+
     [Fact]
     public void Checking_ShowsBusy_DisablesShareEventsWithReason_AndHidesPortalButton()
     {

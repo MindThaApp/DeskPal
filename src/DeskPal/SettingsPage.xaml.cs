@@ -1039,10 +1039,16 @@ public sealed partial class SettingsPage : Page
     {
         var content = new StackPanel { Spacing = 8 };
 
-        var statusRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        var busy = new ProgressRing { Width = 16, Height = 16, IsActive = true, Visibility = Visibility.Visible };
+        // A grid, not a horizontal stack, so a long status line wraps instead of running off the card.
+        var statusRow = new Grid { ColumnSpacing = 8 };
+        statusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        statusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        var busy = new ProgressRing { Width = 16, Height = 16, IsActive = true, Visibility = Visibility.Visible, VerticalAlignment = VerticalAlignment.Top };
         var status = Secondary("");
+        status.IsTextSelectionEnabled = true;
         AutomationProperties.SetAutomationId(status, "SettingsAutomationStatusText");
+        AutomationProperties.SetLiveSetting(status, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        Grid.SetColumn(status, 1);
         statusRow.Children.Add(busy);
         statusRow.Children.Add(status);
         content.Children.Add(statusRow);
@@ -1093,13 +1099,14 @@ public sealed partial class SettingsPage : Page
                 ShareEvents: _s.ShareEventsWithAutomationPortal,
                 AllowControl: _s.AllowExternalControl,
                 ApprovedAppCount: _hub.AllowedApps().Count,
-                EventsSkippedToday: n));
+                EventsSkippedToday: n) { SettingsUnreadable = _hub.File.IsUnreadable });
 
             status.Text = state.StatusFormatArg is int arg
                 ? Loc.Format(state.StatusKey, arg)
                 : Loc.Get(state.StatusKey);
             busy.IsActive = state.ShowBusy;
             busy.Visibility = state.ShowBusy ? Visibility.Visible : Visibility.Collapsed;
+            statusRow.ColumnSpacing = state.ShowBusy ? 8 : 0;
 
             ApplyToggle(shareEventsToggle, state.ShareEventsToggle, Loc.Get("Settings_ShareEventsSub"));
             ApplyToggle(allowControlToggle, state.AllowControlToggle, Loc.Get("Settings_AllowControlSub"));

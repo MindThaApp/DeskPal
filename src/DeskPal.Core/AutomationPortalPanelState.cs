@@ -9,6 +9,7 @@ public enum AutomationPortalPanelKind
     SharingActive,
     ControlOnlyWaiting,
     ControlOnlyActive,
+    SettingsUnreadable,
 }
 
 public enum AutomationPortalPrimaryAction
@@ -39,7 +40,11 @@ public sealed record AutomationPortalPanelInput(
     bool ShareEvents,
     bool AllowControl,
     int ApprovedAppCount,
-    int EventsSkippedToday);
+    int EventsSkippedToday)
+{
+    // The settings file could not be read yet: both values shown are defaults, not the user's choice.
+    public bool SettingsUnreadable { get; init; }
+}
 
 public sealed record AutomationPortalPanelState(
     AutomationPortalPanelKind Kind,
@@ -58,6 +63,28 @@ public sealed record AutomationPortalPanelState(
         var approved = Math.Max(0, input.ApprovedAppCount);
         var skipped = Math.Max(0, input.EventsSkippedToday);
         var showApproved = input.AllowControl || approved > 0;
+
+        // Same line as the crash reports choice: nothing here is known until the file opens, so nothing can be changed.
+        if (input.SettingsUnreadable)
+        {
+            const string locked = "Settings_CrashReports_Locked";
+            var action = input.IsChecking ? AutomationPortalPrimaryAction.None
+                : input.IsInstalled ? AutomationPortalPrimaryAction.OpenPortal
+                : AutomationPortalPrimaryAction.GetPortal;
+            return new AutomationPortalPanelState(
+                Kind: AutomationPortalPanelKind.SettingsUnreadable,
+                StatusKey: locked,
+                StatusFormatArg: null,
+                ShowBusy: false,
+                PrimaryAction: action,
+                ShareEventsToggle: AutomationPortalControlState.Disabled(locked),
+                AllowControlToggle: AutomationPortalControlState.Disabled(locked),
+                PortalActionButton: action == AutomationPortalPrimaryAction.None
+                    ? AutomationPortalControlState.Hidden
+                    : AutomationPortalControlState.Active(isPrimary: true),
+                ShowApprovedApps: false,
+                ShowSkippedSummary: false);
+        }
 
         if (input.IsChecking)
         {
