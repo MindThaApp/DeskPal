@@ -1515,7 +1515,7 @@
     <value>花园</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>一个随你照顾自己而成长的小花园。坚持休息，看着它绽放吧。</value>
+    <value>一座小花园，Sprout 与 Bloop 比邻而居。轻点 Sprout 看它的反应，也可以查看它的四个阶段。</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>工作时间</value>

@@ -159,6 +159,33 @@ public class DocsAndPackagingTests
     }
 
     [Fact]
+    public void TourGardenText_DescribesOnlyWhatTheGardenDoesToday_InAllLocales()
+    {
+        // The Sprout does not grow yet (SproutStage keeps its default): no locale may promise growth or blooming.
+        var stringsDir = Path.Combine(RepoRoot(), "src", "DeskPal", "Strings");
+        string Value(string locale) => XDocument.Load(Path.Combine(stringsDir, locale, "Resources.resw")).Root!
+            .Elements("data").Single(e => (string)e.Attribute("name")! == "Tour_garden_Body").Element("value")!.Value;
+
+        var en = Value("en-US");
+        foreach (var word in new[] { "grow", "bloom", "watch it" })
+            Assert.DoesNotContain(word, en, StringComparison.OrdinalIgnoreCase);
+
+        foreach (var dir in Directory.GetDirectories(stringsDir))
+        {
+            var locale = Path.GetFileName(dir);
+            var text = Value(locale);
+            Assert.Contains("Sprout", text, StringComparison.Ordinal);
+            Assert.Contains("Bloop", text, StringComparison.Ordinal);
+            if (locale != "en-US")
+                Assert.NotEqual(en, text);
+        }
+
+        // The old promise ("a garden that grows as you look after yourself") is gone from the plan too.
+        var plan = File.ReadAllText(Path.Combine(RepoRoot(), "docs", "3D-PLAN.md"));
+        Assert.Contains("not built yet", plan, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void ReleasePublish_EmitsZeroPdbsAndZeroRepoPathLeaksAcrossCasings()
     {
         var root = RepoRoot();

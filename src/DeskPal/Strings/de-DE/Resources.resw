@@ -1515,7 +1515,7 @@
     <value>Garden</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
+    <value>Ein kleiner Garten, in dem Sprout neben Bloop wohnt. Tippe auf Sprout, um zu sehen, wie er reagiert, und sieh dir seine vier Stufen an.</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
     <value>Working hours</value>

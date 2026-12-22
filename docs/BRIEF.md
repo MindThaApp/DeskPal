@@ -9,7 +9,7 @@ A tray app with a friendly mascot that nudges the user to stretch, drink water, 
 - **Bloop**: round blue blob (#7FB3E8), dot eyes (#22324A) with white glints, pink cheeks (#F4A6B8). The guide: demonstrates stretches and reacts (high-five, wave, celebrate).
 - **Sprout**: potted plant on the desk. Terracotta pot (#C97B4A, rim #B5683A) with a face, green leaves (#6BBF59 / #8AD17A). The long-term progress tracker.
   - Moods: happy (on track), thirsty (behind on water, droopy yellowish leaves + water drop), sleepy (sitting too long, folded leaves, closed eyes, "z"), celebrating (daily goal hit, leaves raised, flower, sparkles).
-  - Growth: Day 1 seedling → Week 1 young → Month 1 bushy → Month 3 in bloom (unlock flower colours).
+  - Growth (planned, not built yet): Day 1 seedling → Week 1 young → Month 1 bushy → Month 3 in bloom (unlock flower colours).
 - Keep both simple: 4–5 expressions, flat shapes, easy to animate. Never guilt-trippy; droopy at worst, quickly cheered up.
 - Personality setting for message tone: cheerful / calm / dry-witty.
 

@@ -126,7 +126,8 @@ the stage, unlocked items and the family record.
 
 **Pacing (approved).** About a month to stage 5: thresholds of 40, 200, 450 and 900 points give
 the first visible change on day 1–2, then one about weekly (typically days 7, 15 and 30). Sprout
-takes about four weeks from seedling to bloom, then moves to the garden shelf.
+is planned to take about four weeks from seedling to bloom, then move to the garden shelf. **Not built yet:**
+today Sprout stays at its first stage; the Garden page only shows the four stages side by side.
 
 | Bloop stage | When | What changes |
 |---|---|---|
@@ -140,9 +141,10 @@ Sound cues are short voice-free WAVs behind one Sounds switch (off by default, m
 hours). A stage-up never interrupts: it plays at the next calm moment (the card after Done, or on
 opening Today) as a 1.5-second blend, or as a cross-fade and one line of text with reduced motion.
 
-**Sprout.** Growth uses the same good days: seedling, young (week 1), bushy (week 2), bloom
-(week 4). It never shrinks: thirsty and sleepy are passing moods, not lost growth. Leaf-bone scale
-grows smoothly between stages, so there is a little more plant every day.
+**Sprout (planned, not built yet).** Growth would use the same good days: seedling, young (week 1),
+bushy (week 2), bloom (week 4). It would never shrink: thirsty and sleepy are passing moods, not lost
+growth. Leaf-bone scale would grow smoothly between stages, so there is a little more plant every day.
+Today the app does not assign a stage beyond the default; the Garden page shows all four stages as a gallery.
 
 **Generations.** When Bloop reaches stage 5 a **Baby Bloop** hatches and the cycle starts again
 with the baby, who also looks after the new seedling. The grown-up Bloop stays on as a mentor in
