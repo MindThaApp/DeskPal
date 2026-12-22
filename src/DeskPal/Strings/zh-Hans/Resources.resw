@@ -213,17 +213,17 @@
     <value>发送崩溃报告：{0}（可在设置中更改）</value>
   </data>
   <data name="About_Licence" xml:space="preserve">
-    <value>Licence: {0}</value>
+    <value>许可证：{0}</value>
     <comment>{0} is the licence state in words, for example Free or Pro trial</comment>
   </data>
   <data name="About_Privacy" xml:space="preserve">
-    <value>Privacy policy</value>
+    <value>隐私政策</value>
   </data>
   <data name="About_DataFolder" xml:space="preserve">
-    <value>Open data folder</value>
+    <value>打开数据文件夹</value>
   </data>
   <data name="About_DataFolder_Tip" xml:space="preserve">
-    <value>Opens the folder where Desk Pal keeps its settings and logs.</value>
+    <value>打开 Desk Pal 保存设置和日志的文件夹。</value>
   </data>
   <data name="Crash_Consent" xml:space="preserve">
     <value>发送崩溃报告，帮助我们快速修复问题。报告绝不包含你的文件或你输入的内容。</value>
@@ -888,7 +888,7 @@
     <value>你的 7 天 Pro 试用已开始，尽情体验吧！</value>
   </data>
   <data name="Pro_Msg_TrialSaveFailed" xml:space="preserve">
-    <value>Couldn't save your trial start. Please try again.</value>
+    <value>无法保存你的试用开始时间。请重试。</value>
     <comment>Shown when starting the Pro trial fails because settings could not be saved. English placeholder until translated.</comment>
   </data>
   <data name="Pro_Msg_Thanks" xml:space="preserve">
@@ -949,10 +949,10 @@
     <value>{0} / {1}</value>
   </data>
   <data name="Trends_BreakdownWater" xml:space="preserve">
-    <value>{0} / {1} ml</value>
+    <value>{0} / {1} 毫升</value>
   </data>
   <data name="Trends_BreakdownWaterNoGoal" xml:space="preserve">
-    <value>{0} ml</value>
+    <value>{0} 毫升</value>
   </data>
   <data name="Trends_Breakdown_Eyes" xml:space="preserve">
     <value>护眼休息</value>
@@ -1357,201 +1357,201 @@
     <value>嘻嘻,你好!</value>
   </data>
   <data name="About_WhatsNew" xml:space="preserve">
-    <value>What's new</value>
+    <value>新增功能</value>
   </data>
   <data name="WhatsNew_Title" xml:space="preserve">
-    <value>What's new</value>
+    <value>新增功能</value>
   </data>
   <data name="WhatsNew_ShowMe" xml:space="preserve">
-    <value>Show me</value>
+    <value>查看</value>
   </data>
   <data name="WhatsNew_Done" xml:space="preserve">
-    <value>Got it</value>
+    <value>知道了</value>
   </data>
   <data name="WhatsNew_Card1_Title" xml:space="preserve">
-    <value>Tray icon that matches your taskbar</value>
+    <value>与任务栏相配的托盘图标</value>
   </data>
   <data name="WhatsNew_Card1_Body" xml:space="preserve">
-    <value>Bloop in the tray now follows your light or dark taskbar and your accent colour.</value>
+    <value>托盘中的 Bloop 现在会跟随浅色或深色任务栏以及你的强调色。</value>
   </data>
   <data name="WhatsNew_Card2_Title" xml:space="preserve">
-    <value>Make it look the way you like</value>
+    <value>按你的喜好定制外观</value>
   </data>
   <data name="WhatsNew_Card2_Body" xml:space="preserve">
-    <value>Settings has a new Appearance section: theme, accent, text size, corners, density and motion.</value>
+    <value>设置新增了“外观”部分：主题、强调色、文字大小、圆角、密度和动效。</value>
   </data>
   <data name="Quick_Stat_Water" xml:space="preserve">
-    <value>Water (ml)</value>
+    <value>饮水 (毫升)</value>
   </data>
   <data name="Quick_WaterAdd_Tip" xml:space="preserve">
-    <value>Add a glass: +{0} ml</value>
+    <value>添加一杯：+{0} 毫升</value>
   </data>
   <data name="Quick_WaterUndo" xml:space="preserve">
-    <value>Undo</value>
+    <value>撤销</value>
   </data>
   <data name="Quick_WaterAccessible" xml:space="preserve">
-    <value>Water: {1} of {2} ml today. Add a glass, {0} ml.</value>
+    <value>饮水：今日 {1} / {2} 毫升。添加一杯，{0} 毫升。</value>
   </data>
   <data name="Settings_WaterGoal" xml:space="preserve">
-    <value>Daily water goal</value>
+    <value>每日饮水目标</value>
   </data>
   <data name="Settings_WaterGoalSub" xml:space="preserve">
-    <value>The amount the water ring on the tray panel fills towards.</value>
+    <value>托盘面板上饮水环填充的目标量。</value>
   </data>
   <data name="Settings_WaterGoalMl" xml:space="preserve">
-    <value>{0} ml</value>
+    <value>{0} 毫升</value>
     <comment>{0} = millilitres</comment>
   </data>
   <data name="Settings_Search" xml:space="preserve">
-    <value>Search settings</value>
+    <value>搜索设置</value>
   </data>
   <data name="Settings_NoMatch" xml:space="preserve">
-    <value>No settings match your search.</value>
+    <value>没有匹配你搜索的设置。</value>
   </data>
   <data name="Settings_ResetHours" xml:space="preserve">
-    <value>Reset working hours</value>
+    <value>重置工作时间</value>
   </data>
   <data name="Settings_ResetHoursAccessible" xml:space="preserve">
-    <value>Reset working days and hours to the defaults</value>
+    <value>将工作日和工作时间重置为默认值</value>
   </data>
   <data name="Settings_ResetHoursTip" xml:space="preserve">
-    <value>Puts the working days and hours back to Monday to Friday, 09:00 to 17:30. Nothing else changes.</value>
+    <value>将工作日和工作时间恢复为周一至周五 09:00 至 17:30。其他内容不变。</value>
   </data>
   <data name="Pro_Chip_Trial" xml:space="preserve">
-    <value>Trial: {0} days left</value>
+    <value>试用：还剩 {0} 天</value>
     <comment>{0} = days left in the trial (2 to 7)</comment>
   </data>
   <data name="Pro_Chip_TrialLastDay" xml:space="preserve">
-    <value>Trial: last day</value>
+    <value>试用：最后一天</value>
   </data>
   <data name="Pro_Chip_Ended" xml:space="preserve">
-    <value>Trial ended</value>
+    <value>试用已结束</value>
   </data>
   <data name="Pro_Chip_Tip" xml:space="preserve">
-    <value>Your Desk Pal Evolution trial. Select it to see what Pro adds and what always stays free.</value>
+    <value>你的 Desk Pal Evolution 试用版。选择即可查看 Pro 新增的功能以及始终免费的项目。</value>
   </data>
   <data name="Pro_Toast_Title" xml:space="preserve">
-    <value>Your Pro trial ends within a day</value>
+    <value>你的 Pro 试用将在一天内结束</value>
   </data>
   <data name="Pro_Toast_Body" xml:space="preserve">
-    <value>Your choices are saved. Reminders, streaks and everything else you use today stay free.</value>
+    <value>你的选择已保存。提醒、连续记录以及你现在使用的其他一切功能都继续免费。</value>
   </data>
   <data name="Pro_Toast_Button" xml:space="preserve">
-    <value>See Pro</value>
+    <value>查看 Pro</value>
   </data>
   <data name="Pro_Expiry_Title" xml:space="preserve">
-    <value>Your Pro trial has ended</value>
+    <value>你的 Pro 试用已结束</value>
   </data>
   <data name="Pro_Expiry_Stopped" xml:space="preserve">
-    <value>Now off: your own look. Your choices are saved and come back if you get Pro.</value>
+    <value>现已停用：自定义外观。你的选择已保存，购买 Pro 后即可恢复。</value>
   </data>
   <data name="Pro_Expiry_Free" xml:space="preserve">
-    <value>Still free: all reminders, quiet times, goal rings, streaks, Bloop and Sprout, the garden's four stages and 7 days of history.</value>
+    <value>仍然免费：所有提醒、安静时段、目标环、连续记录、Bloop 和 Sprout、花园的四个阶段以及 7 天历史记录。</value>
   </data>
   <data name="Pro_Expiry_Dismiss" xml:space="preserve">
-    <value>Got it</value>
+    <value>知道了</value>
   </data>
   <data name="Tour_Title" xml:space="preserve">
-    <value>Explore Desk Pal</value>
+    <value>探索 Desk Pal</value>
   </data>
   <data name="Tour_Open" xml:space="preserve">
-    <value>Explore Desk Pal</value>
+    <value>探索 Desk Pal</value>
   </data>
   <data name="Tour_Open_Tip" xml:space="preserve">
-    <value>A short guided tour of the app, one stop at a time</value>
+    <value>简短的应用导览，一站一站带你了解</value>
   </data>
   <data name="Settings_Section_Help" xml:space="preserve">
-    <value>Help</value>
+    <value>帮助</value>
   </data>
   <data name="Settings_TourSub" xml:space="preserve">
-    <value>A short tour of what Desk Pal does and where to find it.</value>
+    <value>简短介绍 Desk Pal 的功能及所在位置。</value>
   </data>
   <data name="Tour_Step" xml:space="preserve">
-    <value>Stop {0} of {1}</value>
+    <value>第 {0} 站，共 {1} 站</value>
   </data>
   <data name="Tour_Next" xml:space="preserve">
-    <value>Next</value>
+    <value>下一步</value>
   </data>
   <data name="Tour_Back" xml:space="preserve">
-    <value>Back</value>
+    <value>上一步</value>
   </data>
   <data name="Tour_Done" xml:space="preserve">
-    <value>Done</value>
+    <value>完成</value>
   </data>
   <data name="Tour_ShowMe" xml:space="preserve">
-    <value>Show me</value>
+    <value>查看</value>
   </data>
   <data name="Tour_Skip" xml:space="preserve">
-    <value>Skip</value>
+    <value>跳过</value>
   </data>
   <data name="Tour_Back_Tip" xml:space="preserve">
-    <value>Go back to the previous stop</value>
+    <value>返回上一站</value>
   </data>
   <data name="Tour_ShowMe_Tip" xml:space="preserve">
-    <value>Open this part of Desk Pal in the main window</value>
+    <value>在主窗口中打开 Desk Pal 的此部分</value>
   </data>
   <data name="Tour_Skip_Tip" xml:space="preserve">
-    <value>End the tour</value>
+    <value>结束导览</value>
   </data>
   <data name="Tour_welcome_Title" xml:space="preserve">
-    <value>Hi, I'm Bloop</value>
+    <value>嗨，我是 Bloop</value>
   </data>
   <data name="Tour_welcome_Body" xml:space="preserve">
-    <value>I live in your tray and nudge you to rest your eyes, stretch and walk. This tour takes about a minute and shows where everything is.</value>
+    <value>我住在你的托盘里，会提醒你闭目休息、伸展和走动。这个导览大约需要一分钟，带你看看各项功能在哪里。</value>
   </data>
   <data name="Tour_tray_Title" xml:space="preserve">
-    <value>Find me in the tray</value>
+    <value>在托盘里找到我</value>
   </data>
   <data name="Tour_tray_Body" xml:space="preserve">
-    <value>Click my icon by the clock for the quick panel: pause reminders, take a break now or open the app. If you cannot see it, look in the hidden icons arrow.</value>
+    <value>点击时钟旁我的图标即可打开快捷面板：暂停提醒、立即休息或打开应用。如果看不到，请查看隐藏图标箭头。</value>
   </data>
   <data name="Tour_bloop_Title" xml:space="preserve">
     <value>Bloop</value>
   </data>
   <data name="Tour_bloop_Body" xml:space="preserve">
-    <value>Choose how Bloop looks, from flat to a live 3D model, and turn Bloop's sounds on or off.</value>
+    <value>选择 Bloop 的外观，从平面到实时 3D 模型，并开启或关闭 Bloop 的声音。</value>
   </data>
   <data name="Tour_garden_Title" xml:space="preserve">
-    <value>Garden</value>
+    <value>花园</value>
   </data>
   <data name="Tour_garden_Body" xml:space="preserve">
-    <value>A little garden that grows as you look after yourself. Keep up your breaks and watch it bloom.</value>
+    <value>一个随你照顾自己而成长的小花园。坚持休息，看着它绽放吧。</value>
   </data>
   <data name="Tour_hours_Title" xml:space="preserve">
-    <value>Working hours</value>
+    <value>工作时间</value>
   </data>
   <data name="Tour_hours_Body" xml:space="preserve">
-    <value>Set when your day starts and ends so Bloop stays quiet outside it.</value>
+    <value>设置一天的开始和结束时间，让 Bloop 在工作时间外保持安静。</value>
   </data>
   <data name="Tour_appearance_Title" xml:space="preserve">
-    <value>Make it yours</value>
+    <value>随心定制</value>
   </data>
   <data name="Tour_appearance_Body" xml:space="preserve">
-    <value>Theme, text size, motion and how Bloop is drawn. Everything here is yours to adjust.</value>
+    <value>主题、文字大小、动效以及 Bloop 的绘制方式，这里的一切都由你来调整。</value>
   </data>
   <data name="Tour_language_Title" xml:space="preserve">
-    <value>Your language</value>
+    <value>你的语言</value>
   </data>
   <data name="Tour_language_Body" xml:space="preserve">
-    <value>Desk Pal speaks 20 languages. Switch any time; you get a moment to change back if it does not look right.</value>
+    <value>Desk Pal 支持 20 种语言。可随时切换；如果看起来不对，你还有片刻可以改回来。</value>
   </data>
   <data name="Tour_privacy_Title" xml:space="preserve">
-    <value>Privacy</value>
+    <value>隐私</value>
   </data>
   <data name="Tour_privacy_Body" xml:space="preserve">
-    <value>Your data stays on this PC. Crash reports are optional and never include your files or what you type.</value>
+    <value>你的数据留在这台电脑上。崩溃报告是可选的，绝不包含你的文件或你输入的内容。</value>
   </data>
   <data name="Tour_pro_Title" xml:space="preserve">
     <value>Desk Pal Evolution</value>
   </data>
   <data name="Tour_pro_Body" xml:space="preserve">
-    <value>One purchase unlocks every Pro feature, now and later. Your trial and licence status live here.</value>
+    <value>一次购买即可解锁所有 Pro 功能，现在和以后都是如此。你的试用和许可证状态都在这里。</value>
   </data>
   <data name="Tour_welcome-end_Title" xml:space="preserve">
-    <value>You're all set</value>
+    <value>准备就绪</value>
   </data>
   <data name="Tour_welcome-end_Body" xml:space="preserve">
-    <value>That is the tour. Open it again any time from About, What's new or Settings. Bloop will take it from here.</value>
+    <value>导览到此结束。你随时可以从“关于”、“新增功能”或“设置”重新打开它。接下来就交给 Bloop 吧。</value>
   </data>
   <data name="SendFeedback" xml:space="preserve">
     <value>发送反馈</value>
@@ -1764,115 +1764,115 @@
     <value>打开设置</value>
   </data>
   <data name="SnoozeBreak_HelpText" xml:space="preserve">
-    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+    <value>将休息提醒推迟 5、10 或 15 分钟。</value>
   </data>
   <data name="SnoozeBreak_Tooltip" xml:space="preserve">
-    <value>Snooze break reminder</value>
+    <value>推迟休息提醒</value>
   </data>
   <data name="StartFocus_HelpText" xml:space="preserve">
-    <value>Begins a focused work timer and tracks your daily streak.</value>
+    <value>开始专注工作计时器并记录你的每日连续记录。</value>
   </data>
   <data name="StartFocus_Tooltip" xml:space="preserve">
-    <value>Start a Pomodoro focus session</value>
+    <value>开始番茄钟专注会话</value>
   </data>
   <data name="TakeBreak_HelpText" xml:space="preserve">
-    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+    <value>开始你的休息倒计时，附带护眼和伸展提醒。</value>
   </data>
   <data name="TakeBreak_Tooltip" xml:space="preserve">
-    <value>Start a wellness break now</value>
+    <value>立即开始健康休息</value>
   </data>
   <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
-    <value>Keep the companion character visible above other windows.</value>
+    <value>让伙伴角色保持显示在其他窗口之上。</value>
   </data>
   <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
-    <value>Always on top</value>
+    <value>始终置顶</value>
   </data>
   <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
-    <value>Minutes of work before suggesting a break.</value>
+    <value>建议休息前的工作分钟数。</value>
   </data>
   <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
-    <value>Break interval (minutes)</value>
+    <value>休息间隔（分钟）</value>
   </data>
   <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
-    <value>Length of a Pomodoro focus session.</value>
+    <value>番茄钟专注会话的时长。</value>
   </data>
   <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
-    <value>Focus duration (minutes)</value>
+    <value>专注时长（分钟）</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don't have permission to access this file or folder.</value>
+    <value>你没有权限访问此文件或文件夹。</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
-    <value>Check folder permissions or sign in with an administrator account.</value>
+    <value>请检查文件夹权限或使用管理员账户登录。</value>
   </data>
   <data name="Error_AccessDenied_Title" xml:space="preserve">
-    <value>Access denied</value>
+    <value>拒绝访问</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn't enough free space on the destination drive to complete this operation.</value>
+    <value>目标驱动器上没有足够的可用空间来完成此操作。</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
-    <value>Free up disk space or choose another drive.</value>
+    <value>请释放磁盘空间或选择其他驱动器。</value>
   </data>
   <data name="Error_DiskFull_Title" xml:space="preserve">
-    <value>Not enough disk space</value>
+    <value>磁盘空间不足</value>
   </data>
   <data name="Error_DpFocusAssist_Message" xml:space="preserve">
-    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+    <value>Windows 专注助手处于开启状态，因此休息提醒已暂停。</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
+    <value>请关闭专注助手，或在设置中关闭“遵循 Windows 专注助手”。</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
-    <value>Notifications silenced</value>
+    <value>通知已静音</value>
   </data>
   <data name="Error_FileInUse_Message" xml:space="preserve">
-    <value>Another app is currently using this file.</value>
+    <value>另一个应用当前正在使用此文件。</value>
   </data>
   <data name="Error_FileInUse_Recovery" xml:space="preserve">
-    <value>Close the other app and try again.</value>
+    <value>请关闭其他应用后重试。</value>
   </data>
   <data name="Error_FileInUse_Title" xml:space="preserve">
-    <value>File is in use</value>
+    <value>文件正在使用中</value>
   </data>
   <data name="Error_FileNotFound_Message" xml:space="preserve">
-    <value>This file has been moved or deleted since it was last listed.</value>
+    <value>自上次列出以来，此文件已被移动或删除。</value>
   </data>
   <data name="Error_FileNotFound_Recovery" xml:space="preserve">
-    <value>Browse to the new location or check the Recycle Bin.</value>
+    <value>请浏览到新位置或检查回收站。</value>
   </data>
   <data name="Error_FileNotFound_Title" xml:space="preserve">
-    <value>File not found</value>
+    <value>找不到文件</value>
   </data>
   <data name="Error_GpuFallback_Message" xml:space="preserve">
-    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+    <value>未检测到兼容的 GPU，因此处理已回退到你的 CPU。</value>
   </data>
   <data name="Error_GpuFallback_Recovery" xml:space="preserve">
-    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+    <value>性能可能会较慢。请更新 GPU 驱动程序或选择较小的模型。</value>
   </data>
   <data name="Error_GpuFallback_Title" xml:space="preserve">
-    <value>Running on CPU</value>
+    <value>正在 CPU 上运行</value>
   </data>
   <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
-    <value>Your settings file could not be read and has been restored to defaults.</value>
+    <value>无法读取你的设置文件，已将其恢复为默认值。</value>
   </data>
   <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
-    <value>Review your preferences in Settings.</value>
+    <value>请在设置中检查你的偏好设置。</value>
   </data>
   <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
-    <value>Settings reset</value>
+    <value>设置已重置</value>
   </data>
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
-    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+    <value>开始/停止专注会话 (Ctrl+Shift+F)</value>
   </data>
   <data name="SnoozeBreak_AutomationName" xml:space="preserve">
-    <value>snooze break</value>
+    <value>推迟休息</value>
   </data>
   <data name="StartFocus_AutomationName" xml:space="preserve">
-    <value>start focus</value>
+    <value>开始专注</value>
   </data>
   <data name="TakeBreak_AutomationName" xml:space="preserve">
-    <value>take break</value>
+    <value>休息一下</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
     <value>更多暂停选项</value>
@@ -2085,7 +2085,7 @@
     <value>全屏应用</value>
   </data>
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
-    <value>Midnight Ink</value>
+    <value>午夜墨黑</value>
   </data>
   <data name="Shell_AppMenu_Name" xml:space="preserve">
     <value>Desk Pal 菜单</value>
