@@ -1760,115 +1760,115 @@
     <value>فتح الإعدادات</value>
   </data>
   <data name="SnoozeBreak_HelpText" xml:space="preserve">
-    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+    <value>يؤجّل تذكير الاستراحة لمدة 5 أو 10 أو 15 دقيقة.</value>
   </data>
   <data name="SnoozeBreak_Tooltip" xml:space="preserve">
-    <value>Snooze break reminder</value>
+    <value>تأجيل تذكير الاستراحة</value>
   </data>
   <data name="StartFocus_HelpText" xml:space="preserve">
-    <value>Begins a focused work timer and tracks your daily streak.</value>
+    <value>يبدأ مؤقت عمل مركّز ويتتبّع سلسلتك اليومية.</value>
   </data>
   <data name="StartFocus_Tooltip" xml:space="preserve">
-    <value>Start a Pomodoro focus session</value>
+    <value>بدء جلسة تركيز بومودورو</value>
   </data>
   <data name="TakeBreak_HelpText" xml:space="preserve">
-    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+    <value>يبدأ العد التنازلي لاستراحتك مع تذكيرات إراحة العينين والتمدد.</value>
   </data>
   <data name="TakeBreak_Tooltip" xml:space="preserve">
-    <value>Start a wellness break now</value>
+    <value>بدء استراحة صحية الآن</value>
   </data>
   <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
-    <value>Keep the companion character visible above other windows.</value>
+    <value>إبقاء الشخصية المرافقة ظاهرة فوق النوافذ الأخرى.</value>
   </data>
   <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
-    <value>Always on top</value>
+    <value>في المقدمة دائمًا</value>
   </data>
   <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
-    <value>Minutes of work before suggesting a break.</value>
+    <value>دقائق العمل قبل اقتراح استراحة.</value>
   </data>
   <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
-    <value>Break interval (minutes)</value>
+    <value>الفاصل بين الاستراحات (بالدقائق)</value>
   </data>
   <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
-    <value>Length of a Pomodoro focus session.</value>
+    <value>مدة جلسة تركيز بومودورو.</value>
   </data>
   <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
-    <value>Focus duration (minutes)</value>
+    <value>مدة التركيز (بالدقائق)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don't have permission to access this file or folder.</value>
+    <value>ليس لديك إذن للوصول إلى هذا الملف أو المجلد.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
-    <value>Check folder permissions or sign in with an administrator account.</value>
+    <value>تحقّق من أذونات المجلد أو سجّل الدخول بحساب مسؤول.</value>
   </data>
   <data name="Error_AccessDenied_Title" xml:space="preserve">
-    <value>Access denied</value>
+    <value>تم رفض الوصول</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn't enough free space on the destination drive to complete this operation.</value>
+    <value>لا توجد مساحة حرة كافية على محرك الأقراص الوجهة لإكمال هذه العملية.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
-    <value>Free up disk space or choose another drive.</value>
+    <value>حرّر مساحة على القرص أو اختر محرك أقراص آخر.</value>
   </data>
   <data name="Error_DiskFull_Title" xml:space="preserve">
-    <value>Not enough disk space</value>
+    <value>مساحة القرص غير كافية</value>
   </data>
   <data name="Error_DpFocusAssist_Message" xml:space="preserve">
-    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+    <value>مساعد التركيز في Windows نشط، لذا توقفت إشعارات الاستراحة مؤقتًا.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
+    <value>عطّل مساعد التركيز أو أوقف «احترام مساعد التركيز في Windows» من الإعدادات.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
-    <value>Notifications silenced</value>
+    <value>تم كتم الإشعارات</value>
   </data>
   <data name="Error_FileInUse_Message" xml:space="preserve">
-    <value>Another app is currently using this file.</value>
+    <value>يستخدم تطبيق آخر هذا الملف حاليًا.</value>
   </data>
   <data name="Error_FileInUse_Recovery" xml:space="preserve">
-    <value>Close the other app and try again.</value>
+    <value>أغلق التطبيق الآخر وحاول مرة أخرى.</value>
   </data>
   <data name="Error_FileInUse_Title" xml:space="preserve">
-    <value>File is in use</value>
+    <value>الملف قيد الاستخدام</value>
   </data>
   <data name="Error_FileNotFound_Message" xml:space="preserve">
-    <value>This file has been moved or deleted since it was last listed.</value>
+    <value>تم نقل هذا الملف أو حذفه منذ آخر مرة تم فيها إدراجه.</value>
   </data>
   <data name="Error_FileNotFound_Recovery" xml:space="preserve">
-    <value>Browse to the new location or check the Recycle Bin.</value>
+    <value>استعرض إلى الموقع الجديد أو تحقّق من سلة المحذوفات.</value>
   </data>
   <data name="Error_FileNotFound_Title" xml:space="preserve">
-    <value>File not found</value>
+    <value>لم يتم العثور على الملف</value>
   </data>
   <data name="Error_GpuFallback_Message" xml:space="preserve">
-    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+    <value>لم يتم اكتشاف وحدة معالجة رسوميات متوافقة، لذا انتقلت المعالجة إلى وحدة المعالجة المركزية.</value>
   </data>
   <data name="Error_GpuFallback_Recovery" xml:space="preserve">
-    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+    <value>قد يكون الأداء أبطأ. حدّث برامج تشغيل وحدة معالجة الرسوميات أو اختر نموذجًا أصغر.</value>
   </data>
   <data name="Error_GpuFallback_Title" xml:space="preserve">
-    <value>Running on CPU</value>
+    <value>يعمل على وحدة المعالجة المركزية</value>
   </data>
   <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
-    <value>Your settings file could not be read and has been restored to defaults.</value>
+    <value>تعذّرت قراءة ملف الإعدادات وتمت استعادته إلى القيم الافتراضية.</value>
   </data>
   <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
-    <value>Review your preferences in Settings.</value>
+    <value>راجع تفضيلاتك في الإعدادات.</value>
   </data>
   <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
-    <value>Settings reset</value>
+    <value>تمت إعادة تعيين الإعدادات</value>
   </data>
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
-    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+    <value>بدء/إيقاف جلسة التركيز (Ctrl+Shift+F)</value>
   </data>
   <data name="SnoozeBreak_AutomationName" xml:space="preserve">
-    <value>snooze break</value>
+    <value>تأجيل الاستراحة</value>
   </data>
   <data name="StartFocus_AutomationName" xml:space="preserve">
-    <value>start focus</value>
+    <value>بدء التركيز</value>
   </data>
   <data name="TakeBreak_AutomationName" xml:space="preserve">
-    <value>take break</value>
+    <value>أخذ استراحة</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
     <value>المزيد من خيارات الإيقاف المؤقت</value>
@@ -2081,7 +2081,7 @@
     <value>تطبيق بملء الشاشة</value>
   </data>
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
-    <value>Midnight Ink</value>
+    <value>حبر منتصف الليل</value>
   </data>
   <data name="Shell_AppMenu_Name" xml:space="preserve">
     <value>قائمة Desk Pal</value>
