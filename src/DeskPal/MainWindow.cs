@@ -527,9 +527,11 @@ public sealed class MainWindow : Window
 
     private void RefreshGuardLine()
     {
-        if ((_ctx.Hub.File.StatusLine() ?? _ctx.Hub.StateFile.StatusLine()) is { } line)
+        // Both files can have something to say (after going back to an older version): each is named.
+        var lines = new[] { _ctx.Hub.File.StatusLine(), _ctx.Hub.StateFile.StatusLine() }.OfType<(string Key, object[] Args)>().Select(l => Loc.Format(l.Key, l.Args)).ToList();
+        if (lines.Count > 0)
         {
-            _guardText.Text = Loc.Format(line.Key, line.Args);
+            _guardText.Text = string.Join(Environment.NewLine, lines);
             AutomationProperties.SetName(_guardLine, _guardText.Text);
             _guardLine.Visibility = Visibility.Visible;
         }
