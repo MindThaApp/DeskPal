@@ -1,3 +1,4 @@
+using CrashPrivacy;
 using DeskPal.Core;
 using Sentry;
 using Sentry.Protocol;
@@ -13,12 +14,14 @@ internal static class CrashSentryScrubber
     public const string ConsentTag = "dp.consented";
     public const string LogTailName = "log-tail.txt";
 
+    // Stands for the name of a tag, an extra or a breadcrumb value when the name itself held something personal.
+    private const string RemovedKey = "removed";
+
     private static readonly string[] KeptContexts = ["os", "runtime"];
 
     internal static void ConfigureOptions(
         SentryOptions options,
         string dsn,
-        CrashReportingMode mode,
         string release,
         string environment,
         string cacheDirectoryPath,
@@ -30,7 +33,8 @@ internal static class CrashSentryScrubber
         options.SendDefaultPii = false;
         options.IsEnvironmentUser = false;
         options.ServerName = string.Empty;
-        options.AutoSessionTracking = CrashReportGate.TracksSessions(mode);
+        // Nothing goes out at a start or an exit: only a crash or an error sends something.
+        options.AutoSessionTracking = false;
         options.IsGlobalModeEnabled = true;
         options.Release = release;
         options.Environment = environment;
@@ -83,9 +87,9 @@ internal static class CrashSentryScrubber
             Scrub(evt, redactor);
             return admit(consented, () => serialize(evt)) ? evt : null;
         }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
+        catch (Exception)
         {
-            // Unsure what is in it: it does not go.
+            // Unsure what is in it: it does not go. That includes running out of memory half way.
             return null;
         }
     }
@@ -97,18 +101,35 @@ internal static class CrashSentryScrubber
 
         try
         {
-            var data = crumb.Data?.ToDictionary(static p => p.Key, p => redactor.Redact(p.Value) ?? string.Empty);
-            return new Breadcrumb(
-                redactor.Redact(crumb.Message) ?? string.Empty,
-                crumb.Type ?? "default",
-                data,
-                redactor.Redact(crumb.Category),
-                crumb.Level);
+            var message = redactor.Redact(crumb.Message);
+            var type = redactor.Redact(crumb.Type);
+            var category = redactor.Redact(crumb.Category);
+            var data = crumb.Data is null ? null : ScrubValues(crumb.Data, redactor);
+            // A clean one stays as it is, with the time it was made.
+            if (message == crumb.Message && type == crumb.Type && category == crumb.Category
+                && (data is null || data.SequenceEqual(crumb.Data!))) return crumb;
+            return new Breadcrumb(message ?? string.Empty, type ?? "default", data, category, crumb.Level);
         }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
+        catch (Exception)
         {
             return null;
         }
+    }
+
+    // The names can hold as much as the values.
+    private static Dictionary<string, string> ScrubValues(IEnumerable<KeyValuePair<string, string>> values, CrashReportRedactor redactor)
+    {
+        var result = new Dictionary<string, string>();
+        foreach (var (key, value) in values) result[CleanKey(key, redactor, result.ContainsKey)] = redactor.Redact(value) ?? string.Empty;
+        return result;
+    }
+
+    private static string CleanKey(string key, CrashReportRedactor redactor, Func<string, bool> taken)
+    {
+        if (redactor.Redact(key) == key && !taken(key)) return key;
+        var name = RemovedKey;
+        for (var i = 2; taken(name); i++) name = $"{RemovedKey}-{i}";
+        return name;
     }
 
     internal static void Scrub(SentryEvent evt, CrashReportRedactor Redactor)
@@ -137,7 +158,21 @@ internal static class CrashSentryScrubber
 
         if (evt.Contexts.ContainsKey("os"))
         {
+            evt.Contexts.OperatingSystem.Name = Redactor.Redact(evt.Contexts.OperatingSystem.Name);
             evt.Contexts.OperatingSystem.RawDescription = Redactor.Redact(evt.Contexts.OperatingSystem.RawDescription);
+        }
+
+        if (evt.Contexts.ContainsKey("runtime"))
+        {
+            evt.Contexts.Runtime.Name = Redactor.Redact(evt.Contexts.Runtime.Name);
+            evt.Contexts.Runtime.RawDescription = Redactor.Redact(evt.Contexts.Runtime.RawDescription);
+            evt.Contexts.Runtime.Identifier = Redactor.Redact(evt.Contexts.Runtime.Identifier);
+        }
+
+        // "{{ default }}" and type names stay, so grouping only changes where a fingerprint held something personal.
+        if (evt.Fingerprint is { Count: > 0 } fingerprint)
+        {
+            evt.SetFingerprint(fingerprint.Select(f => Redactor.Redact(f)).ToArray());
         }
 
         if (evt.Breadcrumbs is ICollection<Breadcrumb> crumbs)
@@ -167,7 +202,11 @@ internal static class CrashSentryScrubber
 
             if (exception.Mechanism is { } mechanism)
             {
+                mechanism.Type = Redactor.Redact(mechanism.Type);
                 mechanism.Description = Redactor.Redact(mechanism.Description);
+                mechanism.Source = Redactor.Redact(mechanism.Source);
+                mechanism.HelpLink = Redactor.Redact(mechanism.HelpLink);
+                mechanism.Meta.Clear();
                 mechanism.Data.Clear();
             }
 
@@ -180,15 +219,18 @@ internal static class CrashSentryScrubber
             RedactFrames(thread.Stacktrace);
         }
 
-        foreach (var (key, value) in evt.Extra.ToList())
+        // An extra has no public way out but its own dictionary. When that is not there, the event is dropped (see FilterBeforeSend).
+        var extras = (IDictionary<string, object?>)evt.Extra;
+        var extraValues = extras.ToList();
+        extras.Clear();
+        foreach (var (key, value) in extraValues)
         {
-            evt.SetExtra(key, value is string text ? Redactor.Redact(text) : value?.ToString() is { } other ? Redactor.Redact(other) : null);
+            extras[CleanKey(key, Redactor, extras.ContainsKey)] = Redactor.Redact(value?.ToString());
         }
 
-        foreach (var (key, value) in evt.Tags.ToList())
-        {
-            evt.SetTag(key, Redactor.Redact(value) ?? string.Empty);
-        }
+        var tags = evt.Tags.ToList();
+        foreach (var (key, _) in tags) evt.UnsetTag(key);
+        foreach (var (key, value) in ScrubValues(tags, Redactor)) evt.SetTag(key, value);
 
         void RedactFrames(SentryStackTrace? stack)
         {
@@ -211,7 +253,7 @@ internal static class CrashSentryScrubber
     {
         using var stream = attachment.Content.GetStream();
         using var reader = new System.IO.StreamReader(stream, System.Text.Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
-        var scrubbed = redactor.Redact(reader.ReadToEnd()) ?? string.Empty;
+        var scrubbed = redactor.RedactLog(reader.ReadToEnd());
         return new SentryAttachment(
             attachment.Type,
             new ByteAttachmentContent(System.Text.Encoding.UTF8.GetBytes(scrubbed)),
