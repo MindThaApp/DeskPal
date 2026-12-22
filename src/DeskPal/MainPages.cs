@@ -27,14 +27,14 @@ internal static class PageKit
 
     public static TextBlock Title(string text)
     {
-        var t = new TextBlock { Text = text, FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        var t = new TextBlock { Text = text, FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
         AutomationProperties.SetHeadingLevel(t, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1);
         return t;
     }
 
     public static TextBlock Heading(string text)
     {
-        var t = new TextBlock { Text = text, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        var t = new TextBlock { Text = text, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
         AutomationProperties.SetHeadingLevel(t, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level2);
         return t;
     }
@@ -42,7 +42,7 @@ internal static class PageKit
     // A value below 1 means secondary text: it takes the theme's secondary text brush, it is never faded.
     public static TextBlock Body(string text, double secondaryLevel = 1)
     {
-        var t = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        var t = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap };
         if (secondaryLevel < 1) t.Style = DpStyles.Secondary;
         return t;
     }
@@ -98,7 +98,6 @@ public sealed class BloopPage : Page
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Bottom,
             Margin = new Thickness(0, 0, 16, 8),
-            IsTextSelectionEnabled = true,
             Style = (Style)Application.Current.Resources["DpDeskTextStyle"],
         };
         var desk = new Border
@@ -170,7 +169,6 @@ public sealed class BloopPage : Page
 
         // ---- ways to play (the gestures the Today stage answers) ----
         var playBody = PageKit.Body(Loc.Get("Bloop_PlayText"));
-        playBody.IsTextSelectionEnabled = true;
         var playCard = Card(new StackPanel { Spacing = 6, Children = { PageKit.Heading(Loc.Get("Bloop_Play")), playBody } });
 
         // ---- sounds ----
@@ -183,8 +181,6 @@ public sealed class BloopPage : Page
         // ---- bond and evolution lines ----
         var bondText = PageKit.Body(Loc.Get("Bloop_BondText"), 0.7);
         var evolutionText = PageKit.Body(Loc.Get("Bloop_EvolutionText"), 0.7);
-        bondText.IsTextSelectionEnabled = true;
-        evolutionText.IsTextSelectionEnabled = true;
         var bondCard = Card(new StackPanel
         {
             Spacing = 4,
@@ -325,7 +321,6 @@ public sealed class GardenPage : Page
                     FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                     TextWrapping = TextWrapping.Wrap,
                     TextAlignment = TextAlignment.Center,
-                    IsTextSelectionEnabled = true,
                     Style = (Style)Application.Current.Resources["DpRibbonNowTextStyle"],
                 },
             };
@@ -339,7 +334,7 @@ public sealed class GardenPage : Page
                     VerticalAlignment = VerticalAlignment.Top,
                     Children =
                     {
-                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["DpShelfTextStyle"] },
+                        new TextBlock { Text = label, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Style = (Style)Application.Current.Resources["DpShelfTextStyle"] },
                         badge,
                     },
                 },
@@ -397,11 +392,10 @@ public sealed class GardenPage : Page
             FontSize = 28,
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap,
-            IsTextSelectionEnabled = true,
             Style = (Style)Application.Current.Resources["DpShelfTextStyle"],
         };
         AutomationProperties.SetHeadingLevel(heading, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1);
-        var intro = new TextBlock { Text = Loc.Get("Garden_Intro"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["DpShelfTextStyle"] };
+        var intro = new TextBlock { Text = Loc.Get("Garden_Intro"), TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["DpShelfTextStyle"] };
         var header = new StackPanel { Spacing = 4, Margin = new Thickness(24, 22, 24, 12), Children = { heading, intro } };
         var shelf = new Grid { MinHeight = 380 };
         shelf.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });

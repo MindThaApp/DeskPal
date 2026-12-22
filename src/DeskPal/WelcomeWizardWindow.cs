@@ -560,7 +560,7 @@ internal sealed class WelcomeWizardWindow : Window
         var icon = (FontIcon)XamlReader.Load("<FontIcon xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' FontSize='16' VerticalAlignment='Top' Margin='0,2,0,0' Foreground='{ThemeResource TextFillColorSecondaryBrush}' />");
         icon.Glyph = glyph;
         AutomationProperties.SetAccessibilityView(icon, AccessibilityView.Raw);
-        var text = new TextBlock { Text = Loc.Get(textKey), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        var text = new TextBlock { Text = Loc.Get(textKey), TextWrapping = TextWrapping.Wrap };
         Grid.SetColumn(text, 1);
         row.Children.Add(icon);
         row.Children.Add(text);

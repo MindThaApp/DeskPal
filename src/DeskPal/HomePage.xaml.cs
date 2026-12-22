@@ -411,7 +411,7 @@ public sealed partial class HomePage : Page, IDisposable
         var s = _ctx.Hub.Settings;
         if (!s.CrashNoticePending) return;
         var panel = new StackPanel { Spacing = 6 };
-        panel.Children.Add(new TextBlock { Text = Loc.Get("Crash_NoticeTitle"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        panel.Children.Add(new TextBlock { Text = Loc.Get("Crash_NoticeTitle"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         panel.Children.Add(CrashConsentUi.Build(_ctx.Hub, () => _ctx.Navigate("settings#" + Loc.Get("Settings_Section_Privacy"))));
         var done = new Button { Content = Loc.Get("Crash_NoticeDone"), HorizontalAlignment = HorizontalAlignment.Left };
         AutomationProperties.SetName(done, Loc.Get("Crash_NoticeDone"));
@@ -898,7 +898,7 @@ public sealed partial class HomePage : Page, IDisposable
         AutomationProperties.SetName(TipSearchButton, searchLabel);
         AutomationProperties.SetHelpText(TipSearchButton, searchTip);
         AutomationProperties.SetAcceleratorKey(TipSearchButton, "Ctrl+K");
-        NoticeBar.SetContent(TipBar, TipBar.Message);
+        NoticeBar.SetContent(TipBar, NoticeBar.MessageOf(TipBar));
 
         TrayFailedBar.Title = Loc.Get("Home_TrayFailed_Title");
         NoticeBar.SetContent(
