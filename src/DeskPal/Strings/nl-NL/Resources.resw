@@ -2175,6 +2175,19 @@ Deze Desk Pal leest tot versie: {2}
 Kopie: {3}
 Wijzigingen die je nu maakt, worden niet opgeslagen.</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>Je reeksen zijn opgeslagen door een nieuwere Desk Pal (versie {0}). Deze versie wijzigt ze niet, dus pauzes die je nu vastlegt, worden niet opgeslagen. Het nieuwere bestand blijft bewaard als {1}.</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>Desk Pal kon je reeksen niet lezen ({0}). Het bestand blijft zoals het is, dus pauzes die je nu vastlegt, worden niet opgeslagen. Sluit andere apps die het mogelijk gebruiken en start Desk Pal opnieuw.</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>Reeksenbestand: {0}
+Versie in het bestand: {1}
+Deze Desk Pal leest tot versie: {2}
+Kopie: {3}
+Pauzes die je nu vastlegt, worden niet opgeslagen.</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Details kopiëren</value>
   </data>

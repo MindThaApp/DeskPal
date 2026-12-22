@@ -148,7 +148,7 @@ public sealed class MainWindow : Window
         Grid.SetRow(switcherRow, 1);
         _root.Children.Add(switcherRow);
 
-        // The one status line for a settings file written by a newer Desk Pal: selectable, with Copy details.
+        // The one status line for a settings or state file that is not saved (from a newer Desk Pal, or unreadable): selectable, with Copy details.
         _guardText = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, VerticalAlignment = VerticalAlignment.Center };
         var warn = new FontIcon { Glyph = "\uE7BA", FontSize = 16, Style = (Style)Application.Current.Resources["DpCautionIconStyle"] };
         AutomationProperties.SetAccessibilityView(warn, AccessibilityView.Raw);
@@ -183,7 +183,8 @@ public sealed class MainWindow : Window
         _root.Children.Add(_guardLine);
         Action onNewer = () => DispatcherQueue.TryEnqueue(() => TickGuard.Run("settings-newer", () => { RefreshGuardLine(); ApplyState(animate: false); }));
         ctx.Hub.File.StatusChanged += onNewer;
-        Closed += (_, _) => ctx.Hub.File.StatusChanged -= onNewer;
+        ctx.Hub.StateFile.StatusChanged += onNewer;
+        Closed += (_, _) => { ctx.Hub.File.StatusChanged -= onNewer; ctx.Hub.StateFile.StatusChanged -= onNewer; };
 
         _host.RenderTransform = _hostSlide;
         AutomationProperties.SetAutomationId(_host, ShellRoutes.ContentId);
@@ -526,7 +527,7 @@ public sealed class MainWindow : Window
 
     private void RefreshGuardLine()
     {
-        if (_ctx.Hub.File.StatusLine() is { } line)
+        if ((_ctx.Hub.File.StatusLine() ?? _ctx.Hub.StateFile.StatusLine()) is { } line)
         {
             _guardText.Text = Loc.Format(line.Key, line.Args);
             AutomationProperties.SetName(_guardLine, _guardText.Text);
@@ -537,8 +538,9 @@ public sealed class MainWindow : Window
 
     private void CopyGuardDetails()
     {
-        if (_ctx.Hub.File.Details() is not { } details) return;
-        var text = _guardText.Text + Environment.NewLine + Environment.NewLine + Loc.Format(details.Key, details.Args);
+        var text = _guardText.Text;
+        foreach (var details in new[] { _ctx.Hub.File.Details(), _ctx.Hub.StateFile.Details() })
+            if (details is { } d) text += Environment.NewLine + Environment.NewLine + Loc.Format(d.Key, d.Args);
         var package = new DataPackage();
         package.SetText(text);
         Clipboard.SetContent(package);

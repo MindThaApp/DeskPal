@@ -2175,6 +2175,19 @@
 Копия: {3}
 Изменения, сделанные сейчас, не сохраняются.</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>Ваши серии сохранены более новой версией Desk Pal (версия {0}). Эта версия их не изменит, поэтому отмеченные сейчас перерывы не сохраняются. Более новый файл хранится как {1}.</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>Desk Pal не удалось прочитать ваши серии ({0}). Файл остаётся без изменений, поэтому отмеченные сейчас перерывы не сохраняются. Закройте другие приложения, которые могут его использовать, и перезапустите Desk Pal.</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>Файл серий: {0}
+Версия в файле: {1}
+Этот Desk Pal читает версии до: {2}
+Копия: {3}
+Отмеченные сейчас перерывы не сохраняются.</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Копировать подробности</value>
   </data>

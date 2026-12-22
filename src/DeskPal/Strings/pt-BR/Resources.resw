@@ -2175,6 +2175,19 @@ Este Desk Pal lê até a versão: {2}
 Cópia: {3}
 As alterações feitas agora não são salvas.</value>
   </data>
+  <data name="State_Newer_Status" xml:space="preserve">
+    <value>Suas sequências foram salvas por um Desk Pal mais novo (versão {0}). Esta versão não vai alterá-las, então as pausas registradas agora não são salvas. O arquivo mais novo foi mantido como {1}.</value>
+  </data>
+  <data name="State_Unreadable_Status" xml:space="preserve">
+    <value>O Desk Pal não conseguiu ler suas sequências ({0}). O arquivo fica como está, então as pausas registradas agora não são salvas. Feche outros aplicativos que possam estar usando o arquivo e reinicie o Desk Pal.</value>
+  </data>
+  <data name="State_File_Details" xml:space="preserve">
+    <value>Arquivo de sequências: {0}
+Versão no arquivo: {1}
+Este Desk Pal lê até a versão: {2}
+Cópia: {3}
+As pausas registradas agora não são salvas.</value>
+  </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copiar detalhes</value>
   </data>

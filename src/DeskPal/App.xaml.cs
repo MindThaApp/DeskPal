@@ -21,6 +21,7 @@ public partial class App : Application
     private DispatcherQueue _dq = null!;
     private DeskPalSettings _settings = new();
     private SettingsFile _settingsFile = null!;
+    private StateFile _stateFile = null!;
     private NudgeScheduler _scheduler = null!;
     private ICommandRouter _router = null!;
     private readonly IBusyStateProvider _busy = new ShellBusyStateProvider();
@@ -141,12 +142,21 @@ public partial class App : Application
             Logger.Log("incomplete store call from previous run: " + incompleteStoreMarker);
             CrashReporting.StoreBreadcrumb("incomplete-previous-store-call");
         }
-        var state = JsonFileStore.Load<DeskPalState>(AppData.StatePath, TimeProvider.System);
-        if (JsonFileStore.IsWriteProtected(AppData.StatePath)) Logger.Log("state file could not be read; running on defaults and not saving over it");
+        _stateFile = new StateFile(AppData.StatePath, TimeProvider.System);
+        var state = _stateFile.Load();
+        if (_stateFile.IsNewerVersion)
+            Logger.Log($"state file is from a newer Desk Pal (version {_stateFile.FileVersion}); never saving over it; copy: {_stateFile.BackupPath ?? _stateFile.BackupError}");
+        if (_stateFile.IsUnreadable) Logger.Log("state file could not be read; running on defaults and not saving over it");
         _ui = state.Ui ??= new MainWindowUi();
+        if (_stateFile.IsNewerVersion || _stateFile.IsUnreadable)
+        {
+            // There is a state file, so this is not a first run: the setup must not start again and save its choices over the settings.
+            _ui.FirstRunShown = true;
+            if (string.IsNullOrEmpty(_ui.WhatsNewSeen)) _ui.WhatsNewSeen = AppVersion;
+        }
         _scheduler = new NudgeScheduler(TimeProvider.System, _settings, state);
         _router = _scheduler;
-        _hub = new SettingsHub(_settings, _scheduler, _settingsFile);
+        _hub = new SettingsHub(_settings, _scheduler, _settingsFile, _stateFile);
         _hub.SaveFailed += () => _dq.TryEnqueue(ShowSaveFailedNotice);
         StartPro();
         _hub.ChangeLanguage = ChangeLanguage;
@@ -595,7 +605,7 @@ public partial class App : Application
         {
             var snapshot = _scheduler.Snapshot();
             snapshot.Ui = _ui;
-            JsonFileStore.Save(AppData.StatePath, snapshot);
+            _stateFile.Save(snapshot); // keeps a newer file as it is; the main window's status line says so
         }
         catch (Exception ex) { Logger.Log("state save failed: " + ex.Message); }
     }
@@ -938,12 +948,14 @@ public partial class App : Application
         catch (Exception ex) { Logger.Log("save notice failed: " + ex.Message); }
     }
 
-    // A settings file from a newer Desk Pal is never replaced, not even by a temp file: its temps are not offered.
+    // A settings or state file from a newer Desk Pal is never replaced, not even by a temp file: its temps are not offered.
     private string? SettingsTempToRestore() => _settingsFile.CheckNewer() ? null : JsonFileStore.FindNewerTemp<DeskPalSettings>(AppData.SettingsPath);
+
+    private string? StateTempToRestore() => _stateFile.CheckNewer() ? null : JsonFileStore.FindNewerTemp<DeskPalState>(AppData.StatePath);
 
     private bool HasPendingRestoreFiles() =>
         !AppData.IsDebugRun && (SettingsTempToRestore() is not null
-                                || JsonFileStore.FindNewerTemp<DeskPalState>(AppData.StatePath) is not null);
+                                || StateTempToRestore() is not null);
 
     // A save that never finished can leave its temp file behind with newer data. Offer to restore it (nothing happens until the user agrees).
     private void OfferRestore()
@@ -951,7 +963,7 @@ public partial class App : Application
         try
         {
             var found = SettingsTempToRestore() is not null
-                        || JsonFileStore.FindNewerTemp<DeskPalState>(AppData.StatePath) is not null;
+                        || StateTempToRestore() is not null;
             if (!found) return;
             Logger.Log("newer unsaved data found; offering restore");
             var toast = new AppNotificationBuilder()
@@ -972,7 +984,7 @@ public partial class App : Application
     {
         var restored = false;
         var s = SettingsTempToRestore();
-        var t = JsonFileStore.FindNewerTemp<DeskPalState>(AppData.StatePath);
+        var t = StateTempToRestore();
         if (s is null && t is null) return; // nothing to restore any more: no restart
         _restoring = true;
         if (s is not null) { JsonFileStore.BlockWrites(AppData.SettingsPath); restored |= JsonFileStore.RestoreFromTemp<DeskPalSettings>(AppData.SettingsPath, s); }
