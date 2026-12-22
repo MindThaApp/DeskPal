@@ -273,6 +273,7 @@ public sealed class NudgeScheduler : ICommandRouter
                 known.EyeBreaks += day.EyeBreaks;
                 known.Walks += day.Walks;
                 known.WaterMl += day.WaterMl;
+                known.Relaxed |= day.Relaxed; // paused by hand on that day: it still never breaks a streak
             }
             if (run.PausedDate > _book.PausedDate) _book.PausedDate = run.PausedDate;
             if (run.RecapShownWeek > _book.RecapShownWeek) _book.RecapShownWeek = run.RecapShownWeek;
