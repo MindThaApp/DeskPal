@@ -1760,115 +1760,115 @@
     <value>Mở cài đặt</value>
   </data>
   <data name="SnoozeBreak_HelpText" xml:space="preserve">
-    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+    <value>Hoãn lời nhắc nghỉ thêm 5, 10 hoặc 15 phút.</value>
   </data>
   <data name="SnoozeBreak_Tooltip" xml:space="preserve">
-    <value>Snooze break reminder</value>
+    <value>Báo lại lời nhắc nghỉ</value>
   </data>
   <data name="StartFocus_HelpText" xml:space="preserve">
-    <value>Begins a focused work timer and tracks your daily streak.</value>
+    <value>Bắt đầu bộ đếm giờ làm việc tập trung và theo dõi chuỗi ngày của bạn.</value>
   </data>
   <data name="StartFocus_Tooltip" xml:space="preserve">
-    <value>Start a Pomodoro focus session</value>
+    <value>Bắt đầu phiên tập trung Pomodoro</value>
   </data>
   <data name="TakeBreak_HelpText" xml:space="preserve">
-    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+    <value>Bắt đầu đếm ngược giờ nghỉ với lời nhắc nghỉ mắt và giãn cơ.</value>
   </data>
   <data name="TakeBreak_Tooltip" xml:space="preserve">
-    <value>Start a wellness break now</value>
+    <value>Bắt đầu nghỉ thư giãn ngay</value>
   </data>
   <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
-    <value>Keep the companion character visible above other windows.</value>
+    <value>Giữ nhân vật đồng hành luôn hiển thị trên các cửa sổ khác.</value>
   </data>
   <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
-    <value>Always on top</value>
+    <value>Luôn ở trên cùng</value>
   </data>
   <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
-    <value>Minutes of work before suggesting a break.</value>
+    <value>Số phút làm việc trước khi gợi ý nghỉ.</value>
   </data>
   <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
-    <value>Break interval (minutes)</value>
+    <value>Khoảng cách giữa các lần nghỉ (phút)</value>
   </data>
   <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
-    <value>Length of a Pomodoro focus session.</value>
+    <value>Thời lượng một phiên tập trung Pomodoro.</value>
   </data>
   <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
-    <value>Focus duration (minutes)</value>
+    <value>Thời lượng tập trung (phút)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don't have permission to access this file or folder.</value>
+    <value>Bạn không có quyền truy cập tệp hoặc thư mục này.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
-    <value>Check folder permissions or sign in with an administrator account.</value>
+    <value>Kiểm tra quyền thư mục hoặc đăng nhập bằng tài khoản quản trị viên.</value>
   </data>
   <data name="Error_AccessDenied_Title" xml:space="preserve">
-    <value>Access denied</value>
+    <value>Truy cập bị từ chối</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn't enough free space on the destination drive to complete this operation.</value>
+    <value>Không đủ dung lượng trống trên ổ đĩa đích để hoàn tất thao tác này.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
-    <value>Free up disk space or choose another drive.</value>
+    <value>Giải phóng dung lượng đĩa hoặc chọn ổ đĩa khác.</value>
   </data>
   <data name="Error_DiskFull_Title" xml:space="preserve">
-    <value>Not enough disk space</value>
+    <value>Không đủ dung lượng đĩa</value>
   </data>
   <data name="Error_DpFocusAssist_Message" xml:space="preserve">
-    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+    <value>Hỗ trợ tập trung của Windows đang bật nên thông báo nghỉ đã tạm dừng.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
+    <value>Tắt Hỗ trợ tập trung hoặc tắt 'Tuân theo Hỗ trợ tập trung của Windows' trong Cài đặt.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
-    <value>Notifications silenced</value>
+    <value>Đã tắt tiếng thông báo</value>
   </data>
   <data name="Error_FileInUse_Message" xml:space="preserve">
-    <value>Another app is currently using this file.</value>
+    <value>Một ứng dụng khác hiện đang sử dụng tệp này.</value>
   </data>
   <data name="Error_FileInUse_Recovery" xml:space="preserve">
-    <value>Close the other app and try again.</value>
+    <value>Đóng ứng dụng kia và thử lại.</value>
   </data>
   <data name="Error_FileInUse_Title" xml:space="preserve">
-    <value>File is in use</value>
+    <value>Tệp đang được sử dụng</value>
   </data>
   <data name="Error_FileNotFound_Message" xml:space="preserve">
-    <value>This file has been moved or deleted since it was last listed.</value>
+    <value>Tệp này đã bị di chuyển hoặc xóa kể từ lần liệt kê gần nhất.</value>
   </data>
   <data name="Error_FileNotFound_Recovery" xml:space="preserve">
-    <value>Browse to the new location or check the Recycle Bin.</value>
+    <value>Duyệt đến vị trí mới hoặc kiểm tra Thùng rác.</value>
   </data>
   <data name="Error_FileNotFound_Title" xml:space="preserve">
-    <value>File not found</value>
+    <value>Không tìm thấy tệp</value>
   </data>
   <data name="Error_GpuFallback_Message" xml:space="preserve">
-    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+    <value>Không phát hiện thấy GPU tương thích nên quá trình xử lý đã chuyển sang CPU của bạn.</value>
   </data>
   <data name="Error_GpuFallback_Recovery" xml:space="preserve">
-    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+    <value>Hiệu năng có thể chậm hơn. Hãy cập nhật trình điều khiển GPU hoặc chọn mô hình nhỏ hơn.</value>
   </data>
   <data name="Error_GpuFallback_Title" xml:space="preserve">
-    <value>Running on CPU</value>
+    <value>Đang chạy trên CPU</value>
   </data>
   <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
-    <value>Your settings file could not be read and has been restored to defaults.</value>
+    <value>Không thể đọc tệp cài đặt của bạn và cài đặt đã được khôi phục về mặc định.</value>
   </data>
   <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
-    <value>Review your preferences in Settings.</value>
+    <value>Xem lại tùy chọn của bạn trong Cài đặt.</value>
   </data>
   <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
-    <value>Settings reset</value>
+    <value>Đã đặt lại cài đặt</value>
   </data>
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
-    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+    <value>Bắt đầu/Dừng phiên tập trung (Ctrl+Shift+F)</value>
   </data>
   <data name="SnoozeBreak_AutomationName" xml:space="preserve">
-    <value>snooze break</value>
+    <value>báo lại giờ nghỉ</value>
   </data>
   <data name="StartFocus_AutomationName" xml:space="preserve">
-    <value>start focus</value>
+    <value>bắt đầu tập trung</value>
   </data>
   <data name="TakeBreak_AutomationName" xml:space="preserve">
-    <value>take break</value>
+    <value>nghỉ ngơi</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
     <value>Thêm tùy chọn tạm dừng</value>
@@ -2081,7 +2081,7 @@
     <value>Ứng dụng toàn màn hình</value>
   </data>
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
-    <value>Midnight Ink</value>
+    <value>Mực nửa đêm</value>
   </data>
   <data name="Shell_AppMenu_Name" xml:space="preserve">
     <value>Menu Desk Pal</value>

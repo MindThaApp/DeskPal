@@ -1121,13 +1121,13 @@
     <value>Biru langit</value>
   </data>
   <data name="Custom_Colour_Mint" xml:space="preserve">
-    <value>Mint</value>
+    <value>Hijau mint</value>
   </data>
   <data name="Custom_Colour_Peach" xml:space="preserve">
     <value>Persik</value>
   </data>
   <data name="Custom_Colour_Lilac" xml:space="preserve">
-    <value>Lilac</value>
+    <value>Ungu lilac</value>
   </data>
   <data name="Custom_Colour_Sunny" xml:space="preserve">
     <value>Kuning cerah</value>
@@ -1193,7 +1193,7 @@
     <value>Biru</value>
   </data>
   <data name="Appearance_Accent_Teal" xml:space="preserve">
-    <value>Teal</value>
+    <value>Hijau kebiruan</value>
   </data>
   <data name="Appearance_Accent_Violet" xml:space="preserve">
     <value>Ungu</value>
@@ -1259,7 +1259,7 @@
     <value>Lebih kecil</value>
   </data>
   <data name="Appearance_TextSize_Default" xml:space="preserve">
-    <value>Default</value>
+    <value>Bawaan</value>
   </data>
   <data name="Appearance_TextSize_Large" xml:space="preserve">
     <value>Besar</value>
@@ -1760,115 +1760,115 @@
     <value>Buka pengaturan</value>
   </data>
   <data name="SnoozeBreak_HelpText" xml:space="preserve">
-    <value>Delays the break reminder by 5, 10, or 15 minutes.</value>
+    <value>Menunda pengingat istirahat selama 5, 10, atau 15 menit.</value>
   </data>
   <data name="SnoozeBreak_Tooltip" xml:space="preserve">
-    <value>Snooze break reminder</value>
+    <value>Tunda pengingat istirahat</value>
   </data>
   <data name="StartFocus_HelpText" xml:space="preserve">
-    <value>Begins a focused work timer and tracks your daily streak.</value>
+    <value>Memulai pengatur waktu kerja fokus dan melacak rangkaian harian Anda.</value>
   </data>
   <data name="StartFocus_Tooltip" xml:space="preserve">
-    <value>Start a Pomodoro focus session</value>
+    <value>Mulai sesi fokus Pomodoro</value>
   </data>
   <data name="TakeBreak_HelpText" xml:space="preserve">
-    <value>Starts your break countdown with eye-rest and stretch reminders.</value>
+    <value>Memulai hitung mundur istirahat dengan pengingat istirahat mata dan peregangan.</value>
   </data>
   <data name="TakeBreak_Tooltip" xml:space="preserve">
-    <value>Start a wellness break now</value>
+    <value>Mulai istirahat kebugaran sekarang</value>
   </data>
   <data name="Settings_AlwaysOnTop_Description" xml:space="preserve">
-    <value>Keep the companion character visible above other windows.</value>
+    <value>Pertahankan karakter pendamping terlihat di atas jendela lain.</value>
   </data>
   <data name="Settings_AlwaysOnTop_DisplayName" xml:space="preserve">
-    <value>Always on top</value>
+    <value>Selalu di atas</value>
   </data>
   <data name="Settings_BreakIntervalMin_Description" xml:space="preserve">
-    <value>Minutes of work before suggesting a break.</value>
+    <value>Menit kerja sebelum menyarankan istirahat.</value>
   </data>
   <data name="Settings_BreakIntervalMin_DisplayName" xml:space="preserve">
-    <value>Break interval (minutes)</value>
+    <value>Interval istirahat (menit)</value>
   </data>
   <data name="Settings_FocusDurationMin_Description" xml:space="preserve">
-    <value>Length of a Pomodoro focus session.</value>
+    <value>Durasi sesi fokus Pomodoro.</value>
   </data>
   <data name="Settings_FocusDurationMin_DisplayName" xml:space="preserve">
-    <value>Focus duration (minutes)</value>
+    <value>Durasi fokus (menit)</value>
   </data>
   <data name="Error_AccessDenied_Message" xml:space="preserve">
-    <value>You don't have permission to access this file or folder.</value>
+    <value>Anda tidak memiliki izin untuk mengakses file atau folder ini.</value>
   </data>
   <data name="Error_AccessDenied_Recovery" xml:space="preserve">
-    <value>Check folder permissions or sign in with an administrator account.</value>
+    <value>Periksa izin folder atau masuk dengan akun administrator.</value>
   </data>
   <data name="Error_AccessDenied_Title" xml:space="preserve">
-    <value>Access denied</value>
+    <value>Akses ditolak</value>
   </data>
   <data name="Error_DiskFull_Message" xml:space="preserve">
-    <value>There isn't enough free space on the destination drive to complete this operation.</value>
+    <value>Ruang kosong di drive tujuan tidak cukup untuk menyelesaikan operasi ini.</value>
   </data>
   <data name="Error_DiskFull_Recovery" xml:space="preserve">
-    <value>Free up disk space or choose another drive.</value>
+    <value>Kosongkan ruang disk atau pilih drive lain.</value>
   </data>
   <data name="Error_DiskFull_Title" xml:space="preserve">
-    <value>Not enough disk space</value>
+    <value>Ruang disk tidak cukup</value>
   </data>
   <data name="Error_DpFocusAssist_Message" xml:space="preserve">
-    <value>Windows Focus Assist is active, so break notifications are paused.</value>
+    <value>Bantuan fokus Windows aktif, jadi notifikasi istirahat dijeda.</value>
   </data>
   <data name="Error_DpFocusAssist_Recovery" xml:space="preserve">
-    <value>Disable Focus Assist or turn off 'Respect Windows Focus Assist' in Settings.</value>
+    <value>Nonaktifkan Bantuan fokus atau matikan 'Ikuti Bantuan fokus Windows' di Pengaturan.</value>
   </data>
   <data name="Error_DpFocusAssist_Title" xml:space="preserve">
-    <value>Notifications silenced</value>
+    <value>Notifikasi dibisukan</value>
   </data>
   <data name="Error_FileInUse_Message" xml:space="preserve">
-    <value>Another app is currently using this file.</value>
+    <value>Aplikasi lain sedang menggunakan file ini.</value>
   </data>
   <data name="Error_FileInUse_Recovery" xml:space="preserve">
-    <value>Close the other app and try again.</value>
+    <value>Tutup aplikasi lain tersebut dan coba lagi.</value>
   </data>
   <data name="Error_FileInUse_Title" xml:space="preserve">
-    <value>File is in use</value>
+    <value>File sedang digunakan</value>
   </data>
   <data name="Error_FileNotFound_Message" xml:space="preserve">
-    <value>This file has been moved or deleted since it was last listed.</value>
+    <value>File ini telah dipindahkan atau dihapus sejak terakhir kali dicantumkan.</value>
   </data>
   <data name="Error_FileNotFound_Recovery" xml:space="preserve">
-    <value>Browse to the new location or check the Recycle Bin.</value>
+    <value>Telusuri ke lokasi baru atau periksa Recycle Bin.</value>
   </data>
   <data name="Error_FileNotFound_Title" xml:space="preserve">
-    <value>File not found</value>
+    <value>File tidak ditemukan</value>
   </data>
   <data name="Error_GpuFallback_Message" xml:space="preserve">
-    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+    <value>GPU yang kompatibel tidak terdeteksi, sehingga pemrosesan beralih ke CPU Anda.</value>
   </data>
   <data name="Error_GpuFallback_Recovery" xml:space="preserve">
-    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+    <value>Performa mungkin lebih lambat. Perbarui driver GPU atau pilih model yang lebih kecil.</value>
   </data>
   <data name="Error_GpuFallback_Title" xml:space="preserve">
-    <value>Running on CPU</value>
+    <value>Berjalan di CPU</value>
   </data>
   <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
-    <value>Your settings file could not be read and has been restored to defaults.</value>
+    <value>File pengaturan Anda tidak dapat dibaca dan telah dikembalikan ke setelan bawaan.</value>
   </data>
   <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
-    <value>Review your preferences in Settings.</value>
+    <value>Tinjau preferensi Anda di Pengaturan.</value>
   </data>
   <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
-    <value>Settings reset</value>
+    <value>Pengaturan direset</value>
   </data>
   <data name="Shortcut_StartStopFocusSession_Tooltip" xml:space="preserve">
-    <value>Start/Stop focus session (Ctrl+Shift+F)</value>
+    <value>Mulai/Hentikan sesi fokus (Ctrl+Shift+F)</value>
   </data>
   <data name="SnoozeBreak_AutomationName" xml:space="preserve">
-    <value>snooze break</value>
+    <value>tunda istirahat</value>
   </data>
   <data name="StartFocus_AutomationName" xml:space="preserve">
-    <value>start focus</value>
+    <value>mulai fokus</value>
   </data>
   <data name="TakeBreak_AutomationName" xml:space="preserve">
-    <value>take break</value>
+    <value>mulai istirahat</value>
   </data>
   <data name="Home_PauseMore.ToolTipService.ToolTip" xml:space="preserve">
     <value>Opsi jeda lainnya</value>
@@ -2081,7 +2081,7 @@
     <value>Aplikasi layar penuh</value>
   </data>
   <data name="Appearance_Accent_MidnightInk" xml:space="preserve">
-    <value>Midnight Ink</value>
+    <value>Tinta tengah malam</value>
   </data>
   <data name="Shell_AppMenu_Name" xml:space="preserve">
     <value>Menu Desk Pal</value>
