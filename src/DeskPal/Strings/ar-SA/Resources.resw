@@ -634,6 +634,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>كيف يظهر التذكير</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>تعذّر إعداد إشعارات Windows (الرمز {0}). لا تزال التذكيرات تظهر في Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>إشعارات Windows متوقفة في هذه النسخة التجريبية. تظهر التذكيرات في Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>بطاقة</value>
   </data>

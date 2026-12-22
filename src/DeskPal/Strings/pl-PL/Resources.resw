@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Jak wyświetla się przypomnienie</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Nie udało się skonfigurować powiadomień systemu Windows (kod {0}). Przypomnienia nadal pojawiają się w Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Powiadomienia systemu Windows są wyłączone w tej kopii testowej. Przypomnienia pojawiają się w Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Karta</value>
   </data>

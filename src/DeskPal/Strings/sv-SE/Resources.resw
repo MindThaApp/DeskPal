@@ -634,6 +634,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Hur en påminnelse visas</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Windows-aviseringar kunde inte konfigureras (kod {0}). Påminnelser visas fortfarande i Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Windows-aviseringar är avstängda i den här testkopian. Påminnelser visas i Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Kort</value>
   </data>

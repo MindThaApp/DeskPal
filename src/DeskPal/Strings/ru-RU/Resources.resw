@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Как появляется напоминание</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Не удалось настроить уведомления Windows (код {0}). Напоминания по-прежнему появляются в Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Уведомления Windows отключены в этой тестовой копии. Напоминания появляются в Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Карточка</value>
   </data>

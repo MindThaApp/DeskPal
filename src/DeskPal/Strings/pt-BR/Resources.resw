@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Como um aviso aparece</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Não foi possível configurar as notificações do Windows (código {0}). Os lembretes continuam aparecendo no Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>As notificações do Windows estão desativadas nesta cópia de teste. Os lembretes aparecem no Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Cartão</value>
   </data>

@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>提醒的显示方式</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>无法设置 Windows 通知（代码 {0}）。提醒仍会显示在 Desk Pal 中。</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>此测试副本中的 Windows 通知已关闭。提醒会显示在 Desk Pal 中。</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>卡片</value>
   </data>

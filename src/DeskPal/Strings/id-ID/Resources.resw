@@ -634,6 +634,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Cara pengingat ditampilkan</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Notifikasi Windows tidak dapat disiapkan (kode {0}). Pengingat tetap muncul di Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Notifikasi Windows nonaktif di salinan uji ini. Pengingat muncul di Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Kartu</value>
   </data>

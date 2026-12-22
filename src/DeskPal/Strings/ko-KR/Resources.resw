@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>알림이 나타나는 방식</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Windows 알림을 설정하지 못했습니다(코드 {0}). 알림은 계속 Desk Pal에 표시됩니다.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>이 테스트 사본에서는 Windows 알림이 꺼져 있습니다. 알림은 Desk Pal에 표시됩니다.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>카드</value>
   </data>

@@ -303,8 +303,7 @@ public sealed partial class SettingsPage : Page
 
         Root.Children.Add(Header(Loc.Get("Settings_Section_Appearance")));
         AddAppearance();
-        AddChoice(Loc.Get("Settings_NudgeStyle"), Loc.Get("Settings_NudgeStyleSub"), [Loc.Get("Settings_Style_Card"), Loc.Get("Settings_Style_Toast")],
-            () => _s.UseNudgeCard ? 0 : 1, i => { _s.UseNudgeCard = i == 0; _hub.Commit(false); });
+        AddNudgeStyle();
         var hideChoices = DeskPalSettings.HideNudgeChoices;
         AddChoice(Loc.Get("Settings_HideAfter"), Loc.Get("Settings_HideAfterSub"),
             hideChoices.Select(v => Loc.Format("Settings_Seconds", v) + (v == DeskPalSettings.RecommendedHideNudgeSeconds ? Loc.Get("Settings_RecommendedTag") : "")).ToArray(),
@@ -1349,7 +1348,38 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(Card(TitleBlock(Loc.Get("Settings_WaterGoal"), Loc.Get("Settings_WaterGoalSub")), combo));
     }
 
-    private void AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set)
+    // Card or Windows notification. Without Windows notifications reminders always use the card: the choice is turned off
+    // and one selectable line names the cause, with Copy details when there is a code.
+    private void AddNudgeStyle()
+    {
+        var radios = AddChoice(Loc.Get("Settings_NudgeStyle"), Loc.Get("Settings_NudgeStyleSub"), [Loc.Get("Settings_Style_Card"), Loc.Get("Settings_Style_Toast")],
+            () => _s.UseNudgeCard ? 0 : 1, i => { _s.UseNudgeCard = i == 0; _hub.Commit(false); }, out var content);
+        var line = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        AutomationProperties.SetAutomationId(line, "SettingsNotificationsStatus");
+        AutomationProperties.SetLiveSetting(line, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        var copy = NoticeBar.CreateCopyDetailsButton("SettingsNotificationsCopyDetailsButton",
+            () => ErrorDetails.Format(line.Text, line.Text, NotificationAvailability.Details(App.Notifications)));
+        copy.HorizontalAlignment = HorizontalAlignment.Left;
+        content.Children.Add(line);
+        content.Children.Add(copy);
+        _syncs.Add(() =>
+        {
+            var state = App.Notifications;
+            var enabled = NotificationAvailability.StyleChoiceEnabled(state);
+            line.Text = NotificationAvailability.StatusLine(state) is { } s ? Loc.Format(s.Key, s.Args) : "";
+            line.Visibility = line.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            copy.Visibility = NotificationAvailability.Details(state) is not null ? Visibility.Visible : Visibility.Collapsed;
+            radios.IsEnabled = enabled;
+            if (!enabled) radios.SelectedIndex = 0; // what actually happens: the card
+            ToolTipService.SetToolTip(radios, enabled ? null : line.Text);
+            AutomationProperties.SetHelpText(radios, enabled ? "" : line.Text);
+        });
+    }
+
+    private void AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set) =>
+        AddChoice(name, sub, options, get, set, out _);
+
+    private RadioButtons AddChoice(string name, string sub, string[] options, Func<int> get, Action<int> set, out StackPanel content)
     {
         var radios = new RadioButtons { MaxColumns = Math.Min(options.Length, 3) };
         AutomationProperties.SetName(radios, name);
@@ -1362,10 +1392,11 @@ public sealed partial class SettingsPage : Page
         };
         _syncs.Add(() => radios.SelectedIndex = get());
         // Options can be long in some languages, so they sit under the label at full width instead of squeezing it.
-        var content = new StackPanel { Spacing = 10 };
+        content = new StackPanel { Spacing = 10 };
         content.Children.Add(TitleBlock(name, sub));
         content.Children.Add(radios);
         Root.Children.Add(new Border { Style = (Style)Resources["CardBorder"], Child = content });
+        return radios;
     }
 
     // status: one line under the text for a state that needs a reason; null while there is none.

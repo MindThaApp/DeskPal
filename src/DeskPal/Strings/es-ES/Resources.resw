@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Cómo aparece un aviso</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>No se pudieron configurar las notificaciones de Windows (código {0}). Los recordatorios siguen apareciendo en Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Las notificaciones de Windows están desactivadas en esta copia de prueba. Los recordatorios aparecen en Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Tarjeta</value>
   </data>

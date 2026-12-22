@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>How a nudge appears</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Windows notifications couldn't be set up (code {0}). Reminders still appear in Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Windows notifications are off in this test copy. Reminders appear in Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Card</value>
   </data>

@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Hatırlatmanın nasıl görüneceği</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Windows bildirimleri ayarlanamadı (kod {0}). Hatırlatıcılar yine de Desk Pal'da görünür.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Bu test kopyasında Windows bildirimleri kapalı. Hatırlatıcılar Desk Pal'da görünür.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Kart</value>
   </data>

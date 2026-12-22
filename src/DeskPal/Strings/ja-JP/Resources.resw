@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>お知らせの表示方法</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Windows の通知を設定できませんでした (コード {0})。リマインダーは引き続き Desk Pal に表示されます。</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>このテスト用コピーでは Windows の通知はオフです。リマインダーは Desk Pal に表示されます。</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>カード</value>
   </data>

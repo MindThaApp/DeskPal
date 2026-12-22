@@ -634,6 +634,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>วิธีแสดงการเตือน</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>ไม่สามารถตั้งค่าการแจ้งเตือนของ Windows ได้ (รหัส {0}) การเตือนยังคงแสดงใน Desk Pal</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>การแจ้งเตือนของ Windows ปิดอยู่ในสำเนาทดสอบนี้ การเตือนจะแสดงใน Desk Pal</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>การ์ด</value>
   </data>

@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Come appare un promemoria</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Impossibile configurare le notifiche di Windows (codice {0}). I promemoria compaiono comunque in Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Le notifiche di Windows sono disattivate in questa copia di prova. I promemoria compaiono in Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Scheda</value>
   </data>

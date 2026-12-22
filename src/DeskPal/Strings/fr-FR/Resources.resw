@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Comment un rappel s'affiche</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Impossible de configurer les notifications Windows (code {0}). Les rappels s'affichent toujours dans Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Les notifications Windows sont désactivées dans cette copie de test. Les rappels s'affichent dans Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Carte</value>
   </data>

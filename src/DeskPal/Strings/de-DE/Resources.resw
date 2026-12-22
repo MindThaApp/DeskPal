@@ -647,6 +647,12 @@
   <data name="Settings_NudgeStyleSub" xml:space="preserve">
     <value>Wie ein Hinweis erscheint</value>
   </data>
+  <data name="Settings_Notifications_Failed" xml:space="preserve">
+    <value>Windows-Benachrichtigungen konnten nicht eingerichtet werden (Code {0}). Erinnerungen erscheinen weiterhin in Desk Pal.</value>
+  </data>
+  <data name="Settings_Notifications_TestCopy" xml:space="preserve">
+    <value>Windows-Benachrichtigungen sind in dieser Testkopie aus. Erinnerungen erscheinen in Desk Pal.</value>
+  </data>
   <data name="Settings_Style_Card" xml:space="preserve">
     <value>Karte</value>
   </data>
