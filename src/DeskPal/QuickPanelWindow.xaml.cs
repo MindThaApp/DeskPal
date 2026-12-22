@@ -158,11 +158,11 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
         _host.Relayout();
     }
 
-    private static (ProgressRing, TextBlock, TextBlock) BuildStat(StackPanel host, string name)
+    private static (ProgressRing, TextBlock, TextBlock) BuildStat(StackPanel host, string name, bool countSelectable = true)
     {
         var ring = new ProgressRing { Width = 46, Height = 46, IsIndeterminate = false, Minimum = 0, Maximum = 1, Value = 0, IsActive = true,
             Style = (Style)Application.Current.Resources["ProgressRingTrackStyle"] };
-        var count = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        var count = new TextBlock { FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, IsTextSelectionEnabled = countSelectable };
         Typography.SetNumeralAlignment(count, FontNumeralAlignment.Tabular);
         var label = new TextBlock
         {
@@ -172,6 +172,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
             HorizontalAlignment = HorizontalAlignment.Center,
             TextWrapping = TextWrapping.Wrap,
             TextAlignment = TextAlignment.Center,
+            IsTextSelectionEnabled = true,
         };
         var face = new Grid { Width = 46, Height = 46 };
         face.Children.Add(ring);
@@ -192,7 +193,7 @@ public sealed partial class QuickPanelWindow : LightDismissWindow
 
     private void BuildWater()
     {
-        var (ring, count, label) = BuildStat(WaterStat, Loc.Get("Quick_Stat_Water"));
+        var (ring, count, label) = BuildStat(WaterStat, Loc.Get("Quick_Stat_Water"), countSelectable: false);
         _waterLabel = label; // held so its scaled base size is not lost when the wrapper is collected
         _waterRing = ring;
         _waterCount = count;

@@ -453,7 +453,7 @@ public partial class App : Application
                 _dq.TryEnqueue(() =>
                 {
                     if (_shuttingDown) return;
-                    _hub.SetTrayStatus(created: false, failed: true);
+                    _hub.SetTrayStatus(created: false, failed: true, error: $"{ex.GetType().Name}: {ex.Message} ({attempts})");
                     ShowTrayFailedNotice();
                     if (!AppData.DebugQuickPanel && !AppData.DebugTrayMenu && !AppData.DebugSettings
                         && _main is not { AppWindow.IsVisible: true } && _wizard is null)

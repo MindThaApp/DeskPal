@@ -27,14 +27,14 @@ internal static class PageKit
 
     public static TextBlock Title(string text)
     {
-        var t = new TextBlock { Text = text, FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        var t = new TextBlock { Text = text, FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         AutomationProperties.SetHeadingLevel(t, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level1);
         return t;
     }
 
     public static TextBlock Heading(string text)
     {
-        var t = new TextBlock { Text = text, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        var t = new TextBlock { Text = text, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         AutomationProperties.SetHeadingLevel(t, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level2);
         return t;
     }
@@ -42,7 +42,7 @@ internal static class PageKit
     // A value below 1 means secondary text: it takes the theme's secondary text brush, it is never faded.
     public static TextBlock Body(string text, double secondaryLevel = 1)
     {
-        var t = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap };
+        var t = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         if (secondaryLevel < 1) t.Style = DpStyles.Secondary;
         return t;
     }
@@ -325,6 +325,7 @@ public sealed class GardenPage : Page
                     FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                     TextWrapping = TextWrapping.Wrap,
                     TextAlignment = TextAlignment.Center,
+                    IsTextSelectionEnabled = true,
                     Style = (Style)Application.Current.Resources["DpRibbonNowTextStyle"],
                 },
             };

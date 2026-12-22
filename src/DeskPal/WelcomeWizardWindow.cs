@@ -512,7 +512,7 @@ internal sealed class WelcomeWizardWindow : Window
         var panel = PageShell("Wizard_Try_Title", "Wizard_Try_Sub");
         var stretch = TryButton("", "Wizard_Try_Stretch");
         var poke = TryButton("", "Wizard_Try_Poke");
-        var result = new TextBlock { TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
+        var result = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Visibility = Visibility.Collapsed };
         AutomationProperties.SetLiveSetting(result, AutomationLiveSetting.Polite);
         stretch.Click += (_, _) => TickGuard.Run("wizard-try-stretch", () =>
         {
@@ -560,7 +560,7 @@ internal sealed class WelcomeWizardWindow : Window
         var icon = (FontIcon)XamlReader.Load("<FontIcon xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' FontSize='16' VerticalAlignment='Top' Margin='0,2,0,0' Foreground='{ThemeResource TextFillColorSecondaryBrush}' />");
         icon.Glyph = glyph;
         AutomationProperties.SetAccessibilityView(icon, AccessibilityView.Raw);
-        var text = new TextBlock { Text = Loc.Get(textKey), TextWrapping = TextWrapping.Wrap };
+        var text = new TextBlock { Text = Loc.Get(textKey), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         Grid.SetColumn(text, 1);
         row.Children.Add(icon);
         row.Children.Add(text);

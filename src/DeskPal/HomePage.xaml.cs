@@ -411,7 +411,7 @@ public sealed partial class HomePage : Page, IDisposable
         var s = _ctx.Hub.Settings;
         if (!s.CrashNoticePending) return;
         var panel = new StackPanel { Spacing = 6 };
-        panel.Children.Add(new TextBlock { Text = Loc.Get("Crash_NoticeTitle"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        panel.Children.Add(new TextBlock { Text = Loc.Get("Crash_NoticeTitle"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
         panel.Children.Add(CrashConsentUi.Build(_ctx.Hub, () => _ctx.Navigate("settings#" + Loc.Get("Settings_Section_Privacy"))));
         var done = new Button { Content = Loc.Get("Crash_NoticeDone"), HorizontalAlignment = HorizontalAlignment.Left };
         AutomationProperties.SetName(done, Loc.Get("Crash_NoticeDone"));
@@ -898,16 +898,21 @@ public sealed partial class HomePage : Page, IDisposable
         AutomationProperties.SetName(TipSearchButton, searchLabel);
         AutomationProperties.SetHelpText(TipSearchButton, searchTip);
         AutomationProperties.SetAcceleratorKey(TipSearchButton, "Ctrl+K");
+        NoticeBar.SetContent(TipBar, TipBar.Message);
 
         TrayFailedBar.Title = Loc.Get("Home_TrayFailed_Title");
-        TrayFailedBar.Message = Loc.Get("Home_TrayFailed_Body");
+        NoticeBar.SetContent(
+            TrayFailedBar,
+            Loc.Get("Home_TrayFailed_Body"),
+            showCopyDetails: true,
+            copyAutomationId: "HomeTrayCopyDetailsButton",
+            getDetails: () => ErrorDetails.Format(Loc.Get("Home_TrayFailed_Title"), Loc.Get("Home_TrayFailed_Body"), _ctx.Hub.TrayLastError, CrashReporting.ReleaseText));
         TrayRetryButton.Content = Loc.Get("Common_Retry");
         ToolTipService.SetToolTip(TrayRetryButton, Loc.Get("Common_Retry_Tip"));
         AutomationProperties.SetName(TrayRetryButton, Loc.Get("Common_Retry"));
         AutomationProperties.SetHelpText(TrayRetryButton, Loc.Get("Common_Retry_Tip"));
 
         SaveBlockedBar.Title = Loc.Get("SaveBlocked_Title");
-        SaveBlockedBar.Message = Loc.Get("SaveBlocked_Body");
         SaveRetryButton.Content = Loc.Get("Common_Retry");
         ToolTipService.SetToolTip(SaveRetryButton, Loc.Get("Common_Retry_Tip"));
         AutomationProperties.SetName(SaveRetryButton, Loc.Get("Common_Retry"));
@@ -916,9 +921,18 @@ public sealed partial class HomePage : Page, IDisposable
         ToolTipService.SetToolTip(SaveFolderLink, Loc.Get("About_DataFolder_Tip"));
         AutomationProperties.SetName(SaveFolderLink, Loc.Get("About_DataFolder"));
         AutomationProperties.SetHelpText(SaveFolderLink, Loc.Get("About_DataFolder_Tip"));
+        SaveFolderLink.Padding = new Thickness(0, 4, 0, 4);
+        SaveBlockedBar.Content = null;
+        NoticeBar.SetContent(
+            SaveBlockedBar,
+            Loc.Get("SaveBlocked_Body"),
+            showCopyDetails: true,
+            copyAutomationId: "HomeSaveCopyDetailsButton",
+            getDetails: () => ErrorDetails.Format(Loc.Get("SaveBlocked_Title"), Loc.Get("SaveBlocked_Body"), AppData.SettingsPath, CrashReporting.ReleaseText),
+            SaveFolderLink);
 
         RestoreBar.Title = Loc.Get("Restore_Title");
-        RestoreBar.Message = Loc.Get("Restore_Body");
+        NoticeBar.SetContent(RestoreBar, Loc.Get("Restore_Body"));
         RestoreButton.Content = Loc.Get("Restore_Button");
         ToolTipService.SetToolTip(RestoreButton, Loc.Get("Restore_Button"));
         AutomationProperties.SetName(RestoreButton, Loc.Get("Restore_Button"));

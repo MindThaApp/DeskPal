@@ -74,12 +74,14 @@ public sealed class SettingsHub
     // System tray icon status, updated by App so pages can show a Retry action when creation exhausts.
     public bool TrayIconCreated { get; private set; }
     public bool TrayIconFailed { get; private set; }
+    public string? TrayLastError { get; private set; }
 
-    public void SetTrayStatus(bool created, bool failed)
+    public void SetTrayStatus(bool created, bool failed, string? error = null)
     {
-        if (TrayIconCreated == created && TrayIconFailed == failed) return;
+        if (TrayIconCreated == created && TrayIconFailed == failed && string.Equals(TrayLastError, error, StringComparison.Ordinal)) return;
         TrayIconCreated = created;
         TrayIconFailed = failed;
+        TrayLastError = failed ? error : null;
         Changed?.Invoke();
     }
 

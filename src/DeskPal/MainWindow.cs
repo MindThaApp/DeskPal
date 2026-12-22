@@ -543,9 +543,7 @@ public sealed class MainWindow : Window
         var text = _guardText.Text;
         foreach (var details in new[] { _ctx.Hub.File.Details(), _ctx.Hub.StateFile.Details() })
             if (details is { } d) text += Environment.NewLine + Environment.NewLine + Loc.Format(d.Key, d.Args);
-        var package = new DataPackage();
-        package.SetText(text);
-        Clipboard.SetContent(package);
+        NoticeBar.CopyToClipboard(text);
     }
 
     // ---- title bar regions ----

@@ -27,10 +27,13 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock x:Name="RevertLine" TextWrapping="Wrap" VerticalAlignment="Center" IsTextSelectionEnabled="True"
                            AutomationProperties.AutomationId="SettingsRevertLine" />
-                <Button x:Name="RevertButton" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.AutomationId="SettingsRevertButton">
+                <Button x:Name="RevertCopyButton" Grid.Column="1" VerticalAlignment="Center" Visibility="Collapsed"
+                        AutomationProperties.AutomationId="SettingsRevertCopyDetailsButton" />
+                <Button x:Name="RevertButton" Grid.Column="2" VerticalAlignment="Center" AutomationProperties.AutomationId="SettingsRevertButton">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE7A7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                         <TextBlock x:Name="RevertLabel" />
@@ -62,6 +65,10 @@
                            IsTextSelectionEnabled="True" AutomationProperties.AutomationId="SettingsUndoToastText" />
                 <HyperlinkButton x:Name="UndoToastButton" Grid.Column="1" Style="{StaticResource DpToastActionStyle}" VerticalAlignment="Center"
                                  AutomationProperties.AutomationId="SettingsUndoButton" />
+                <Button x:Name="UndoToastCopyButton" Grid.Column="1" VerticalAlignment="Center" Visibility="Collapsed"
+                        Background="Transparent" BorderThickness="0" Padding="8,4"
+                        Foreground="{ThemeResource DpToastActionBrush}" FontWeight="SemiBold"
+                        AutomationProperties.AutomationId="SettingsUndoToastCopyDetailsButton" />
             </Grid>
         </Border>
     </Grid>

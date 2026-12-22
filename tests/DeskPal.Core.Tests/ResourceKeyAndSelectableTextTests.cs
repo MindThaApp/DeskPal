@@ -61,6 +61,73 @@ public sealed class ResourceKeyAndSelectableTextTests
         Assert.Equal(AccentChoice.Violet, violet.Appearance.Accent);
         Assert.True(new DeskPalSettings().Appearance.IsDefault);
     }
+
+    [Fact]
+    public void ProPage_InfoBar_UsesSelectableContent_AndCopyDetailsOnErrors()
+    {
+        var pro = TestRepo.ReadApp("ProPage.cs");
+        Assert.DoesNotContain("_messageBar.Message =", pro, StringComparison.Ordinal);
+        Assert.Contains("NoticeBar.Show(", pro, StringComparison.Ordinal);
+        Assert.Contains("ProMessageCopyDetailsButton", pro, StringComparison.Ordinal);
+        // All 5 error paths go through ShowMessage with InfoBarSeverity.Error.
+        var errorCalls = Regex.Matches(pro, @"ShowMessage\(\s*InfoBarSeverity\.Error").Count;
+        Assert.Equal(5, errorCalls);
+    }
+
+    [Fact]
+    public void SettingsPage_ErrorBannersAndToasts_AreSelectableAndCopyable()
+    {
+        var cs = TestRepo.ReadApp("SettingsPage.xaml.cs");
+        var xaml = TestRepo.ReadApp("SettingsPage.xaml");
+        Assert.DoesNotContain(".Message =", cs, StringComparison.Ordinal);
+        Assert.Contains("NoticeBar.SetContent(", cs, StringComparison.Ordinal);
+        Assert.Contains("NoticeBar.Show(", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsSaveCopyDetailsButton", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsBackupCopyDetailsButton", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsRevertCopyDetailsButton", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsRevertCopyDetailsButton", xaml, StringComparison.Ordinal);
+        Assert.Contains("SettingsUndoToastCopyDetailsButton", cs, StringComparison.Ordinal);
+        Assert.Contains("SettingsUndoToastCopyDetailsButton", xaml, StringComparison.Ordinal);
+        Assert.Contains("NoticeBar.ConfigureCopyDetailsButton(", cs, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void HomePage_InfoBarsAndTiles_AreSelectableAndCopyable()
+    {
+        var cs = TestRepo.ReadApp("HomePage.xaml.cs");
+        var xaml = TestRepo.ReadApp("HomePage.xaml");
+        Assert.DoesNotContain("TrayFailedBar.Message =", cs, StringComparison.Ordinal);
+        Assert.DoesNotContain("SaveBlockedBar.Message =", cs, StringComparison.Ordinal);
+        Assert.DoesNotContain("RestoreBar.Message =", cs, StringComparison.Ordinal);
+        Assert.Matches(@"NoticeBar\.SetContent\(\s*TipBar\b", cs);
+        Assert.Matches(@"NoticeBar\.SetContent\(\s*TrayFailedBar\b", cs);
+        Assert.Matches(@"NoticeBar\.SetContent\(\s*SaveBlockedBar\b", cs);
+        Assert.Matches(@"NoticeBar\.SetContent\(\s*RestoreBar\b", cs);
+        Assert.Contains("HomeTrayCopyDetailsButton", cs, StringComparison.Ordinal);
+        Assert.Contains("HomeSaveCopyDetailsButton", cs, StringComparison.Ordinal);
+        foreach (var name in new[] { "MoveWord", "EyesWord", "WaterWord", "RibbonTitle" })
+            Assert.Matches($@"<TextBlock x:Name=""{name}""[^>]*IsTextSelectionEnabled=""True""", xaml);
+    }
+
+    [Fact]
+    public void CommandPaletteFlyout_AndQuickPanelStats_AndNoticeBar_AreSelectableAndCopyable()
+    {
+        var palette = TestRepo.ReadApp("CommandPaletteFlyout.cs");
+        var emptyLine = palette.IndexOf("Palette_Empty", StringComparison.Ordinal);
+        Assert.True(emptyLine >= 0);
+        Assert.Contains("IsTextSelectionEnabled = true", palette[emptyLine..palette.IndexOf(';', emptyLine)], StringComparison.Ordinal);
+
+        var quick = TestRepo.ReadApp("QuickPanelWindow.xaml.cs");
+        var buildStat = quick.IndexOf("BuildStat(StackPanel", StringComparison.Ordinal);
+        var buildStatEnd = quick.IndexOf("BuildWater(", buildStat, StringComparison.Ordinal);
+        Assert.Contains("IsTextSelectionEnabled = true", quick[buildStat..buildStatEnd], StringComparison.Ordinal);
+
+        var noticeBar = TestRepo.ReadApp("NoticeBar.cs");
+        Assert.Contains("IsTextSelectionEnabled = true", noticeBar, StringComparison.Ordinal);
+        Assert.Contains("Common_CopyDetails", noticeBar, StringComparison.Ordinal);
+        Assert.Contains("Common_CopyDetails_Tip", noticeBar, StringComparison.Ordinal);
+        Assert.Contains("Clipboard.SetContent", noticeBar, StringComparison.Ordinal);
+    }
 }
 
 // The capture harness reads the window's UI Automation tree and fails the run on any name that is a raw resource key.
