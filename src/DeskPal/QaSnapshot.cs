@@ -23,6 +23,7 @@ internal static class QaSnapshot
             if (w <= 0 || h <= 0 || pixels.Length < w * h * 4) return;
 
             var dark = root.ActualTheme == ElementTheme.Dark;
+            try { File.WriteAllLines(outPath + ".contrast.txt", ContrastProbe.Run(root, pixels, w, h, dark ? 0x202020u : 0xF3F3F3u, Path.GetFileName(outPath) + "/app=" + root.ActualTheme)); } catch (Exception ex) { File.WriteAllText(outPath + ".contrast.txt", "PROBE ERROR " + ex.Message); }
             byte bg = dark ? (byte)0x20 : (byte)0xF3;
             for (var i = 0; i + 3 < pixels.Length; i += 4)
             {
@@ -55,3 +56,4 @@ internal static class QaSnapshot
         }
     }
 }
+

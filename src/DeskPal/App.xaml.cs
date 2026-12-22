@@ -85,6 +85,7 @@ public partial class App : Application
             if (arg is not null) DeskPalProtocol.ForwardToRunning(DeskPalLink.Parse(arg));
             Environment.Exit(0);
         }
+        { var wt = Environment.GetEnvironmentVariable("DP_WINDOWS_THEME"); if (wt == "light") RequestedTheme = Microsoft.UI.Xaml.ApplicationTheme.Light; else if (wt == "dark") RequestedTheme = Microsoft.UI.Xaml.ApplicationTheme.Dark; }
         InitializeComponent();
         UnhandledException += OnUiUnhandledException;
     }
