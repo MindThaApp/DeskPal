@@ -459,9 +459,13 @@ public sealed partial class NudgeCardWindow : Window
             : work.X + work.Width < mon.X + mon.Width ? TaskbarEdge.Right
             : work.X > mon.X ? TaskbarEdge.Left
             : TaskbarEdge.Bottom;
-        Root.Measure(new Windows.Foundation.Size(WidthDip, double.PositiveInfinity));
+        // The content gets the client area, which is narrower than the window by its frame: measuring at the full width
+        // wrapped long text (German, a long notice) into one line too few, and the last line pushed the buttons out.
+        var insetW = Math.Max(0, AppWindow.Size.Width - AppWindow.ClientSize.Width) / scale;
+        var insetH = Math.Max(0, AppWindow.Size.Height - AppWindow.ClientSize.Height) / scale;
+        Root.Measure(new Windows.Foundation.Size(Math.Max(100, WidthDip - insetW), double.PositiveInfinity));
         var w = (int)Math.Round(WidthDip * scale);
-        var hDip = Root.DesiredSize.Height is > 40 and var d ? d : 110;
+        var hDip = Root.DesiredSize.Height is > 40 and var d ? d + insetH : 110;
         var h = (int)Math.Ceiling(hDip * scale);
         var margin = (int)(MarginDip * scale);
         var x = edge == TaskbarEdge.Left ? work.X + margin : work.X + work.Width - w - margin;
