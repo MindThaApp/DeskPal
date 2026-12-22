@@ -63,11 +63,7 @@ public sealed class ProPage : Page
 
         AutomationProperties.SetAutomationId(_messageBar, "ProMessageBar");
         AutomationProperties.SetLiveSetting(_messageBar, AutomationLiveSetting.Polite);
-        _messageBar.Closed += (_, _) =>
-        {
-            _messageBar.Visibility = Visibility.Collapsed;
-            _messageBar.ActionButton = null;
-        };
+        _messageBar.Closed += (_, _) => NoticeBar.Clear(_messageBar);
 
         // Stacked, so long translations never push a button off the card.
         foreach (var b in new[] { _try, _buy, _restore, _openStore }) b.MinWidth = 180;
@@ -178,23 +174,19 @@ public sealed class ProPage : Page
         return vm.StatusFormatArg is { } arg ? Loc.Format(vm.StatusKey, arg) : Loc.Get(vm.StatusKey);
     }
 
-    private void ShowMessage(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null)
+    private void ShowMessage(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null, string? detail = null)
     {
-        _messageBar.Severity = severity;
-        _messageBar.Message = text;
-        if (onAction is not null && actionLabel is not null)
-        {
-            var action = new Button { Content = actionLabel };
-            ToolTipService.SetToolTip(action, actionTip ?? actionLabel);
-            AutomationProperties.SetName(action, actionLabel);
-            AutomationProperties.SetHelpText(action, actionTip ?? actionLabel);
-            AutomationProperties.SetAutomationId(action, "ProMessageActionButton");
-            action.Click += (_, _) => onAction();
-            _messageBar.ActionButton = action;
-        }
-        else _messageBar.ActionButton = null;
-        _messageBar.Visibility = Visibility.Visible;
-        _messageBar.IsOpen = true;
+        NoticeBar.Show(
+            _messageBar,
+            severity,
+            text,
+            actionLabel,
+            actionTip,
+            onAction,
+            actionAutomationId: "ProMessageActionButton",
+            copyDetails: severity == InfoBarSeverity.Error,
+            copyAutomationId: "ProMessageCopyDetailsButton",
+            getDetails: () => ErrorDetails.Format(Loc.Get("Pro_Title"), text, detail, CrashReporting.ReleaseText));
     }
 
     private void StartTrial()
@@ -204,7 +196,7 @@ public sealed class ProPage : Page
             if (licence.TryStartTrial(out var saveFailed))
                 ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_TrialStarted"));
             else if (saveFailed)
-                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_TrialSaveFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => TickGuard.Run("pro-retry-trial", StartTrial));
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_TrialSaveFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => TickGuard.Run("pro-retry-trial", StartTrial), detail: "TrialSaveFailed");
         }
         Update();
     }
@@ -251,7 +243,7 @@ public sealed class ProPage : Page
                         ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NotAvailableYet"));
                         break;
                     default:
-                        ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
+                        ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync(), detail: outcome?.ToString());
                         break;
                 }
                 SetWorking(false);
@@ -260,7 +252,7 @@ public sealed class ProPage : Page
             {
                 if (ex is not null) Logger.Log("pro purchase failed: " + ex.Message);
                 SetWorking(false);
-                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync());
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = BuyAsync(), detail: ex is null ? null : $"{ex.GetType().Name}: {ex.Message}");
             });
     }
 
@@ -285,7 +277,7 @@ public sealed class ProPage : Page
                 if (licence.Current.Tier == ProTier.Owned)
                     ShowMessage(InfoBarSeverity.Success, Loc.Get("Pro_Msg_Restored"));
                 else if (licence.LastStoreAnswer == StoreOwnership.Unknown)
-                    ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
+                    ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync(), detail: $"StoreOwnership.{licence.LastStoreAnswer}");
                 else
                     ShowMessage(InfoBarSeverity.Informational, Loc.Get("Pro_Msg_NothingToRestore"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
                 SetWorking(false);
@@ -294,7 +286,7 @@ public sealed class ProPage : Page
             {
                 if (ex is not null) Logger.Log("pro restore failed: " + ex.Message);
                 SetWorking(false);
-                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync());
+                ShowMessage(InfoBarSeverity.Error, Loc.Get("Pro_Msg_StoreError"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = RestoreAsync(), detail: ex is null ? null : $"{ex.GetType().Name}: {ex.Message}");
             });
     }
 
@@ -337,6 +329,7 @@ public sealed class ProPage : Page
     {
         Text = text,
         TextWrapping = TextWrapping.Wrap,
+        IsTextSelectionEnabled = true,
         FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal,
     };
 
@@ -344,6 +337,7 @@ public sealed class ProPage : Page
     {
         Text = text,
         TextWrapping = TextWrapping.Wrap,
+        IsTextSelectionEnabled = true,
         FontSize = 12,
         Style = (Style)Application.Current.Resources["SecondaryTextStyle"],
     };

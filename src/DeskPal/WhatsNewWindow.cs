@@ -53,7 +53,7 @@ internal sealed class WhatsNewWindow : Window
         Title = Loc.Get("WhatsNew_Title");
         SystemBackdrop = new MicaBackdrop();
 
-        _title = new TextBlock { Text = Loc.Get("WhatsNew_Title"), FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        _title = new TextBlock { Text = Loc.Get("WhatsNew_Title"), FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         WhatsNewGroup? group = null;
         foreach (var card in WhatsNewPlan.Cards)
         {
@@ -65,12 +65,13 @@ internal sealed class WhatsNewWindow : Window
                     Text = Loc.Get(card.Group == WhatsNewGroup.Fixed ? "WhatsNew_Group_Fixed" : "WhatsNew_Group_New"),
                     FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
                     FontSize = 16,
+                    IsTextSelectionEnabled = true,
                     Margin = new Thickness(0, _cards.Children.Count == 0 ? 0 : 6, 0, 0),
                 });
             }
             _cards.Children.Add(BuildCard(card.Key, card.Page));
         }
-        _cards.Children.Add(new TextBlock { Text = Loc.Get("WhatsNew_Thanks"), TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary, Margin = new Thickness(0, 4, 0, 0) });
+        _cards.Children.Add(new TextBlock { Text = Loc.Get("WhatsNew_Thanks"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = DpStyles.Secondary, Margin = new Thickness(0, 4, 0, 0) });
 
         _done = new Button { Content = Loc.Get("WhatsNew_Done"), Style = DpStyles.Primary, HorizontalAlignment = HorizontalAlignment.Right };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(_done, Loc.Get("WhatsNew_Done"));
@@ -136,8 +137,8 @@ internal sealed class WhatsNewWindow : Window
     private UIElement BuildCard(string key, string? page)
     {
         var stack = new StackPanel { Spacing = 4 };
-        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Title"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Body"), TextWrapping = TextWrapping.Wrap, Style = DpStyles.Secondary });
+        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Title"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        stack.Children.Add(new TextBlock { Text = Loc.Get(key + "_Body"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = DpStyles.Secondary });
         if (page is not null)
         {
             var show = new HyperlinkButton { Style = DpStyles.Link, Content = Loc.Get("WhatsNew_ShowMe"), Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0) };

@@ -36,19 +36,19 @@ internal sealed class LanguageKeepWindow : Window
 
         var secondary = (Style)Application.Current.Resources["SecondaryTextStyle"];
         var panel = new StackPanel { Spacing = 6, Padding = new Thickness(28, 24, 28, 24) };
-        panel.Children.Add(new TextBlock { Text = Loc.Get("Language_Keep_Title"), Style = (Style)Application.Current.Resources["TitleTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
-        panel.Children.Add(new TextBlock { Text = Loc.Format("Language_Keep_Body", newName), TextWrapping = TextWrapping.Wrap });
-        _newCountdown = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        panel.Children.Add(new TextBlock { Text = Loc.Get("Language_Keep_Title"), Style = (Style)Application.Current.Resources["TitleTextBlockStyle"], TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        panel.Children.Add(new TextBlock { Text = Loc.Format("Language_Keep_Body", newName), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        _newCountdown = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         Typography.SetNumeralAlignment(_newCountdown, FontNumeralAlignment.Tabular);
         panel.Children.Add(_newCountdown);
 
         if (_previous is not null)
         {
             panel.Children.Add(new Border { Height = 1, Margin = new Thickness(0, 10, 0, 10), Style = (Style)Application.Current.Resources["DividerStyle"] });
-            panel.Children.Add(new TextBlock { Text = _previous.Title, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Style = secondary });
-            panel.Children.Add(new TextBlock { Text = _previous.Body, TextWrapping = TextWrapping.Wrap, Style = secondary });
+            panel.Children.Add(new TextBlock { Text = _previous.Title, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = secondary });
+            panel.Children.Add(new TextBlock { Text = _previous.Body, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = secondary });
         }
-        _oldCountdown = new TextBlock { TextWrapping = TextWrapping.Wrap, Style = secondary };
+        _oldCountdown = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = secondary };
         Typography.SetNumeralAlignment(_oldCountdown, FontNumeralAlignment.Tabular);
         if (_previous is not null) panel.Children.Add(_oldCountdown);
 

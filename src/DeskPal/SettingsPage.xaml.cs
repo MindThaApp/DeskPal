@@ -34,7 +34,13 @@ public sealed partial class SettingsPage : Page
         BuildSections();
         _syncs.Add(RefreshRevertBar);
         RevertButton.Click += (_, _) => TickGuard.Run("settings-revert", OnRevertClicked);
+        NoticeBar.ConfigureCopyDetailsButton(RevertCopyButton, "SettingsRevertCopyDetailsButton",
+            () => ErrorDetails.Format(Loc.Get("Settings_Title"), Loc.Get("Settings_Revert_Failed"), _revertError, CrashReporting.ReleaseText),
+            "settings-revert-copy");
         UndoToastButton.Click += (_, _) => TickGuard.Run("settings-undo-removal", UndoLatestRemoval);
+        NoticeBar.ConfigureCopyDetailsButton(UndoToastCopyButton, "SettingsUndoToastCopyDetailsButton",
+            () => ErrorDetails.Format(Loc.Get("Settings_Section_Portal"), _toastNote ?? "", _toastNoteDetail, CrashReporting.ReleaseText),
+            "settings-remove-copy");
         var undo = new Microsoft.UI.Xaml.Input.KeyboardAccelerator { Key = Windows.System.VirtualKey.Z, Modifiers = Windows.System.VirtualKeyModifiers.Control };
         undo.Invoked += (_, e) => { if (_hub.Removals.Latest is null) return; e.Handled = true; TickGuard.Run("settings-undo-removal", UndoLatestRemoval); };
         KeyboardAccelerators.Add(undo);
@@ -68,8 +74,10 @@ public sealed partial class SettingsPage : Page
     private bool _exiting;
     private readonly Microsoft.UI.Xaml.DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private string? _toastNote;
+    private string? _toastNoteDetail;
     private DateTimeOffset _toastNoteUntil;
     private bool _revertFailed;
+    private string? _revertError;
 
     // Opens the visit: the Revert baseline (kept on disk too, so Revert still works after a restart), the Revert bar and the toast.
     private void BeginVisit()
@@ -82,6 +90,7 @@ public sealed partial class SettingsPage : Page
             _session.Begin();
         }
         _revertFailed = false;
+        _revertError = null;
         _hub.Removals.Changed -= OnRemovalsChanged;
         _hub.Removals.Changed += OnRemovalsChanged;
         _toastTimer.Tick -= OnToastTick;
@@ -130,6 +139,8 @@ public sealed partial class SettingsPage : Page
             SaveBlocked: _hub.SaveBlocked));
         RevertLine.Text = _revertFailed && state.RevertEnabled ? Loc.Get("Settings_Revert_Failed") : Loc.Get(state.StatusKey);
         RevertLabel.Text = Loc.Get(SettingsRevertState.ButtonKey);
+        var showRevertCopy = _revertFailed && state.RevertEnabled;
+        RevertCopyButton.Visibility = showRevertCopy ? Visibility.Visible : Visibility.Collapsed;
         RevertButton.Visibility = state.RevertVisible ? Visibility.Visible : Visibility.Collapsed;
         RevertButton.IsEnabled = state.RevertEnabled;
         RevertButton.Style = state.RevertIsPrimary ? DpStyles.Primary : null;
@@ -143,8 +154,9 @@ public sealed partial class SettingsPage : Page
     private void OnRevertClicked()
     {
         if (_session is null) return;
-        var outcome = _session.Revert(() => _hub.Commit(true), out _, () => _hub.LastSaveSucceeded);
+        var outcome = _session.Revert(() => _hub.Commit(true), out var error, () => _hub.LastSaveSucceeded);
         _revertFailed = outcome != ImportOutcome.Applied;
+        _revertError = error is not null ? $"{error.GetType().Name}: {error.Message}" : _revertFailed ? outcome.ToString() : null;
         RefreshRevertBar();
     }
 
@@ -161,6 +173,7 @@ public sealed partial class SettingsPage : Page
             if (outcome is RemoveUndoOutcome.KeptNotSaved or RemoveUndoOutcome.KeptChanged)
             {
                 _toastNote = Loc.Format("Remove_Toast_NotSaved", DeskPal.Core.Integration.CallerInfo.DisplayNameFor(removal.Key));
+                _toastNoteDetail = $"{outcome}: {AppData.SettingsPath}";
                 _toastNoteUntil = DateTimeOffset.Now.AddSeconds(6);
             }
         }
@@ -171,11 +184,16 @@ public sealed partial class SettingsPage : Page
     private void RefreshToast()
     {
         var pending = _hub.Removals.Pending;
-        if (_toastNote is not null && DateTimeOffset.Now >= _toastNoteUntil) _toastNote = null;
+        if (_toastNote is not null && DateTimeOffset.Now >= _toastNoteUntil)
+        {
+            _toastNote = null;
+            _toastNoteDetail = null;
+        }
         var state = RemoveToastState.Evaluate(pending.Count);
         if (state.Kind == RemoveToastKind.None && _toastNote is null)
         {
             UndoToast.Visibility = Visibility.Collapsed;
+            UndoToastCopyButton.Visibility = Visibility.Collapsed;
             _toastTimer.Stop();
             return;
         }
@@ -185,6 +203,7 @@ public sealed partial class SettingsPage : Page
             UndoToastText.Text = state.Kind == RemoveToastKind.Pending ? Loc.Format(state.StatusKey, name) : Loc.Format(state.StatusKey, name, state.Count - 1);
             UndoToastButton.Content = Loc.Get("Remove_Undo");
             UndoToastButton.Visibility = Visibility.Visible;
+            UndoToastCopyButton.Visibility = Visibility.Collapsed;
             ToolTipService.SetToolTip(UndoToastButton, Loc.Get("Remove_Undo_Tip"));
             AutomationProperties.SetName(UndoToastButton, Loc.Get("Remove_Undo"));
             AutomationProperties.SetHelpText(UndoToastButton, Loc.Get("Remove_Undo_Tip"));
@@ -194,6 +213,7 @@ public sealed partial class SettingsPage : Page
         {
             UndoToastText.Text = _toastNote ?? "";
             UndoToastButton.Visibility = Visibility.Collapsed;
+            UndoToastCopyButton.Visibility = Visibility.Visible;
         }
         AutomationProperties.SetName(UndoToast, UndoToastText.Text);
         UndoToast.Visibility = Visibility.Visible;
@@ -321,7 +341,7 @@ public sealed partial class SettingsPage : Page
     private sealed record Section(string Name, TextBlock Header, List<UIElement> Members);
 
     private readonly List<Section> _sections = [];
-    private readonly TextBlock _noMatch = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _noMatch = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
     private readonly StackPanel _noMatchPanel = new() { Spacing = 8, Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed };
 
     private void BuildSections()
@@ -632,7 +652,7 @@ public sealed partial class SettingsPage : Page
         {
             Orientation = Orientation.Horizontal,
             Spacing = 8,
-            Children = { new TextBlock { Text = Loc.Get("Pro_SettingsName"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }, new ProBadge { HideWhenUnlocked = false } },
+            Children = { new TextBlock { Text = Loc.Get("Pro_SettingsName"), FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true }, new ProBadge { HideWhenUnlocked = false } },
         });
         title.Children.Add(status);
         var open = new Button { Content = new TextBlock { Text = Loc.Get("Pro_SeeMore"), TextWrapping = TextWrapping.Wrap }, HorizontalAlignment = HorizontalAlignment.Right };
@@ -815,13 +835,18 @@ public sealed partial class SettingsPage : Page
         var bar = new InfoBar
         {
             Title = Loc.Get("SaveBlocked_Title"),
-            Message = Loc.Get("SaveBlocked_Body"),
             Severity = InfoBarSeverity.Warning,
             IsClosable = true,
             IsOpen = false,
             Visibility = Visibility.Collapsed,
             Margin = new Thickness(0, 4, 0, 4),
         };
+        NoticeBar.SetContent(
+            bar,
+            Loc.Get("SaveBlocked_Body"),
+            showCopyDetails: true,
+            copyAutomationId: "SettingsSaveCopyDetailsButton",
+            getDetails: () => ErrorDetails.Format(Loc.Get("SaveBlocked_Title"), Loc.Get("SaveBlocked_Body"), AppData.SettingsPath, CrashReporting.ReleaseText));
         AutomationProperties.SetAutomationId(bar, "SettingsSaveBlockedBar");
         AutomationProperties.SetLiveSetting(bar, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
         var retry = new Button { Content = Loc.Get("Common_Retry") };
@@ -853,27 +878,21 @@ public sealed partial class SettingsPage : Page
         var note = new InfoBar { IsOpen = false, IsClosable = true, Visibility = Visibility.Collapsed, Margin = new Thickness(0, 4, 0, 0) };
         AutomationProperties.SetAutomationId(note, "SettingsBackupInfoBar");
         AutomationProperties.SetLiveSetting(note, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
-        note.Closed += (_, _) => { note.Visibility = Visibility.Collapsed; note.ActionButton = null; };
+        note.Closed += (_, _) => NoticeBar.Clear(note);
         var backupCommand = new VisualFirstCommand();
-        void Say(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null)
-        {
-            note.Severity = severity;
-            note.Message = text;
-            if (onAction is not null && actionLabel is not null)
-            {
-                var action = new Button { Content = actionLabel };
-                ToolTipService.SetToolTip(action, actionTip ?? actionLabel);
-                AutomationProperties.SetName(action, actionLabel);
-                AutomationProperties.SetHelpText(action, actionTip ?? actionLabel);
-                AutomationProperties.SetAutomationId(action, "SettingsBackupActionButton");
-                action.Click += (_, _) => onAction();
-                note.ActionButton = action;
-            }
-            else note.ActionButton = null;
-            note.Visibility = Visibility.Visible;
-            note.IsOpen = true;
-        }
-        Task Run(Func<Action<InfoBarSeverity, string, string?, string?, Action?>, Task> work, string what, InfoBarSeverity failSeverity, string failKey, Func<Task> retryAction)
+        void Say(InfoBarSeverity severity, string text, string? actionLabel = null, string? actionTip = null, Action? onAction = null, string? detail = null) =>
+            NoticeBar.Show(
+                note,
+                severity,
+                text,
+                actionLabel,
+                actionTip,
+                onAction,
+                actionAutomationId: "SettingsBackupActionButton",
+                copyDetails: severity is InfoBarSeverity.Error or InfoBarSeverity.Warning,
+                copyAutomationId: "SettingsBackupCopyDetailsButton",
+                getDetails: () => ErrorDetails.Format(Loc.Get("Settings_Section_Backup"), text, detail, CrashReporting.ReleaseText));
+        Task Run(Func<Action<InfoBarSeverity, string, string?, string?, Action?, string?>, Task> work, string what, InfoBarSeverity failSeverity, string failKey, Func<Task> retryAction)
             => backupCommand.RunAsync(
                 applyVisual: () => { export.IsEnabled = import.IsEnabled = false; },
                 yieldFrame: static async () => await Task.Yield(),
@@ -883,7 +902,7 @@ public sealed partial class SettingsPage : Page
                 {
                     if (ex is not null) Logger.Log($"settings {what} failed: " + ex.Message);
                     export.IsEnabled = import.IsEnabled = true;
-                    Say(failSeverity, Loc.Get(failKey), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryAction());
+                    Say(failSeverity, Loc.Get(failKey), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryAction(), ex is null ? null : $"{ex.GetType().Name}: {ex.Message}");
                 });
         Task StartExport() => Run(ExportAsync, "export", InfoBarSeverity.Error, "Settings_ExportFailed", StartExport);
         Task StartImport() => Run((say) => ImportAsync(say, StartImport), "import", InfoBarSeverity.Warning, "Settings_ImportFailed", StartImport);
@@ -895,7 +914,7 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(note);
     }
 
-    private async Task ExportAsync(Action<InfoBarSeverity, string, string?, string?, Action?> say)
+    private async Task ExportAsync(Action<InfoBarSeverity, string, string?, string?, Action?, string?> say)
     {
         var picker = new Windows.Storage.Pickers.FileSavePicker { SuggestedFileName = "DeskPal-settings" };
         picker.FileTypeChoices.Add(Loc.Get("Settings_FileType"), [".json"]);
@@ -905,15 +924,15 @@ public sealed partial class SettingsPage : Page
         // Places without a file system path (some cloud or library locations) cannot be written here.
         if (string.IsNullOrEmpty(file.Path))
         {
-            say(InfoBarSeverity.Error, Loc.Get("Settings_ExportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = ExportAsync(say));
+            say(InfoBarSeverity.Error, Loc.Get("Settings_ExportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = ExportAsync(say), "Empty save path");
             return;
         }
         var json = SettingsTransfer.Export(_s);
         var path = await Task.Run(() => SettingsTransfer.WriteExportFile(file.Path, json));
-        say(InfoBarSeverity.Success, Loc.Format("Settings_ExportDone", Path.GetFileName(path)), null, null, null);
+        say(InfoBarSeverity.Success, Loc.Format("Settings_ExportDone", Path.GetFileName(path)), null, null, null, null);
     }
 
-    private async Task ImportAsync(Action<InfoBarSeverity, string, string?, string?, Action?> say, Func<Task> retryImport)
+    private async Task ImportAsync(Action<InfoBarSeverity, string, string?, string?, Action?, string?> say, Func<Task> retryImport)
     {
         var picker = new Windows.Storage.Pickers.FileOpenPicker();
         picker.FileTypeFilter.Add(".json");
@@ -922,7 +941,7 @@ public sealed partial class SettingsPage : Page
         if (file is null) return;
         if (string.IsNullOrEmpty(file.Path))
         {
-            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport());
+            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport(), "Empty open path");
             return;
         }
         var path = file.Path;
@@ -933,19 +952,20 @@ public sealed partial class SettingsPage : Page
         });
         if (json is null || !SettingsTransfer.TryImport(json, _s, out var candidate, Pro.IsUnlocked))
         {
-            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport());
+            say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport(), Path.GetFileName(path));
             return;
         }
         if (_hub.File.StatusLine() is { } newer)
         {
             // The settings file is from a newer Desk Pal: nothing is saved over it, so an import cannot be kept either.
-            say(InfoBarSeverity.Warning, Loc.Format(newer.Key, newer.Args), null, null, null);
+            var newerDetail = _hub.File.Details() is { } d ? Loc.Format(d.Key, d.Args) : null;
+            say(InfoBarSeverity.Warning, Loc.Format(newer.Key, newer.Args), null, null, null, newerDetail);
             return;
         }
         if (JsonFileStore.IsWriteProtected(AppData.SettingsPath))
         {
             say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
+                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()), AppData.SettingsPath);
             return;
         }
 
@@ -956,29 +976,30 @@ public sealed partial class SettingsPage : Page
         {
             Logger.Log("settings backup before import failed: " + ex.Message);
             say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
+                () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()), $"{ex.GetType().Name}: {ex.Message}");
             return;
         }
 
         var outcome = SettingsTransfer.Apply(_s, candidate, () => _hub.Commit(true), out var error, () => _hub.LastSaveSucceeded);
         if (error is not null) Logger.Log("settings import apply failed: " + error.Message);
         Sync();
+        var errorDetail = error is not null ? $"{error.GetType().Name}: {error.Message}" : AppData.SettingsPath;
         switch (outcome)
         {
             case ImportOutcome.Applied:
-                say(InfoBarSeverity.Success, Loc.Get("Settings_ImportDoneKept"), null, null, null);
+                say(InfoBarSeverity.Success, Loc.Get("Settings_ImportDoneKept"), null, null, null, null);
                 await Task.Run(() => SettingsTransfer.PruneBackups(AppData.SettingsPath));
                 break;
             case ImportOutcome.RollbackFailed:
                 say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportRollbackFailed"), Loc.Get("Common_Restart"), Loc.Get("Common_Restart_Tip"),
-                    () => TickGuard.Run("settings-rollback-restart", () => _hub.RestartApp?.Invoke()));
+                    () => TickGuard.Run("settings-rollback-restart", () => _hub.RestartApp?.Invoke()), errorDetail);
                 break;
             case ImportOutcome.NotSaved:
                 say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportNotSaved"), Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
-                    () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()));
+                    () => TickGuard.Run("settings-import-folder", () => _ = OffscreenGate.OpenDataFolder()), errorDetail);
                 break;
             default:
-                say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport());
+                say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportFailed"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport(), errorDetail);
                 break;
         }
     }
@@ -1093,7 +1114,7 @@ public sealed partial class SettingsPage : Page
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 var name = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-                name.Children.Add(new TextBlock { Text = DeskPal.Core.Integration.CallerInfo.DisplayNameFor(app), TextWrapping = TextWrapping.Wrap });
+                name.Children.Add(new TextBlock { Text = DeskPal.Core.Integration.CallerInfo.DisplayNameFor(app), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
                 var path = Secondary(app);
                 path.TextWrapping = TextWrapping.NoWrap;
                 path.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -1141,6 +1162,7 @@ public sealed partial class SettingsPage : Page
             FontWeight = FontWeights.SemiBold,
             FontSize = 16,
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
         };
         AutomationProperties.SetHeadingLevel(t, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level2);
         return t;
@@ -1152,6 +1174,7 @@ public sealed partial class SettingsPage : Page
         {
             Text = text,
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
             Style = (Style)Application.Current.Resources["SecondaryTextStyle"],
         };
         Appearance.TrackSecondary(t);
@@ -1178,7 +1201,7 @@ public sealed partial class SettingsPage : Page
     private static StackPanel TitleBlock(string title, string sub)
     {
         var p = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-        p.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        p.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
         p.Children.Add(Secondary(sub));
         return p;
     }

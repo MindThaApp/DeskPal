@@ -70,9 +70,9 @@ internal sealed class TourWindow : Window
     private readonly TourFlow _flow;
     private readonly Grid _root = new() { Padding = new Thickness(Pad), RowSpacing = 14 };
     private readonly FontIcon _glyph = new() { FontSize = 26 };
-    private readonly TextBlock _step = new() { Style = DpStyles.Secondary, FontSize = 12 };
-    private readonly TextBlock _title = new() { FontSize = 24, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
-    private readonly TextBlock _body = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _step = new() { Style = DpStyles.Secondary, FontSize = 12, IsTextSelectionEnabled = true };
+    private readonly TextBlock _title = new() { FontSize = 24, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+    private readonly TextBlock _body = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
     private readonly StackPanel _dots = new() { Orientation = Orientation.Horizontal, Spacing = 5, Margin = new Thickness(0, 6, 0, 0) };
     private readonly Button _back, _next, _show, _skip;
     private readonly TextBlock _nextLabel = new();
