@@ -12,7 +12,7 @@ Un compañero simpático en la bandeja que te recuerda estirarte, beber agua, de
 ## Description
 Desk Pal es un compañero simpático que vive en la bandeja de Windows y te ayuda a cuidarte mientras trabajas.
 
-Las jornadas largas frente al escritorio pasan factura: hombros rígidos, ojos cansados, agua olvidada. Desk Pal te da avisos suaves y bien elegidos para estirarte, beber agua, descansar la vista y dar un breve paseo. Bloop, una alegre mancha azul, te enseña cada estiramiento, y Sprout, una plantita en su maceta, crece a medida que cumples tus objetivos diarios.
+Las jornadas largas frente al escritorio pasan factura: hombros rígidos, ojos cansados, agua olvidada. Desk Pal te da avisos suaves y bien elegidos para estirarte, beber agua, descansar la vista y dar un breve paseo. Bloop, una alegre mancha azul, te enseña cada estiramiento, y Sprout, una plantita en su maceta, te acompaña en tu escritorio.
 
 Avisos que respetan tu día
 • Un calendario inteligente combina los recordatorios para que nunca te inunden y los limita a un número razonable por hora.
@@ -22,7 +22,7 @@ Avisos que respetan tu día
 
 Bloop y Sprout
 • Bloop te muestra los estiramientos en una vista 3D en vivo y reacciona cuando lo tocas, lo acaricias o juegas con él.
-• Sprout registra tu progreso, así que terminar un descanso se siente como una pequeña victoria y no como una obligación.
+• Sprout acompaña a Bloop en tu escritorio, reacciona cuando lo tocas en 3D y tiene cuatro etapas para ver en el Jardín.
 • Sin culpa: saltarte un descanso nunca tiene castigo.
 
 Pensado para tu escritorio
@@ -33,7 +33,7 @@ Pensado para tu escritorio
 
 Privado por diseño
 • Sin cuenta, sin anuncios, sin seguimiento. Tu progreso se queda en tu PC.
-• Los informes de errores solo se envían si tú lo permites.
+• Los informes de errores anonimizados están activados de forma predeterminada y pueden desactivarse durante la configuración o en Ajustes > Privacidad.
 
 Desk Pal ofrece consejos y recordatorios generales de bienestar. No es un producto sanitario y no ofrece consejo médico.
 
