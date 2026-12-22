@@ -9,6 +9,11 @@ public class LightDismissWindow : Window
 {
     private LightDismissFlyoutController? _flyout;
 
+    public LightDismissWindow()
+    {
+        FlyoutWindowTeardown.CloseToolTipsWhenClosing(this);
+    }
+
     public LightDismissFlyoutController Flyout => _flyout ?? throw new InvalidOperationException("Call InitializeFlyout after InitializeComponent.");
 
     public bool IsFlyoutOpen => _flyout?.IsOpen ?? false;
