@@ -194,12 +194,15 @@ public partial class App : Application
             }
         }
 
-        if (!AppData.OffScreen)
+        // A test copy (its own data root) registers nothing, so no registration outlives it.
+        if (NotificationRegistrationPolicy.ShouldRegister(AppData.OffScreen, AppData.TestDataRoot))
         {
             var manager = AppNotificationManager.Default;
             manager.NotificationInvoked += OnNotificationInvoked;
             manager.Register();
+            s_notificationsRegistered = true;
         }
+        else if (!AppData.OffScreen) Logger.Log("notifications: not registered in a test copy");
 
         _icons = new TrayIcons();
         StartTrayIconCreation();
@@ -1106,9 +1109,16 @@ public partial class App : Application
         catch (Exception ex) { Logger.Log("pro refresh failed: " + ex.Message); }
     }
 
+    private static bool s_notificationsRegistered;
+
     private static void ShowToast(AppNotification toast)
     {
         if (OffscreenGate.Blocked("toast")) return;
+        if (!s_notificationsRegistered)
+        {
+            Logger.Log("notifications: toast skipped, not registered");
+            return;
+        }
         AppNotificationManager.Default.Show(toast);
     }
 
@@ -1377,10 +1387,16 @@ public partial class App : Application
 
         try
         {
-            if (!AppData.OffScreen)
+            switch (NotificationRegistrationPolicy.AtExit(AppData.OffScreen, AppData.TestDataRoot, PackagedApp.IsPackaged))
             {
-                AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
-                AppNotificationManager.Default.Unregister();
+                case NotificationExit.Unregister:
+                    AppNotificationManager.Default.NotificationInvoked -= OnNotificationInvoked;
+                    AppNotificationManager.Default.Unregister();
+                    break;
+                case NotificationExit.UnregisterAll:
+                    // Also clears what an earlier build of a test copy may have left registered.
+                    AppNotificationManager.Default.UnregisterAll();
+                    break;
             }
         }
         catch (Exception ex) { Logger.Log("notification unregister failed: " + ex.Message); }

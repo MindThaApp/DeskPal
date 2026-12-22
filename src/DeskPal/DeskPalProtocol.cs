@@ -13,7 +13,7 @@ public static class DeskPalProtocol
     public static void RegisterInBackground()
     {
         // The Store package declares the scheme in its manifest; a packaged copy writes nothing to the registry.
-        if (AppData.IsDebugRun || PackagedApp.IsPackaged) return;
+        if (!DeskPal.Core.NotificationRegistrationPolicy.ShouldRegisterProtocol(AppData.TestDataRoot, PackagedApp.IsPackaged)) return;
         var exe = Environment.ProcessPath;
         if (string.IsNullOrEmpty(exe)) return;
         _ = Task.Run(() =>

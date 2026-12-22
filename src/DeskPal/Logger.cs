@@ -71,6 +71,9 @@ public static class AppData
     public static readonly string Dir = Environment.GetEnvironmentVariable("DESKPAL_DEBUG_DATA_DIR") is { Length: > 0 } custom
         ? custom
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DeskPal", IsDebugRun ? "debug" : "");
+    // A test copy: its own data root (DESKPAL_DEBUG_DATA_DIR) or a debug run. It leaves no notification or link registration behind.
+    public static readonly bool TestDataRoot = NotificationRegistrationPolicy.IsTestDataRoot(
+        Environment.GetEnvironmentVariable(OffscreenMode.DataDirVariable), IsDebugRun);
     public static readonly string SettingsPath = Path.Combine(Dir, "settings.json");
     public static readonly string StatePath = Path.Combine(Dir, "state.json");
 
