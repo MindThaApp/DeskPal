@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\DeskPal.Core\DeskPal.Core.csproj" />
+    <Compile Include="..\DeskPal.Flyout.Tests\WindowTestSessionGuard.cs" Link="WindowTestSessionGuard.cs" />
   </ItemGroup>
 
 </Project>
