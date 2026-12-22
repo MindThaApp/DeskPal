@@ -64,7 +64,10 @@ public class ModalAndSentryAuditTests
     [Fact]
     public void CrashReporting_EnablesAttachStacktrace_StoreBreadcrumb_AndScrubsPreservingFilenamesAndMessages()
     {
-        var crashCs = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "CrashReporting.cs"));
+        var root = RepoRoot();
+        var crashCs = File.ReadAllText(Path.Combine(root, "src", "DeskPal", "CrashReporting.cs"))
+            + "\n"
+            + File.ReadAllText(Path.Combine(root, "src", "DeskPal", "CrashSentryScrubber.cs"));
 
         Assert.Contains("options.AttachStacktrace = true;", crashCs, StringComparison.Ordinal);
         Assert.Contains("options.AddInAppInclude(\"DeskPal\");", crashCs, StringComparison.Ordinal);
