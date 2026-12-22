@@ -21,8 +21,13 @@ public enum SettingsSaveResult { Saved, KeptNewerFile, SavedOverNewerFile }
 // Desk Pal) is never overwritten either. A file that cannot be read has no known version, so it is not written either.
 public abstract class VersionedFile<T>(string path, TimeProvider time, int currentVersion, string versionName) where T : class, new()
 {
-    private const int LoadAttempts = 6;
     private const int SaveAttempts = 3;
+
+    // How often a locked file is tried at start, 200 ms apart.
+    protected virtual int LoadAttempts => 6;
+
+    private string BakPath => Path + ".bak";
+    private bool _missingAtLoad;
 
     public string Path { get; } = path;
     public int CurrentVersion { get; } = currentVersion;
@@ -43,14 +48,17 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
     // True when the file that could not be read is the .bak, needed because the file itself is damaged or gone.
     protected bool BackupUnreadable { get; private set; }
 
-    // True when a newer file slipped in between the check and the write: it was replaced, and is kept as the .bak.
+    // True when a newer file slipped in between the check and the write: it was replaced, and is kept as the .bak and as a copy.
     public bool RaceKept { get; private set; }
+
+    // True when the newer data is in the .bak, because of such a race or because the file itself is damaged or gone.
+    protected bool NewerInBak { get; private set; }
 
     // Runs after the version check and before the write: the window in which a newer file can appear.
     // The app leaves it empty; tests use it to put a newer file into that window.
     public Action? AfterCheckBeforeWrite { get; set; }
 
-    // Raised once, when a newer file is found (at start or before a save).
+    // Raised when a newer file is found (once, at start or before a save) and when an unreadable file can be read after all.
     public event Action? StatusChanged;
 
     // True when the file on disk comes from a newer Desk Pal. The first time, a copy is made and writes are blocked.
@@ -72,6 +80,9 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
     // What the run uses when the file is from a newer Desk Pal. It is never saved.
     protected abstract T ForNewerFile();
 
+    // The same when only the .bak is from a newer Desk Pal; loaded is what the store could read from it.
+    protected virtual T ForNewerBackup(T loaded) => ForNewerFile();
+
     // Reads the file for this run. A newer file never reaches the store's Load (which would set a file it cannot parse
     // aside). A file that stays locked is left alone, and the store refuses to save the defaults over it.
     public T Load()
@@ -90,6 +101,26 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
         BackupUsed = notes.BackupUsed;
         BackupUnreadable = notes.BackupUnreadable;
         IsUnreadable = JsonFileStore.IsWriteProtected(Path);
+        _missingAtLoad = !File.Exists(Path);
+        // The file is damaged or gone and the .bak is a newer Desk Pal's: that is the newest data, so nothing is saved over it.
+        if (_missingAtLoad && !IsUnreadable && SettingsFile.ReadVersion(BakPath, versionName) is { } v && v > CurrentVersion)
+        {
+            MarkNewerInBak(v);
+            return ForNewerBackup(value);
+        }
+        return value;
+    }
+
+    // Tries a file again that could not be read at start, without waiting. Returns its content once it can be read (from then
+    // on saves work, unless it is from a newer Desk Pal), and null while it cannot.
+    public T? TryLoadAgain()
+    {
+        if (!IsUnreadable || !SettingsFile.TryReadVersion(Path, versionName, out _) || !SettingsFile.TryReadVersion(BakPath, versionName, out _)) return null;
+        IsUnreadable = false;
+        BackupUnreadable = false;
+        var value = Load();
+        if (IsUnreadable) return null;
+        if (!IsNewerVersion) StatusChanged?.Invoke();
         return value;
     }
 
@@ -101,36 +132,55 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
         if (!WaitUntilReadable(SaveAttempts, 100))
             throw new IOException("Not saved: the existing file cannot be read now, so it is left untouched: " + System.IO.Path.GetFileName(Path));
         if (CheckNewer()) return SettingsSaveResult.KeptNewerFile;
+        KeepWhatTheSaveWouldReplace();
         AfterCheckBeforeWrite?.Invoke();
         JsonFileStore.Save(Path, value);
+        _missingAtLoad = false;
         return CheckReplacedNewer() ? SettingsSaveResult.SavedOverNewerFile : SettingsSaveResult.Saved;
     }
 
-    private bool WaitUntilReadable(int attempts, int delayMs)
+    // A save turns the file into the .bak and drops the old .bak. A .bak from a newer Desk Pal (kept there by an earlier run) and
+    // a file that was not there at start are copied to a unique name first; without that copy nothing is written.
+    private void KeepWhatTheSaveWouldReplace()
+    {
+        if (!WaitUntilReadable(SaveAttempts, 100, BakPath))
+            throw new IOException("Not saved: the backup cannot be read now, so it is left untouched: " + System.IO.Path.GetFileName(BakPath));
+        if (SettingsFile.ReadVersion(BakPath, versionName) is { } v && v > CurrentVersion) SettingsFile.BackupCopy(BakPath, v, time);
+        if (_missingAtLoad && File.Exists(Path)) SettingsFile.BackupCopy(Path, SettingsFile.ReadVersion(Path, versionName) ?? 0, time);
+    }
+
+    private bool WaitUntilReadable(int attempts, int delayMs, string? file = null)
     {
         for (var attempt = 1; ; attempt++)
         {
-            if (SettingsFile.TryReadVersion(Path, versionName, out _)) return true;
+            if (SettingsFile.TryReadVersion(file ?? Path, versionName, out _)) return true;
             if (attempt >= attempts) return false;
             Thread.Sleep(delayMs);
         }
     }
 
     // The write turns the file it replaces into "<name>.bak". When that file is from a newer Desk Pal, it appeared after the
-    // check: its bytes are in the .bak (the store only renames it, never edits it). Further saves are blocked, because the next
-    // one would turn our own file into the .bak and lose the newer bytes, and the status line names the .bak.
+    // check: its bytes are in the .bak (the store only renames it, never edits it). They are copied to a name no save uses, which
+    // the status line gives, and further saves are blocked in this run.
     private bool CheckReplacedNewer()
     {
-        var bak = Path + ".bak";
-        if (SettingsFile.ReadVersion(bak, versionName) is not { } v || v <= CurrentVersion) return false;
-        FileVersion = v;
-        JsonFileStore.BlockWrites(Path);
-        BackupPath = System.IO.Path.GetFullPath(bak);
-        BackupError = null;
+        if (SettingsFile.ReadVersion(BakPath, versionName) is not { } v || v <= CurrentVersion) return false;
         RaceKept = true;
+        MarkNewerInBak(v);
+        return true;
+    }
+
+    private void MarkNewerInBak(int version)
+    {
+        FileVersion = version;
+        JsonFileStore.BlockWrites(Path);
+        BackupError = null;
+        NewerInBak = true;
+        try { BackupPath = SettingsFile.BackupCopy(BakPath, version, time); }
+        // The .bak itself stays: every later save tries the copy again first and writes nothing without it.
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { BackupPath = System.IO.Path.GetFullPath(BakPath); BackupError = ex.Message; }
         Status = SettingsFileStatus.NewerVersion;
         StatusChanged?.Invoke();
-        return true;
     }
 
     // The one status line about this file (resource key and its arguments); null in the normal state.
@@ -225,10 +275,14 @@ public sealed class StateFile(string path, TimeProvider time, int currentVersion
     : VersionedFile<DeskPalState>(path, time, currentVersion, nameof(DeskPalState.StateVersion))
 {
     protected override DeskPalState ForNewerFile() => JsonFileStore.ReadOnly<DeskPalState>(Path) ?? new DeskPalState();
+    protected override DeskPalState ForNewerBackup(DeskPalState loaded) => loaded;
+
+    // Five seconds: sign-in is when other programs hold files, and without the state every break of the run would start from nothing.
+    protected override int LoadAttempts => 25;
 
     public override (string Key, object[] Args)? StatusLine() => IsNewerVersion
-        // The newer bytes are in the file itself, or in the .bak when the file appeared in the instant before a save.
-        ? ("State_Newer_Status", [FileVersion ?? 0, System.IO.Path.GetFileName(RaceKept && BackupPath is not null ? BackupPath : Path)])
+        // The newer bytes are in the file itself, or (after a race, or when the file is damaged or gone) in the copy of the .bak.
+        ? ("State_Newer_Status", [FileVersion ?? 0, System.IO.Path.GetFileName(NewerInBak && BackupPath is not null ? BackupPath : Path)])
         : IsUnreadable ? ("State_Unreadable_Status", [System.IO.Path.GetFileName(BackupUnreadable ? Path + ".bak" : Path)])
         : DamagedKeptAs is not null ? (BackupUsed ? "State_Damaged_Status_Backup" : "State_Damaged_Status_Fresh", [System.IO.Path.GetFileName(DamagedKeptAs)])
         : null;

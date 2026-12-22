@@ -46,9 +46,9 @@ public sealed class NudgeScheduler : ICommandRouter
     private readonly List<HoldSpan> _spans = [];
     private readonly Dictionary<string, DateTimeOffset> _holdStarts = [];
     public const int MaxLogEntries = 300;
-    private readonly StreakBook _book;
+    private StreakBook _book;
     // What the loaded state holds that this build does not know; it goes back into every snapshot.
-    private readonly Dictionary<string, System.Text.Json.JsonElement>? _stateExtra;
+    private Dictionary<string, System.Text.Json.JsonElement>? _stateExtra;
 
     public NudgeScheduler(TimeProvider time, DeskPalSettings settings, DeskPalState? state = null)
     {
@@ -222,6 +222,68 @@ public sealed class NudgeScheduler : ICommandRouter
                 var kind = best.Key == NudgeKind.Stretch && WalkDue ? NudgeKind.Walk : best.Key;
                 return (kind, best.Value);
             }
+        }
+    }
+
+    // Takes in the saved state when it could only be read some time after the start. Everything counted since then began at
+    // nothing, so it is added to what was saved; nothing is counted twice and nothing is lost.
+    public void Adopt(DeskPalState saved)
+    {
+        lock (_gate)
+        {
+            var now = Now;
+            RollDay(now);
+            var (stretches, eyes, walks, water) = (_stretchesToday, _eyeBreaksToday, _walksToday, _waterMlToday);
+            var waterLog = _waterLog.Reverse().ToList();
+            var log = _log.ToList();
+            var spans = _spans.ToList();
+            var starts = new Dictionary<string, DateTimeOffset>(_holdStarts);
+            var run = _book;
+
+            StretchesCompleted += saved.StretchesCompleted;
+            CarePoints += saved.CarePoints;
+            _stateExtra = saved.Extra;
+            _book = saved.Streaks ?? new StreakBook();
+            _book.Normalize();
+            _countersDate = saved.CountersDate;
+            _stretchesToday = saved.StretchesToday;
+            _eyeBreaksToday = saved.EyeBreaksToday;
+            _walksToday = saved.WalksToday;
+            _waterMlToday = saved.WaterMlToday;
+            _log.Clear();
+            _spans.Clear();
+            _log.AddRange(saved.BreakLog ?? []);
+            _spans.AddRange(saved.HoldSpans ?? []);
+            RollDay(now); // an earlier saved day goes into the history, as at a normal start
+
+            _stretchesToday += stretches;
+            _eyeBreaksToday += eyes;
+            _walksToday += walks;
+            _waterMlToday = Math.Min(WaterTracking.DayCapMl, _waterMlToday + water);
+            _waterLog.Clear();
+            foreach (var ml in waterLog) _waterLog.Push(ml);
+            _log.AddRange(log);
+            _spans.AddRange(spans);
+            if (_log.Count > MaxLogEntries) _log.RemoveRange(0, _log.Count - MaxLogEntries);
+            if (_spans.Count > MaxLogEntries) _spans.RemoveRange(0, _spans.Count - MaxLogEntries);
+            foreach (var day in run.History)
+            {
+                if (_book.History.Find(d => d.Date == day.Date) is not { } known) { _book.Archive(day); continue; }
+                known.Stretches += day.Stretches;
+                known.EyeBreaks += day.EyeBreaks;
+                known.Walks += day.Walks;
+                known.WaterMl += day.WaterMl;
+            }
+            if (run.PausedDate > _book.PausedDate) _book.PausedDate = run.PausedDate;
+            if (run.RecapShownWeek > _book.RecapShownWeek) _book.RecapShownWeek = run.RecapShownWeek;
+
+            foreach (var h in saved.Holds ?? [])
+            {
+                if (h is null || h.Until <= now || IsMachineSource(h.Source) || _holds.Any(x => x.Source == h.Source)) continue;
+                _holds.Add(h);
+                _holdStarts[h.Source] = saved.HoldStarts is { } from && from.TryGetValue(h.Source, out var began) ? began : now;
+            }
+            foreach (var (source, began) in starts) _holdStarts[source] = began;
         }
     }
 
