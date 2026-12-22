@@ -17,8 +17,8 @@ internal sealed class CrashReporting
 {
     // The project's public client key: it can only submit events.
     private const string Dsn = "https://27eff5636a3fd2ce839b077f4cff6c7a@o4512289248706560.ingest.de.sentry.io/4512413434576976";
-    private const string ConsentTag = "dp.consented";
-    private const string LogTailName = "log-tail.txt";
+    private const string ConsentTag = CrashSentryScrubber.ConsentTag;
+    private const string LogTailName = CrashSentryScrubber.LogTailName;
     private const int LogTailLines = 200;
 
 #if DEBUG
@@ -103,34 +103,21 @@ internal sealed class CrashReporting
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static IDisposable StartSdk(CrashReportingMode mode) => SentrySdk.Init(options =>
     {
-        options.Dsn = Dsn;
-        options.Debug = false;
-        options.SendDefaultPii = false;
-        options.IsEnvironmentUser = false;
-        options.AutoSessionTracking = CrashReportGate.TracksSessions(mode);
-        options.IsGlobalModeEnabled = true;
         var version = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0";
-        options.Release = CrashReportRelease.Release(version, BetaTag);
-        options.Environment = CrashReportRelease.Environment(DevBuild || AppData.IsDebugRun);
-        options.CacheDirectoryPath = OutboxFolder;
-        options.InitCacheFlushTimeout = TimeSpan.Zero;
-        options.ShutdownTimeout = TimeSpan.FromSeconds(2);
-        options.AttachStacktrace = true;
-        options.AddInAppInclude("DeskPal");
-        options.AddInAppInclude("DeskPal.Core");
-        options.SendClientReports = false;
-        options.MaxBreadcrumbs = 50;
-        // App.xaml.cs reports its own handlers with a source tag.
-        options.DisableAppDomainUnhandledExceptionCapture();
-        options.DisableUnobservedTaskExceptionCapture();
-        options.SetBeforeSend(BeforeSend);
-        options.SetBeforeBreadcrumb(RedactBreadcrumb);
-        options.SetBeforeSendTransaction(static _ => null);
+        CrashSentryScrubber.ConfigureOptions(
+            options,
+            Dsn,
+            mode,
+            CrashReportRelease.Release(version, BetaTag),
+            CrashReportRelease.Environment(DevBuild || AppData.IsDebugRun),
+            OutboxFolder,
+            BeforeSend,
+            RedactBreadcrumb);
     });
 
     public static void CaptureCrash(Exception? exception, string source, bool handled)
     {
-        if (!IsRunning || exception is null) return;
+        if (!IsRunning || !CrashReportGate.StartsReporter(_mode) || exception is null) return;
         try
         {
             Capture(exception, source, handled);
@@ -158,14 +145,14 @@ internal sealed class CrashReporting
 
     public static void Breadcrumb(string message)
     {
-        if (!IsRunning) return;
+        if (!IsRunning || !CrashReportGate.StartsReporter(_mode)) return;
         try { AddBreadcrumb(message, "deskpal"); }
         catch (Exception ex) when (ex is not OutOfMemoryException) { }
     }
 
     public static void StoreBreadcrumb(string message)
     {
-        if (!IsRunning) return;
+        if (!IsRunning || !CrashReportGate.StartsReporter(_mode)) return;
         try { AddBreadcrumb(message, "store"); }
         catch (Exception ex) when (ex is not OutOfMemoryException) { }
     }
@@ -201,98 +188,17 @@ internal sealed class CrashReporting
         }
     }
 
-    private static SentryEvent? BeforeSend(SentryEvent evt, SentryHint hint)
-    {
-        try
-        {
-            var consented = evt.Tags.ContainsKey(ConsentTag);
-            if (consented) evt.UnsetTag(ConsentTag);
+    private static SentryEvent? BeforeSend(SentryEvent evt, SentryHint hint) =>
+        CrashSentryScrubber.FilterBeforeSend(
+            evt,
+            hint,
+            _mode,
+            Redactor,
+            (consented, serialize) => Outbox.Admit(_mode, consented, serialize),
+            Serialize);
 
-            // No screenshots, no files: only our own redacted log tail.
-            var keep = hint.Attachments.Where(static a => a.FileName == LogTailName).ToList();
-            hint.Attachments.Clear();
-            foreach (var attachment in keep) hint.Attachments.Add(attachment);
-
-            Redact(evt);
-            return Outbox.Admit(_mode, consented, () => Serialize(evt)) ? evt : null;
-        }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            // Unsure what is in it: it does not go.
-            return null;
-        }
-    }
-
-    private static Breadcrumb? RedactBreadcrumb(Breadcrumb crumb)
-    {
-        try
-        {
-            var data = crumb.Data?.ToDictionary(static p => p.Key, p => Redactor.Redact(p.Value) ?? string.Empty);
-            return new Breadcrumb(Redactor.Redact(crumb.Message) ?? string.Empty, crumb.Type ?? "default", data, crumb.Category, crumb.Level);
-        }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            return null;
-        }
-    }
-
-    private static void Redact(SentryEvent evt)
-    {
-        evt.ServerName = null;
-        evt.User.Username = null;
-        evt.User.Email = null;
-        evt.User.IpAddress = null;
-        evt.Contexts.Device.Name = null;
-        evt.Request = new SentryRequest();
-        evt.TransactionName = Redactor.Redact(evt.TransactionName);
-        evt.Logger = Redactor.Redact(evt.Logger);
-        if (evt.Message is { } message)
-        {
-            message.Message = Redactor.Redact(message.Message);
-            message.Formatted = Redactor.Redact(message.Formatted);
-            message.Params = null;
-        }
-
-        foreach (var exception in evt.SentryExceptions ?? [])
-        {
-            exception.Value = Redactor.Redact(exception.Value);
-            RedactFrames(exception.Stacktrace);
-        }
-
-        foreach (var thread in evt.SentryThreads ?? [])
-        {
-            thread.Name = Redactor.Redact(thread.Name);
-            RedactFrames(thread.Stacktrace);
-        }
-
-        foreach (var image in evt.DebugImages ?? [])
-        {
-            image.CodeFile = Redactor.Redact(image.CodeFile);
-            image.DebugFile = Redactor.Redact(image.DebugFile);
-        }
-
-        foreach (var (key, value) in evt.Extra.ToList())
-        {
-            evt.SetExtra(key, value is string text ? Redactor.Redact(text) : value?.ToString() is { } other ? Redactor.Redact(other) : null);
-        }
-
-        foreach (var (key, value) in evt.Tags.ToList())
-        {
-            evt.SetTag(key, Redactor.Redact(value) ?? string.Empty);
-        }
-    }
-
-    private static void RedactFrames(SentryStackTrace? stack)
-    {
-        foreach (var frame in stack?.Frames ?? [])
-        {
-            frame.FileName = Redactor.Redact(frame.FileName);
-            frame.AbsolutePath = Redactor.Redact(frame.AbsolutePath);
-            frame.ContextLine = Redactor.Redact(frame.ContextLine);
-            frame.Package = Redactor.Redact(frame.Package);
-            frame.Vars.Clear();
-        }
-    }
+    private static Breadcrumb? RedactBreadcrumb(Breadcrumb crumb) =>
+        CrashSentryScrubber.ScrubBreadcrumb(crumb, Redactor);
 
     private static string Serialize(SentryEvent evt)
     {

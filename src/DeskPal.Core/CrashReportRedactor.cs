@@ -27,18 +27,26 @@ public sealed partial class CrashReportRedactor
     public const string ServerToken = "<server>";
     public const string ShareToken = "<share>";
     public const string IpToken = "<ip>";
+    public const string EmailToken = "<email>";
 
     private const string DocumentExtensions = "docx?|xlsx?|pptx?|pdf|txt|rtf|csv|odt|ods|odp|md|png|jpe?g|gif|bmp|tiff?|webp|heic|svg|mp3|mp4|wav|mkv|mov|avi|zip|7z|rar|json|xml|ini|log|bak|tmp|msg|eml|pst|ics";
 
     private const RegexOptions Flags = RegexOptions.CultureInvariant | RegexOptions.IgnoreCase;
 
-    // A file name inside quotes may hold spaces: 'Quarterly plan.docx'.
+    // A file name inside straight or curly quotes may hold spaces: 'Quarterly plan.docx'.
     private static readonly Regex QuotedFileName = new(
         @"(?<![\w<>%])(?<q>['""])[^'""\r\n\\/:*?<>|]+?\.(?<x>" + DocumentExtensions + @")\k<q>", Flags);
 
-    // A file name with no spaces and no folder in front of it.
+    private static readonly Regex CurlyQuotedFileName = new(
+        @"(?<![\w<>%])(?:(?<q>‘)[^’\r\n\\/:*?<>|]+?\.(?<x>" + DocumentExtensions + @")(?<cq>’)|(?<q>“)[^”\r\n\\/:*?<>|]+?\.(?<x>" + DocumentExtensions + @")(?<cq>”))", Flags);
+
+    // A file name with no spaces and no folder in front of it (allows multi-dot stems like my.secret.pdf).
     private static readonly Regex BareFileName = new(
-        @"(?<![\w<>%.\\/~-])[\w~()-]+\.(?<x>" + DocumentExtensions + @")(?![\w])", Flags);
+        @"(?<![\w<>%.\\/~-])[\w~()\[\]+-]+(?:\.[\w~()\[\]+-]+)*\.(?<x>" + DocumentExtensions + @")(?![\w])", Flags);
+
+    // An e-mail address (requires an alphabetic TLD so app release tags like deskpal@1.3.6 stay intact).
+    private static readonly Regex Email = new(
+        @"(?<![\w<])[\w.+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}(?![\w.>])", Flags);
 
     // "Version=1.0.0.0" in .NET type names is not an address.
     private static readonly Regex Ipv4 = new(@"(?<![\w.=])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\w.]*\w)", Flags);
@@ -103,6 +111,7 @@ public sealed partial class CrashReportRedactor
         var result = ReplacePrefixes(text);
         result = RedactPaths(result);
         result = RedactEscapedUncPaths(result);
+        result = Email.Replace(result, EmailToken);
         if (_user is not null)
         {
             result = _user.Replace(result, UserToken);
@@ -115,6 +124,7 @@ public sealed partial class CrashReportRedactor
 
         // Names that stand alone (no folder in front) and network addresses.
         result = QuotedFileName.Replace(result, m => m.Groups["q"].Value + FileToken + "." + m.Groups["x"].Value + m.Groups["q"].Value);
+        result = CurlyQuotedFileName.Replace(result, m => m.Groups["q"].Value + FileToken + "." + m.Groups["x"].Value + m.Groups["cq"].Value);
         result = BareFileName.Replace(result, FileToken + ".${x}");
         result = Ipv4.Replace(result, IpToken);
         result = Ipv6.Replace(result, IpToken);

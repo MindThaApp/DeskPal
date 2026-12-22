@@ -31,8 +31,8 @@ public static class CrashReportGate
         _ => userConsented ? CrashGateDecision.Send : CrashGateDecision.Queue,
     };
 
-    /// <summary>Session tracking sends on its own, without a crash: only when reports are always sent.</summary>
-    public static bool TracksSessions(CrashReportingMode mode) => mode == CrashReportingMode.Always;
+    /// <summary>Session tracking is disabled so no launch or exit pings are sent without a crash.</summary>
+    public static bool TracksSessions(CrashReportingMode _) => false;
 
     public static bool StartsReporter(CrashReportingMode mode) => mode != CrashReportingMode.Never;
 }
