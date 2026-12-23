@@ -63,7 +63,6 @@ public sealed class TrayPanelHost
     private TrayAnchor _anchor;
     // Knows the window's outer size minus its client area (the invisible resize frame), and when a layout has to end.
     private readonly PanelSizing _sizing = new();
-    private int _corrections;
     private bool _scrolls;
     private double _scale = 1;
 
@@ -111,7 +110,6 @@ public sealed class TrayPanelHost
     public void Show(TrayAnchor anchor)
     {
         _anchor = anchor;
-        _corrections = 0;
         _sizing.Open();
         _controller.Show(Layout);
     }
@@ -123,7 +121,7 @@ public sealed class TrayPanelHost
     // Re-measures the content (for panels whose height changes) and keeps the same edge against the taskbar.
     public void Relayout()
     {
-        _corrections = 0;
+        _sizing.Relayout();
         _controller.Relayout(Layout);
     }
 
@@ -132,12 +130,10 @@ public sealed class TrayPanelHost
 
     private void FitToContent()
     {
-        if (!IsOpen || _scrolls || _corrections >= 3 || Placement is null || _root.DesiredSize.Height <= 0) return;
+        if (!IsOpen || _scrolls || Placement is null || _root.DesiredSize.Height <= 0) return;
         var client = _window.AppWindow.ClientSize;
         var needed = (int)Math.Ceiling(_root.DesiredSize.Height * _scale);
-        if (needed == client.Height && Placement.Card.Width - client.Width == _sizing.FrameWidth) return;
-        _corrections++;
-        Layout();
+        if (_sizing.NeedsCorrection(needed, _window.AppWindow.Size.Width, client.Width, client.Height)) Layout();
     }
 
     // Sizing the window can teach something new about it (its frame, another monitor's scale), so it may take a second

@@ -30,6 +30,12 @@ public class PanelSizingTests
             }
             while (Sizing.AnotherPass(w, h, OuterW, OuterH, ClientW, ClientH) && Moves < Cap);
         }
+
+        // One layout update of the open panel, as XAML raises them again and again.
+        public void LayoutUpdated()
+        {
+            if (Sizing.NeedsCorrection(ContentHeight, OuterW, ClientW, ClientH)) Layout();
+        }
     }
 
     [Fact]
@@ -68,5 +74,46 @@ public class PanelSizingTests
         host.Layout();
         Assert.Equal(2, host.Moves);
         Assert.Equal((340, 507, 500), (host.OuterW, host.OuterH, host.ClientH));
+    }
+
+    // A menu that stays open for a long time: a countdown, a hold line and the resume row come and go.
+    [Fact]
+    public void ManyTextChangesWhileOpen_AreAllFollowed()
+    {
+        var host = new Host((_, w, h) => (w, h, 14, 7));
+        host.Sizing.Open();
+        host.Layout();
+        for (var i = 1; i <= 12; i++)
+        {
+            host.ContentHeight = 500 + (i % 3) * 16;
+            host.LayoutUpdated();
+            host.LayoutUpdated();
+            Assert.True(host.ClientH == host.ContentHeight, $"change {i}: the client area is {host.ClientH}, the content {host.ContentHeight}");
+        }
+    }
+
+    [Fact]
+    public void WindowThatNeverFits_IsLeftAloneAfterAFewCorrections()
+    {
+        var host = new Host((_, w, h) => (w, h + 5, 14, 7));
+        host.Sizing.Open();
+        host.Layout();
+        for (var i = 0; i < 40; i++) host.LayoutUpdated();
+        Assert.InRange(host.Moves, 1, PanelSizing.MaxPasses);
+    }
+
+    [Fact]
+    public void ContentThatNeverSettles_StopsAfterThreeCorrectionsInARow()
+    {
+        var host = new Host((_, w, h) => (w, h, 14, 7));
+        host.Sizing.Open();
+        host.Layout();
+        var before = host.Moves;
+        for (var i = 1; i <= 40; i++)
+        {
+            host.ContentHeight = 500 + i;
+            host.LayoutUpdated();
+        }
+        Assert.Equal(PanelSizing.MaxCorrections, host.Moves - before);
     }
 }

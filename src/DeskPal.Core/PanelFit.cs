@@ -23,13 +23,37 @@ public sealed class PanelSizing
 {
     public const int MaxPasses = 3;
 
+    // Corrections in a row while a panel is open and its content changes by itself.
+    public const int MaxCorrections = 3;
+
     private int _passes;
+    private int _corrections;
 
     public int FrameWidth { get; private set; }
     public int FrameHeight { get; private set; }
 
     // A new opening: the window may be on another monitor, so its frame is learned again.
-    public void Open() => FrameWidth = FrameHeight = 0;
+    public void Open()
+    {
+        FrameWidth = FrameHeight = 0;
+        _corrections = 0;
+    }
+
+    // The panel itself says that its content changed.
+    public void Relayout() => _corrections = 0;
+
+    // After a layout of an open panel. True: the window does not match its content (in pixels) any more, size it again.
+    public bool NeedsCorrection(int needed, int outerWidth, int clientWidth, int clientHeight)
+    {
+        if (needed == clientHeight && outerWidth - clientWidth == FrameWidth)
+        {
+            _corrections = 0;
+            return false;
+        }
+        if (_corrections >= MaxCorrections) return false;
+        _corrections++;
+        return true;
+    }
 
     public void BeginLayout() => _passes = 0;
 
@@ -41,7 +65,12 @@ public sealed class PanelSizing
         var settled = outerWidth == askedWidth && outerHeight == askedHeight
             && outerWidth - clientWidth == FrameWidth && outerHeight - clientHeight == FrameHeight;
         // Out of passes: whatever the window is now is accepted, or two answers that take turns would keep it going for ever.
-        if (settled || _passes >= MaxPasses) return false;
+        if (settled) return false;
+        if (_passes >= MaxPasses)
+        {
+            _corrections = MaxCorrections;
+            return false;
+        }
         FrameWidth = outerWidth - clientWidth;
         FrameHeight = outerHeight - clientHeight;
         return true;
