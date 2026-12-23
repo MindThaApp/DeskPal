@@ -61,7 +61,9 @@ public sealed class TrayPanelHost
     private readonly LightDismissFlyoutController _controller;
     private int _widthDip;
     private TrayAnchor _anchor;
-    private int _chromePx;
+    // The window's outer size minus its client area (the invisible resize frame), learned after the first placement.
+    private int _chromeW;
+    private int _chromeH;
     private int _corrections;
     private bool _scrolls;
     private double _scale = 1;
@@ -111,7 +113,8 @@ public sealed class TrayPanelHost
     {
         _anchor = anchor;
         _corrections = 0;
-        _chromePx = 0;
+        _chromeW = 0;
+        _chromeH = 0;
         _controller.Show(Layout);
     }
 
@@ -132,11 +135,10 @@ public sealed class TrayPanelHost
     private void FitToContent()
     {
         if (!IsOpen || _scrolls || _corrections >= 3 || Placement is null || _root.DesiredSize.Height <= 0) return;
+        var client = _window.AppWindow.ClientSize;
         var needed = (int)Math.Ceiling(_root.DesiredSize.Height * _scale);
-        var have = _window.AppWindow.ClientSize.Height;
-        if (needed == have) return;
+        if (needed == client.Height && Placement.Card.Width - client.Width == _chromeW) return;
         _corrections++;
-        _chromePx = Placement.Card.Height - have;
         Layout();
     }
 
@@ -148,13 +150,13 @@ public sealed class TrayPanelHost
         GetMonitorInfo(monitor, ref info);
         var scale = GetDpiForMonitor(monitor, 0, out var dpiX, out _) == 0 ? dpiX / 96.0 : 1.0;
 
-        _root.Measure(new Windows.Foundation.Size(Math.Min(_widthDip, Math.Max(200, (info.Work.Right - info.Work.Left) / scale - 2 * GapDip)), double.PositiveInfinity));
+        _root.Measure(new Windows.Foundation.Size(Math.Min(_widthDip, Math.Max(200, (info.Work.Right - info.Work.Left) / scale - 2 * GapDip)) - _chromeW / scale, double.PositiveInfinity));
         var work = info.Work;
         var gap = (int)Math.Round(GapDip * scale);
         var w = (int)Math.Round(_widthDip * scale);
         if (w > work.Right - work.Left - 2 * gap) w = work.Right - work.Left - 2 * gap;
         _scale = scale;
-        var contentDip = _root.DesiredSize.Height + _chromePx / scale;
+        var contentDip = _root.DesiredSize.Height + _chromeH / scale;
         var fit = PanelFit.Vertical(contentDip, scale, work.Top, work.Bottom, gap, 0);
         var h = fit.Height;
         _scrolls = fit.Scrolls;
@@ -185,6 +187,15 @@ public sealed class TrayPanelHost
         x = Math.Max(work.Left + gap, Math.Min(x, work.Right - w - gap));
         y = PanelFit.Vertical(contentDip, scale, work.Top, work.Bottom, gap, y).Top;
         _window.AppWindow.MoveAndResize(new RectInt32(x, y, w, h));
+        var client = _window.AppWindow.ClientSize;
+        if (client.Width > 0 && (w - client.Width != _chromeW || h - client.Height != _chromeH) && !fit.Scrolls)
+        {
+            // The client area is smaller than the outer rect: measure the content at the width it really gets and grow the window by the difference.
+            _chromeW = w - client.Width;
+            _chromeH = h - client.Height;
+            Layout();
+            return;
+        }
         var placement = new PanelPlacement(new RectInt32(x, y, w, h),
             new RectInt32(work.Left, work.Top, work.Right - work.Left, work.Bottom - work.Top), edge, scale,
             new RectInt32(anchor.Left, anchor.Top, anchor.Right - anchor.Left, anchor.Bottom - anchor.Top));
