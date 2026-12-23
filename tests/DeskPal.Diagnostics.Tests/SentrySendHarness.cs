@@ -60,6 +60,7 @@ internal static class SentrySendHarness
     public static IDisposable Start(CrashSendGate gate, HttpMessageHandler network, string? cacheFolder) => SentrySdk.Init(options =>
     {
         CrashSentryScrubber.ConfigureOptions(options, Dsn, "deskpal@1.3.8", "debug", cacheFolder!, static (e, _) => e, static b => b);
+        if (cacheFolder is null) options.DisableFileWrite = true; // else the library writes files of its own in the user's folders
         options.CreateHttpMessageHandler = () => network;
         gate.Attach(options);
     });
