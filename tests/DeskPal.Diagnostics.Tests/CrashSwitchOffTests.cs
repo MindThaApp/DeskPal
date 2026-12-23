@@ -116,6 +116,18 @@ public sealed class CrashSwitchOffTests
     }
 
     [Fact]
+    public void AStartThatFailed_IsTriedAgainByTheUsersOwnOn_NotByEveryChange()
+    {
+        var code = Source("CrashReporting.cs");
+        InOrder(Method(code, "private static void ApplyNow(CrashReportingMode mode, int ask)"), "_startFailed = true;", "_sdk = StartSdk(gate);", "_startFailed = false;");
+        Assert.Contains("if (_startFailed && _asked == CrashReportingMode.Always) _asked = null;", Method(code, "public static void TurnOn()"), StringComparison.Ordinal);
+        InOrder(Method(Source("SettingsHub.cs"), "public bool ChooseCrashReports(bool on)"), "CrashReporting.TurnOn();", "Commit(false)");
+        var callers = Directory.EnumerateFiles(AppFolder(), "*.cs", SearchOption.TopDirectoryOnly)
+            .Where(static f => File.ReadAllText(f).Contains("CrashReporting.TurnOn()", StringComparison.Ordinal)).Select(Path.GetFileName);
+        Assert.Equal(["SettingsHub.cs"], callers);
+    }
+
+    [Fact]
     public void AFailedSaveOfTheSwitchOff_IsToldEvenAfterAnEarlierNotice()
     {
         Assert.Contains("SaveFailed?.Invoke(_turningCrashReportsOff);", Source("SettingsHub.cs"), StringComparison.Ordinal);

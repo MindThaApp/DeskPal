@@ -44,6 +44,8 @@ internal sealed class CrashReporting
     private static CrashReportingMode _mode = CrashReportingMode.Never;
     // What was asked for last, under ChainGate; _mode follows when its turn comes.
     private static CrashReportingMode? _asked;
+    // The SDK was asked to start and did not. Only the user's own "on" tries that again (see TurnOn), not every settings change.
+    private static volatile bool _startFailed;
     private static readonly CrashSendSwitch Sender = new();
     private static bool _shutDown;
 
@@ -59,6 +61,14 @@ internal sealed class CrashReporting
     public static void TurnOff()
     {
         if (!AppData.DebugCrash) ApplyInBackground(CrashReportingMode.Never);
+    }
+
+    // The user chose on: call it before saving that. When the last start failed, the change that follows starts the SDK again, although
+    // on was asked for before.
+    public static void TurnOn()
+    {
+        lock (ChainGate)
+            if (_startFailed && _asked == CrashReportingMode.Always) _asked = null;
     }
 
     // For a switch flipped on the UI thread: starting and stopping the SDK takes time, so it runs on a worker. Calls run
@@ -97,6 +107,7 @@ internal sealed class CrashReporting
             // An SDK whose gate was closed never sends again, so it is not kept.
             if (_sdk is not null && _mode == mode && Sender.IsOpen) return;
             _mode = mode;
+            _startFailed = false;
             StopSdk();
 
             if (!CrashReportGate.StartsReporter(mode))
@@ -109,7 +120,12 @@ internal sealed class CrashReporting
             CrashReportCache.RemoveOlder(AppData.Dir);
             // The gate is in place before the start, which can already send. None when reports were switched off meanwhile.
             if (Sender.Open(ask) is not { } gate) return;
-            try { _sdk = StartSdk(gate); }
+            _startFailed = true; // until it has started, whatever goes wrong
+            try
+            {
+                _sdk = StartSdk(gate);
+                _startFailed = false;
+            }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException or UnauthorizedAccessException)
             {
                 Logger.Log("crash reporting failed to start: " + ex.GetType().Name);

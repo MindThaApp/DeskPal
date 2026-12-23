@@ -140,6 +140,7 @@ public sealed class SettingsHub
     {
         Settings.ChooseCrashReports(on);
         if (!on) CrashReporting.TurnOff();
+        else CrashReporting.TurnOn();
         _turningCrashReportsOff = !on;
         try { return Commit(false); }
         finally { _turningCrashReportsOff = false; }
