@@ -2436,13 +2436,13 @@
     <value>目前无法保存设置，因此“还原”已关闭。</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>只有崩溃报告发生了更改，“还原”会让它保持关闭。</value>
+    <value>没有可还原的内容。崩溃报告保持关闭。</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>“还原”会恢复除崩溃报告以外的所有设置，崩溃报告保持关闭。</value>
+    <value>“还原”会将设置恢复为之前的状态，但不是全部。崩溃报告保持关闭。</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>将所有设置还原为打开设置时的状态</value>
+    <value>将设置还原为打开设置时的状态。有些会保持不变，例如语言。</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>无法保存设置时，“还原”已关闭</value>

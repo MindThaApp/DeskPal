@@ -2432,13 +2432,13 @@ Tệp bị hỏng được giữ là: {1}</value>
     <value>Hiện không thể lưu cài đặt nên Khôi phục đang tắt.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Chỉ báo cáo sự cố đã thay đổi, và Khôi phục vẫn để chúng tắt.</value>
+    <value>Không có gì để khôi phục. Báo cáo sự cố vẫn tắt.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Khôi phục đưa mọi thứ về như cũ, trừ báo cáo sự cố vẫn tắt.</value>
+    <value>Khôi phục đưa các cài đặt về như cũ, nhưng không phải tất cả. Báo cáo sự cố vẫn tắt.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Đưa mọi cài đặt về như lúc bạn mở Cài đặt</value>
+    <value>Đưa các cài đặt về như lúc bạn mở Cài đặt. Một số vẫn giữ nguyên, chẳng hạn như ngôn ngữ.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Khôi phục tắt khi chưa thể lưu cài đặt</value>

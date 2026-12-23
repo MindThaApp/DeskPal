@@ -2432,13 +2432,13 @@
     <value>تتعذر الآن حفظ الإعدادات، لذا زر «استعادة» معطّل.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>تغيّرت تقارير الأعطال فقط، وتتركها «استعادة» متوقفة.</value>
+    <value>لا يوجد ما يمكن استعادته. تبقى تقارير الأعطال متوقفة.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>تعيد «استعادة» كل شيء ما عدا تقارير الأعطال التي تبقى متوقفة.</value>
+    <value>تعيد «استعادة» الإعدادات إلى ما كانت عليه، لكن ليس كلها. تبقى تقارير الأعطال متوقفة.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>أعد كل الإعدادات إلى ما كانت عليه عند فتح الإعدادات</value>
+    <value>أعد الإعدادات إلى ما كانت عليه عند فتح الإعدادات. يبقى بعضها كما هو، مثل اللغة.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>«استعادة» معطّلة ما دام حفظ الإعدادات متعذرًا</value>

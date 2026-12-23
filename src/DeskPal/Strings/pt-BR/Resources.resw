@@ -2436,13 +2436,13 @@ Arquivo danificado mantido como: {1}</value>
     <value>Não é possível salvar as configurações agora, então Reverter está desativado.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Só os relatórios de falhas mudaram, e Reverter os mantém desativados.</value>
+    <value>Não há nada para reverter. Os relatórios de falhas continuam desativados.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Reverter traz tudo de volta, exceto os relatórios de falhas, que continuam desativados.</value>
+    <value>Reverter traz as configurações de volta ao que eram, mas não todas. Os relatórios de falhas continuam desativados.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Volta todas as configurações ao que eram ao abrir as Configurações</value>
+    <value>Volta as configurações ao que eram ao abrir as Configurações. Algumas ficam como estão, por exemplo o idioma.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Reverter fica desativado enquanto não for possível salvar as configurações</value>

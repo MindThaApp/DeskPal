@@ -2436,13 +2436,13 @@ Archivo dañado conservado como: {1}</value>
     <value>Ahora no se pueden guardar los ajustes, así que Revertir está desactivado.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Solo cambiaron los informes de errores, y Revertir los deja desactivados.</value>
+    <value>No hay nada que revertir. Los informes de errores siguen desactivados.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Revertir recupera todo salvo los informes de errores, que siguen desactivados.</value>
+    <value>Revertir devuelve los ajustes a como estaban, pero no todos. Los informes de errores siguen desactivados.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Devolver todos los ajustes a como estaban al abrir Ajustes</value>
+    <value>Devolver los ajustes a como estaban al abrir Ajustes. Algunos se quedan como están, por ejemplo el idioma.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Revertir está desactivado mientras no se puedan guardar los ajustes</value>

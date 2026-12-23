@@ -2436,13 +2436,13 @@ Beschädigte Datei aufbewahrt als: {1}</value>
     <value>Einstellungen können gerade nicht gespeichert werden, daher ist Zurücksetzen aus.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Nur die Absturzberichte haben sich geändert, und Zurücksetzen lässt sie aus.</value>
+    <value>Es gibt nichts zurückzusetzen. Absturzberichte bleiben aus.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Zurücksetzen stellt alles wieder her außer den Absturzberichten, die ausgeschaltet bleiben.</value>
+    <value>Zurücksetzen stellt frühere Einstellungen wieder her, aber nicht alle. Absturzberichte bleiben aus.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Alle Einstellungen auf den Stand beim Öffnen zurücksetzen</value>
+    <value>Einstellungen auf den Stand beim Öffnen zurücksetzen. Einige bleiben, wie sie sind, zum Beispiel die Sprache.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Zurücksetzen ist aus, solange nicht gespeichert werden kann</value>

@@ -2432,13 +2432,13 @@
     <value>目前無法儲存設定，因此「還原」已關閉。</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>只有當機報告有變更，「還原」會讓它保持關閉。</value>
+    <value>沒有可還原的內容。當機報告保持關閉。</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>「還原」會恢復當機報告以外的所有設定，當機報告保持關閉。</value>
+    <value>「還原」會將設定恢復為之前的狀態，但不是全部。當機報告保持關閉。</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>將所有設定還原為開啟設定時的狀態</value>
+    <value>將設定還原為開啟設定時的狀態。有些會保持不變，例如語言。</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>無法儲存設定時，「還原」已關閉</value>

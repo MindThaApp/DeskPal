@@ -2432,13 +2432,13 @@ Skadad fil sparad som: {1}</value>
     <value>Inställningar kan inte sparas just nu, så Återställ är av.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Bara kraschrapporter har ändrats, och Återställ låter dem vara av.</value>
+    <value>Det finns inget att återställa. Kraschrapporter förblir av.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Återställ sätter tillbaka allt utom kraschrapporter, som förblir av.</value>
+    <value>Återställ sätter tillbaka inställningar som de var, men inte alla. Kraschrapporter förblir av.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Sätt tillbaka alla inställningar som när du öppnade Inställningar</value>
+    <value>Sätt tillbaka inställningar som när du öppnade Inställningar. Vissa förblir som de är, till exempel språket.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Återställ är av medan inställningar inte kan sparas</value>

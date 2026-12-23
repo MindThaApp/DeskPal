@@ -2436,13 +2436,13 @@ Fichier endommagé conservé sous : {1}</value>
     <value>Les réglages ne peuvent pas être enregistrés pour le moment, donc Rétablir est désactivé.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Seuls les rapports d'incident ont changé, et Rétablir les laisse désactivés.</value>
+    <value>Rien à rétablir. Les rapports d'incident restent désactivés.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Rétablir remet tout sauf les rapports d'incident, qui restent désactivés.</value>
+    <value>Rétablir remet les réglages comme avant, mais pas tous. Les rapports d'incident restent désactivés.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Remettre tous les réglages comme à l'ouverture des Réglages</value>
+    <value>Remettre les réglages comme à l'ouverture des Réglages. Certains restent tels quels, par exemple la langue.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Rétablir est désactivé tant que les réglages ne peuvent pas être enregistrés</value>

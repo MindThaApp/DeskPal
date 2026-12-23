@@ -2432,13 +2432,13 @@
     <value>अभी सेटिंग सहेजी नहीं जा सकतीं, इसलिए «पहले जैसा करें» बंद है।</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>सिर्फ़ क्रैश रिपोर्ट बदली हैं, और «पहले जैसा करें» उन्हें बंद ही रखता है।</value>
+    <value>पहले जैसा करने के लिए कुछ नहीं है। क्रैश रिपोर्ट बंद रहती हैं।</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>«पहले जैसा करें» क्रैश रिपोर्ट को छोड़कर सब कुछ लौटाता है, वे बंद रहती हैं।</value>
+    <value>«पहले जैसा करें» सेटिंग्स को पहले जैसा कर देता है, लेकिन सभी को नहीं। क्रैश रिपोर्ट बंद रहती हैं।</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>हर सेटिंग को वैसा कर दें जैसी सेटिंग खोलते समय थी</value>
+    <value>सेटिंग्स को वैसा कर दें जैसी वे सेटिंग खोलते समय थीं। कुछ वैसी ही रहती हैं, जैसे भाषा।</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>सेटिंग सहेजी न जा सकने तक «पहले जैसा करें» बंद है</value>

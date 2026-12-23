@@ -2432,13 +2432,13 @@ File rusak disimpan sebagai: {1}</value>
     <value>Pengaturan tidak bisa disimpan sekarang, jadi Kembalikan semula nonaktif.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Hanya laporan error yang berubah, dan Kembalikan semula membiarkannya nonaktif.</value>
+    <value>Tidak ada yang perlu dikembalikan. Laporan error tetap nonaktif.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Kembalikan semula memulihkan semuanya kecuali laporan error, yang tetap nonaktif.</value>
+    <value>Kembalikan semula memulihkan pengaturan seperti sebelumnya, tetapi tidak semuanya. Laporan error tetap nonaktif.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Kembalikan semua pengaturan ke keadaan saat Pengaturan dibuka</value>
+    <value>Kembalikan pengaturan ke keadaan saat Pengaturan dibuka. Sebagian tetap seperti sekarang, misalnya bahasa.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Kembalikan semula nonaktif selama pengaturan tidak bisa disimpan</value>

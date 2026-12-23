@@ -2436,13 +2436,13 @@
     <value>지금은 설정을 저장할 수 없어 되돌리기를 쓸 수 없습니다.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>충돌 보고서만 바뀌었으며, 되돌리기를 해도 꺼진 상태로 유지됩니다.</value>
+    <value>되돌릴 것이 없습니다. 충돌 보고서는 꺼진 상태로 유지됩니다.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>되돌리기는 꺼진 상태로 유지되는 충돌 보고서를 제외하고 모두 되돌립니다.</value>
+    <value>되돌리기는 설정을 이전 상태로 되돌리지만 전부는 아닙니다. 충돌 보고서는 꺼진 상태로 유지됩니다.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>모든 설정을 설정을 연 시점의 상태로 되돌립니다</value>
+    <value>설정을 연 시점의 상태로 설정을 되돌립니다. 언어처럼 그대로 유지되는 설정도 있습니다.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>설정을 저장할 수 없는 동안에는 되돌리기를 쓸 수 없습니다</value>

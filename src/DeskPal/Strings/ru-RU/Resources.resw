@@ -2436,13 +2436,13 @@
     <value>Сейчас настройки нельзя сохранить, поэтому «Вернуть как было» отключено.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Изменились только отчёты о сбоях, и «Вернуть как было» оставляет их отключёнными.</value>
+    <value>Возвращать нечего. Отчёты о сбоях остаются отключёнными.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>«Вернуть как было» возвращает всё, кроме отчётов о сбоях: они остаются отключёнными.</value>
+    <value>«Вернуть как было» возвращает прежние настройки, но не все. Отчёты о сбоях остаются отключёнными.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Вернуть все настройки как при открытии</value>
+    <value>Вернуть настройки как при открытии. Некоторые останутся как есть, например язык.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Недоступно, пока настройки нельзя сохранить</value>

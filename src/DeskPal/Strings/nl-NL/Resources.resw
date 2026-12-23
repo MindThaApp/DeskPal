@@ -2436,13 +2436,13 @@ Beschadigd bestand bewaard als: {1}</value>
     <value>Instellingen kunnen nu niet worden opgeslagen, dus Terugdraaien staat uit.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
-    <value>Alleen crashrapporten zijn gewijzigd, en Terugdraaien laat ze uit.</value>
+    <value>Er is niets om terug te draaien. Crashrapporten blijven uit.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Terugdraaien zet alles terug behalve crashrapporten, die uit blijven.</value>
+    <value>Terugdraaien zet instellingen terug zoals ze waren, maar niet allemaal. Crashrapporten blijven uit.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Zet alle instellingen terug zoals ze waren toen je Instellingen opende</value>
+    <value>Zet instellingen terug zoals ze waren toen je Instellingen opende. Sommige blijven zoals ze zijn, zoals de taal.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Terugdraaien staat uit zolang instellingen niet kunnen worden opgeslagen</value>
