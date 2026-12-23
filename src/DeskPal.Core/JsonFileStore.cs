@@ -147,6 +147,16 @@ public static class JsonFileStore
         }
     }
 
+    // Writes a file that is not there yet; an existing one is never touched. Flushed to disk before the swap that follows, so a power
+    // cut cannot leave a renamed but empty file.
+    internal static void WriteNew<T>(string file, T value)
+    {
+        using var fs = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+        using (var w = new StreamWriter(fs, new System.Text.UTF8Encoding(false), 4096, leaveOpen: true))
+            w.Write(JsonSerializer.Serialize(value, Options));
+        fs.Flush(flushToDisk: true);
+    }
+
     public static void Save<T>(string path, T value)
     {
         lock (LockFor(path))
@@ -157,13 +167,7 @@ public static class JsonFileStore
             var tmp = path + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp";
             try
             {
-                // Flushed to disk before the swap, so a power cut cannot leave a renamed but empty file.
-                using (var fs = new FileStream(tmp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                {
-                    using (var w = new StreamWriter(fs, new System.Text.UTF8Encoding(false), 4096, leaveOpen: true))
-                        w.Write(JsonSerializer.Serialize(value, Options));
-                    fs.Flush(flushToDisk: true);
-                }
+                WriteNew(tmp, value);
                 for (var attempt = 1; ; attempt++)
                 {
                     try

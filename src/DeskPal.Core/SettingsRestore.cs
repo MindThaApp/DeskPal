@@ -26,7 +26,9 @@ public static class SettingsRestore
             json[nameof(DeskPalSettings.CrashReports)] = nameof(CrashReportingMode.Never);
             json[nameof(DeskPalSettings.CrashChoiceGap)] = ReasonAfterRestore(live.CrashChoiceGap).ToString();
             _ = json.ToJsonString(); // text that cannot be written shows here, before there is a file
-            JsonFileStore.Save(copy, json);
+            if (File.Exists(copy)) return false; // not ours
+            // Written straight to its own name: a save would go through a second temp file, which could stay behind.
+            JsonFileStore.WriteNew(copy, json);
             // Newer than the temp, which would otherwise be offered again after the restart.
             var time = File.GetLastWriteTimeUtc(temp);
             if (File.GetLastWriteTimeUtc(copy) <= time) File.SetLastWriteTimeUtc(copy, time.AddSeconds(1));

@@ -217,6 +217,19 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
         Assert.Equal(temp, Assert.Single(Directory.GetFiles(_dir, "*.tmp")));
     }
 
+    [Fact]
+    public void Restore_WhenTheSwapFails_LeavesNoCopyBehind()
+    {
+        var (_, live) = StartWith(CrashReportingMode.Never);
+        var before = File.ReadAllText(SettingsPath);
+        var temp = Temp(CrashReportingMode.Always);
+        using (new FileStream(SettingsPath, FileMode.Open, FileAccess.Read, FileShare.Read)) // can be read, not replaced
+            Assert.False(Restore(temp, live));
+        Assert.Equal(before, File.ReadAllText(SettingsPath));
+        Assert.Equal(temp, Assert.Single(Directory.GetFiles(_dir, "*.tmp")));
+        Assert.DoesNotContain("JsonFileStore.Save(", File.ReadAllText(Path.Combine(TestRepo.Root(), "src", "DeskPal.Core", "SettingsRestore.cs")), StringComparison.Ordinal);
+    }
+
     // --- Resets and imports ---
 
     [Fact]
