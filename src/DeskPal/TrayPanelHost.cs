@@ -61,6 +61,10 @@ public sealed class TrayPanelHost
     private readonly LightDismissFlyoutController _controller;
     private int _widthDip;
     private TrayAnchor _anchor;
+    private int _chromePx;
+    private int _corrections;
+    private bool _scrolls;
+    private double _scale = 1;
 
     // Panels whose content widens with the text size change this before Show or Relayout.
     public int WidthDip { get => _widthDip; set => _widthDip = value; }
@@ -72,6 +76,9 @@ public sealed class TrayPanelHost
         _widthDip = widthDip;
         _controller = controller ?? new LightDismissFlyoutController(window, root, FlyoutWindowTeardown.DwmCornerRound);
         _controller.Dismissed += _ => Hidden?.Invoke();
+        // The content can change after it was measured (a status line appearing, text wrapping at the real width): when the
+        // window's client area no longer matches what the content needs, size it again so the last row is never cut off.
+        _root.LayoutUpdated += (_, _) => TickGuard.Run("tray-panel-fit", FitToContent);
     }
 
     public bool IsOpen => _controller.IsOpen;
@@ -103,6 +110,8 @@ public sealed class TrayPanelHost
     public void Show(TrayAnchor anchor)
     {
         _anchor = anchor;
+        _corrections = 0;
+        _chromePx = 0;
         _controller.Show(Layout);
     }
 
@@ -111,10 +120,25 @@ public sealed class TrayPanelHost
     public void Quit() => _controller.Quit();
 
     // Re-measures the content (for panels whose height changes) and keeps the same edge against the taskbar.
-    public void Relayout() => _controller.Relayout(Layout);
+    public void Relayout()
+    {
+        _corrections = 0;
+        _controller.Relayout(Layout);
+    }
 
     // Debug: runs the deactivation handler in-process, as the shell does when another window takes the foreground.
     public void DebugDeactivate() => _controller.DebugDeactivate();
+
+    private void FitToContent()
+    {
+        if (!IsOpen || _scrolls || _corrections >= 3 || Placement is null || _root.DesiredSize.Height <= 0) return;
+        var needed = (int)Math.Ceiling(_root.DesiredSize.Height * _scale);
+        var have = _window.AppWindow.ClientSize.Height;
+        if (needed == have) return;
+        _corrections++;
+        _chromePx = Placement.Card.Height - have;
+        Layout();
+    }
 
     private void Layout()
     {
@@ -129,8 +153,11 @@ public sealed class TrayPanelHost
         var gap = (int)Math.Round(GapDip * scale);
         var w = (int)Math.Round(_widthDip * scale);
         if (w > work.Right - work.Left - 2 * gap) w = work.Right - work.Left - 2 * gap;
-        var fit = PanelFit.Vertical(_root.DesiredSize.Height, scale, work.Top, work.Bottom, gap, 0);
+        _scale = scale;
+        var contentDip = _root.DesiredSize.Height + _chromePx / scale;
+        var fit = PanelFit.Vertical(contentDip, scale, work.Top, work.Bottom, gap, 0);
         var h = fit.Height;
+        _scrolls = fit.Scrolls;
         var cx = (anchor.Left + anchor.Right) / 2;
         var cy = (anchor.Top + anchor.Bottom) / 2;
         var mon = info.Monitor;
@@ -156,7 +183,7 @@ public sealed class TrayPanelHost
             default: x = work.Left + gap; y = cy - h / 2; break;
         }
         x = Math.Max(work.Left + gap, Math.Min(x, work.Right - w - gap));
-        y = PanelFit.Vertical(_root.DesiredSize.Height, scale, work.Top, work.Bottom, gap, y).Top;
+        y = PanelFit.Vertical(contentDip, scale, work.Top, work.Bottom, gap, y).Top;
         _window.AppWindow.MoveAndResize(new RectInt32(x, y, w, h));
         var placement = new PanelPlacement(new RectInt32(x, y, w, h),
             new RectInt32(work.Left, work.Top, work.Right - work.Left, work.Bottom - work.Top), edge, scale,
