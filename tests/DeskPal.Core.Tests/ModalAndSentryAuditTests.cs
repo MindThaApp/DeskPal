@@ -92,7 +92,7 @@ public class ModalAndSentryAuditTests
     }
 
     [Fact]
-    public void ReleaseBuild_HasNoDebugDataAndNoSourceLocationsInStackTraces()
+    public void ReleaseBuild_StackTracesCarryMappedPathsAndLineNumbers()
     {
         try
         {
@@ -101,14 +101,17 @@ public class ModalAndSentryAuditTests
         catch (Exception ex)
         {
             var trace = ex.StackTrace ?? string.Empty;
-            Assert.Contains("ReleaseBuild_HasNoDebugDataAndNoSourceLocationsInStackTraces", trace, StringComparison.Ordinal);
+            Assert.Contains("ReleaseBuild_StackTracesCarryMappedPathsAndLineNumbers", trace, StringComparison.Ordinal);
 #if !DEBUG
-            Assert.DoesNotContain(":line ", trace, StringComparison.Ordinal);
+            Assert.True(
+                trace.Contains("/_p/", StringComparison.Ordinal) || trace.Contains("/_/", StringComparison.Ordinal),
+                $"Expected deterministic PathMap prefix in Release stacktrace: {trace}");
+            Assert.Contains(":line ", trace, StringComparison.Ordinal);
             var core = typeof(CommandPalette).Assembly.Location;
             var coreBytes = File.ReadAllBytes(core);
-            Assert.False(DocsAndPackagingTests.HasEmbeddedPdb(coreBytes), "Release must hold no embedded debug data");
-            Assert.False(DocsAndPackagingTests.HasUnmappedDebugPath(coreBytes), "Symbol path outside the mapped prefixes");
-            Assert.False(File.Exists(Path.ChangeExtension(core, ".pdb")), "Symbols must not reach the output folder");
+            Assert.True(DocsAndPackagingTests.HasEmbeddedPdb(coreBytes), "Release carries embedded debug data");
+            Assert.Empty(DocsAndPackagingTests.FindAppDllLeaks(coreBytes));
+            Assert.False(File.Exists(Path.ChangeExtension(core, ".pdb")), "Symbol files must not reach the output folder");
             Assert.DoesNotContain(@"C:\Dev\", trace, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain(@"C:\Users\", trace, StringComparison.OrdinalIgnoreCase);
 #endif

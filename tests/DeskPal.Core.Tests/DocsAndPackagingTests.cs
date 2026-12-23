@@ -141,7 +141,7 @@ public class DocsAndPackagingTests
         Assert.Contains("<NoPdb", xml, StringComparison.Ordinal);
         Assert.Contains("<EnableSourceLink>false</EnableSourceLink>", xml, StringComparison.Ordinal);
         Assert.Contains("<EmbedUntrackedSources>false</EmbedUntrackedSources>", xml, StringComparison.Ordinal);
-        Assert.Contains("<DebugType>portable</DebugType>", xml, StringComparison.Ordinal);
+        Assert.Contains("<DebugType>embedded</DebugType>", xml, StringComparison.Ordinal);
         Assert.Contains("<DebugSymbols>true</DebugSymbols>", xml, StringComparison.Ordinal);
         Assert.Contains("<CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>", xml, StringComparison.Ordinal);
         Assert.Contains("<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>", xml, StringComparison.Ordinal);
@@ -366,7 +366,16 @@ public class DocsAndPackagingTests
             Assert.NotEmpty(binaryFiles);
 
             var needles = BuildLocalPathNeedles(canonicalRoot, mainRoot);
-            return ScanBinaryFilesForLeaks(scratch, binaryFiles, needles);
+            var hits = ScanBinaryFilesForLeaks(scratch, binaryFiles, needles);
+            foreach (var name in new[] { "DeskPal.dll", "DeskPal.Core.dll" })
+            {
+                if (!HasEmbeddedPdb(File.ReadAllBytes(Path.Combine(scratch, name))))
+                {
+                    hits.Add($"{name} :: embedded debug data is missing");
+                }
+            }
+
+            return hits;
         }
         finally
         {
@@ -436,15 +445,7 @@ public class DocsAndPackagingTests
             {
                 if (fileName.StartsWith("DeskPal", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (HasEmbeddedPdb(bytes))
-                    {
-                        hits.Add($"{rel} [EmbeddedPdb] :: Release must hold no embedded debug data");
-                    }
-
-                    if (HasUnmappedDebugPath(bytes))
-                    {
-                        hits.Add($"{rel} [CodeView] :: symbol path outside the mapped prefixes");
-                    }
+                    hits.AddRange(FindAppDllLeaks(bytes).Select(leak => $"{rel} :: {leak}"));
                 }
 
                 foreach (var doc in ReadEmbeddedPdbDocuments(bytes))
@@ -463,15 +464,57 @@ public class DocsAndPackagingTests
         return hits;
     }
 
-    internal static bool HasUnmappedDebugPath(byte[] peBytes)
+    private static readonly Guid SourceLinkKind = new("CC110556-A091-4D38-9FEC-25AB9A351A6A");
+
+    // A drive letter with at least one folder below it.
+    private static readonly Regex AbsoluteWindowsPath = new(@"(?<![A-Za-z])[A-Za-z]:[\\/][\w .$()-]+[\\/]");
+
+    /// <summary>Absolute or unmapped paths and source link entries in one of the app's own DLLs.</summary>
+    internal static List<string> FindAppDllLeaks(byte[] peBytes)
     {
+        var leaks = new List<string>();
+        foreach (var text in new[]
+        {
+            Encoding.Latin1.GetString(peBytes),
+            Encoding.Unicode.GetString(peBytes),
+            Encoding.Unicode.GetString(peBytes, 1, peBytes.Length - 1),
+        })
+        {
+            if (AbsoluteWindowsPath.IsMatch(text)) leaks.Add("absolute Windows path in the file");
+        }
+
         using var stream = new MemoryStream(peBytes, writable: false);
         using var pe = new PEReader(stream);
-        return pe.ReadDebugDirectory()
-            .Where(e => e.Type == DebugDirectoryEntryType.CodeView)
-            .Select(e => pe.ReadCodeViewDebugDirectoryData(e).Path)
-            .Any(p => !p.StartsWith("/_", StringComparison.Ordinal) && p.IndexOfAny(['\\', '/']) >= 0);
+        foreach (var entry in pe.ReadDebugDirectory())
+        {
+            if (entry.Type == DebugDirectoryEntryType.CodeView && IsUnmappedPath(pe.ReadCodeViewDebugDirectoryData(entry).Path))
+            {
+                leaks.Add("unmapped symbol path");
+            }
+
+            if (entry.Type != DebugDirectoryEntryType.EmbeddedPortablePdb) continue;
+
+            using var provider = pe.ReadEmbeddedPortablePdbDebugDirectoryData(entry);
+            var reader = provider.GetMetadataReader();
+            if (reader.Documents.Any(h => IsUnmappedPath(reader.GetString(reader.GetDocument(h).Name))))
+            {
+                leaks.Add("unmapped source path in the debug data");
+            }
+
+            if (reader.CustomDebugInformation.Any(h => reader.GetGuid(reader.GetCustomDebugInformation(h).Kind) == SourceLinkKind))
+            {
+                leaks.Add("source link entry");
+            }
+        }
+
+        return leaks;
     }
+
+    // Relative names (source generator output) are fine; anything rooted must be under a mapped "/_" prefix.
+    private static bool IsUnmappedPath(string path) =>
+        (path.Length > 1 && path[1] == ':') ||
+        path.StartsWith('\\') ||
+        (path.StartsWith('/') && !path.StartsWith("/_", StringComparison.Ordinal));
 
     internal static bool HasEmbeddedPdb(byte[] peBytes)
     {

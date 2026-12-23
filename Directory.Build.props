@@ -7,52 +7,45 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 
     <_RepoRootDir>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</_RepoRootDir>
-    <_RepoRootDirLower>$([System.String]::new('$(_RepoRootDir)').ToLowerInvariant())</_RepoRootDirLower>
     <ProjectDirMapped>$([MSBuild]::EnsureTrailingSlash('$(MSBuildProjectDirectory)'))</ProjectDirMapped>
     <UserProfileDir Condition="'$(USERPROFILE)' != ''">$([MSBuild]::EnsureTrailingSlash('$(USERPROFILE)'))</UserProfileDir>
-    <_UserProfileDirLower Condition="'$(UserProfileDir)' != ''">$([System.String]::new('$(UserProfileDir)').ToLowerInvariant())</_UserProfileDirLower>
     <NuGetCacheDir Condition="'$(NUGET_PACKAGES)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))</NuGetCacheDir>
-    <NuGetCacheDir Condition="'$(NuGetCacheDir)' == '' and '$(UserProfileDir)' != ''">$(UserProfileDir).nuget\packages\</NuGetCacheDir>
-    <_NuGetCacheDirLower Condition="'$(NuGetCacheDir)' != ''">$([System.String]::new('$(NuGetCacheDir)').ToLowerInvariant())</_NuGetCacheDirLower>
+    <NuGetDefaultDir Condition="'$(UserProfileDir)' != ''">$(UserProfileDir).nuget\packages\</NuGetDefaultDir>
     <LocalAppDataDir Condition="'$(LOCALAPPDATA)' != ''">$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))</LocalAppDataDir>
-    <_LocalAppDataDirLower Condition="'$(LocalAppDataDir)' != ''">$([System.String]::new('$(LocalAppDataDir)').ToLowerInvariant())</_LocalAppDataDirLower>
+    <TempEnvDir Condition="'$(TEMP)' != ''">$([MSBuild]::EnsureTrailingSlash('$(TEMP)'))</TempEnvDir>
+    <TmpEnvDir Condition="'$(TMP)' != ''">$([MSBuild]::EnsureTrailingSlash('$(TMP)'))</TmpEnvDir>
+    <TempSystemDir>$([System.IO.Path]::GetTempPath())</TempSystemDir>
 
-    <_PathMapRepo>$(_RepoRootDir)=/_/</_PathMapRepo>
-    <_PathMapRepo Condition="'$(_RepoRootDirLower)' != '$(_RepoRootDir)'">$(_PathMapRepo),$(_RepoRootDirLower)=/_/</_PathMapRepo>
-
-    <!-- Other tools (the XAML compiler) record the same files with a different casing of the drive letter / "Dev" folder
-         than the casing the build was launched from. PathMap is case-sensitive and the generic drive rule below leaves the
-         repo-relative remainder in place, so map the repo root under every casing of that prefix (real and lower-case remainder). -->
+    <!-- The repo root can sit anywhere (also a worktree), under a "Dev" folder whose casing differs from the one the build
+         was launched from (the XAML compiler records that). -->
     <_RepoRootTail Condition="$(_RepoRootDir.Length) &gt; 7 and '$(_RepoRootDir.Substring(1, 6))' == ':\dev\'">$(_RepoRootDir.Substring(7))</_RepoRootTail>
     <_RepoRootTailLower Condition="'$(_RepoRootTail)' != ''">$(_RepoRootTail.ToLowerInvariant())</_RepoRootTailLower>
     <_RepoDriveUpper Condition="'$(_RepoRootTail)' != ''">$(_RepoRootDir.Substring(0, 1).ToUpperInvariant())</_RepoDriveUpper>
     <_RepoDriveLower Condition="'$(_RepoRootTail)' != ''">$(_RepoRootDir.Substring(0, 1).ToLowerInvariant())</_RepoDriveLower>
     <_RepoRootCasings Condition="'$(_RepoRootTail)' != ''">$(_RepoDriveUpper):\Dev\$(_RepoRootTail)=/_/,$(_RepoDriveUpper):\dev\$(_RepoRootTail)=/_/,$(_RepoDriveUpper):\DEV\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\Dev\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\dev\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\DEV\$(_RepoRootTail)=/_/</_RepoRootCasings>
     <_RepoRootCasings Condition="'$(_RepoRootTail)' != '' and '$(_RepoRootTailLower)' != '$(_RepoRootTail)'">$(_RepoRootCasings),$(_RepoDriveUpper):\Dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveUpper):\dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveUpper):\DEV\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\Dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\DEV\$(_RepoRootTailLower)=/_/</_RepoRootCasings>
-    <_PathMapRepo Condition="'$(_RepoRootCasings)' != ''">$(_RepoRootCasings)</_PathMapRepo>
-    <_PathMapRepo Condition="'$(_RepoRootCasings)' != '' and !$(_RepoRootCasings.Contains('$(_RepoRootDir)=/_/'))">$(_PathMapRepo),$(_RepoRootDir)=/_/</_PathMapRepo>
-
-    <_PathMapNuGet Condition="'$(NuGetCacheDir)' != ''">$(NuGetCacheDir)=/_n/</_PathMapNuGet>
-    <_PathMapNuGet Condition="'$(_NuGetCacheDirLower)' != '' and '$(_NuGetCacheDirLower)' != '$(NuGetCacheDir)'">$(_PathMapNuGet),$(_NuGetCacheDirLower)=/_n/</_PathMapNuGet>
-
-    <_PathMapLocal Condition="'$(LocalAppDataDir)' != ''">$(LocalAppDataDir)=/_a/</_PathMapLocal>
-    <_PathMapLocal Condition="'$(_LocalAppDataDirLower)' != '' and '$(_LocalAppDataDirLower)' != '$(LocalAppDataDir)'">$(_PathMapLocal),$(_LocalAppDataDirLower)=/_a/</_PathMapLocal>
-
-    <_PathMapUser Condition="'$(UserProfileDir)' != ''">$(UserProfileDir)=/_u/</_PathMapUser>
-    <_PathMapUser Condition="'$(_UserProfileDirLower)' != '' and '$(_UserProfileDirLower)' != '$(UserProfileDir)'">$(_PathMapUser),$(_UserProfileDirLower)=/_u/</_PathMapUser>
-
-    <PathMap>$(_PathMapRepo)</PathMap>
-    <PathMap Condition="'$(_PathMapNuGet)' != ''">$(PathMap),$(_PathMapNuGet)</PathMap>
-    <PathMap Condition="'$(_PathMapLocal)' != ''">$(PathMap),$(_PathMapLocal)</PathMap>
-    <PathMap Condition="'$(_PathMapUser)' != ''">$(PathMap),$(_PathMapUser)</PathMap>
-    <PathMap>$(PathMap),$(ProjectDirMapped)=/_p/,$(ProjectDirMapped.ToLowerInvariant())=/_p/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,c:\Dev\=/_d/,C:\DEV\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
+    <!-- PathMap is case-sensitive: each prefix is listed with both drive letter cases and the rest as spelled, lower and
+         upper. The most specific prefixes come first. -->
+    <_Map_ProjectDirMapped Condition="'$(ProjectDirMapped)' != ''">$(ProjectDirMapped.Substring(0,1).ToUpperInvariant())$(ProjectDirMapped.Substring(1))=/_p/,$(ProjectDirMapped.Substring(0,1).ToLowerInvariant())$(ProjectDirMapped.Substring(1))=/_p/,$(ProjectDirMapped.Substring(0,1).ToUpperInvariant())$(ProjectDirMapped.Substring(1).ToLowerInvariant())=/_p/,$(ProjectDirMapped.Substring(0,1).ToLowerInvariant())$(ProjectDirMapped.Substring(1).ToLowerInvariant())=/_p/,$(ProjectDirMapped.Substring(0,1).ToUpperInvariant())$(ProjectDirMapped.Substring(1).ToUpperInvariant())=/_p/,$(ProjectDirMapped.Substring(0,1).ToLowerInvariant())$(ProjectDirMapped.Substring(1).ToUpperInvariant())=/_p/,</_Map_ProjectDirMapped>
+    <_Map__RepoRootDir Condition="'$(_RepoRootDir)' != ''">$(_RepoRootDir.Substring(0,1).ToUpperInvariant())$(_RepoRootDir.Substring(1))=/_/,$(_RepoRootDir.Substring(0,1).ToLowerInvariant())$(_RepoRootDir.Substring(1))=/_/,$(_RepoRootDir.Substring(0,1).ToUpperInvariant())$(_RepoRootDir.Substring(1).ToLowerInvariant())=/_/,$(_RepoRootDir.Substring(0,1).ToLowerInvariant())$(_RepoRootDir.Substring(1).ToLowerInvariant())=/_/,$(_RepoRootDir.Substring(0,1).ToUpperInvariant())$(_RepoRootDir.Substring(1).ToUpperInvariant())=/_/,$(_RepoRootDir.Substring(0,1).ToLowerInvariant())$(_RepoRootDir.Substring(1).ToUpperInvariant())=/_/,</_Map__RepoRootDir>
+    <_Map_NuGetCacheDir Condition="'$(NuGetCacheDir)' != ''">$(NuGetCacheDir.Substring(0,1).ToUpperInvariant())$(NuGetCacheDir.Substring(1))=/_n/,$(NuGetCacheDir.Substring(0,1).ToLowerInvariant())$(NuGetCacheDir.Substring(1))=/_n/,$(NuGetCacheDir.Substring(0,1).ToUpperInvariant())$(NuGetCacheDir.Substring(1).ToLowerInvariant())=/_n/,$(NuGetCacheDir.Substring(0,1).ToLowerInvariant())$(NuGetCacheDir.Substring(1).ToLowerInvariant())=/_n/,$(NuGetCacheDir.Substring(0,1).ToUpperInvariant())$(NuGetCacheDir.Substring(1).ToUpperInvariant())=/_n/,$(NuGetCacheDir.Substring(0,1).ToLowerInvariant())$(NuGetCacheDir.Substring(1).ToUpperInvariant())=/_n/,</_Map_NuGetCacheDir>
+    <_Map_NuGetDefaultDir Condition="'$(NuGetDefaultDir)' != ''">$(NuGetDefaultDir.Substring(0,1).ToUpperInvariant())$(NuGetDefaultDir.Substring(1))=/_n/,$(NuGetDefaultDir.Substring(0,1).ToLowerInvariant())$(NuGetDefaultDir.Substring(1))=/_n/,$(NuGetDefaultDir.Substring(0,1).ToUpperInvariant())$(NuGetDefaultDir.Substring(1).ToLowerInvariant())=/_n/,$(NuGetDefaultDir.Substring(0,1).ToLowerInvariant())$(NuGetDefaultDir.Substring(1).ToLowerInvariant())=/_n/,$(NuGetDefaultDir.Substring(0,1).ToUpperInvariant())$(NuGetDefaultDir.Substring(1).ToUpperInvariant())=/_n/,$(NuGetDefaultDir.Substring(0,1).ToLowerInvariant())$(NuGetDefaultDir.Substring(1).ToUpperInvariant())=/_n/,</_Map_NuGetDefaultDir>
+    <_Map_TempEnvDir Condition="'$(TempEnvDir)' != ''">$(TempEnvDir.Substring(0,1).ToUpperInvariant())$(TempEnvDir.Substring(1))=/_t/,$(TempEnvDir.Substring(0,1).ToLowerInvariant())$(TempEnvDir.Substring(1))=/_t/,$(TempEnvDir.Substring(0,1).ToUpperInvariant())$(TempEnvDir.Substring(1).ToLowerInvariant())=/_t/,$(TempEnvDir.Substring(0,1).ToLowerInvariant())$(TempEnvDir.Substring(1).ToLowerInvariant())=/_t/,$(TempEnvDir.Substring(0,1).ToUpperInvariant())$(TempEnvDir.Substring(1).ToUpperInvariant())=/_t/,$(TempEnvDir.Substring(0,1).ToLowerInvariant())$(TempEnvDir.Substring(1).ToUpperInvariant())=/_t/,</_Map_TempEnvDir>
+    <_Map_TmpEnvDir Condition="'$(TmpEnvDir)' != ''">$(TmpEnvDir.Substring(0,1).ToUpperInvariant())$(TmpEnvDir.Substring(1))=/_t/,$(TmpEnvDir.Substring(0,1).ToLowerInvariant())$(TmpEnvDir.Substring(1))=/_t/,$(TmpEnvDir.Substring(0,1).ToUpperInvariant())$(TmpEnvDir.Substring(1).ToLowerInvariant())=/_t/,$(TmpEnvDir.Substring(0,1).ToLowerInvariant())$(TmpEnvDir.Substring(1).ToLowerInvariant())=/_t/,$(TmpEnvDir.Substring(0,1).ToUpperInvariant())$(TmpEnvDir.Substring(1).ToUpperInvariant())=/_t/,$(TmpEnvDir.Substring(0,1).ToLowerInvariant())$(TmpEnvDir.Substring(1).ToUpperInvariant())=/_t/,</_Map_TmpEnvDir>
+    <_Map_TempSystemDir Condition="'$(TempSystemDir)' != ''">$(TempSystemDir.Substring(0,1).ToUpperInvariant())$(TempSystemDir.Substring(1))=/_t/,$(TempSystemDir.Substring(0,1).ToLowerInvariant())$(TempSystemDir.Substring(1))=/_t/,$(TempSystemDir.Substring(0,1).ToUpperInvariant())$(TempSystemDir.Substring(1).ToLowerInvariant())=/_t/,$(TempSystemDir.Substring(0,1).ToLowerInvariant())$(TempSystemDir.Substring(1).ToLowerInvariant())=/_t/,$(TempSystemDir.Substring(0,1).ToUpperInvariant())$(TempSystemDir.Substring(1).ToUpperInvariant())=/_t/,$(TempSystemDir.Substring(0,1).ToLowerInvariant())$(TempSystemDir.Substring(1).ToUpperInvariant())=/_t/,</_Map_TempSystemDir>
+    <_Map_LocalAppDataDir Condition="'$(LocalAppDataDir)' != ''">$(LocalAppDataDir.Substring(0,1).ToUpperInvariant())$(LocalAppDataDir.Substring(1))=/_a/,$(LocalAppDataDir.Substring(0,1).ToLowerInvariant())$(LocalAppDataDir.Substring(1))=/_a/,$(LocalAppDataDir.Substring(0,1).ToUpperInvariant())$(LocalAppDataDir.Substring(1).ToLowerInvariant())=/_a/,$(LocalAppDataDir.Substring(0,1).ToLowerInvariant())$(LocalAppDataDir.Substring(1).ToLowerInvariant())=/_a/,$(LocalAppDataDir.Substring(0,1).ToUpperInvariant())$(LocalAppDataDir.Substring(1).ToUpperInvariant())=/_a/,$(LocalAppDataDir.Substring(0,1).ToLowerInvariant())$(LocalAppDataDir.Substring(1).ToUpperInvariant())=/_a/,</_Map_LocalAppDataDir>
+    <_Map_UserProfileDir Condition="'$(UserProfileDir)' != ''">$(UserProfileDir.Substring(0,1).ToUpperInvariant())$(UserProfileDir.Substring(1))=/_u/,$(UserProfileDir.Substring(0,1).ToLowerInvariant())$(UserProfileDir.Substring(1))=/_u/,$(UserProfileDir.Substring(0,1).ToUpperInvariant())$(UserProfileDir.Substring(1).ToLowerInvariant())=/_u/,$(UserProfileDir.Substring(0,1).ToLowerInvariant())$(UserProfileDir.Substring(1).ToLowerInvariant())=/_u/,$(UserProfileDir.Substring(0,1).ToUpperInvariant())$(UserProfileDir.Substring(1).ToUpperInvariant())=/_u/,$(UserProfileDir.Substring(0,1).ToLowerInvariant())$(UserProfileDir.Substring(1).ToUpperInvariant())=/_u/,</_Map_UserProfileDir>
+    <!-- Each part ends with its own comma and an empty part adds nothing: the compiler reads ",," as a literal comma. -->
+    <_Map_Casings Condition="'$(_RepoRootCasings)' != ''">$(_RepoRootCasings),</_Map_Casings>
+    <PathMap>$(_Map_ProjectDirMapped)$(_Map__RepoRootDir)$(_Map_NuGetCacheDir)$(_Map_NuGetDefaultDir)$(_Map_TempEnvDir)$(_Map_TmpEnvDir)$(_Map_TempSystemDir)$(_Map_LocalAppDataDir)$(_Map_UserProfileDir)$(_Map_Casings)C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,c:\Dev\=/_d/,C:\DEV\=/_d/,C:\Users\=/_u/,c:\users\=/_u/</PathMap>
 
     <NoPdb Condition="'$(NoPdb)' == '' and ('$(Configuration)' == 'Release' or '$(PublishRelease)' == 'true')">true</NoPdb>
     <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
   </PropertyGroup>
-  <!-- Symbols are separate files that stay in obj, for upload on their own. None go to the output, publish folder or package. -->
+  <!-- Debug data sits inside the DLLs (mapped paths only, no source link), so crash reports keep line numbers. No symbol
+       files go to the output, publish folder or package. -->
   <PropertyGroup Condition="'$(NoPdb)' == 'true'">
-    <DebugType>portable</DebugType>
+    <DebugType>embedded</DebugType>
     <DebugSymbols>true</DebugSymbols>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
     <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
