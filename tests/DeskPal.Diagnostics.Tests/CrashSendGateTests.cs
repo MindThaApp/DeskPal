@@ -93,7 +93,7 @@ public class CrashSendGateTests
         try
         {
             var network = new SlowNetwork(TimeSpan.FromSeconds(60));
-            using (Start(network, out var gate, o => o.CacheDirectoryPath = folder.FullName))
+            using (Start(network, out var gate, o => { o.CacheDirectoryPath = folder.FullName; o.DisableFileWrite = false; }))
             {
                 CaptureAll();
                 await network.FirstCall.WaitAsync(TimeSpan.FromSeconds(10));
@@ -207,6 +207,7 @@ public class CrashSendGateTests
             {
                 Basics(o);
                 o.CacheDirectoryPath = folder.FullName;
+                o.DisableFileWrite = false;
                 o.CreateHttpMessageHandler = () => new FailingNetwork();
             }))
             {
@@ -222,6 +223,7 @@ public class CrashSendGateTests
             using (Start(network, gate, o =>
             {
                 o.CacheDirectoryPath = folder.FullName;
+                o.DisableFileWrite = false;
                 o.InitCacheFlushTimeout = TimeSpan.FromSeconds(5);
             }))
             {
@@ -320,6 +322,7 @@ public class CrashSendGateTests
         o.Dsn = Dsn;
         o.IsGlobalModeEnabled = true;
         o.AutoSessionTracking = false;
+        o.DisableFileWrite = true; // else the library keeps a file of its own in the user's folder
         o.ShutdownTimeout = TimeSpan.FromSeconds(10);
     }
 
