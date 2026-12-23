@@ -128,6 +128,11 @@ public sealed class CrashSwitchOffTests
     }
 
     [Fact]
+    public void ALateChangeDuringARestore_CanSwitchOffButNotOn() =>
+        InOrder(Method(Source("App.xaml.cs"), "private void OnSettingsChanged()"),
+            "if (_restoring && EffectiveCrashMode() != CrashReportingMode.Never) return;", "CrashReporting.ApplyInBackground(EffectiveCrashMode());");
+
+    [Fact]
     public void AFailedSaveOfTheSwitchOff_IsToldEvenAfterAnEarlierNotice()
     {
         Assert.Contains("SaveFailed?.Invoke(_turningCrashReportsOff);", Source("SettingsHub.cs"), StringComparison.Ordinal);

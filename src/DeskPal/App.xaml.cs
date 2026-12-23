@@ -378,6 +378,8 @@ public partial class App : Application
     // Runs after every settings change, whether it came from the tray menu or the settings page.
     private void OnSettingsChanged()
     {
+        // On the way to the restart the restored file counts, not the settings of this run: only off is still carried out.
+        if (_restoring && EffectiveCrashMode() != CrashReportingMode.Never) return;
         if (!_settings.AnimateTray) _anim?.Stop();
         CrashReporting.ApplyInBackground(EffectiveCrashMode());
         UpdateTray();
