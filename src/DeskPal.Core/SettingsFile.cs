@@ -347,7 +347,8 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
                 _ => false,
             };
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
+        // InvalidOperationException: the text holds half a character or a byte that is not UTF-8.
         {
             return false;
         }
@@ -368,7 +369,7 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
             using var doc = JsonDocument.Parse(fs);
             if (doc.RootElement.ValueKind != JsonValueKind.Object) return true;
             foreach (var p in doc.RootElement.EnumerateObject())
-                if (string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase) && p.Value.ValueKind == JsonValueKind.Number)
+                if (p.Value.ValueKind == JsonValueKind.Number && HasName(p, name))
                 {
                     version = p.Value.TryGetInt32(out var v) ? v : (int)Math.Clamp(Math.Ceiling(p.Value.GetDouble()), int.MinValue, int.MaxValue);
                     return true;
@@ -377,6 +378,13 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException or JsonException) { return true; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    // A name with half a character or a byte that is not UTF-8 throws when it is read. It is none of ours, so the search goes on.
+    private static bool HasName(JsonProperty p, string name)
+    {
+        try { return string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase); }
+        catch (InvalidOperationException) { return false; }
     }
 
     // Copies the file to "<name>.v<version>-<time>.json" next to it, or "... (2).json" and so on when that name is taken.
