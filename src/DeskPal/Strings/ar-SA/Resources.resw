@@ -1712,10 +1712,13 @@
     <value>استعادة</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>لم تتم استعادة أي شيء. يواصل Desk Pal العمل بإعداداتك الحالية.</value>
+    <value>لم تتم استعادة أي شيء. يواصل Desk Pal العمل بإعداداتك الحالية. يمكنك المحاولة مرة أخرى.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>لم تتم استعادة أي شيء: تعذّر على Desk Pal حفظ أن تقارير الأعطال متوقفة، وقد تؤدي إعادة التشغيل إلى تفعيلها من جديد.</value>
+  </data>
+  <data name="Restore_SettingsNotSaved" xml:space="preserve">
+    <value>لم تتم استعادة أي شيء: تعذّر على Desk Pal حفظ إعداداتك الحالية، وقد تُفقد عند إعادة التشغيل.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>اكتب أمرًا</value>

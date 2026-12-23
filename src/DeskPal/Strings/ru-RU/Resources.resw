@@ -1716,10 +1716,13 @@
     <value>Восстановить</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Ничего не восстановлено. Desk Pal продолжает работать с текущими настройками.</value>
+    <value>Ничего не восстановлено. Desk Pal продолжает работать с текущими настройками. Можно попробовать ещё раз.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Ничего не восстановлено: Desk Pal не смог сохранить, что отчёты о сбоях отключены, и перезапуск мог бы снова их включить.</value>
+  </data>
+  <data name="Restore_SettingsNotSaved" xml:space="preserve">
+    <value>Ничего не восстановлено: Desk Pal не смог сохранить текущие настройки, и при перезапуске они могли бы быть потеряны.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Введите команду</value>

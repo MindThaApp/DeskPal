@@ -1716,10 +1716,13 @@
     <value>Przywróć</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Niczego nie przywrócono. Desk Pal działa dalej z bieżącymi ustawieniami.</value>
+    <value>Niczego nie przywrócono. Desk Pal działa dalej z bieżącymi ustawieniami. Możesz spróbować ponownie.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Niczego nie przywrócono: Desk Pal nie mógł zapisać, że raporty o awariach są wyłączone, a ponowne uruchomienie mogłoby je znów włączyć.</value>
+  </data>
+  <data name="Restore_SettingsNotSaved" xml:space="preserve">
+    <value>Niczego nie przywrócono: Desk Pal nie mógł zapisać bieżących ustawień, a ponowne uruchomienie mogłoby spowodować ich utratę.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Wpisz polecenie</value>

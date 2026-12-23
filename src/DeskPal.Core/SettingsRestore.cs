@@ -12,6 +12,9 @@ public enum RestoreResult
     /// <summary>Crash reports are off, that could not be saved, and the next start could read "on": nothing was restored and the run goes on.</summary>
     ChoiceNotSaved,
 
+    /// <summary>The settings of this run could not be saved and a restart could lose them: nothing was restored and the run goes on.</summary>
+    SettingsNotSaved,
+
     /// <summary>At least one file was restored.</summary>
     Restart,
 }
@@ -20,20 +23,24 @@ public enum RestoreResult
 public static class SettingsRestore
 {
     /// <summary>
-    /// Runs the swaps that are on offer (null: none) and says whether the app restarts. When the settings file is not swapped, the
-    /// restart reads it as it is: <paramref name="keepsChoice"/> then saves the settings of this run where needed and says whether crash
-    /// reports that are off stay off. It is asked before the state file is touched, so a "no" leaves everything as it was.
+    /// Runs the swaps that are on offer (null: none) and says whether the app restarts. A settings swap that fails ends the try before
+    /// the state file is touched, so both stay on offer. When only the state is on offer, the restart reads the settings file as it is:
+    /// where <paramref name="saveBlocked"/> or <paramref name="choiceAtRisk"/> says so, <paramref name="saveLive"/> saves the settings of
+    /// this run first, and while one of them still says so nothing is restored. A newer settings file, which is never written, is neither.
     /// </summary>
-    public static RestoreResult Run(Func<bool>? settings, Func<bool>? state, Func<bool> keepsChoice)
+    public static RestoreResult Run(Func<bool>? settings, Func<bool>? state, Action saveLive, Func<bool> choiceAtRisk, Func<bool> saveBlocked)
     {
-        var restored = settings?.Invoke() == true;
-        if (!restored)
+        if (settings is not null)
         {
-            if (state is null) return RestoreResult.NothingRestored;
-            if (!keepsChoice()) return RestoreResult.ChoiceNotSaved;
+            if (!settings()) return RestoreResult.NothingRestored;
+            state?.Invoke(); // when this fails, the next start offers it again
+            return RestoreResult.Restart;
         }
-        restored |= state?.Invoke() == true;
-        return restored ? RestoreResult.Restart : RestoreResult.NothingRestored;
+        if (state is null) return RestoreResult.NothingRestored;
+        if (saveBlocked() || choiceAtRisk()) saveLive();
+        if (choiceAtRisk()) return RestoreResult.ChoiceNotSaved;
+        if (saveBlocked()) return RestoreResult.SettingsNotSaved;
+        return state() ? RestoreResult.Restart : RestoreResult.NothingRestored;
     }
 
     /// <summary>Runs a swap with saves to <paramref name="path"/> blocked. The block stays when it worked and is taken back when it did not.</summary>

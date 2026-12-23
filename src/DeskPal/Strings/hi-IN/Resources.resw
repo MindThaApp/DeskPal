@@ -1712,10 +1712,13 @@
     <value>वापस लाएँ</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>कुछ भी वापस नहीं लाया गया। Desk Pal आपकी मौजूदा सेटिंग्स के साथ चलता रहेगा।</value>
+    <value>कुछ भी वापस नहीं लाया गया। Desk Pal आपकी मौजूदा सेटिंग्स के साथ चलता रहेगा। आप फिर से कोशिश कर सकते हैं।</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>कुछ भी वापस नहीं लाया गया: Desk Pal यह सहेज नहीं सका कि क्रैश रिपोर्ट बंद हैं, और रीस्टार्ट से वे फिर चालू हो सकती थीं।</value>
+  </data>
+  <data name="Restore_SettingsNotSaved" xml:space="preserve">
+    <value>कुछ भी वापस नहीं लाया गया: Desk Pal आपकी मौजूदा सेटिंग्स सहेज नहीं सका, और रीस्टार्ट से वे खो सकती थीं।</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>कमांड लिखें</value>

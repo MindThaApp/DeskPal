@@ -1716,10 +1716,13 @@
     <value>復元</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>何も復元されませんでした。Desk Pal は現在の設定のまま動作を続けます。</value>
+    <value>何も復元されませんでした。Desk Pal は現在の設定のまま動作を続けます。もう一度試すことができます。</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>何も復元されませんでした。クラッシュレポートがオフであることを保存できず、再起動すると再びオンになる可能性があるためです。</value>
+  </data>
+  <data name="Restore_SettingsNotSaved" xml:space="preserve">
+    <value>何も復元されませんでした。現在の設定を保存できず、再起動すると失われる可能性があるためです。</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>コマンドを入力</value>

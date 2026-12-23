@@ -1114,13 +1114,20 @@ public partial class App : Application
             result = SettingsRestore.Run(
                 s is null ? null : () => SettingsRestore.WithSavesBlocked(AppData.SettingsPath, () => SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings)),
                 t is null ? null : () => SettingsRestore.WithSavesBlocked(AppData.StatePath, () => JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t)),
-                KeepsCrashChoiceAfterRestart);
+                saveLive: () => { if (!_hub.ResumeSettings()) _hub.Commit(reminders: false); },
+                choiceAtRisk: () => !_settingsFile.IsNewerVersion && SettingsRestore.NextStartMayTurnReportsOn(AppData.SettingsPath, _settings),
+                saveBlocked: () => _hub.SaveBlocked);
         }
         finally { _restoring = result == RestoreResult.Restart; }
         Logger.Log("restore unsaved changes: " + result);
         if (result != RestoreResult.Restart)
         {
-            var key = result == RestoreResult.ChoiceNotSaved ? "Restore_ChoiceNotSaved" : "Restore_Nothing";
+            var key = result switch
+            {
+                RestoreResult.ChoiceNotSaved => "Restore_ChoiceNotSaved",
+                RestoreResult.SettingsNotSaved => "Restore_SettingsNotSaved",
+                _ => "Restore_Nothing",
+            };
             _hub.RestoreFailedKey = key;
             _hub.RaiseChanged(); // Home says it in the restore bar; a change that came in meanwhile is carried out now
             ShowDataNotice(Loc.Get("Restore_Button"), Loc.Get(key), "restore-failed");
@@ -1131,15 +1138,6 @@ public partial class App : Application
         JsonFileStore.BlockWrites(AppData.SettingsPath);
         JsonFileStore.BlockWrites(AppData.StatePath);
         Shutdown(true, []);
-    }
-
-    // The settings file stays as it is and the restart reads it: what is only in memory is saved first. False when crash reports are
-    // off and the next start could still have them on.
-    private bool KeepsCrashChoiceAfterRestart()
-    {
-        bool AtRisk() => !_settingsFile.IsNewerVersion && SettingsRestore.NextStartMayTurnReportsOn(AppData.SettingsPath, _settings);
-        if ((_hub.SaveBlocked || AtRisk()) && !_hub.ResumeSettings()) _hub.Commit(reminders: false);
-        return !AtRisk();
     }
 
     private async Task RefreshProAsync(bool force)

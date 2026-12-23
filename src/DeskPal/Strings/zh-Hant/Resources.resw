@@ -1712,10 +1712,13 @@
     <value>還原</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>未還原任何內容。Desk Pal 會繼續使用你目前的設定執行。</value>
+    <value>未還原任何內容。Desk Pal 會繼續使用你目前的設定執行。你可以再試一次。</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>未還原任何內容：Desk Pal 無法儲存「當機報告已關閉」這個選擇，重新啟動可能會再次開啟它。</value>
+  </data>
+  <data name="Restore_SettingsNotSaved" xml:space="preserve">
+    <value>未還原任何內容：Desk Pal 無法儲存你目前的設定，重新啟動可能會遺失這些設定。</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>輸入命令</value>

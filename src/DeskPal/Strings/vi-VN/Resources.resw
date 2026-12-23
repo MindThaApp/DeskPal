@@ -1712,10 +1712,13 @@
     <value>Khôi phục</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Chưa khôi phục gì. Desk Pal tiếp tục chạy với cài đặt hiện tại của bạn.</value>
+    <value>Chưa khôi phục gì. Desk Pal tiếp tục chạy với cài đặt hiện tại của bạn. Bạn có thể thử lại.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Chưa khôi phục gì: Desk Pal không thể lưu việc báo cáo sự cố đang tắt, và khởi động lại có thể bật lại chúng.</value>
+  </data>
+  <data name="Restore_SettingsNotSaved" xml:space="preserve">
+    <value>Chưa khôi phục gì: Desk Pal không thể lưu cài đặt hiện tại của bạn, và khởi động lại có thể làm mất chúng.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Nhập lệnh</value>

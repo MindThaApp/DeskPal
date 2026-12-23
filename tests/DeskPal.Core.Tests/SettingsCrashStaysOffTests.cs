@@ -233,25 +233,60 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     // --- Restart after a restore, or not ---
 
     [Theory]
-    // settings and state: null = not on offer, otherwise whether the swap works
-    [InlineData(false, null, true, RestoreResult.NothingRestored)]
-    [InlineData(null, false, true, RestoreResult.NothingRestored)]
-    [InlineData(false, false, true, RestoreResult.NothingRestored)]
-    [InlineData(true, null, false, RestoreResult.Restart)]
-    [InlineData(true, false, false, RestoreResult.Restart)]
-    [InlineData(null, true, true, RestoreResult.Restart)]
-    [InlineData(false, true, true, RestoreResult.Restart)]
-    [InlineData(null, true, false, RestoreResult.ChoiceNotSaved)]
-    [InlineData(false, true, false, RestoreResult.ChoiceNotSaved)]
-    public void TheAppRestarts_OnlyWhenSomethingWasRestored_AndOffStaysOff(bool? settings, bool? state, bool keepsChoice, RestoreResult expected)
+    // settings and state: null = not on offer, otherwise whether the swap works. atRisk and blocked: still so after the save.
+    [InlineData(null, null, false, false, RestoreResult.NothingRestored, false)]
+    [InlineData(false, null, false, false, RestoreResult.NothingRestored, false)]
+    [InlineData(false, true, false, false, RestoreResult.NothingRestored, false)] // both stay on offer
+    [InlineData(false, false, true, true, RestoreResult.NothingRestored, false)]
+    [InlineData(true, null, true, true, RestoreResult.Restart, false)]
+    [InlineData(true, false, true, true, RestoreResult.Restart, true)]
+    [InlineData(true, true, false, false, RestoreResult.Restart, true)]
+    [InlineData(null, false, false, false, RestoreResult.NothingRestored, true)]
+    [InlineData(null, true, false, false, RestoreResult.Restart, true)]
+    [InlineData(null, true, true, false, RestoreResult.ChoiceNotSaved, false)]
+    [InlineData(null, true, true, true, RestoreResult.ChoiceNotSaved, false)]
+    [InlineData(null, true, false, true, RestoreResult.SettingsNotSaved, false)]
+    public void TheAppRestarts_OnlyWhenSomethingWasRestored_AndNothingIsLost(bool? settings, bool? state, bool atRisk, bool blocked, RestoreResult expected, bool touchesState)
     {
         var stateTried = false;
+        var saves = 0;
         var result = SettingsRestore.Run(
             settings is { } s ? () => s : null,
             state is { } t ? () => { stateTried = true; return t; } : null,
-            () => keepsChoice);
+            () => saves++, () => atRisk, () => blocked);
         Assert.Equal(expected, result);
-        if (expected == RestoreResult.ChoiceNotSaved) Assert.False(stateTried); // nothing is touched then
+        Assert.Equal(touchesState, stateTried);
+        Assert.Equal(settings is null && state is not null && (atRisk || blocked) ? 1 : 0, saves);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void SettingsThatOnlyExistInMemory_AreSavedBeforeTheStateIsRestored_OrNothingIs(bool locked)
+    {
+        var (file, live) = StartWith(CrashReportingMode.Always);
+        live.StretchMinutes = 80;
+        var statePath = Path.Combine(_dir, "state.json");
+        File.WriteAllText(statePath, "{ \"StateVersion\": 1 }");
+        var temp = statePath + ".abcd1234.tmp";
+        File.WriteAllText(temp, "{ \"StateVersion\": 1, \"Later\": 1 }");
+        File.SetLastWriteTimeUtc(temp, DateTime.UtcNow.AddMinutes(2));
+        var before = File.ReadAllText(statePath);
+        var offered = File.ReadAllText(temp);
+        var blocked = true; // an earlier save failed
+
+        RestoreResult result;
+        using (locked ? new FileStream(SettingsPath, FileMode.Open, FileAccess.Read, FileShare.None) : null)
+            result = SettingsRestore.Run(null, () => JsonFileStore.RestoreFromTemp<DeskPalState>(statePath, temp),
+                saveLive: () => { try { blocked = !Save(file, live); } catch (IOException) { blocked = true; } },
+                choiceAtRisk: () => SettingsRestore.NextStartMayTurnReportsOn(SettingsPath, live),
+                saveBlocked: () => blocked);
+
+        Assert.Equal(locked ? RestoreResult.SettingsNotSaved : RestoreResult.Restart, result);
+        Assert.Equal(locked ? before : offered, File.ReadAllText(statePath));
+        Assert.Equal(locked, File.Exists(temp));
+        Assert.Equal(locked, Directory.GetFiles(_dir, "state.json.before-restore-*").Length == 0);
+        if (!locked) Assert.Equal(80, NextStart().StretchMinutes);
     }
 
     [Fact]
@@ -262,7 +297,8 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
         for (var click = 0; click < 2; click++)
         {
             Assert.Equal(RestoreResult.NothingRestored, SettingsRestore.Run(
-                () => SettingsRestore.WithSavesBlocked(SettingsPath, () => SettingsRestore.FromTemp(SettingsPath, temp, live)), null, static () => true));
+                () => SettingsRestore.WithSavesBlocked(SettingsPath, () => SettingsRestore.FromTemp(SettingsPath, temp, live)), null,
+                static () => { }, static () => false, static () => false));
             Assert.False(JsonFileStore.IsWriteProtected(SettingsPath));
         }
         live.StretchMinutes = 80;

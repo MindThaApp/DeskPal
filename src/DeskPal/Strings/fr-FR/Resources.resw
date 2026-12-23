@@ -1716,10 +1716,13 @@
     <value>Restaurer</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Rien n'a été restauré. Desk Pal continue avec vos réglages actuels.</value>
+    <value>Rien n'a été restauré. Desk Pal continue avec vos paramètres actuels. Vous pouvez réessayer.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Rien n'a été restauré : Desk Pal n'a pas pu enregistrer que les rapports d'incident sont désactivés, et un redémarrage pourrait les réactiver.</value>
+  </data>
+  <data name="Restore_SettingsNotSaved" xml:space="preserve">
+    <value>Rien n'a été restauré : Desk Pal n'a pas pu enregistrer vos paramètres actuels, et un redémarrage pourrait les faire perdre.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Saisissez une commande</value>
