@@ -2206,10 +2206,10 @@ Kopie: {3}
 Wijzigingen die je nu maakt, worden niet opgeslagen.</value>
   </data>
   <data name="Settings_Missing_Status_Backup" xml:space="preserve">
-    <value>Je instellingenbestand ontbrak, dus Desk Pal heeft de back-up van een eerdere keer opslaan gebruikt. Je nieuwste wijzigingen kunnen ontbreken.</value>
+    <value>Je instellingenbestand ontbrak, dus Desk Pal heeft een eerdere back-up gebruikt. Je nieuwste wijzigingen kunnen ontbreken.</value>
   </data>
   <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
-    <value>Desk Pal kon je instellingen niet lezen omdat het bestand beschadigd was. De back-up van een eerdere keer opslaan is gebruikt, dus je nieuwste wijzigingen kunnen ontbreken. Het beschadigde bestand blijft bewaard als {0}.</value>
+    <value>Desk Pal kon je instellingen niet lezen omdat het bestand beschadigd was. Er is een eerdere back-up gebruikt, dus je nieuwste wijzigingen kunnen ontbreken. Het beschadigde bestand blijft bewaard als {0}.</value>
   </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Je reeksen zijn opgeslagen door een nieuwere Desk Pal (versie {0}). Deze versie wijzigt ze niet, dus pauzes die je nu vastlegt, worden niet opgeslagen. Het nieuwere bestand blijft bewaard als {1}.</value>
@@ -2228,7 +2228,7 @@ Kopie: {3}
 Pauzes die je nu vastlegt, worden niet opgeslagen.</value>
   </data>
   <data name="State_Damaged_Status_Backup" xml:space="preserve">
-    <value>Desk Pal kon je reeksen niet lezen omdat het bestand beschadigd was. De back-up van de laatste keer opslaan is gebruikt, dus je nieuwste pauzes kunnen ontbreken. Het beschadigde bestand blijft bewaard als {0}.</value>
+    <value>Desk Pal kon je reeksen niet lezen omdat het bestand beschadigd was. De laatste back-up is gebruikt, dus je laatste pauzes kunnen ontbreken. Het beschadigde bestand blijft bewaard als {0}.</value>
   </data>
   <data name="State_Damaged_Status_Fresh" xml:space="preserve">
     <value>Desk Pal kon je reeksen niet lezen omdat het bestand beschadigd was. Er was geen bruikbare back-up, dus je reeksen beginnen opnieuw. Het beschadigde bestand blijft bewaard als {0}.</value>
@@ -2238,7 +2238,7 @@ Pauzes die je nu vastlegt, worden niet opgeslagen.</value>
 Beschadigd bestand bewaard als: {1}</value>
   </data>
   <data name="State_Missing_Status_Backup" xml:space="preserve">
-    <value>Je reeksenbestand ontbrak, dus Desk Pal heeft de back-up van een eerdere keer opslaan gebruikt. Je nieuwste pauzes kunnen ontbreken.</value>
+    <value>Je reeksenbestand ontbrak, dus Desk Pal heeft een eerdere back-up gebruikt. Je laatste pauzes kunnen ontbreken.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Details kopiëren</value>

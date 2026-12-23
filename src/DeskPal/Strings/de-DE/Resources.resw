@@ -2206,10 +2206,10 @@ Kopie: {3}
 Jetzt vorgenommene Änderungen werden nicht gespeichert.</value>
   </data>
   <data name="Settings_Missing_Status_Backup" xml:space="preserve">
-    <value>Ihre Einstellungsdatei fehlte, daher hat Desk Pal die Sicherung eines früheren Speicherns verwendet. Ihre neuesten Änderungen können fehlen.</value>
+    <value>Deine Einstellungsdatei fehlte, daher hat Desk Pal die Sicherung aus einer früheren Speicherung verwendet. Deine neuesten Änderungen können fehlen.</value>
   </data>
   <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
-    <value>Desk Pal konnte Ihre Einstellungen nicht lesen, weil die Datei beschädigt war. Die Sicherung eines früheren Speicherns wurde verwendet, daher können Ihre neuesten Änderungen fehlen. Die beschädigte Datei liegt unter {0}.</value>
+    <value>Desk Pal konnte deine Einstellungen nicht lesen, weil die Datei beschädigt war. Die Sicherung aus einer früheren Speicherung wurde verwendet, daher können deine neuesten Änderungen fehlen. Die beschädigte Datei liegt unter {0}.</value>
   </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Deine Serien wurden von einem neueren Desk Pal gespeichert (Version {0}). Diese Version ändert sie nicht, daher werden jetzt erfasste Pausen nicht gespeichert. Die neuere Datei liegt unter {1}.</value>
@@ -2238,7 +2238,7 @@ Jetzt erfasste Pausen werden nicht gespeichert.</value>
 Beschädigte Datei aufbewahrt als: {1}</value>
   </data>
   <data name="State_Missing_Status_Backup" xml:space="preserve">
-    <value>Deine Seriendatei fehlte, daher hat Desk Pal die Sicherung eines früheren Speicherns verwendet. Deine neuesten Pausen können fehlen.</value>
+    <value>Deine Seriendatei fehlte, daher hat Desk Pal die Sicherung aus einer früheren Speicherung verwendet. Deine neuesten Pausen können fehlen.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Details kopieren</value>
