@@ -249,10 +249,10 @@ public static class JsonFileStore
             {
                 if (File.GetLastWriteTimeUtc(tmp) <= Baseline(path)) return false; // a save has made the main file newer since it was offered
                 if (JsonSerializer.Deserialize<T>(ReadWithRetry(tmp), Options) is null) return false;
-                // Keep both current copies under their own names first: the next save would rotate the .bak away.
-                var time = TimeProvider.System;
-                if (File.Exists(path)) File.Copy(path, UniqueAside(Path.GetDirectoryName(Path.GetFullPath(path))!, Path.GetFileName(path), "before-restore", time), overwrite: false);
-                if (File.Exists(path + ".bak")) File.Copy(path + ".bak", UniqueAside(Path.GetDirectoryName(Path.GetFullPath(path))!, Path.GetFileName(path) + ".bak", "before-restore", time), overwrite: false);
+                // Keep both current copies under their own names first: the next save would rotate the .bak away. A copy from an earlier
+                // try that failed is used again.
+                foreach (var file in new[] { path, path + ".bak" })
+                    if (File.Exists(file)) SettingsFile.KeepCopy(file, Path.GetFileName(file) + ".before-restore-", TimeProvider.System);
                 if (File.Exists(path)) File.Replace(tmp, path, path + ".bak");
                 else File.Move(tmp, path, overwrite: false);
                 return true;

@@ -256,6 +256,23 @@ public class JsonFileStoreTests : IDisposable
     }
 
     [Fact]
+    public void ARestoreThatFailsAgain_AddsNoFurtherCopies()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        JsonFileStore.Save(P, new Doc { Value = 2 }); // main 2, bak 1
+        var tmp = P + ".eeeeeeee.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 3 }");
+        File.SetLastWriteTimeUtc(tmp, DateTime.UtcNow.AddMinutes(4));
+        using (new FileStream(P, FileMode.Open, FileAccess.Read, FileShare.Read)) // can be read, not replaced
+            for (var click = 0; click < 3; click++)
+                Assert.False(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        Assert.Equal(2, Directory.GetFiles(_dir, "*.before-restore-*").Length); // one of the file, one of its .bak
+        Assert.True(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        Assert.Equal(2, Directory.GetFiles(_dir, "*.before-restore-*").Length);
+        Assert.Equal(3, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+    }
+
+    [Fact]
     public void RestoreRefusesWhenTheMainFileHasBecomeNewer()
     {
         JsonFileStore.Save(P, new Doc { Value = 1 });

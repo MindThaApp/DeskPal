@@ -389,15 +389,18 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
 
     // Copies the file to "<name>.v<version>-<time>.json" next to it, or "... (2).json" and so on when that name is taken.
     // Never overwrites anything; the original is only read.
-    public static string BackupCopy(string path, int version, TimeProvider time)
+    public static string BackupCopy(string path, int version, TimeProvider time) =>
+        KeepCopy(path, $"{System.IO.Path.GetFileNameWithoutExtension(path)}.v{version}-", time);
+
+    // The same for any name: "<prefix><time>.json" next to the file.
+    internal static string KeepCopy(string path, string prefix, TimeProvider time)
     {
         var full = System.IO.Path.GetFullPath(path);
         var dir = System.IO.Path.GetDirectoryName(full)!;
-        var name = System.IO.Path.GetFileNameWithoutExtension(full);
-        // A copy of these exact bytes made on an earlier run is the copy: starting the app again does not add another.
-        foreach (var earlier in Directory.EnumerateFiles(dir, $"{name}.v{version}-*.json"))
+        // A copy of these exact bytes made earlier is the copy: starting the app or trying again does not add another.
+        foreach (var earlier in Directory.EnumerateFiles(dir, prefix + "*.json"))
             if (SameBytes(earlier, full)) return earlier;
-        var stem = $"{name}.v{version}-{time.GetLocalNow():yyyyMMdd-HHmmss}";
+        var stem = prefix + time.GetLocalNow().ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
         for (var i = 1; i <= 999; i++)
         {
             var target = System.IO.Path.Combine(dir, i == 1 ? stem + ".json" : $"{stem} ({i}).json");
@@ -414,9 +417,14 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
 
     private static bool SameBytes(string a, string b)
     {
-        var x = new FileInfo(a);
-        var y = new FileInfo(b);
-        return x.Length == y.Length && File.ReadAllBytes(a).AsSpan().SequenceEqual(File.ReadAllBytes(b));
+        try
+        {
+            var x = new FileInfo(a);
+            var y = new FileInfo(b);
+            return x.Length == y.Length && File.ReadAllBytes(a).AsSpan().SequenceEqual(File.ReadAllBytes(b));
+        }
+        // An earlier copy that cannot be read now is no reason to make none.
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
 
     // The one status line for the newer-file state (resource key and its arguments); null in the normal state.
