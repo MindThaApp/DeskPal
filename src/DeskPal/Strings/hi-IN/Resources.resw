@@ -1723,9 +1723,6 @@
   <data name="Restore_StateNotSaved" xml:space="preserve">
     <value>कुछ भी वापस नहीं लाया गया: Desk Pal आपके सबसे नए ब्रेक सहेज नहीं सका, और रीस्टार्ट से वे खो सकते थे।</value>
   </data>
-  <data name="Restore_SettingsOnly" xml:space="preserve">
-    <value>आपकी सेटिंग्स वापस लाई गईं और Desk Pal के अगली बार शुरू होने पर लागू होंगी। Desk Pal फिर से शुरू नहीं हुआ, क्योंकि वह आपके सबसे नए ब्रेक सहेज नहीं सका।</value>
-  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>कमांड लिखें</value>
   </data>

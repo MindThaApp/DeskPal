@@ -1727,9 +1727,6 @@
   <data name="Restore_StateNotSaved" xml:space="preserve">
     <value>No se restauró nada: Desk Pal no pudo guardar tus últimas pausas, y podrían perderse al reiniciar.</value>
   </data>
-  <data name="Restore_SettingsOnly" xml:space="preserve">
-    <value>Tus ajustes se restauraron y se aplicarán la próxima vez que se inicie Desk Pal. No se ha reiniciado porque no pudo guardar tus últimas pausas.</value>
-  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Escribe un comando</value>
   </data>

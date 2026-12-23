@@ -18,10 +18,7 @@ public enum RestoreResult
     /// <summary>The same for the streaks and today's breaks.</summary>
     StateNotSaved,
 
-    /// <summary>The settings were restored, but the state was not and could not be saved either: no restart, so that nothing is lost.</summary>
-    SettingsOnly,
-
-    /// <summary>What was restored is in place, and nothing else waits to be saved.</summary>
+    /// <summary>What was restored is in place. A state file that could not be restored is as it was, and the next start offers it again.</summary>
     Restart,
 }
 
@@ -38,7 +35,6 @@ public sealed class RestoreFailure(RestoreResult result, string swappedFile)
         RestoreResult.ChoiceNotSaved => "Restore_ChoiceNotSaved",
         RestoreResult.SettingsNotSaved => "Restore_SettingsNotSaved",
         RestoreResult.StateNotSaved => "Restore_StateNotSaved",
-        RestoreResult.SettingsOnly => "Restore_SettingsOnly",
         _ => "Restore_Nothing",
     };
 
@@ -51,12 +47,11 @@ public sealed class RestoreFailure(RestoreResult result, string swappedFile)
 }
 
 /// <summary>One of the two files, as the app sees it when the user presses Restore.</summary>
-/// <param name="Path">The file.</param>
 /// <param name="Swap">Swaps the offered version in; null when none is on offer. False: the file is as it was.</param>
 /// <param name="Unsaved">True while values of this run are only in memory. Never for a newer file, which is not written.</param>
 /// <param name="Save">Saves the values of this run to the file; true when nothing of it is unsaved any more.</param>
-/// <param name="KeepLive">Writes the values of this run to a copy next to the file (<see cref="SettingsRestore.KeepLive{T}"/>).</param>
-public sealed record RestoreFile(string Path, Func<bool>? Swap, Func<bool> Unsaved, Func<bool> Save, Func<bool> KeepLive);
+/// <param name="KeepLive">Writes the values of this run to a copy next to its file (<see cref="SettingsRestore.KeepLive{T}"/>).</param>
+public sealed record RestoreFile(Func<bool>? Swap, Func<bool> Unsaved, Func<bool> Save, Func<bool> KeepLive);
 
 /// <summary>Restores settings from a save that did not finish, without turning crash reports on: only the user's own switch does that.</summary>
 public static class SettingsRestore
@@ -64,7 +59,9 @@ public static class SettingsRestore
     /// <summary>
     /// Runs the swaps that are on offer and says whether the app restarts. Values of this run that are only in memory are never lost:
     /// those of a file on offer go to a copy first, those of the other file are saved. All of that comes before the first swap, so a
-    /// refusal leaves both files and both offers as they were. A settings swap that fails ends the try before the state is touched.
+    /// refusal leaves both files and both offers as they were. A settings swap that fails ends the try before the state is touched; one that
+    /// works always ends in a restart. When the state swap then fails, the state is not saved: a save would make the file newer than its
+    /// offer and end it. The breaks of this run are in the copy.
     /// <paramref name="choiceAtRisk"/>: see <see cref="NextStartMayTurnReportsOn"/>.
     /// </summary>
     public static RestoreResult Run(RestoreFile settings, RestoreFile state, Func<bool> choiceAtRisk)
@@ -73,12 +70,7 @@ public static class SettingsRestore
 
         // Copies come before saves: they change neither file.
         if (settings.Swap is not null && settings.Unsaved() && !settings.KeepLive()) return RestoreResult.SettingsNotSaved;
-        if (state.Swap is not null && state.Unsaved())
-        {
-            if (!state.KeepLive()) return RestoreResult.StateNotSaved;
-            // If its swap failed after the settings swap, the state would have to be saved: not possible while the file is in use.
-            if (settings.Swap is not null && !JsonFileStore.CanReplace(state.Path)) return RestoreResult.StateNotSaved;
-        }
+        if (state.Swap is not null && state.Unsaved() && !state.KeepLive()) return RestoreResult.StateNotSaved;
         if (settings.Swap is null && (settings.Unsaved() || choiceAtRisk()))
         {
             var saved = settings.Save();
@@ -89,9 +81,8 @@ public static class SettingsRestore
 
         if (settings.Swap is null) return state.Swap!() ? RestoreResult.Restart : RestoreResult.NothingRestored;
         if (!settings.Swap()) return RestoreResult.NothingRestored;
-        if (state.Swap is null || state.Swap()) return RestoreResult.Restart;
-        // Not restored. With nothing unsaved the file is not written, and the next start offers it again.
-        return !state.Unsaved() || state.Save() ? RestoreResult.Restart : RestoreResult.SettingsOnly;
+        state.Swap?.Invoke(); // when it fails, the file stays as it is and the next start offers it again
+        return RestoreResult.Restart;
     }
 
     /// <summary>

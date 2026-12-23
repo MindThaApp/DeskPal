@@ -1727,9 +1727,6 @@
   <data name="Restore_StateNotSaved" xml:space="preserve">
     <value>Nothing was restored: Desk Pal couldn't save your latest breaks, and a restart could lose them.</value>
   </data>
-  <data name="Restore_SettingsOnly" xml:space="preserve">
-    <value>Your settings were restored and apply the next time Desk Pal starts. It hasn't restarted, because it couldn't save your latest breaks.</value>
-  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Type a command</value>
     <comment>Placeholder of the Ctrl+K command box</comment>

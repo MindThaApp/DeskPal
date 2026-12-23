@@ -1727,9 +1727,6 @@
   <data name="Restore_StateNotSaved" xml:space="preserve">
     <value>未恢复任何内容：Desk Pal 无法保存你最近的休息，重新启动可能会丢失这些记录。</value>
   </data>
-  <data name="Restore_SettingsOnly" xml:space="preserve">
-    <value>你的设置已恢复，将在 Desk Pal 下次启动时生效。Desk Pal 没有重新启动，因为无法保存你最近的休息。</value>
-  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>输入命令</value>
   </data>

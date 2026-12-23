@@ -236,7 +236,7 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     private RestoreFile Fake(string name, bool? swap, bool unsaved, bool saves, bool keeps, List<string> log)
     {
         bool Did(string what, bool worked) { log.Add(name + " " + what); return worked; }
-        return new RestoreFile(Path.Combine(_dir, name),
+        return new RestoreFile(
             swap is { } works ? () => Did("swap", works) : null,
             () => unsaved,
             () => { if (saves) unsaved = false; return Did("save", saves); },
@@ -266,9 +266,11 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     [InlineData(true, true, false, false, false, false, RestoreResult.Restart, "settings swap, state swap")]
     [InlineData(false, true, false, false, true, true, RestoreResult.NothingRestored, "settings swap")] // both stay on offer
     [InlineData(true, true, true, true, true, true, RestoreResult.Restart, "settings copy, state copy, settings swap, state swap")]
-    [InlineData(true, false, false, false, true, true, RestoreResult.Restart, "settings swap, state swap")] // the state is not written and stays on offer
-    [InlineData(true, false, false, true, true, true, RestoreResult.Restart, "state copy, settings swap, state swap, state save")]
-    [InlineData(true, false, false, true, false, true, RestoreResult.SettingsOnly, "state copy, settings swap, state swap, state save")]
+    [InlineData(true, false, false, false, true, true, RestoreResult.Restart, "settings swap, state swap")] // a state that is not restored is never saved, so it stays on offer
+    [InlineData(true, false, false, true, true, true, RestoreResult.Restart, "state copy, settings swap, state swap")]
+    [InlineData(true, false, false, true, false, true, RestoreResult.Restart, "state copy, settings swap, state swap")]
+    [InlineData(true, false, true, true, false, true, RestoreResult.Restart, "settings copy, state copy, settings swap, state swap")]
+    [InlineData(true, false, false, true, true, false, RestoreResult.StateNotSaved, "state copy")]
     public void TheAppRestarts_OnlyWhenSomethingWasRestored_AndNothingIsLost(
         bool? settings, bool? state, bool settingsUnsaved, bool stateUnsaved, bool saves, bool keeps, RestoreResult expected, string steps)
     {
@@ -338,13 +340,13 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     }
 
     // The app's own wiring. unsaved: an earlier save of that file failed.
-    private RestoreFile SettingsPart(SettingsFile file, DeskPalSettings live, string? temp, bool unsaved) => new(SettingsPath,
+    private RestoreFile SettingsPart(SettingsFile file, DeskPalSettings live, string? temp, bool unsaved) => new(
         temp is null ? null : () => SettingsRestore.WithSavesBlocked(SettingsPath, () => SettingsRestore.FromTemp(SettingsPath, temp, live)),
         () => unsaved,
         () => { unsaved = !Try(() => Save(file, live)); return !unsaved; },
         () => SettingsRestore.KeepLive(SettingsPath, live));
 
-    private RestoreFile StatePart(StateFile file, DeskPalState live, string? temp, bool unsaved) => new(StatePath,
+    private RestoreFile StatePart(StateFile file, DeskPalState live, string? temp, bool unsaved) => new(
         temp is null ? null : () => SettingsRestore.WithSavesBlocked(StatePath, () => JsonFileStore.RestoreFromTemp<DeskPalState>(StatePath, temp)),
         () => unsaved,
         () => { unsaved = !Try(() => file.Save(live) == SettingsSaveResult.Saved); return !unsaved; },
@@ -410,39 +412,24 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void BothOnOffer_AndTheStateSwapFails_NothingIsLost(bool unsaved)
+    public void BothOnOffer_AndTheStateSwapFails_TheAppRestarts_AndTheStateStaysAsItIsAndOnOffer(bool unsaved)
     {
         var (file, live) = StartWith(CrashReportingMode.Always);
         var (stateFile, state) = StartState(1);
-        var before = File.ReadAllText(StatePath);
-        state.CarePoints = 340;
-        var temp = StateTemp("{ half"); // never works
-        Assert.Equal(RestoreResult.Restart, SettingsRestore.Run(
-            SettingsPart(file, live, Temp(CrashReportingMode.Always), false), StatePart(stateFile, state, temp, unsaved), static () => false));
-        Assert.Equal(75, NextStart().StretchMinutes);
-        Assert.True(File.Exists(temp));
-        Assert.False(JsonFileStore.IsWriteProtected(StatePath));
-        if (unsaved) Assert.Equal(340, StateAtNextStart());
-        else Assert.Equal(before, File.ReadAllText(StatePath)); // not written: its offer stays
-    }
-
-    [Fact]
-    public void BothOnOffer_WithUnsavedBreaksAndALockedStateFile_NoFileAndNoOfferChanges()
-    {
-        var (file, live) = StartWith(CrashReportingMode.Always);
-        var (stateFile, state) = StartState(1);
+        var before = File.ReadAllBytes(StatePath);
         state.CarePoints = 340;
         var (temp, stateTemp) = (Temp(CrashReportingMode.Always), StateTemp());
-        var before = Everything();
-        using (new FileStream(StatePath, FileMode.Open, FileAccess.Read, FileShare.Read))
-            Assert.Equal(RestoreResult.StateNotSaved, SettingsRestore.Run(
-                SettingsPart(file, live, temp, false), StatePart(stateFile, state, stateTemp, true), static () => false));
-        var after = Everything();
-        foreach (var (name, text) in before) Assert.Equal(text, after[name]);
-        Assert.Equal(temp, JsonFileStore.FindNewerTemp<DeskPalSettings>(SettingsPath));
+        using (new FileStream(StatePath, FileMode.Open, FileAccess.Read, FileShare.Read)) // can be read, not replaced
+            Assert.Equal(RestoreResult.Restart, SettingsRestore.Run(
+                SettingsPart(file, live, temp, false), StatePart(stateFile, state, stateTemp, unsaved), static () => false));
+        Assert.Equal(75, NextStart().StretchMinutes);
+        Assert.Equal(before, File.ReadAllBytes(StatePath));
+        Assert.Equal(1, StateAtNextStart());
         Assert.Equal(stateTemp, JsonFileStore.FindNewerTemp<DeskPalState>(StatePath));
-        Assert.False(JsonFileStore.IsWriteProtected(SettingsPath));
-        Assert.True(KeptCopy("state.json", "\"CarePoints\": 340"));
+        Assert.Equal(unsaved, KeptCopy("state.json", "\"CarePoints\": 340"));
+        // The offer works at the next start.
+        Assert.True(JsonFileStore.RestoreFromTemp<DeskPalState>(StatePath, stateTemp));
+        Assert.Equal(500, StateAtNextStart());
     }
 
     [Theory]

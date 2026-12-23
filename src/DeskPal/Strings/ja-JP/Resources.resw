@@ -1727,9 +1727,6 @@
   <data name="Restore_StateNotSaved" xml:space="preserve">
     <value>何も復元されませんでした。最新の休憩を保存できず、再起動すると失われる可能性があるためです。</value>
   </data>
-  <data name="Restore_SettingsOnly" xml:space="preserve">
-    <value>設定は復元され、次に Desk Pal が起動したときに適用されます。最新の休憩を保存できなかったため、Desk Pal は再起動していません。</value>
-  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>コマンドを入力</value>
   </data>

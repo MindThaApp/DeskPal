@@ -1727,9 +1727,6 @@
   <data name="Restore_StateNotSaved" xml:space="preserve">
     <value>Non è stato ripristinato nulla: Desk Pal non ha potuto salvare le pause più recenti e un riavvio potrebbe farle perdere.</value>
   </data>
-  <data name="Restore_SettingsOnly" xml:space="preserve">
-    <value>Le impostazioni sono state ripristinate e saranno applicate al prossimo avvio di Desk Pal. Non si è riavviato perché non ha potuto salvare le pause più recenti.</value>
-  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Digita un comando</value>
   </data>

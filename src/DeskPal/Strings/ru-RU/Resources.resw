@@ -1727,9 +1727,6 @@
   <data name="Restore_StateNotSaved" xml:space="preserve">
     <value>Ничего не восстановлено: Desk Pal не смог сохранить недавние перерывы, и при перезапуске они могли бы быть потеряны.</value>
   </data>
-  <data name="Restore_SettingsOnly" xml:space="preserve">
-    <value>Настройки восстановлены и начнут действовать при следующем запуске Desk Pal. Перезапуска не было, потому что не удалось сохранить недавние перерывы.</value>
-  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Введите команду</value>
   </data>

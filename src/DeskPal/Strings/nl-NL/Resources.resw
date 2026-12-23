@@ -1727,9 +1727,6 @@
   <data name="Restore_StateNotSaved" xml:space="preserve">
     <value>Er is niets teruggezet: Desk Pal kon je nieuwste pauzes niet opslaan, en bij een herstart zouden ze verloren kunnen gaan.</value>
   </data>
-  <data name="Restore_SettingsOnly" xml:space="preserve">
-    <value>Je instellingen zijn teruggezet en gelden vanaf de volgende start van Desk Pal. Desk Pal is niet opnieuw gestart, omdat je nieuwste pauzes niet konden worden opgeslagen.</value>
-  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Typ een opdracht</value>
   </data>

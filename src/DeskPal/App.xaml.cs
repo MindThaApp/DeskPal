@@ -1057,7 +1057,7 @@ public partial class App : Application
     private bool _restoring;
     // The restored settings are in the file: this run must not write it any more.
     private bool _settingsRestored;
-    // The same for the state file, also when it was not restored, has nothing unsaved and is to be offered again after the restart.
+    // The same for a state file that was on offer, also when it could not be restored: it is offered again after the restart.
     private bool _keepStateFile;
 
     // One quiet notice per run when the settings file cannot be written, so changes are not lost without a word.
@@ -1128,18 +1128,17 @@ public partial class App : Application
         var t = StateTempToRestore();
         if (s is null && t is null) return; // nothing to restore any more: no restart
         var result = RestoreResult.NothingRestored;
-        var (settingsSwapped, stateSwapped) = (false, false);
         _restoring = true;
         try
         {
             result = SettingsRestore.Run(
-                new RestoreFile(AppData.SettingsPath,
-                    s is null ? null : () => settingsSwapped = SettingsRestore.WithSavesBlocked(AppData.SettingsPath, () => SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings)),
+                new RestoreFile(
+                    s is null ? null : () => SettingsRestore.WithSavesBlocked(AppData.SettingsPath, () => SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings)),
                     Unsaved: () => !_settingsFile.IsNewerVersion && _hub.SaveBlocked,
                     Save: SaveSettingsBeforeRestore,
                     KeepLive: () => SettingsRestore.KeepLive(AppData.SettingsPath, _settings)),
-                new RestoreFile(AppData.StatePath,
-                    t is null ? null : () => stateSwapped = SettingsRestore.WithSavesBlocked(AppData.StatePath, () => JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t)),
+                new RestoreFile(
+                    t is null ? null : () => SettingsRestore.WithSavesBlocked(AppData.StatePath, () => JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t)),
                     Unsaved: () => StateUnsaved,
                     Save: () => { SaveState(); return !StateUnsaved; },
                     KeepLive: () => SettingsRestore.KeepLive(AppData.StatePath, StateNow())),
@@ -1147,20 +1146,20 @@ public partial class App : Application
         }
         finally { _restoring = result == RestoreResult.Restart; }
         Logger.Log("restore unsaved changes: " + result);
-        if (settingsSwapped)
-        {
-            _settingsRestored = true;
-            // The restored choice counts from now on: what still waits must not go out on the way to the restart.
-            if (new SettingsFile(AppData.SettingsPath, TimeProvider.System).Load().CrashReports == CrashReportingMode.Never)
-            {
-                _settings.CrashReports = CrashReportingMode.Never;
-                CrashReporting.TurnOff();
-            }
-            JsonFileStore.BlockWrites(AppData.SettingsPath);
-        }
         if (result == RestoreResult.Restart)
         {
-            _keepStateFile = stateSwapped || (t is not null && !StateUnsaved);
+            _keepStateFile = t is not null;
+            if (s is not null)
+            {
+                _settingsRestored = true;
+                // The restored choice counts from now on: what still waits must not go out on the way to the restart.
+                if (new SettingsFile(AppData.SettingsPath, TimeProvider.System).Load().CrashReports == CrashReportingMode.Never)
+                {
+                    _settings.CrashReports = CrashReportingMode.Never;
+                    CrashReporting.TurnOff();
+                }
+                JsonFileStore.BlockWrites(AppData.SettingsPath);
+            }
             Shutdown(true, []);
             return;
         }
@@ -1173,8 +1172,6 @@ public partial class App : Application
 
     private bool SaveSettingsBeforeRestore()
     {
-        // Restored by an earlier try that could not restart: the file stays, and what was changed since goes to a copy.
-        if (_settingsRestored) return SettingsRestore.KeepLive(AppData.SettingsPath, _settings);
         if (!_hub.ResumeSettings()) _hub.Commit(reminders: false);
         return !_hub.SaveBlocked;
     }

@@ -207,27 +207,6 @@ public static class JsonFileStore
     // The bytes a save of this value writes.
     internal static byte[] Bytes<T>(T value) => JsonSerializer.SerializeToUtf8Bytes(value, Options);
 
-    // True when a save could replace the file and its .bak now. They are only opened, with nobody else in them, and nothing is written.
-    internal static bool CanReplace(string path)
-    {
-        foreach (var file in new[] { path, path + ".bak" })
-            for (var attempt = 1; ; attempt++)
-            {
-                try
-                {
-                    using var fs = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
-                    break;
-                }
-                catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { break; }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                {
-                    if (attempt >= 3) return false;
-                    Thread.Sleep(100);
-                }
-            }
-        return true;
-    }
-
     /// <summary>Stops Save writing this path (used while the app restarts to swap in a restored file). True when it could write it until now.</summary>
     public static bool BlockWrites(string path) => Protected.TryAdd(Key(path), 0);
 
