@@ -1704,7 +1704,7 @@
     <value>Einstellungen konnten nicht gespeichert werden</value>
   </data>
   <data name="SaveBlocked_Body" xml:space="preserve">
-    <value>Die Einstellungsdatei ist schreibgeschützt oder gesperrt, deshalb gehen Ihre Änderungen beim Schließen von Desk Pal möglicherweise verloren.</value>
+    <value>Die Einstellungsdatei ist schreibgeschützt oder gesperrt, deshalb gehen deine Änderungen beim Schließen von Desk Pal möglicherweise verloren.</value>
   </data>
   <data name="Restore_Title" xml:space="preserve">
     <value>Letzte Änderungen wiederherstellen?</value>

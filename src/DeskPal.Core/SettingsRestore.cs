@@ -54,7 +54,7 @@ public sealed class RestoreFailure(RestoreResult result, string settingsPath, st
 
 /// <summary>One of the two files, as the app sees it when the user presses Restore.</summary>
 /// <param name="Swap">Swaps the offered version in; null when none is on offer. False: the file is as it was.</param>
-/// <param name="Unsaved">True while values of this run are only in memory. Never for a newer file, which is not written.</param>
+/// <param name="Unsaved">True while values of this run are only in memory. Never for a newer file, which is not written. Not asked about a state on offer: see <see cref="SettingsRestore.Run"/>.</param>
 /// <param name="Save">Saves the values of this run to the file; true when nothing of it is unsaved any more.</param>
 /// <param name="KeepLive">Writes the values of this run to a copy next to its file (<see cref="SettingsRestore.KeepLive{T}"/>).</param>
 public sealed record RestoreFile(Func<bool>? Swap, Func<bool> Unsaved, Func<bool> Save, Func<bool> KeepLive);
@@ -64,7 +64,8 @@ public static class SettingsRestore
 {
     /// <summary>
     /// Runs the swaps that are on offer and says whether the app restarts. Values of this run that are only in memory are never lost:
-    /// those of a file on offer go to a copy first, those of the other file are saved. All of that comes before the first swap, so a
+    /// those of a file on offer go to a copy first, those of the other file are saved. A state on offer is always copied: a break that
+    /// just ended may not be counted as unsaved yet. All of that comes before the first swap, so a
     /// refusal leaves both files and both offers as they were. A settings swap that fails ends the try before the state is touched; one that
     /// works always ends in a restart. When the state swap then fails, the state is not saved: a save would make the file newer than its
     /// offer and end it. The breaks of this run are in the copy.
@@ -76,7 +77,7 @@ public static class SettingsRestore
 
         // Copies come before saves: they change neither file.
         if (settings.Swap is not null && settings.Unsaved() && !settings.KeepLive()) return RestoreResult.SettingsNotSaved;
-        if (state.Swap is not null && state.Unsaved() && !state.KeepLive()) return RestoreResult.StateNotSaved;
+        if (state.Swap is not null && !state.KeepLive()) return RestoreResult.StateNotSaved;
         if (settings.Swap is null && (settings.Unsaved() || choiceAtRisk()))
         {
             var saved = settings.Save();

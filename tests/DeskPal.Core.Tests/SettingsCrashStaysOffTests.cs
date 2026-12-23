@@ -254,19 +254,21 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     [InlineData(true, null, false, true, true, true, RestoreResult.Restart, "state save, settings swap")]
     [InlineData(true, null, false, true, false, true, RestoreResult.StateNotSaved, "state save")]
     [InlineData(true, null, true, true, true, true, RestoreResult.Restart, "settings copy, state save, settings swap")]
-    // only the state is on offer
-    [InlineData(null, true, false, false, false, false, RestoreResult.Restart, "state swap")]
-    [InlineData(null, false, false, false, true, true, RestoreResult.NothingRestored, "state swap")]
-    [InlineData(null, true, true, false, true, true, RestoreResult.Restart, "settings save, state swap")]
-    [InlineData(null, true, true, false, false, true, RestoreResult.SettingsNotSaved, "settings save")]
+    // only the state is on offer: it is always copied first, counted as unsaved or not
+    [InlineData(null, true, false, false, false, true, RestoreResult.Restart, "state copy, state swap")]
+    [InlineData(null, false, false, false, true, true, RestoreResult.NothingRestored, "state copy, state swap")]
+    [InlineData(null, true, false, false, true, false, RestoreResult.StateNotSaved, "state copy")]
+    [InlineData(null, true, true, false, true, true, RestoreResult.Restart, "state copy, settings save, state swap")]
+    [InlineData(null, true, true, false, false, true, RestoreResult.SettingsNotSaved, "state copy, settings save")]
     [InlineData(null, true, false, true, true, true, RestoreResult.Restart, "state copy, state swap")]
     [InlineData(null, true, false, true, true, false, RestoreResult.StateNotSaved, "state copy")]
     [InlineData(null, true, true, true, true, true, RestoreResult.Restart, "state copy, settings save, state swap")]
     // both are on offer
-    [InlineData(true, true, false, false, false, false, RestoreResult.Restart, "settings swap, state swap")]
-    [InlineData(false, true, false, false, true, true, RestoreResult.NothingRestored, "settings swap")] // both stay on offer
+    [InlineData(true, true, false, false, false, true, RestoreResult.Restart, "state copy, settings swap, state swap")]
+    [InlineData(true, true, false, false, true, false, RestoreResult.StateNotSaved, "state copy")]
+    [InlineData(false, true, false, false, true, true, RestoreResult.NothingRestored, "state copy, settings swap")] // both stay on offer
     [InlineData(true, true, true, true, true, true, RestoreResult.Restart, "settings copy, state copy, settings swap, state swap")]
-    [InlineData(true, false, false, false, true, true, RestoreResult.Restart, "settings swap, state swap")] // a state that is not restored is never saved, so it stays on offer
+    [InlineData(true, false, false, false, true, true, RestoreResult.Restart, "state copy, settings swap, state swap")] // a state that is not restored is never saved, so it stays on offer
     [InlineData(true, false, false, true, true, true, RestoreResult.Restart, "state copy, settings swap, state swap")]
     [InlineData(true, false, false, true, false, true, RestoreResult.Restart, "state copy, settings swap, state swap")]
     [InlineData(true, false, true, true, false, true, RestoreResult.Restart, "settings copy, state copy, settings swap, state swap")]
@@ -281,14 +283,14 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     }
 
     [Theory]
-    [InlineData(null, true, false, RestoreResult.Restart, "settings save, state swap")] // the save took the risk away
-    [InlineData(null, true, true, RestoreResult.ChoiceNotSaved, "settings save")]
+    [InlineData(null, true, false, RestoreResult.Restart, "state copy, settings save, state swap")] // the save took the risk away
+    [InlineData(null, true, true, RestoreResult.ChoiceNotSaved, "state copy, settings save")]
     [InlineData(true, null, true, RestoreResult.Restart, "settings swap")] // the swap itself keeps reports off
     public void SwitchedOffAndNotSaved_IsSavedFirst_WhereTheSettingsAreNotSwapped(bool? settings, bool? state, bool stillAtRisk, RestoreResult expected, string steps)
     {
         var log = new List<string>();
         var result = SettingsRestore.Run(
-            Fake("settings", settings, false, true, true, log), Fake("state", state, false, true, true, log), () => log.Count == 0 || stillAtRisk);
+            Fake("settings", settings, false, true, true, log), Fake("state", state, false, true, true, log), () => !log.Contains("settings save") || stillAtRisk);
         Assert.Equal((expected, steps), (result, string.Join(", ", log)));
     }
 
@@ -380,14 +382,16 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
         Assert.Equal((75, 340), (NextStart().StretchMinutes, StateAtNextStart()));
     }
 
-    [Fact]
-    public void StateOnOffer_BreaksThatAreOnlyInMemory_AreInACopyAfterwards()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)] // a break that ended just before the press is not counted as unsaved yet
+    public void StateOnOffer_BreaksThatAreOnlyInMemory_AreInACopyAfterwards(bool counted)
     {
         var (file, live) = StartWith(CrashReportingMode.Always);
         var (stateFile, state) = StartState(1);
         state.CarePoints = 340;
         Assert.Equal(RestoreResult.Restart, SettingsRestore.Run(
-            SettingsPart(file, live, null, false), StatePart(stateFile, state, StateTemp(), true), static () => false));
+            SettingsPart(file, live, null, false), StatePart(stateFile, state, StateTemp(), counted), static () => false));
         Assert.Equal(500, StateAtNextStart());
         Assert.True(KeptCopy("state.json", "\"CarePoints\": 340"));
         Assert.True(KeptCopy("state.json", "\"CarePoints\": 1,"));
@@ -428,7 +432,7 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
         Assert.Equal(before, File.ReadAllBytes(StatePath));
         Assert.Equal(1, StateAtNextStart());
         Assert.Equal(stateTemp, JsonFileStore.FindNewerTemp<DeskPalState>(StatePath));
-        Assert.Equal(unsaved, KeptCopy("state.json", "\"CarePoints\": 340"));
+        Assert.True(KeptCopy("state.json", "\"CarePoints\": 340"));
         // The offer works at the next start.
         Assert.True(JsonFileStore.RestoreFromTemp<DeskPalState>(StatePath, stateTemp));
         Assert.Equal(500, StateAtNextStart());
@@ -469,7 +473,7 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
 
         Assert.Equal(locked ? RestoreResult.SettingsNotSaved : RestoreResult.Restart, result);
         Assert.Equal(locked, File.Exists(temp));
-        Assert.Equal(locked, Directory.GetFiles(_dir, "state.json.before-restore-*").Length == 0);
+        Assert.NotEmpty(Directory.GetFiles(_dir, "state.json.before-restore-*")); // made before anything else
         Assert.Equal((locked ? 1 : 500, locked ? NextStart().StretchMinutes : 80), (StateAtNextStart(), NextStart().StretchMinutes));
     }
 
