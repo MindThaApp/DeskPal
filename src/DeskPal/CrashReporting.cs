@@ -42,22 +42,38 @@ internal sealed class CrashReporting
     private static readonly CrashReportOutbox Outbox = new(new PendingCrashReports(Path.Combine(AppData.Dir, "CrashReports", "pending")));
     private static IDisposable? _sdk;
     private static CrashReportingMode _mode = CrashReportingMode.Never;
+    // What was asked for last, under ChainGate; _mode follows when its turn comes.
+    private static CrashReportingMode? _asked;
+    private static readonly CrashSendSwitch Sender = new(static () =>
+        new CrashSendGate(new HttpClientHandler { AutomaticDecompression = System.Net.DecompressionMethods.All }));
     private static bool _shutDown;
 
     // Only our own field: reading it never loads the SDK.
     public static bool IsRunning => _sdk is not null;
 
+    private static bool TakesReports => IsRunning && Sender.IsOpen && CrashReportGate.StartsReporter(_mode);
+
     public static int PendingCount => Outbox.Pending.Count;
 
-    // For a switch flipped on the UI thread: the SDK shutdown waits up to 2 s to flush, so it runs on a worker. Calls run
-    // one after the other in the order made, so the last mode wins.
+    // The user switched reports off: call it before saving that. Nothing leaves any more once this returns; the SDK is stopped and
+    // what waited is deleted on a worker. The pipeline check keeps sending whatever the setting says.
+    public static void TurnOff()
+    {
+        if (!AppData.DebugCrash) ApplyInBackground(CrashReportingMode.Never);
+    }
+
+    // For a switch flipped on the UI thread: starting and stopping the SDK takes time, so it runs on a worker. Calls run
+    // one after the other in the order made, so the last mode wins. Only the sending stops at once, on the caller's thread.
     public static void ApplyInBackground(CrashReportingMode mode)
     {
         lock (ChainGate)
         {
+            if (_asked == mode) return;
+            _asked = mode;
+            var ask = Sender.Ask(CrashReportGate.StartsReporter(mode));
             _chain = _chain.ContinueWith(_ =>
             {
-                try { Apply(mode); }
+                try { ApplyNow(mode, ask); }
                 catch (Exception ex) when (ex is not OutOfMemoryException) { Logger.Log("crash reporting change failed: " + ex.GetType().Name); }
             }, TaskScheduler.Default);
         }
@@ -65,25 +81,36 @@ internal sealed class CrashReporting
 
     public static void Apply(CrashReportingMode mode)
     {
+        int ask;
+        lock (ChainGate)
+        {
+            _asked = mode;
+            ask = Sender.Ask(CrashReportGate.StartsReporter(mode));
+        }
+        ApplyNow(mode, ask);
+    }
+
+    private static void ApplyNow(CrashReportingMode mode, int ask)
+    {
         lock (Gate)
         {
             if (_shutDown) return;
-            if (_sdk is not null && _mode == mode) return;
+            // An SDK whose gate was closed never sends again, so it is not kept.
+            if (_sdk is not null && _mode == mode && Sender.IsOpen) return;
             _mode = mode;
-            _sdk?.Dispose();
-            _sdk = null;
+            StopSdk();
 
             if (!CrashReportGate.StartsReporter(mode))
             {
-                // Nothing kept: what waited for consent and what the SDK had cached go too.
-                Outbox.DiscardPending();
-                CrashReportCache.RemoveAll(AppData.Dir);
+                DropWaiting();
                 return;
             }
 
             // Reports an older build could not send were cleaned with older rules, so they never go out.
             CrashReportCache.RemoveOlder(AppData.Dir);
-            try { _sdk = StartSdk(); }
+            // The gate is in place before the start, which can already send. None when reports were switched off meanwhile.
+            if (Sender.Open(ask) is not { } gate) return;
+            try { _sdk = StartSdk(gate); }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException or UnauthorizedAccessException)
             {
                 Logger.Log("crash reporting failed to start: " + ex.GetType().Name);
@@ -91,19 +118,38 @@ internal sealed class CrashReporting
         }
     }
 
+    // With reports on, the SDK still gets its moment to send what waits.
     public static void Shutdown()
     {
+        bool off;
+        lock (ChainGate) off = _asked == CrashReportingMode.Never;
         lock (Gate)
         {
             _shutDown = true;
-            try { _sdk?.Dispose(); }
-            catch (Exception ex) when (ex is not OutOfMemoryException) { Logger.Log("crash reporting shutdown failed: " + ex.GetType().Name); }
-            _sdk = null;
+            StopSdk();
+            // Switched off just before the exit: the worker had no turn yet, and nothing may wait for the next start.
+            if (off && _mode != CrashReportingMode.Never) DropWaiting();
         }
     }
 
+    // Under Gate. Without a closed gate the SDK first sends its queue, for up to ShutdownTimeout.
+    private static void StopSdk()
+    {
+        var sdk = _sdk;
+        _sdk = null;
+        try { sdk?.Dispose(); }
+        catch (Exception ex) when (ex is not OutOfMemoryException) { Logger.Log("crash reporting shutdown failed: " + ex.GetType().Name); }
+    }
+
+    // Nothing kept: what waited for consent and what the SDK had cached go too.
+    private static void DropWaiting()
+    {
+        Outbox.DiscardPending();
+        CrashReportCache.RemoveAll(AppData.Dir);
+    }
+
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private static IDisposable StartSdk() => SentrySdk.Init(options =>
+    private static IDisposable StartSdk(CrashSendGate gate) => SentrySdk.Init(options =>
     {
         var version = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0";
         CrashSentryScrubber.ConfigureOptions(
@@ -113,12 +159,13 @@ internal sealed class CrashReporting
             CrashReportRelease.Environment(DevBuild || AppData.IsDebugRun),
             CrashReportCache.Folder(AppData.Dir),
             BeforeSend,
-            RedactBreadcrumb);
+            RedactBreadcrumb,
+            gate);
     });
 
     public static void CaptureCrash(Exception? exception, string source, bool handled)
     {
-        if (!IsRunning || !CrashReportGate.StartsReporter(_mode) || exception is null) return;
+        if (!TakesReports || exception is null) return;
         try
         {
             Capture(exception, source, handled);
@@ -146,14 +193,14 @@ internal sealed class CrashReporting
 
     public static void Breadcrumb(string message)
     {
-        if (!IsRunning || !CrashReportGate.StartsReporter(_mode)) return;
+        if (!TakesReports) return;
         try { AddBreadcrumb(message, "deskpal"); }
         catch (Exception ex) when (ex is not OutOfMemoryException) { }
     }
 
     public static void StoreBreadcrumb(string message)
     {
-        if (!IsRunning || !CrashReportGate.StartsReporter(_mode)) return;
+        if (!TakesReports) return;
         try { AddBreadcrumb(message, "store"); }
         catch (Exception ex) when (ex is not OutOfMemoryException) { }
     }

@@ -34,7 +34,6 @@ public partial class App : Application
     private ProLicence? _pro;
     private bool _mainHooked;
     private SettingsWindow? _settingsWindow;
-    private CrashReportingMode _appliedCrashMode;
     private CallMonitor _calls = null!;
     private AutomationPortalLink? _link;
     private Icon? _baseIcon;
@@ -139,8 +138,7 @@ public partial class App : Application
         }
         // The pipeline check always sends: it only runs in the debug data root, with a test exception.
         Loc.Apply(_settings.Language);
-        _appliedCrashMode = EffectiveCrashMode();
-        CrashReporting.Apply(_appliedCrashMode);
+        CrashReporting.Apply(EffectiveCrashMode());
         StoreClickMarker.Configure(Path.Combine(AppData.Dir, "logs"));
         if (StoreClickMarker.ConsumeIncomplete() is { } incompleteStoreMarker)
         {
@@ -163,7 +161,7 @@ public partial class App : Application
         _scheduler = new NudgeScheduler(TimeProvider.System, _settings, state);
         _router = _scheduler;
         _hub = new SettingsHub(_settings, _scheduler, _settingsFile, _stateFile);
-        _hub.SaveFailed += () => _dq.TryEnqueue(ShowSaveFailedNotice);
+        _hub.SaveFailed += again => _dq.TryEnqueue(() => ShowSaveFailedNotice(again));
         StartPro();
         _hub.ChangeLanguage = ChangeLanguage;
         _hub.RetryTray = RetryTrayIconCreation;
@@ -369,11 +367,7 @@ public partial class App : Application
     }
 
     // On sends reports as they happen; off is Never, which keeps and sends nothing.
-    private void ToggleCrashReports()
-    {
-        _settings.ChooseCrashReports(on: _settings.CrashReports != CrashReportingMode.Always);
-        _hub.Commit(false);
-    }
+    private void ToggleCrashReports() => _hub.ChooseCrashReports(on: _settings.CrashReports != CrashReportingMode.Always);
 
     private void ToggleAnimateTray()
     {
@@ -385,12 +379,7 @@ public partial class App : Application
     private void OnSettingsChanged()
     {
         if (!_settings.AnimateTray) _anim?.Stop();
-        var nextCrashMode = EffectiveCrashMode();
-        if (nextCrashMode != _appliedCrashMode)
-        {
-            _appliedCrashMode = nextCrashMode;
-            CrashReporting.ApplyInBackground(nextCrashMode);
-        }
+        CrashReporting.ApplyInBackground(EffectiveCrashMode());
         UpdateTray();
     }
 
@@ -1051,9 +1040,10 @@ public partial class App : Application
     private bool _restoring;
 
     // One quiet notice per run when the settings file cannot be written, so changes are not lost without a word.
-    private void ShowSaveFailedNotice()
+    // Switching crash reports off is worth telling again: at the next start they would be on.
+    private void ShowSaveFailedNotice(bool again)
     {
-        if (_saveNoticeShown || _restoring) return;
+        if (_restoring || (_saveNoticeShown && !again)) return;
         _saveNoticeShown = true;
         try
         {
@@ -1113,6 +1103,8 @@ public partial class App : Application
         if (s is not null) { JsonFileStore.BlockWrites(AppData.SettingsPath); restored |= JsonFileStore.RestoreFromTemp<DeskPalSettings>(AppData.SettingsPath, s); }
         if (t is not null) { JsonFileStore.BlockWrites(AppData.StatePath); restored |= JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t); }
         Logger.Log("restore unsaved changes: " + restored);
+        // The restored choice counts from now on: what still waits must not go out on the way to the restart.
+        if (s is not null && new SettingsFile(AppData.SettingsPath, TimeProvider.System).Load().CrashReports == CrashReportingMode.Never) CrashReporting.TurnOff();
         JsonFileStore.BlockWrites(AppData.SettingsPath);
         JsonFileStore.BlockWrites(AppData.StatePath);
         Shutdown(true, []);

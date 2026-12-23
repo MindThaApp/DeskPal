@@ -49,7 +49,8 @@ public sealed class SettingsHub
     public event Action? Changed;
 
     // Raised when the settings file could not be written, so the app can say so (once) instead of losing changes silently.
-    public event Action? SaveFailed;
+    // True when the lost change is switching crash reports off: that is said again, also after an earlier notice.
+    public event Action<bool>? SaveFailed;
 
     // Set once the Automation Portal link is running; the settings page reads its skipped-events count.
     public AutomationPortalLink? Link { get; set; }
@@ -131,6 +132,19 @@ public sealed class SettingsHub
     // Apps that lost their place in a full list when the settings file was read late, without the ones allowed again since.
     public IReadOnlyList<string> AppsOverLimit() => File.AppsOverLimit.Except(Settings.ApprovedControlApps, StringComparer.OrdinalIgnoreCase).ToList();
 
+    private bool _turningCrashReportsOff;
+
+    // The user's own choice, wherever it is made. Off stops the sending first and is saved after that: a slow or failed save
+    // lets no report out, and reports stay off for this run.
+    public bool ChooseCrashReports(bool on)
+    {
+        Settings.ChooseCrashReports(on);
+        if (!on) CrashReporting.TurnOff();
+        _turningCrashReportsOff = !on;
+        try { return Commit(false); }
+        finally { _turningCrashReportsOff = false; }
+    }
+
     // False when the settings file could not be written. A reset names what it sets: the values may be the same as before.
     public bool Commit(bool reminders, params string[] reset)
     {
@@ -138,7 +152,7 @@ public sealed class SettingsHub
         var saved = true;
         LastSaveSucceeded = false;
         try { saved = File.Save(Settings) == SettingsSaveResult.Saved; }
-        catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); SaveFailed?.Invoke(); }
+        catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); SaveFailed?.Invoke(_turningCrashReportsOff); }
         LastSaveSucceeded = saved;
         SaveBlocked = !File.IsNewerVersion && (!saved || JsonFileStore.IsWriteProtected(AppData.SettingsPath));
         if (reminders) _scheduler.ApplySettings();

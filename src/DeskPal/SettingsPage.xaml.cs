@@ -330,7 +330,7 @@ public sealed partial class SettingsPage : Page
         Root.Children.Add(Header(Loc.Get("Settings_Section_Privacy")));
         AddSwitch(Loc.Get("Settings_CrashReports"), Loc.Get("Settings_CrashReportsSub"),
             () => _s.CrashReports == CrashReportingMode.Always,
-            b => { _s.ChooseCrashReports(on: b); _hub.Commit(false); },
+            b => _hub.ChooseCrashReports(on: b),
             () => _hub.File.CrashReportsLine(_s) is { } line ? Loc.Format(line.Key, line.Args) : null, "SettingsCrashReportsStatus");
 
         Root.Children.Add(Header(Loc.Get("Pro_Title")));
