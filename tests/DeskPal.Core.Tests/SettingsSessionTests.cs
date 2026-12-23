@@ -204,6 +204,35 @@ public sealed class SettingsSessionTests : IDisposable
     }
 
     [Fact]
+    public void TheBar_NamesCrashReportsAsTheException_OnlyWhereTheyAre()
+    {
+        var live = new DeskPalSettings { SettingsVersion = DeskPalSettings.CurrentVersion, CrashReports = CrashReportingMode.Always };
+        var session = new SettingsSession(live, null);
+        SettingsRevertState Bar(bool resumed = false, bool blocked = false) =>
+            SettingsRevertState.Evaluate(new(session.IsActive, session.IsChanged, resumed, false, blocked, session.CrashReportsStayOff));
+        session.Begin();
+        Assert.Equal("Settings_Revert_Line_Clean", Bar().StatusKey);
+
+        live.ChooseCrashReports(on: false);
+        Assert.Equal(("Settings_Revert_OnlyCrashOff", "Settings_Revert_OnlyCrashOff", false), (Bar().StatusKey, Bar().RevertTipKey, Bar().RevertEnabled));
+
+        live.StretchMinutes += 5;
+        Assert.Equal(("Settings_Revert_ExceptCrashOff", "Settings_Revert_ExceptCrashOff", true), (Bar().StatusKey, Bar().RevertTipKey, Bar().RevertEnabled));
+        Assert.Equal((SettingsRevertKind.ChangedBeforeRestart, "Settings_Revert_ExceptCrashOff"), (Bar(resumed: true).Kind, Bar(resumed: true).StatusKey));
+        Assert.Equal("Settings_Revert_Line_SaveBlocked", Bar(blocked: true).StatusKey);
+
+        live.ChooseCrashReports(on: true);
+        Assert.Equal(("Settings_Revert_Line_Changed", "Settings_Revert_Tip"), (Bar().StatusKey, Bar().RevertTipKey));
+        session.End();
+
+        // Off already when the visit opened: Revert leaves nothing out.
+        live.ChooseCrashReports(on: false);
+        session.Begin();
+        live.StretchMinutes += 5;
+        Assert.Equal("Settings_Revert_Line_Changed", Bar().StatusKey);
+    }
+
+    [Fact]
     public void AnInactiveSession_NeverOffersAnEnabledRevert()
     {
         var s = SettingsRevertState.Evaluate(new(false, true, false, false, false));

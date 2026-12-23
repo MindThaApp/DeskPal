@@ -2428,6 +2428,12 @@
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>目前無法儲存設定，因此「還原」已關閉。</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>只有當機報告有變更，「還原」會讓它保持關閉。</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>「還原」會恢復當機報告以外的所有設定，當機報告保持關閉。</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>將所有設定還原為開啟設定時的狀態</value>
   </data>

@@ -2428,6 +2428,12 @@ Skadad fil sparad som: {1}</value>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Inställningar kan inte sparas just nu, så Återställ är av.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Bara kraschrapporter har ändrats, och Återställ låter dem vara av.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>Återställ sätter tillbaka allt utom kraschrapporter, som förblir av.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Sätt tillbaka alla inställningar som när du öppnade Inställningar</value>
   </data>

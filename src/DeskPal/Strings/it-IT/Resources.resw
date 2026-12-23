@@ -2432,6 +2432,12 @@ File danneggiato conservato come: {1}</value>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Al momento le impostazioni non si possono salvare, quindi Ripristina è disattivato.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Sono cambiate solo le segnalazioni di arresto anomalo, e Ripristina le lascia disattivate.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>Ripristina riporta tutto com'era tranne le segnalazioni di arresto anomalo, che restano disattivate.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Riporta ogni impostazione a com'era all'apertura delle Impostazioni</value>
   </data>

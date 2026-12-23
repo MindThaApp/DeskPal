@@ -114,6 +114,7 @@ public class Batch5TourAndStringsTests
         {
             "Settings_Revert_Line_Newer", "Settings_Revert_Line_SaveBlocked", "Settings_Revert_Line_Clean", "Settings_Revert_Line_Resumed", "Settings_Revert_Line_Changed",
             "Settings_Revert_Tip", "Settings_Revert_Tip_Clean", "Settings_Revert_Tip_Blocked", SettingsRevertState.ButtonKey,
+            "Settings_Revert_OnlyCrashOff", "Settings_Revert_ExceptCrashOff",
             "Language_Sheet_Current", "Language_Sheet_Choice", "Language_Sheet_Blocked", "Remove_Toast_One", "Remove_Toast_Many",
         };
         Assert.All(fromModels, k => Assert.True(en.ContainsKey(k), k));

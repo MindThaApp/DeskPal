@@ -2432,6 +2432,12 @@
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Сейчас настройки нельзя сохранить, поэтому «Вернуть как было» отключено.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Изменились только отчёты о сбоях, и «Вернуть как было» оставляет их отключёнными.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>«Вернуть как было» возвращает всё, кроме отчётов о сбоях: они остаются отключёнными.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Вернуть все настройки как при открытии</value>
   </data>

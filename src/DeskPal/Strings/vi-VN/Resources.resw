@@ -2428,6 +2428,12 @@ Tệp bị hỏng được giữ là: {1}</value>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Hiện không thể lưu cài đặt nên Khôi phục đang tắt.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Chỉ báo cáo sự cố đã thay đổi, và Khôi phục vẫn để chúng tắt.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>Khôi phục đưa mọi thứ về như cũ, trừ báo cáo sự cố vẫn tắt.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Đưa mọi cài đặt về như lúc bạn mở Cài đặt</value>
   </data>

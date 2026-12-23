@@ -2428,6 +2428,12 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>ตอนนี้บันทึกการตั้งค่าไม่ได้ ย้อนกลับจึงปิดอยู่</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>มีเพียงรายงานข้อขัดข้องที่เปลี่ยน และย้อนกลับจะปล่อยให้ปิดไว้</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>ย้อนกลับจะคืนค่าทุกอย่างยกเว้นรายงานข้อขัดข้อง ซึ่งยังคงปิดอยู่</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>คืนทุกการตั้งค่าเป็นตอนที่คุณเปิดการตั้งค่า</value>
   </data>

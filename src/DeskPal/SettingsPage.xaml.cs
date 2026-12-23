@@ -144,7 +144,8 @@ public sealed partial class SettingsPage : Page
             Changed: _session?.IsChanged == true,
             Resumed: _session?.Resumed == true,
             NewerFile: _hub.File.IsNewerVersion,
-            SaveBlocked: _hub.SaveBlocked));
+            SaveBlocked: _hub.SaveBlocked,
+            CrashReportsStayOff: _session?.CrashReportsStayOff == true));
         RevertLine.Text = _revertFailed && state.RevertEnabled ? Loc.Get("Settings_Revert_Failed") : Loc.Get(state.StatusKey);
         RevertLabel.Text = Loc.Get(SettingsRevertState.ButtonKey);
         var showRevertCopy = _revertFailed && state.RevertEnabled;

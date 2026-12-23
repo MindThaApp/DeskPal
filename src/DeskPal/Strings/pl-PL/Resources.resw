@@ -2432,6 +2432,12 @@ Uszkodzony plik zachowany jako: {1}</value>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Ustawień nie można teraz zapisać, więc Cofnij zmiany jest wyłączone.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Zmieniły się tylko raporty o awariach, a Cofnij zmiany pozostawia je wyłączone.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>Cofnij zmiany przywraca wszystko oprócz raportów o awariach, które pozostają wyłączone.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Przywróć wszystkie ustawienia do stanu z chwili otwarcia Ustawień</value>
   </data>

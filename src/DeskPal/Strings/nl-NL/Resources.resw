@@ -2432,6 +2432,12 @@ Beschadigd bestand bewaard als: {1}</value>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Instellingen kunnen nu niet worden opgeslagen, dus Terugdraaien staat uit.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Alleen crashrapporten zijn gewijzigd, en Terugdraaien laat ze uit.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>Terugdraaien zet alles terug behalve crashrapporten, die uit blijven.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Zet alle instellingen terug zoals ze waren toen je Instellingen opende</value>
   </data>

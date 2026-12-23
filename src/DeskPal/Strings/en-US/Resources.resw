@@ -2438,6 +2438,12 @@ Damaged file kept as: {1}</value>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Settings can't be saved right now, so Revert is off.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Only crash reports changed, and Revert leaves them off.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>Revert puts back everything except crash reports, which stay off.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Put every setting back as it was when you opened Settings</value>
   </data>

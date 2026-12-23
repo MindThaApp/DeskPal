@@ -2432,6 +2432,12 @@ Hasarlı dosyanın saklandığı ad: {1}</value>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Ayarlar şu anda kaydedilemiyor, bu yüzden Eski haline getir kapalı.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Yalnızca çökme raporları değişti ve Eski haline getir onları kapalı bırakır.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>Eski haline getir, kapalı kalan çökme raporları dışında her şeyi geri alır.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Tüm ayarları Ayarlar'ı açtığındaki haline döndür</value>
   </data>

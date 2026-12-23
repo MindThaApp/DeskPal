@@ -2432,6 +2432,12 @@
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>今は設定を保存できないため、「元に戻す」は使えません。</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>変更されたのはクラッシュレポートだけで、「元に戻す」を使ってもオフのままです。</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>「元に戻す」はクラッシュレポート以外をすべて戻します。クラッシュレポートはオフのままです。</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>すべての設定を、設定を開いた時点の状態に戻します</value>
   </data>

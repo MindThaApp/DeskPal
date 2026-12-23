@@ -2428,6 +2428,12 @@
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>تتعذر الآن حفظ الإعدادات، لذا زر «استعادة» معطّل.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>تغيّرت تقارير الأعطال فقط، وتتركها «استعادة» متوقفة.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>تعيد «استعادة» كل شيء ما عدا تقارير الأعطال التي تبقى متوقفة.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>أعد كل الإعدادات إلى ما كانت عليه عند فتح الإعدادات</value>
   </data>

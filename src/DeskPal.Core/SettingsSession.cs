@@ -53,6 +53,10 @@ public sealed class SettingsSession
     // True when Revert would change something.
     public bool IsChanged => _baseline is not null && SettingsTransfer.Export(_live) != SettingsTransfer.Export(Target(_baseline));
 
+    // True when crash reports were on when the visit opened and are off now: Revert leaves that as it is, and the bar says so.
+    public bool CrashReportsStayOff =>
+        _baseline is not null && _live.CrashReports == CrashReportingMode.Never && _baseline.CrashReports != CrashReportingMode.Never;
+
     // What Revert puts back: the baseline, except that crash reports that are off now stay off. Only the user's own switch turns
     // them on. Worked out from the live settings each time, so it also holds for a baseline from before a restart.
     private DeskPalSettings Target(DeskPalSettings baseline)
@@ -127,7 +131,7 @@ public sealed class SettingsSession
 
 public enum SettingsRevertKind { Clean, Changed, ChangedBeforeRestart, NewerFile, SaveBlocked }
 
-public sealed record SettingsRevertInput(bool SessionActive, bool Changed, bool Resumed, bool NewerFile, bool SaveBlocked);
+public sealed record SettingsRevertInput(bool SessionActive, bool Changed, bool Resumed, bool NewerFile, bool SaveBlocked, bool CrashReportsStayOff = false);
 
 // The Revert bar at the top of the Settings surface: one status line for the state the surface is in and one button.
 public sealed record SettingsRevertState(
@@ -148,8 +152,14 @@ public sealed record SettingsRevertState(
             return new(SettingsRevertKind.NewerFile, "Settings_Revert_Line_Newer", false, false, false, "Settings_Revert_Tip_Blocked");
         if (input.SaveBlocked)
             return new(SettingsRevertKind.SaveBlocked, "Settings_Revert_Line_SaveBlocked", true, false, false, "Settings_Revert_Tip_Blocked");
+        // One sentence for the line and the tooltip where crash reports are the exception.
+        var crashOff = input.SessionActive && input.CrashReportsStayOff;
         if (!input.SessionActive || !input.Changed)
-            return new(SettingsRevertKind.Clean, "Settings_Revert_Line_Clean", true, false, false, "Settings_Revert_Tip_Clean");
+            return crashOff
+                ? new(SettingsRevertKind.Clean, "Settings_Revert_OnlyCrashOff", true, false, false, "Settings_Revert_OnlyCrashOff")
+                : new(SettingsRevertKind.Clean, "Settings_Revert_Line_Clean", true, false, false, "Settings_Revert_Tip_Clean");
+        if (crashOff)
+            return new(input.Resumed ? SettingsRevertKind.ChangedBeforeRestart : SettingsRevertKind.Changed, "Settings_Revert_ExceptCrashOff", true, true, true, "Settings_Revert_ExceptCrashOff");
         return input.Resumed
             ? new(SettingsRevertKind.ChangedBeforeRestart, "Settings_Revert_Line_Resumed", true, true, true, "Settings_Revert_Tip")
             : new(SettingsRevertKind.Changed, "Settings_Revert_Line_Changed", true, true, true, "Settings_Revert_Tip");

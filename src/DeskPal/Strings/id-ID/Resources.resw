@@ -2428,6 +2428,12 @@ File rusak disimpan sebagai: {1}</value>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
     <value>Pengaturan tidak bisa disimpan sekarang, jadi Kembalikan semula nonaktif.</value>
   </data>
+  <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
+    <value>Hanya laporan error yang berubah, dan Kembalikan semula membiarkannya nonaktif.</value>
+  </data>
+  <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
+    <value>Kembalikan semula memulihkan semuanya kecuali laporan error, yang tetap nonaktif.</value>
+  </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
     <value>Kembalikan semua pengaturan ke keadaan saat Pengaturan dibuka</value>
   </data>

@@ -133,7 +133,7 @@ public class RoomLayoutsTests
         // The bar is a card: the status line takes the rest and wraps, the button never shrinks.
         var line = width - 2 * 16 - 14 - 10 - 12 - button;
         Assert.True(line >= 240, $"{locale} {scale} {width}: only {line:F0} left for the line beside a {button:F0} button");
-        foreach (var key in new[] { "Settings_Revert_Line_Clean", "Settings_Revert_Line_Changed", "Settings_Revert_Line_Resumed", "Settings_Revert_Line_Newer", "Settings_Revert_Line_SaveBlocked", "Settings_Revert_Failed" })
+        foreach (var key in new[] { "Settings_Revert_Line_Clean", "Settings_Revert_Line_Changed", "Settings_Revert_Line_Resumed", "Settings_Revert_Line_Newer", "Settings_Revert_Line_SaveBlocked", "Settings_Revert_OnlyCrashOff", "Settings_Revert_ExceptCrashOff", "Settings_Revert_Failed" })
             Assert.False(string.IsNullOrWhiteSpace(s[key]), locale + ": " + key);
     }
 
