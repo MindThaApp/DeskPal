@@ -23,6 +23,28 @@ public class ExitOrderTests
         Assert.True(bloop < owner, "BloopStage.CloseAll() must come before " + ownerCloses);
     }
 
+    // The owners are only hidden while the app runs: the Bloop window is Win32-owned by the card or panel, and destroying
+    // an owner before Bloop is closed leaves a dead window whose Close() faults.
+    [Theory]
+    [InlineData("_card?.Quit();")]
+    [InlineData("_quick?.QuitPanel();")]
+    public void OwnersAreQuitOnlyInsideShutdown(string ownerCloses)
+    {
+        var app = File.ReadAllText(Path.Combine(RepoRoot(), "src", "DeskPal", "App.xaml.cs"));
+        var start = app.IndexOf("private void Shutdown(", StringComparison.Ordinal);
+        Assert.True(start > 0, "Shutdown not found");
+        var next = app.IndexOf("\n    private ", start + 10, StringComparison.Ordinal);
+        var end = next < 0 ? app.Length : next;
+
+        var all = 0;
+        for (var i = app.IndexOf(ownerCloses, StringComparison.Ordinal); i >= 0; i = app.IndexOf(ownerCloses, i + 1, StringComparison.Ordinal))
+        {
+            all++;
+            Assert.True(i > start && i < end, ownerCloses + " found outside Shutdown at offset " + i);
+        }
+        Assert.True(all > 0, ownerCloses + " not found");
+    }
+
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
