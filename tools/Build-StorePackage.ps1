@@ -72,7 +72,7 @@ try {
         try {
             $reader = [System.IO.StreamReader]::new($zip.GetEntry('AppxManifest.xml').Open())
             $xml = [xml]$reader.ReadToEnd(); $reader.Dispose()
-            $pdbEntries = @($zip.Entries | Where-Object { $_.FullName -like '*.pdb' })
+            $pdbEntries = @($zip.Entries | Where-Object { $_.FullName -match '\.(pdb|appxsym)$' })
             if ($pdbEntries.Count -gt 0) {
                 throw "Package contains unexpected symbol files: $($pdbEntries.FullName -join ', ')"
             }

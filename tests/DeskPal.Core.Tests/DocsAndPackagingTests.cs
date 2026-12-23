@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text;
@@ -58,6 +59,74 @@ public class DocsAndPackagingTests
         Assert.Contains("Locales=20", dryRun.Stdout, StringComparison.Ordinal);
     }
 
+    private const string StorePackageVariable = "DESKPAL_STORE_PACKAGE";
+
+    private sealed class StorePackageFactAttribute : FactAttribute
+    {
+        public StorePackageFactAttribute()
+        {
+            if (FindStorePackage(RepoRoot()) is null)
+            {
+                Skip = $"No Store package: set {StorePackageVariable} or build one with tools/Build-StorePackage.ps1.";
+            }
+        }
+    }
+
+    [StorePackageFact]
+    public void StorePackage_HoldsNoDebugDataOrLocalPaths()
+    {
+        var root = RepoRoot();
+        var package = FindStorePackage(root)!;
+        Assert.True(File.Exists(package), $"Store package not found: {package}");
+
+        var scratch = Path.Combine(Path.GetTempPath(), $"dp-pack-check-{Guid.NewGuid():N}");
+        try
+        {
+            UnpackPackage(package, scratch);
+            var files = Directory.GetFiles(scratch, "*", SearchOption.AllDirectories)
+                .Where(f => !IsPackageFile(f))
+                .ToList();
+            Assert.Contains(files, f => Path.GetFileName(f).Equals("DeskPal.dll", StringComparison.OrdinalIgnoreCase));
+            Assert.DoesNotContain(files, f =>
+                f.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase) ||
+                f.EndsWith(".appxsym", StringComparison.OrdinalIgnoreCase));
+
+            var needles = BuildLocalPathNeedles(root, FindMainCheckoutRoot(root));
+            var hits = ScanBinaryFilesForLeaks(scratch, files, needles);
+            Assert.True(hits.Count == 0, "Store package leak(s): " + string.Join(" | ", hits.Take(5)));
+        }
+        finally
+        {
+            TryDeleteDirectory(scratch);
+        }
+    }
+
+    private static string? FindStorePackage(string root)
+    {
+        var given = Environment.GetEnvironmentVariable(StorePackageVariable);
+        if (!string.IsNullOrWhiteSpace(given)) return given;
+
+        var store = Path.Combine(root, "builds", "store");
+        return Directory.Exists(store)
+            ? Directory.GetFiles(store, "*", SearchOption.AllDirectories)
+                .Where(IsPackageFile)
+                .OrderByDescending(File.GetLastWriteTimeUtc)
+                .FirstOrDefault()
+            : null;
+    }
+
+    private static bool IsPackageFile(string path) =>
+        Path.GetExtension(path).ToLowerInvariant() is ".msix" or ".msixbundle" or ".msixupload";
+
+    private static void UnpackPackage(string package, string target)
+    {
+        ZipFile.ExtractToDirectory(package, target);
+        foreach (var nested in Directory.GetFiles(target, "*", SearchOption.AllDirectories).Where(IsPackageFile))
+        {
+            UnpackPackage(nested, nested + ".unpacked");
+        }
+    }
+
     [Fact]
     public void DirectoryBuildProps_ConfiguresDeterministicPathMapAndNoPdb()
     {
@@ -70,8 +139,10 @@ public class DocsAndPackagingTests
         Assert.Contains(@"C:\Dev\", xml, StringComparison.Ordinal);
         Assert.Contains("USERPROFILE", xml, StringComparison.Ordinal);
         Assert.Contains("<NoPdb", xml, StringComparison.Ordinal);
-        Assert.Contains("<DebugType>none</DebugType>", xml, StringComparison.Ordinal);
-        Assert.Contains("<DebugSymbols>false</DebugSymbols>", xml, StringComparison.Ordinal);
+        Assert.Contains("<EnableSourceLink>false</EnableSourceLink>", xml, StringComparison.Ordinal);
+        Assert.Contains("<EmbedUntrackedSources>false</EmbedUntrackedSources>", xml, StringComparison.Ordinal);
+        Assert.Contains("<DebugType>portable</DebugType>", xml, StringComparison.Ordinal);
+        Assert.Contains("<DebugSymbols>true</DebugSymbols>", xml, StringComparison.Ordinal);
         Assert.Contains("<CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>", xml, StringComparison.Ordinal);
         Assert.Contains("<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>", xml, StringComparison.Ordinal);
     }
@@ -361,12 +432,19 @@ public class DocsAndPackagingTests
             }
 
             var fileName = Path.GetFileName(file);
-            if (fileName.StartsWith("DeskPal", StringComparison.OrdinalIgnoreCase) &&
-                fileName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+            if (fileName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
             {
-                if (HasEmbeddedPdb(bytes))
+                if (fileName.StartsWith("DeskPal", StringComparison.OrdinalIgnoreCase))
                 {
-                    hits.Add($"{rel} [EmbeddedPdb] :: Release must hold no debug data");
+                    if (HasEmbeddedPdb(bytes))
+                    {
+                        hits.Add($"{rel} [EmbeddedPdb] :: Release must hold no embedded debug data");
+                    }
+
+                    if (HasUnmappedDebugPath(bytes))
+                    {
+                        hits.Add($"{rel} [CodeView] :: symbol path outside the mapped prefixes");
+                    }
                 }
 
                 foreach (var doc in ReadEmbeddedPdbDocuments(bytes))
@@ -385,7 +463,17 @@ public class DocsAndPackagingTests
         return hits;
     }
 
-    private static bool HasEmbeddedPdb(byte[] peBytes)
+    internal static bool HasUnmappedDebugPath(byte[] peBytes)
+    {
+        using var stream = new MemoryStream(peBytes, writable: false);
+        using var pe = new PEReader(stream);
+        return pe.ReadDebugDirectory()
+            .Where(e => e.Type == DebugDirectoryEntryType.CodeView)
+            .Select(e => pe.ReadCodeViewDebugDirectoryData(e).Path)
+            .Any(p => !p.StartsWith("/_", StringComparison.Ordinal) && p.IndexOfAny(['\\', '/']) >= 0);
+    }
+
+    internal static bool HasEmbeddedPdb(byte[] peBytes)
     {
         using var stream = new MemoryStream(peBytes, writable: false);
         using var pe = new PEReader(stream);

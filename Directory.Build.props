@@ -50,9 +50,10 @@
     <NoPdb Condition="'$(NoPdb)' == '' and ('$(Configuration)' == 'Release' or '$(PublishRelease)' == 'true')">true</NoPdb>
     <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
   </PropertyGroup>
+  <!-- Symbols are separate files that stay in obj, for upload on their own. None go to the output, publish folder or package. -->
   <PropertyGroup Condition="'$(NoPdb)' == 'true'">
-    <DebugType>none</DebugType>
-    <DebugSymbols>false</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
     <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
   </PropertyGroup>

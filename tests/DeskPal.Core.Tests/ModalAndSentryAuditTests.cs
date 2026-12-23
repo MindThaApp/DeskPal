@@ -104,12 +104,11 @@ public class ModalAndSentryAuditTests
             Assert.Contains("ReleaseBuild_HasNoDebugDataAndNoSourceLocationsInStackTraces", trace, StringComparison.Ordinal);
 #if !DEBUG
             Assert.DoesNotContain(":line ", trace, StringComparison.Ordinal);
-            using (var pe = new System.Reflection.PortableExecutable.PEReader(File.OpenRead(typeof(CommandPalette).Assembly.Location)))
-            {
-                Assert.DoesNotContain(
-                    pe.ReadDebugDirectory(),
-                    e => e.Type == System.Reflection.PortableExecutable.DebugDirectoryEntryType.EmbeddedPortablePdb);
-            }
+            var core = typeof(CommandPalette).Assembly.Location;
+            var coreBytes = File.ReadAllBytes(core);
+            Assert.False(DocsAndPackagingTests.HasEmbeddedPdb(coreBytes), "Release must hold no embedded debug data");
+            Assert.False(DocsAndPackagingTests.HasUnmappedDebugPath(coreBytes), "Symbol path outside the mapped prefixes");
+            Assert.False(File.Exists(Path.ChangeExtension(core, ".pdb")), "Symbols must not reach the output folder");
             Assert.DoesNotContain(@"C:\Dev\", trace, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain(@"C:\Users\", trace, StringComparison.OrdinalIgnoreCase);
 #endif
