@@ -273,6 +273,20 @@ public class JsonFileStoreTests : IDisposable
     }
 
     [Fact]
+    public void ARestoreThatFails_BecauseAnotherProgramHasTheFileOpenForWriting_CopiesItOnce()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        var tmp = P + ".eeeeeeee.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 3 }");
+        File.SetLastWriteTimeUtc(tmp, DateTime.UtcNow.AddMinutes(4));
+        using (new FileStream(P, FileMode.Open, FileAccess.Write, FileShare.ReadWrite)) // can be read, not replaced
+            for (var click = 0; click < 3; click++)
+                Assert.False(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        Assert.Single(Directory.GetFiles(_dir, "*.before-restore-*"));
+        Assert.Equal(1, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+    }
+
+    [Fact]
     public void RestoreRefusesWhenTheMainFileHasBecomeNewer()
     {
         JsonFileStore.Save(P, new Doc { Value = 1 });

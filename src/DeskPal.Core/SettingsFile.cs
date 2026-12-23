@@ -417,14 +417,18 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
 
     private static bool SameBytes(string a, string b)
     {
-        try
-        {
-            var x = new FileInfo(a);
-            var y = new FileInfo(b);
-            return x.Length == y.Length && File.ReadAllBytes(a).AsSpan().SequenceEqual(File.ReadAllBytes(b));
-        }
+        try { return new FileInfo(a).Length == new FileInfo(b).Length && ReadShared(a).AsSpan().SequenceEqual(ReadShared(b)); }
         // An earlier copy that cannot be read now is no reason to make none.
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    // Also while another program has the file open for writing.
+    private static byte[] ReadShared(string path)
+    {
+        using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var bytes = new MemoryStream();
+        fs.CopyTo(bytes);
+        return bytes.ToArray();
     }
 
     // The one status line for the newer-file state (resource key and its arguments); null in the normal state.
