@@ -128,7 +128,8 @@ public sealed class CrashSwitchOffTests
 
     [Fact]
     public void ARestoredFileThatSaysOff_StopsSendingBeforeTheRestart() =>
-        InOrder(Method(Source("App.xaml.cs"), "private void RestoreUnsavedChanges()"), "RestoreFromTemp<DeskPalSettings>", "CrashReporting.TurnOff();", "Shutdown(true, []);");
+        InOrder(Method(Source("App.xaml.cs"), "private void RestoreUnsavedChanges()"), "SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings)", "CrashReporting.TurnOff();",
+            "JsonFileStore.BlockWrites(AppData.SettingsPath);", "Shutdown(true, []);");
 
     private static string AppFolder()
     {
