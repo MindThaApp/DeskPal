@@ -17,6 +17,14 @@ public readonly record struct PanelFit(int Top, int Height, bool Scrolls)
     }
 }
 
+// The height a panel's content wants by itself, in DIPs, read from a finished layout. XAML limits DesiredSize to the client
+// area, so content that grew shows up as an actual size beyond it or as rows a scroller had to hide.
+public static class PanelContent
+{
+    public static double OwnHeight(double desired, double actual, double client, double hiddenByScroller) =>
+        (actual > client + 0.5 ? Math.Max(desired, actual) : desired) + hiddenByScroller;
+}
+
 // How a tray panel arrives at its window size. The frame (outer size minus client area) is known only after the window
 // was sized, so one layout sizes it, reads the result back and sizes it again when that taught something new.
 public sealed class PanelSizing
@@ -43,9 +51,11 @@ public sealed class PanelSizing
     public void Relayout() => _corrections = 0;
 
     // After a layout of an open panel. True: the window does not match its content (in pixels) any more, size it again.
-    public bool NeedsCorrection(int needed, int outerWidth, int clientWidth, int clientHeight)
+    public bool NeedsCorrection(int needed, int room, int outerWidth, int outerHeight, int clientWidth, int clientHeight)
     {
-        if (needed == clientHeight && outerWidth - clientWidth == FrameWidth)
+        // Content taller than the room keeps the full height; once it is shorter, the window follows it down again.
+        var wanted = Math.Min(needed + FrameHeight, room);
+        if (wanted == outerHeight && outerWidth - clientWidth == FrameWidth && outerHeight - clientHeight == FrameHeight)
         {
             _corrections = 0;
             return false;

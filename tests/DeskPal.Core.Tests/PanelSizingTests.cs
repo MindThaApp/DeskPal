@@ -34,7 +34,9 @@ public class PanelSizingTests
         // One layout update of the open panel, as XAML raises them again and again.
         public void LayoutUpdated()
         {
-            if (Sizing.NeedsCorrection(ContentHeight, OuterW, ClientW, ClientH)) Layout();
+            // What a grid with a scroller in it reports: never more than the client area, the rest is hidden by the scroller.
+            var own = PanelContent.OwnHeight(Math.Min(ContentHeight, ClientH), ClientH, ClientH, Math.Max(0, ContentHeight - ClientH));
+            if (Sizing.NeedsCorrection((int)own, Room, OuterW, OuterH, ClientW, ClientH)) Layout();
         }
     }
 
@@ -116,4 +118,41 @@ public class PanelSizingTests
         }
         Assert.Equal(PanelSizing.MaxCorrections, host.Moves - before);
     }
+
+    [Fact]
+    public void ContentThatScrolled_AndGotShorter_LeavesNoEmptyArea()
+    {
+        var host = new Host((_, w, h) => (w, h, 14, 7)) { ContentHeight = 1500 };
+        host.Sizing.Open();
+        host.Layout();
+        Assert.Equal(1000, host.OuterH);
+        var before = host.Moves;
+        for (var i = 0; i < 5; i++) host.LayoutUpdated();
+        Assert.Equal(before, host.Moves);
+
+        host.ContentHeight = 400;
+        host.LayoutUpdated();
+        Assert.Equal((407, 400), (host.OuterH, host.ClientH));
+    }
+
+    [Fact]
+    public void ContentThatGrowsPastTheRoom_TakesAllOfIt_AndStaysThere()
+    {
+        var host = new Host((_, w, h) => (w, h, 14, 7));
+        host.Sizing.Open();
+        host.Layout();
+        host.ContentHeight = 1500;
+        for (var i = 0; i < 10; i++) host.LayoutUpdated();
+        Assert.Equal(1000, host.OuterH);
+        Assert.Equal(3, host.Moves);
+    }
+
+    [Theory]
+    [InlineData(400, 400, 400, 0, 400)]  // fits
+    [InlineData(380, 400, 400, 0, 380)]  // shorter than the window
+    [InlineData(400, 416, 400, 0, 416)]  // grew: arranged past the client area
+    [InlineData(400, 400, 400, 16, 416)] // grew: the scroller hides the rest
+    [InlineData(400, 400.3, 400, 0, 400)] // rounding is not growth
+    public void OwnHeight_SeesWhatTheClientAreaHides(double desired, double actual, double client, double hidden, double expected) =>
+        Assert.Equal(expected, PanelContent.OwnHeight(desired, actual, client, hidden));
 }

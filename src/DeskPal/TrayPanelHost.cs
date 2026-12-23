@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using DeskPal.Core;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Portal.Shell.Flyouts;
 using Windows.Graphics;
 
@@ -58,19 +59,23 @@ public sealed class TrayPanelHost
 
     private readonly Window _window;
     private readonly FrameworkElement _root;
+    private readonly ScrollViewer? _scroller;
     private readonly LightDismissFlyoutController _controller;
     private int _widthDip;
     private TrayAnchor _anchor;
     // Knows the window's outer size minus its client area (the invisible resize frame), and when a layout has to end.
     private readonly PanelSizing _sizing = new();
-    private bool _scrolls;
     private double _scale = 1;
+    // The tallest the panel may be, in pixels.
+    private int _room;
 
     // Panels whose content widens with the text size change this before Show or Relayout.
     public int WidthDip { get => _widthDip; set => _widthDip = value; }
 
-    public TrayPanelHost(Window window, FrameworkElement root, int widthDip, LightDismissFlyoutController? controller = null)
+    // scroller: the part that gives way when the work area is too short for the whole content.
+    public TrayPanelHost(Window window, FrameworkElement root, int widthDip, LightDismissFlyoutController? controller = null, ScrollViewer? scroller = null)
     {
+        _scroller = scroller;
         _window = window;
         _root = root;
         _widthDip = widthDip;
@@ -130,10 +135,11 @@ public sealed class TrayPanelHost
 
     private void FitToContent()
     {
-        if (!IsOpen || _scrolls || Placement is null || _root.DesiredSize.Height <= 0) return;
+        if (!IsOpen || Placement is null || _root.DesiredSize.Height <= 0) return;
+        var outer = _window.AppWindow.Size;
         var client = _window.AppWindow.ClientSize;
-        var needed = (int)Math.Ceiling(_root.DesiredSize.Height * _scale);
-        if (_sizing.NeedsCorrection(needed, _window.AppWindow.Size.Width, client.Width, client.Height)) Layout();
+        var own = PanelContent.OwnHeight(_root.DesiredSize.Height, _root.ActualHeight, client.Height / _scale, _scroller?.ScrollableHeight ?? 0);
+        if (_sizing.NeedsCorrection((int)Math.Ceiling(own * _scale), _room, outer.Width, outer.Height, client.Width, client.Height)) Layout();
     }
 
     // Sizing the window can teach something new about it (its frame, another monitor's scale), so it may take a second
@@ -173,7 +179,7 @@ public sealed class TrayPanelHost
         var wanted = (int)Math.Ceiling(_root.DesiredSize.Height * scale) + _sizing.FrameHeight;
         var fit = PanelFit.Vertical(wanted, work.Top, work.Bottom, gap, 0);
         var h = fit.Height;
-        _scrolls = fit.Scrolls;
+        _room = work.Bottom - work.Top - 2 * gap;
         var cx = (anchor.Left + anchor.Right) / 2;
         var cy = (anchor.Top + anchor.Bottom) / 2;
         var mon = info.Monitor;
