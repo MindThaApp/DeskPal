@@ -1462,6 +1462,9 @@ public partial class App : Application
         try { _icons?.Dispose(); } catch { }
         _icons = null;
 
+        // Bloop's window is owned by the card or panel it was last shown for, and Windows destroys an owned window with its owner.
+        // It closes first: closing it after its owner is gone ends the process with an access violation.
+        BloopStage.CloseAll();
         _quick?.QuitPanel();
         _quick = null;
         _menu?.QuitPanel();
@@ -1472,7 +1475,6 @@ public partial class App : Application
         _pill = null;
         _debugApprovalCard?.Quit();
         _debugApprovalCard = null;
-        BloopStage.CloseAll();
         TourWindow.CloseOpen();
         WhatsNewWindow.CloseOpen();
         _keepWindow?.Quit();
