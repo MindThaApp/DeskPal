@@ -176,10 +176,7 @@ public static class JsonFileStore
                 {
                     try
                     {
-                        // Re-checked each attempt: a half-finished Replace can leave the main file missing.
-                        if (!File.Exists(path)) File.Move(tmp, path, overwrite: false);
-                        else if (Holds<T>(path) || toBak(path)) File.Replace(tmp, path, path + ".bak");
-                        else File.Replace(tmp, path, UniqueAside(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path), "corrupt", TimeProvider.System));
+                        SwapIn<T>(tmp, path, toBak);
                         return;
                     }
                     catch (Exception ex) when (attempt < 3 && ex is IOException or UnauthorizedAccessException)
@@ -195,6 +192,16 @@ public static class JsonFileStore
                 throw;
             }
         }
+    }
+
+    // Puts a complete temp file in the place of the file, which becomes the .bak only when it can be read as a T or toBak says so.
+    // Otherwise it gets its own unique name, and the .bak stays the last good copy.
+    private static void SwapIn<T>(string tmp, string path, Func<string, bool> toBak)
+    {
+        // Checked at each attempt: a half-finished Replace can leave the main file missing.
+        if (!File.Exists(path)) File.Move(tmp, path, overwrite: false);
+        else if (Holds<T>(path) || toBak(path)) File.Replace(tmp, path, path + ".bak");
+        else File.Replace(tmp, path, UniqueAside(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path), "corrupt", TimeProvider.System));
     }
 
     // True when the file can be read as a T. A file that cannot be opened now throws, and the save tries again.
@@ -255,7 +262,7 @@ public static class JsonFileStore
         }
     }
 
-    /// <summary>Swaps a temp file found by <see cref="FindNewerTemp{T}"/> in as the main file. The previous main file becomes the .bak.</summary>
+    /// <summary>Swaps a temp file found by <see cref="FindNewerTemp{T}"/> in as the main file. The previous one becomes the .bak, or is kept as *.corrupt-&lt;time&gt;.json when it is damaged.</summary>
     public static bool RestoreFromTemp<T>(string path, string tmp) where T : class
     {
         lock (LockFor(path))
@@ -268,8 +275,7 @@ public static class JsonFileStore
                 // try that failed is used again.
                 foreach (var file in new[] { path, path + ".bak" })
                     if (File.Exists(file)) SettingsFile.KeepCopy(file, Path.GetFileName(file) + SettingsRestore.BeforeRestore, TimeProvider.System);
-                if (File.Exists(path)) File.Replace(tmp, path, path + ".bak");
-                else File.Move(tmp, path, overwrite: false);
+                SwapIn<T>(tmp, path, static _ => false);
                 return true;
             }
             catch (Exception ex) when (ex is JsonException or NotSupportedException or IOException or UnauthorizedAccessException) { return false; }

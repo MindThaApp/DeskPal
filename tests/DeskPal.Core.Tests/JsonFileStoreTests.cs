@@ -256,6 +256,22 @@ public class JsonFileStoreTests : IDisposable
     }
 
     [Fact]
+    public void ADamagedFileAtARestore_IsKeptUnderItsOwnName_AndTheGoodBackupStays()
+    {
+        JsonFileStore.Save(P, new Doc { Value = 1 });
+        JsonFileStore.Save(P, new Doc { Value = 2 }); // main 2, bak 1
+        File.WriteAllText(P, "{ half");
+        var bak = File.ReadAllBytes(P + ".bak");
+        var tmp = P + ".eeeeeeee.tmp";
+        File.WriteAllText(tmp, "{ \"Value\": 3 }");
+        File.SetLastWriteTimeUtc(tmp, DateTime.UtcNow.AddMinutes(4));
+        Assert.True(JsonFileStore.RestoreFromTemp<Doc>(P, tmp));
+        Assert.Equal(3, JsonFileStore.Load<Doc>(P, TimeProvider.System).Value);
+        Assert.Equal(bak, File.ReadAllBytes(P + ".bak"));
+        Assert.Equal("{ half", File.ReadAllText(Assert.Single(Directory.GetFiles(_dir, "*.corrupt-*.json"))));
+    }
+
+    [Fact]
     public void ARestoreThatFailsAgain_AddsNoFurtherCopies()
     {
         JsonFileStore.Save(P, new Doc { Value = 1 });
