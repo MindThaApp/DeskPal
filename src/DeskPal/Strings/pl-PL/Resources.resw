@@ -2202,6 +2202,12 @@ Ten Desk Pal odczytuje do wersji: {2}
 Kopia: {3}
 Zmiany wprowadzone teraz nie są zapisywane.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Brakowało pliku ustawień, więc Desk Pal użył kopii zapasowej z wcześniejszego zapisu. Może brakować najnowszych zmian.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal nie mógł odczytać ustawień, ponieważ plik był uszkodzony. Użyto kopii zapasowej z wcześniejszego zapisu, więc może brakować najnowszych zmian. Uszkodzony plik jest przechowywany jako {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Twoje serie zapisała nowsza wersja Desk Pal (wersja {0}). Ta wersja ich nie zmieni, więc przerwy zapisane teraz nie zostaną zachowane. Nowszy plik jest przechowywany jako {1}.</value>
   </data>
@@ -2227,6 +2233,9 @@ Przerwy zapisane teraz nie zostaną zachowane.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Plik serii: {0}
 Uszkodzony plik zachowany jako: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Brakowało pliku serii, więc Desk Pal użył kopii zapasowej z wcześniejszego zapisu. Może brakować najnowszych przerw.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Kopiuj szczegóły</value>

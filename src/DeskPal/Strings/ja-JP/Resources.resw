@@ -2202,6 +2202,12 @@
 コピー: {3}
 今行った変更は保存されません。</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>設定ファイルが見つからなかったため、Desk Pal は以前の保存時のバックアップを使用しました。最新の変更が欠けている可能性があります。</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>ファイルが破損していたため、Desk Pal は設定を読み取れませんでした。以前の保存時のバックアップを使用したため、最新の変更が欠けている可能性があります。破損したファイルは {0} として残しています。</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>連続記録は新しい Desk Pal で保存されています (バージョン {0})。このバージョンでは変更しないため、今記録した休憩は保存されません。新しいファイルは {1} として残しています。</value>
   </data>
@@ -2227,6 +2233,9 @@
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>連続記録のファイル: {0}
 破損したファイルの保存名: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>連続記録のファイルが見つからなかったため、Desk Pal は以前の保存時のバックアップを使用しました。最新の休憩が欠けている可能性があります。</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>詳細をコピー</value>

@@ -2198,6 +2198,12 @@
 النسخة: {3}
 لن تُحفظ التغييرات التي تُجرى الآن.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>كان ملف الإعدادات مفقودًا، لذلك استخدم Desk Pal النسخة الاحتياطية من عملية حفظ سابقة. قد تكون أحدث تغييراتك مفقودة.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>تعذّر على Desk Pal قراءة إعداداتك لأن الملف تالف. استُخدمت النسخة الاحتياطية من عملية حفظ سابقة، لذلك قد تكون أحدث تغييراتك مفقودة. الملف التالف محفوظ باسم {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>حفظ إصدار أحدث من Desk Pal متتالياتك (الإصدار {0}). لن يغيّرها هذا الإصدار، لذلك لا تُحفظ الاستراحات التي تسجّلها الآن. الملف الأحدث محفوظ باسم {1}.</value>
   </data>
@@ -2223,6 +2229,9 @@
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>ملف المتتاليات: {0}
 الملف التالف محفوظ باسم: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>كان ملف المتتاليات مفقودًا، لذلك استخدم Desk Pal النسخة الاحتياطية من عملية حفظ سابقة. قد تكون أحدث استراحاتك مفقودة.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>نسخ التفاصيل</value>

@@ -2202,6 +2202,12 @@ Este Desk Pal lee hasta la versión: {2}
 Copia: {3}
 Los cambios hechos ahora no se guardan.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Faltaba el archivo de ajustes, así que Desk Pal usó la copia de seguridad de un guardado anterior. Pueden faltar tus últimos cambios.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal no pudo leer tus ajustes porque el archivo estaba dañado. Se usó la copia de seguridad de un guardado anterior, así que pueden faltar tus últimos cambios. El archivo dañado se conserva como {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Tus rachas las guardó un Desk Pal más reciente (versión {0}). Esta versión no las cambiará, así que las pausas que registres ahora no se guardan. El archivo más reciente se conserva como {1}.</value>
   </data>
@@ -2227,6 +2233,9 @@ Las pausas registradas ahora no se guardan.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Archivo de rachas: {0}
 Archivo dañado conservado como: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Faltaba el archivo de rachas, así que Desk Pal usó la copia de seguridad de un guardado anterior. Pueden faltar tus últimas pausas.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copiar detalles</value>

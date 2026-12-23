@@ -2208,6 +2208,12 @@ This Desk Pal reads up to version: {2}
 Copy: {3}
 Changes made now are not saved.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Your settings file was missing, so Desk Pal used the backup from an earlier save. Your latest changes may be missing.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal could not read your settings because the file was damaged. The backup from an earlier save was used, so your latest changes may be missing. The damaged file is kept as {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Your streaks were saved by a newer Desk Pal (version {0}). This version won't change them, so breaks you log now are not saved. The newer file is kept as {1}.</value>
   </data>
@@ -2233,6 +2239,9 @@ Breaks logged now are not saved.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Streaks file: {0}
 Damaged file kept as: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Your streaks file was missing, so Desk Pal used the backup from an earlier save. Your latest breaks may be missing.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copy details</value>

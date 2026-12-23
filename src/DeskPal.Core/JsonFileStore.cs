@@ -14,7 +14,8 @@ namespace DeskPal.Core;
 // left untouched, defaults are returned so the app can start, and the path is marked write-protected. Save then
 // refuses to write that path for the rest of the run, so a fresh default can never replace data we could not read.
 //
-// Save writes to a unique temp file under a per-path lock, then replaces the target (the old file becomes the .bak).
+// Save writes to a unique temp file under a per-path lock, then replaces the target. The old file becomes the .bak only when it
+// can be read as this file's format; otherwise it is kept as *.corrupt-<time>.json and the .bak stays the last good copy.
 public static class JsonFileStore
 {
     // What a Load did besides reading: where the damaged file was kept, and what became of the .bak.
@@ -157,7 +158,10 @@ public static class JsonFileStore
         fs.Flush(flushToDisk: true);
     }
 
-    public static void Save<T>(string path, T value)
+    public static void Save<T>(string path, T value) => Save(path, value, static _ => false);
+
+    // toBak: true for a file that becomes the .bak even when T cannot hold it (one from a newer version, which the caller looks for there).
+    internal static void Save<T>(string path, T value, Func<string, bool> toBak)
     {
         lock (LockFor(path))
         {
@@ -173,8 +177,9 @@ public static class JsonFileStore
                     try
                     {
                         // Re-checked each attempt: a half-finished Replace can leave the main file missing.
-                        if (File.Exists(path)) File.Replace(tmp, path, path + ".bak");
-                        else File.Move(tmp, path, overwrite: false);
+                        if (!File.Exists(path)) File.Move(tmp, path, overwrite: false);
+                        else if (Holds<T>(path) || toBak(path)) File.Replace(tmp, path, path + ".bak");
+                        else File.Replace(tmp, path, UniqueAside(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path), "corrupt", TimeProvider.System));
                         return;
                     }
                     catch (Exception ex) when (attempt < 3 && ex is IOException or UnauthorizedAccessException)
@@ -190,6 +195,13 @@ public static class JsonFileStore
                 throw;
             }
         }
+    }
+
+    // True when the file can be read as a T. A file that cannot be opened now throws, and the save tries again.
+    private static bool Holds<T>(string path)
+    {
+        try { return JsonSerializer.Deserialize<T>(ReadWithRetry(path, attempts: 1), Options) is not null; }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException) { return false; }
     }
 
     /// <summary>Stops Save writing this path (used while the app restarts to swap in a restored file). True when it could write it until now.</summary>

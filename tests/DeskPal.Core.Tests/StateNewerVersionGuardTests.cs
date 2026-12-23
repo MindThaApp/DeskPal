@@ -424,7 +424,7 @@ public sealed class StateNewerVersionGuardTests : IDisposable
         foreach (var dir in dirs)
         {
             var strings = System.Xml.Linq.XDocument.Load(Path.Combine(dir, "Resources.resw")).Root!.Elements("data").ToLookup(e => (string)e.Attribute("name")!, e => (string)e.Element("value")!);
-            foreach (var (key, count) in new[] { ("State_Newer_Status", 2), ("State_Unreadable_Status", 1), ("State_Unreadable_Details", 1), ("State_File_Details", 4), ("State_Damaged_Status_Backup", 1), ("State_Damaged_Status_Fresh", 1), ("State_Damaged_Details", 2) })
+            foreach (var (key, count) in new[] { ("State_Newer_Status", 2), ("State_Unreadable_Status", 1), ("State_Unreadable_Details", 1), ("State_File_Details", 4), ("State_Damaged_Status_Backup", 1), ("State_Damaged_Status_Fresh", 1), ("State_Damaged_Details", 2), ("State_Missing_Status_Backup", 0), ("Settings_Missing_Status_Backup", 0), ("Settings_Damaged_Status_Backup", 1) })
             {
                 var text = Assert.Single(strings[key]);
                 for (var i = 0; i < count; i++) Assert.Contains("{" + i + "}", text, StringComparison.Ordinal);

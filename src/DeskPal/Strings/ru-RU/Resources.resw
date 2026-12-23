@@ -2202,6 +2202,12 @@
 Копия: {3}
 Изменения, сделанные сейчас, не сохраняются.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Файл настроек отсутствовал, поэтому Desk Pal использовал резервную копию более раннего сохранения. Последних изменений может не хватать.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal не удалось прочитать настройки: файл повреждён. Использована резервная копия более раннего сохранения, поэтому последних изменений может не хватать. Повреждённый файл хранится как {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Ваши серии сохранены более новой версией Desk Pal (версия {0}). Эта версия их не изменит, поэтому отмеченные сейчас перерывы не сохраняются. Более новый файл хранится как {1}.</value>
   </data>
@@ -2227,6 +2233,9 @@
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Файл серий: {0}
 Повреждённый файл сохранён как: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Файл серий отсутствовал, поэтому Desk Pal использовал резервную копию более раннего сохранения. Недавних перерывов может не хватать.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Копировать подробности</value>

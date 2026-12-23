@@ -2202,6 +2202,12 @@ Questo Desk Pal legge fino alla versione: {2}
 Copia: {3}
 Le modifiche fatte ora non vengono salvate.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Il file delle impostazioni mancava, quindi Desk Pal ha usato il backup di un salvataggio precedente. Le modifiche più recenti potrebbero mancare.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal non è riuscito a leggere le impostazioni perché il file era danneggiato. È stato usato il backup di un salvataggio precedente, quindi le modifiche più recenti potrebbero mancare. Il file danneggiato è conservato come {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Le tue serie sono state salvate da un Desk Pal più recente (versione {0}). Questa versione non le modificherà, quindi le pause registrate ora non vengono salvate. Il file più recente è conservato come {1}.</value>
   </data>
@@ -2227,6 +2233,9 @@ Le pause registrate ora non vengono salvate.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>File delle serie: {0}
 File danneggiato conservato come: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Il file delle serie mancava, quindi Desk Pal ha usato il backup di un salvataggio precedente. Le pause più recenti potrebbero mancare.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copia dettagli</value>

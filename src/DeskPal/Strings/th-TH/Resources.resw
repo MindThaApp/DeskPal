@@ -2198,6 +2198,12 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
 สำเนา: {3}
 การเปลี่ยนแปลงตอนนี้จะไม่ถูกบันทึก</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>ไม่พบไฟล์การตั้งค่าของคุณ Desk Pal จึงใช้ข้อมูลสำรองจากการบันทึกก่อนหน้า การเปลี่ยนแปลงล่าสุดของคุณอาจหายไป</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal อ่านการตั้งค่าของคุณไม่ได้เพราะไฟล์เสียหาย ระบบใช้ข้อมูลสำรองจากการบันทึกก่อนหน้า การเปลี่ยนแปลงล่าสุดของคุณจึงอาจหายไป ไฟล์ที่เสียหายเก็บไว้เป็น {0}</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>สถิติต่อเนื่องของคุณถูกบันทึกโดย Desk Pal รุ่นใหม่กว่า (รุ่น {0}) รุ่นนี้จะไม่เปลี่ยนข้อมูลดังกล่าว การพักที่คุณบันทึกตอนนี้จึงไม่ถูกเก็บไว้ ไฟล์ใหม่กว่าเก็บไว้เป็น {1}</value>
   </data>
@@ -2223,6 +2229,9 @@ Desk Pal นี้อ่านได้ถึงรุ่น: {2}
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>ไฟล์สถิติต่อเนื่อง: {0}
 ไฟล์ที่เสียหายเก็บไว้เป็น: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>ไม่พบไฟล์สถิติต่อเนื่องของคุณ Desk Pal จึงใช้ข้อมูลสำรองจากการบันทึกก่อนหน้า การพักล่าสุดของคุณอาจหายไป</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>คัดลอกรายละเอียด</value>

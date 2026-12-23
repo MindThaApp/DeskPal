@@ -2202,6 +2202,12 @@ Bu Desk Pal'ın okuyabildiği en yüksek sürüm: {2}
 Kopya: {3}
 Şimdi yapılan değişiklikler kaydedilmez.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Ayar dosyanız bulunamadı, bu yüzden Desk Pal daha önceki bir kaydın yedeğini kullandı. En son değişiklikleriniz eksik olabilir.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Dosya hasarlı olduğu için Desk Pal ayarlarınızı okuyamadı. Daha önceki bir kaydın yedeği kullanıldı, bu yüzden en son değişiklikleriniz eksik olabilir. Hasarlı dosya {0} olarak saklanıyor.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Serileriniz daha yeni bir Desk Pal tarafından kaydedildi (sürüm {0}). Bu sürüm onları değiştirmez, bu yüzden şimdi kaydettiğiniz molalar saklanmaz. Daha yeni dosya {1} olarak duruyor.</value>
   </data>
@@ -2227,6 +2233,9 @@ Kopya: {3}
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Seri dosyası: {0}
 Hasarlı dosyanın saklandığı ad: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Seri dosyanız bulunamadı, bu yüzden Desk Pal daha önceki bir kaydın yedeğini kullandı. En son molalarınız eksik olabilir.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Ayrıntıları kopyala</value>

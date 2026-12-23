@@ -2198,6 +2198,12 @@
 प्रति: {3}
 अभी किए गए बदलाव सहेजे नहीं जाते।</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>आपकी सेटिंग्स फ़ाइल नहीं मिली, इसलिए Desk Pal ने पहले सहेजा गया बैकअप इस्तेमाल किया। आपके सबसे नए बदलाव गायब हो सकते हैं।</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>फ़ाइल क्षतिग्रस्त होने के कारण Desk Pal आपकी सेटिंग्स नहीं पढ़ सका। पहले सहेजा गया बैकअप इस्तेमाल किया गया, इसलिए आपके सबसे नए बदलाव गायब हो सकते हैं। क्षतिग्रस्त फ़ाइल {0} के रूप में रखी गई है।</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>आपकी स्ट्रीक नए Desk Pal ने सहेजी थीं (संस्करण {0})। यह संस्करण उन्हें नहीं बदलेगा, इसलिए अभी दर्ज किए गए ब्रेक सहेजे नहीं जाते। नई फ़ाइल {1} के रूप में रखी गई है।</value>
   </data>
@@ -2223,6 +2229,9 @@
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>स्ट्रीक फ़ाइल: {0}
 क्षतिग्रस्त फ़ाइल इस रूप में रखी गई: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>आपकी स्ट्रीक फ़ाइल नहीं मिली, इसलिए Desk Pal ने पहले सहेजा गया बैकअप इस्तेमाल किया। आपके सबसे नए ब्रेक गायब हो सकते हैं।</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>विवरण कॉपी करें</value>

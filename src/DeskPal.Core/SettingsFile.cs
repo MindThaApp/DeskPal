@@ -53,7 +53,7 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
     // True when the last Load could not read the file: the run holds defaults, and the store refuses to save them over it.
     public bool IsUnreadable { get; private set; }
 
-    // Set when the last Load found the file damaged: where it was kept, and whether the .bak was used instead.
+    // Set when the last Load found the file damaged: where it was kept. BackupUsed: the .bak was used, because the file was damaged or gone.
     public string? DamagedKeptAs { get; private set; }
     public bool BackupUsed { get; private set; }
 
@@ -171,12 +171,12 @@ public abstract class VersionedFile<T>(string path, TimeProvider time, int curre
         if (CheckNewer()) return SettingsSaveResult.KeptNewerFile;
         KeepWhatTheSaveWouldReplace();
         AfterCheckBeforeWrite?.Invoke();
-        JsonFileStore.Save(Path, value);
+        JsonFileStore.Save(Path, value, toBak: file => SettingsFile.ReadVersion(file, versionName) > CurrentVersion);
         _missingAtLoad = false;
         return CheckReplacedNewer() ? SettingsSaveResult.SavedOverNewerFile : SettingsSaveResult.Saved;
     }
 
-    // A save turns the file into the .bak and drops the old .bak. A .bak from a newer Desk Pal (kept there by an earlier run) and
+    // A save turns the file into the .bak and drops the old .bak (not when the file is damaged: see JsonFileStore.Save). A .bak from a newer Desk Pal (kept there by an earlier run) and
     // a file that was not there at start are copied to a unique name first; without that copy nothing is written.
     private void KeepWhatTheSaveWouldReplace()
     {
@@ -431,9 +431,11 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
         return bytes.ToArray();
     }
 
-    // The one status line for the newer-file state (resource key and its arguments); null in the normal state.
+    // The one status line for the newer-file state or a start from the backup (resource key and its arguments); null in the normal state.
     public override (string Key, object[] Args)? StatusLine() => !IsNewerVersion
-        ? null
+        ? !BackupUsed ? null
+            : DamagedKeptAs is not null ? ("Settings_Damaged_Status_Backup", [System.IO.Path.GetFileName(DamagedKeptAs)])
+            : ("Settings_Missing_Status_Backup", [])
         : RaceKept && BackupPath is not null
             ? ("Settings_Newer_StatusRaced", [FileVersion ?? 0, System.IO.Path.GetFileName(BackupPath)])
         : BackupPath is not null
@@ -465,6 +467,7 @@ public sealed class StateFile(string path, TimeProvider time, int currentVersion
         ? ("State_Newer_Status", [FileVersion ?? 0, System.IO.Path.GetFileName(NewerInBak && BackupPath is not null ? BackupPath : Path)])
         : IsUnreadable ? ("State_Unreadable_Status", [System.IO.Path.GetFileName(BackupUnreadable ? Path + ".bak" : Path)])
         : DamagedKeptAs is not null ? (BackupUsed ? "State_Damaged_Status_Backup" : "State_Damaged_Status_Fresh", [System.IO.Path.GetFileName(DamagedKeptAs)])
+        : BackupUsed ? ("State_Missing_Status_Backup", [])
         : null;
 
     public override (string Key, object[] Args)? Details() => IsUnreadable && !IsNewerVersion

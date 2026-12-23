@@ -2202,6 +2202,12 @@
 副本：{3}
 现在所做的更改不会保存。</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>找不到你的设置文件，因此 Desk Pal 使用了之前保存的备份。最近的更改可能缺失。</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>文件已损坏，Desk Pal 无法读取你的设置。已使用之前保存的备份，因此最近的更改可能缺失。损坏的文件保留为 {0}。</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>你的连续记录由更新版本的 Desk Pal 保存（版本 {0}）。此版本不会更改它们，因此现在记录的休息不会保存。较新的文件保留为 {1}。</value>
   </data>
@@ -2227,6 +2233,9 @@
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>连续记录文件：{0}
 损坏的文件保留为：{1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>找不到你的连续记录文件，因此 Desk Pal 使用了之前保存的备份。最近的休息可能缺失。</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>复制详细信息</value>

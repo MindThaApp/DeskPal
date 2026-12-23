@@ -2198,6 +2198,12 @@ Den här Desk Pal läser upp till version: {2}
 Kopia: {3}
 Ändringar som görs nu sparas inte.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Inställningsfilen saknades, så Desk Pal använde säkerhetskopian från en tidigare sparning. Dina senaste ändringar kan saknas.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal kunde inte läsa dina inställningar eftersom filen var skadad. Säkerhetskopian från en tidigare sparning användes, så dina senaste ändringar kan saknas. Den skadade filen finns kvar som {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Dina streaks sparades av en nyare Desk Pal (version {0}). Den här versionen ändrar dem inte, så pauser du loggar nu sparas inte. Den nyare filen finns kvar som {1}.</value>
   </data>
@@ -2223,6 +2229,9 @@ Pauser som loggas nu sparas inte.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Streakfil: {0}
 Skadad fil sparad som: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Streakfilen saknades, så Desk Pal använde säkerhetskopian från en tidigare sparning. Dina senaste pauser kan saknas.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Kopiera detaljer</value>

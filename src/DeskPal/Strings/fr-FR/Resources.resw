@@ -2202,6 +2202,12 @@ Ce Desk Pal lit jusqu'à la version : {2}
 Copie : {3}
 Les modifications faites maintenant ne sont pas enregistrées.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Votre fichier de paramètres était introuvable : Desk Pal a utilisé la sauvegarde d'un enregistrement précédent. Vos dernières modifications peuvent manquer.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal n'a pas pu lire vos paramètres car le fichier était endommagé. La sauvegarde d'un enregistrement précédent a été utilisée, vos dernières modifications peuvent donc manquer. Le fichier endommagé est conservé sous {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Vos séries ont été enregistrées par un Desk Pal plus récent (version {0}). Cette version ne les modifiera pas, les pauses notées maintenant ne sont donc pas enregistrées. Le fichier plus récent est conservé sous {1}.</value>
   </data>
@@ -2227,6 +2233,9 @@ Les pauses notées maintenant ne sont pas enregistrées.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Fichier des séries : {0}
 Fichier endommagé conservé sous : {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Votre fichier de séries était introuvable : Desk Pal a utilisé la sauvegarde d'un enregistrement précédent. Vos dernières pauses peuvent manquer.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copier les détails</value>

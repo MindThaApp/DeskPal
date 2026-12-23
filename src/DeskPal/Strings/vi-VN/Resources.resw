@@ -2198,6 +2198,12 @@ Desk Pal này đọc đến phiên bản: {2}
 Bản sao: {3}
 Các thay đổi bây giờ sẽ không được lưu.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>Không tìm thấy tệp cài đặt của bạn, nên Desk Pal đã dùng bản sao lưu từ một lần lưu trước đó. Các thay đổi mới nhất của bạn có thể bị thiếu.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal không đọc được cài đặt của bạn vì tệp bị hỏng. Bản sao lưu từ một lần lưu trước đó đã được dùng, nên các thay đổi mới nhất của bạn có thể bị thiếu. Tệp bị hỏng được giữ là {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Chuỗi ngày của bạn được lưu bởi Desk Pal mới hơn (phiên bản {0}). Phiên bản này sẽ không thay đổi chúng, nên các lần nghỉ bạn ghi bây giờ không được lưu. Tệp mới hơn được giữ là {1}.</value>
   </data>
@@ -2223,6 +2229,9 @@ Các lần nghỉ ghi bây giờ không được lưu.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Tệp chuỗi ngày: {0}
 Tệp bị hỏng được giữ là: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>Không tìm thấy tệp chuỗi ngày của bạn, nên Desk Pal đã dùng bản sao lưu từ một lần lưu trước đó. Các lần nghỉ mới nhất của bạn có thể bị thiếu.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Sao chép chi tiết</value>

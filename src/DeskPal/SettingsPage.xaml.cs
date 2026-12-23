@@ -965,7 +965,7 @@ public sealed partial class SettingsPage : Page
             say(InfoBarSeverity.Warning, Loc.Get("Settings_ImportBad"), Loc.Get("Common_Retry"), Loc.Get("Common_Retry_Tip"), () => _ = retryImport(), Path.GetFileName(path));
             return;
         }
-        if (_hub.File.StatusLine() is { } newer)
+        if (_hub.File.IsNewerVersion && _hub.File.StatusLine() is { } newer)
         {
             // The settings file is from a newer Desk Pal: nothing is saved over it, so an import cannot be kept either.
             var newerDetail = _hub.File.Details() is { } d ? Loc.Format(d.Key, d.Args) : null;

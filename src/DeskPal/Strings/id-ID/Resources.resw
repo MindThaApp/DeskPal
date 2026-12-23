@@ -2198,6 +2198,12 @@ Desk Pal ini membaca hingga versi: {2}
 Salinan: {3}
 Perubahan yang dibuat sekarang tidak disimpan.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>File pengaturan Anda tidak ada, jadi Desk Pal menggunakan cadangan dari penyimpanan sebelumnya. Perubahan terbaru Anda mungkin hilang.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>Desk Pal tidak dapat membaca pengaturan Anda karena filenya rusak. Cadangan dari penyimpanan sebelumnya digunakan, jadi perubahan terbaru Anda mungkin hilang. File yang rusak disimpan sebagai {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Rangkaian Anda disimpan oleh Desk Pal yang lebih baru (versi {0}). Versi ini tidak akan mengubahnya, jadi jeda yang Anda catat sekarang tidak disimpan. File yang lebih baru disimpan sebagai {1}.</value>
   </data>
@@ -2223,6 +2229,9 @@ Jeda yang dicatat sekarang tidak disimpan.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>File rangkaian: {0}
 File rusak disimpan sebagai: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>File rangkaian Anda tidak ada, jadi Desk Pal menggunakan cadangan dari penyimpanan sebelumnya. Jeda terbaru Anda mungkin hilang.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Salin detail</value>

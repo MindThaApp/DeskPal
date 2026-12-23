@@ -2202,6 +2202,12 @@ Este Desk Pal lê até a versão: {2}
 Cópia: {3}
 As alterações feitas agora não são salvas.</value>
   </data>
+  <data name="Settings_Missing_Status_Backup" xml:space="preserve">
+    <value>O arquivo de configurações não foi encontrado, então o Desk Pal usou o backup de um salvamento anterior. Suas alterações mais recentes podem estar faltando.</value>
+  </data>
+  <data name="Settings_Damaged_Status_Backup" xml:space="preserve">
+    <value>O Desk Pal não conseguiu ler suas configurações porque o arquivo estava danificado. O backup de um salvamento anterior foi usado, então suas alterações mais recentes podem estar faltando. O arquivo danificado foi mantido como {0}.</value>
+  </data>
   <data name="State_Newer_Status" xml:space="preserve">
     <value>Suas sequências foram salvas por um Desk Pal mais novo (versão {0}). Esta versão não vai alterá-las, então as pausas registradas agora não são salvas. O arquivo mais novo foi mantido como {1}.</value>
   </data>
@@ -2227,6 +2233,9 @@ As pausas registradas agora não são salvas.</value>
   <data name="State_Damaged_Details" xml:space="preserve">
     <value>Arquivo de sequências: {0}
 Arquivo danificado mantido como: {1}</value>
+  </data>
+  <data name="State_Missing_Status_Backup" xml:space="preserve">
+    <value>O arquivo de sequências não foi encontrado, então o Desk Pal usou o backup de um salvamento anterior. Suas pausas mais recentes podem estar faltando.</value>
   </data>
   <data name="Common_CopyDetails" xml:space="preserve">
     <value>Copiar detalhes</value>
