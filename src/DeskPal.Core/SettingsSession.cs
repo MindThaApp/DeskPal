@@ -16,7 +16,6 @@ public sealed class SettingsSession
     private readonly TimeProvider _time;
     private readonly int _currentVersion;
     private DeskPalSettings? _baseline;
-    private string _baselineJson = "";
 
     // The same enum spelling the settings store writes.
     private static readonly System.Text.Json.JsonSerializerOptions ReadOptions = new() { Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } };
@@ -49,18 +48,26 @@ public sealed class SettingsSession
             _baseline = SettingsTransfer.Snapshot(_live);
             Persist(_baseline);
         }
-        _baselineJson = SettingsTransfer.Export(_baseline);
     }
 
-    // True when the preferences differ from the baseline.
-    public bool IsChanged => _baseline is not null && SettingsTransfer.Export(_live) != _baselineJson;
+    // True when Revert would change something.
+    public bool IsChanged => _baseline is not null && SettingsTransfer.Export(_live) != SettingsTransfer.Export(Target(_baseline));
+
+    // What Revert puts back: the baseline, except that crash reports that are off now stay off. Only the user's own switch turns
+    // them on. Worked out from the live settings each time, so it also holds for a baseline from before a restart.
+    private DeskPalSettings Target(DeskPalSettings baseline)
+    {
+        var target = SettingsTransfer.Snapshot(baseline);
+        if (_live.CrashReports == CrashReportingMode.Never) target.CrashReports = CrashReportingMode.Never;
+        return target;
+    }
 
     // Puts every preference back. The live settings end as the baseline when the save works, and as they were when it does not.
     public ImportOutcome Revert(Func<bool> commit, out Exception? error, Func<bool>? saveSucceeded = null)
     {
         error = null;
         if (_baseline is null) return ImportOutcome.Failed;
-        var outcome = SettingsTransfer.Apply(_live, SettingsTransfer.Snapshot(_baseline), commit, out error, saveSucceeded);
+        var outcome = SettingsTransfer.Apply(_live, Target(_baseline), commit, out error, saveSucceeded);
         if (outcome == ImportOutcome.Applied) Resumed = false;
         return outcome;
     }
@@ -69,7 +76,6 @@ public sealed class SettingsSession
     public void End()
     {
         _baseline = null;
-        _baselineJson = "";
         Resumed = false;
         Clear();
     }

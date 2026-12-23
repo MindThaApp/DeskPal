@@ -1100,7 +1100,7 @@ public partial class App : Application
         var t = StateTempToRestore();
         if (s is null && t is null) return; // nothing to restore any more: no restart
         _restoring = true;
-        if (s is not null) { JsonFileStore.BlockWrites(AppData.SettingsPath); restored |= JsonFileStore.RestoreFromTemp<DeskPalSettings>(AppData.SettingsPath, s); }
+        if (s is not null) { JsonFileStore.BlockWrites(AppData.SettingsPath); restored |= SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings); }
         if (t is not null) { JsonFileStore.BlockWrites(AppData.StatePath); restored |= JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t); }
         Logger.Log("restore unsaved changes: " + restored);
         // The restored choice counts from now on: what still waits must not go out on the way to the restart.
