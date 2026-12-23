@@ -92,7 +92,7 @@ public class ModalAndSentryAuditTests
     }
 
     [Fact]
-    public void ReleaseEmbeddedSymbols_CarryMappedSourcePathsWithoutLocalMachineLeak()
+    public void ReleaseBuild_HasNoDebugDataAndNoSourceLocationsInStackTraces()
     {
         try
         {
@@ -101,12 +101,15 @@ public class ModalAndSentryAuditTests
         catch (Exception ex)
         {
             var trace = ex.StackTrace ?? string.Empty;
-            Assert.Contains("ReleaseEmbeddedSymbols_CarryMappedSourcePathsWithoutLocalMachineLeak", trace, StringComparison.Ordinal);
+            Assert.Contains("ReleaseBuild_HasNoDebugDataAndNoSourceLocationsInStackTraces", trace, StringComparison.Ordinal);
 #if !DEBUG
-            Assert.True(
-                trace.Contains("/_p/", StringComparison.Ordinal) || trace.Contains("/_/", StringComparison.Ordinal),
-                $"Expected deterministic PathMap prefix in Release stacktrace: {trace}");
-            Assert.Contains(":line ", trace, StringComparison.Ordinal);
+            Assert.DoesNotContain(":line ", trace, StringComparison.Ordinal);
+            using (var pe = new System.Reflection.PortableExecutable.PEReader(File.OpenRead(typeof(CommandPalette).Assembly.Location)))
+            {
+                Assert.DoesNotContain(
+                    pe.ReadDebugDirectory(),
+                    e => e.Type == System.Reflection.PortableExecutable.DebugDirectoryEntryType.EmbeddedPortablePdb);
+            }
             Assert.DoesNotContain(@"C:\Dev\", trace, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain(@"C:\Users\", trace, StringComparison.OrdinalIgnoreCase);
 #endif

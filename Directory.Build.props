@@ -51,8 +51,8 @@
     <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
   </PropertyGroup>
   <PropertyGroup Condition="'$(NoPdb)' == 'true'">
-    <DebugType>embedded</DebugType>
-    <DebugSymbols>true</DebugSymbols>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
     <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
   </PropertyGroup>

@@ -70,8 +70,8 @@ public class DocsAndPackagingTests
         Assert.Contains(@"C:\Dev\", xml, StringComparison.Ordinal);
         Assert.Contains("USERPROFILE", xml, StringComparison.Ordinal);
         Assert.Contains("<NoPdb", xml, StringComparison.Ordinal);
-        Assert.Contains("<DebugType>embedded</DebugType>", xml, StringComparison.Ordinal);
-        Assert.Contains("<DebugSymbols>true</DebugSymbols>", xml, StringComparison.Ordinal);
+        Assert.Contains("<DebugType>none</DebugType>", xml, StringComparison.Ordinal);
+        Assert.Contains("<DebugSymbols>false</DebugSymbols>", xml, StringComparison.Ordinal);
         Assert.Contains("<CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>", xml, StringComparison.Ordinal);
         Assert.Contains("<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>", xml, StringComparison.Ordinal);
     }
@@ -364,6 +364,11 @@ public class DocsAndPackagingTests
             if (fileName.StartsWith("DeskPal", StringComparison.OrdinalIgnoreCase) &&
                 fileName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
             {
+                if (HasEmbeddedPdb(bytes))
+                {
+                    hits.Add($"{rel} [EmbeddedPdb] :: Release must hold no debug data");
+                }
+
                 foreach (var doc in ReadEmbeddedPdbDocuments(bytes))
                 {
                     foreach (var needle in needles)
@@ -378,6 +383,13 @@ public class DocsAndPackagingTests
             }
         }
         return hits;
+    }
+
+    private static bool HasEmbeddedPdb(byte[] peBytes)
+    {
+        using var stream = new MemoryStream(peBytes, writable: false);
+        using var pe = new PEReader(stream);
+        return pe.ReadDebugDirectory().Any(e => e.Type == DebugDirectoryEntryType.EmbeddedPortablePdb);
     }
 
     private static List<string> ReadEmbeddedPdbDocuments(byte[] peBytes)
