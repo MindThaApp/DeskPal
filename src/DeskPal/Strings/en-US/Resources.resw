@@ -1715,6 +1715,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Restore</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>Nothing was restored. Desk Pal keeps running with your current settings.</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>Nothing was restored: Desk Pal couldn't save that crash reports are off, and a restart could turn them back on.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Type a command</value>
     <comment>Placeholder of the Ctrl+K command box</comment>

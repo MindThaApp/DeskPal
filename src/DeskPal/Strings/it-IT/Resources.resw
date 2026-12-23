@@ -1715,6 +1715,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Ripristina</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>Non è stato ripristinato nulla. Desk Pal continua con le impostazioni attuali.</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>Non è stato ripristinato nulla: Desk Pal non ha potuto salvare che le segnalazioni di arresto anomalo sono disattivate e un riavvio potrebbe riattivarle.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Digita un comando</value>
   </data>

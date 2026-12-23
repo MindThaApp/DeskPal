@@ -1711,6 +1711,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>กู้คืน</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>ไม่มีการกู้คืนใดๆ Desk Pal ยังทำงานต่อด้วยการตั้งค่าปัจจุบันของคุณ</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>ไม่มีการกู้คืนใดๆ เพราะ Desk Pal บันทึกไม่ได้ว่ารายงานข้อขัดข้องปิดอยู่ และการรีสตาร์ตอาจเปิดรายงานขึ้นอีกครั้ง</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>พิมพ์คำสั่ง</value>
   </data>

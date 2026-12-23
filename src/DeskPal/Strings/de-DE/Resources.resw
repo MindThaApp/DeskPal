@@ -1715,6 +1715,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Wiederherstellen</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>Es wurde nichts wiederhergestellt. Desk Pal läuft mit Ihren aktuellen Einstellungen weiter.</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte nicht speichern, dass Absturzberichte aus sind, und ein Neustart könnte sie wieder einschalten.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Befehl eingeben</value>
   </data>

@@ -1715,6 +1715,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Restaurar</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>Nada foi restaurado. O Desk Pal continua com as suas configurações atuais.</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>Nada foi restaurado: o Desk Pal não conseguiu salvar que os relatórios de falhas estão desativados, e uma reinicialização poderia ativá-los de novo.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Digite um comando</value>
   </data>

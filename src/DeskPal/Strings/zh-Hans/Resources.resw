@@ -1715,6 +1715,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>恢复</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>未恢复任何内容。Desk Pal 将继续使用你当前的设置运行。</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>未恢复任何内容：Desk Pal 无法保存“崩溃报告已关闭”这一选择，重新启动可能会再次打开它。</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>输入命令</value>
   </data>

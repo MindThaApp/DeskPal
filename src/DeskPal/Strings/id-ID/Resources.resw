@@ -1711,6 +1711,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Pulihkan</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>Tidak ada yang dipulihkan. Desk Pal tetap berjalan dengan pengaturan Anda saat ini.</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan bahwa laporan error nonaktif, dan memulai ulang bisa mengaktifkannya lagi.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Ketik perintah</value>
   </data>

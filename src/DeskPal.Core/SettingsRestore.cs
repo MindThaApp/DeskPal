@@ -3,9 +3,56 @@ using System.Text.Json.Nodes;
 
 namespace DeskPal.Core;
 
+/// <summary>How "Restore" ended. Only <see cref="Restart"/> restarts the app.</summary>
+public enum RestoreResult
+{
+    /// <summary>No swap worked: the run goes on as before.</summary>
+    NothingRestored,
+
+    /// <summary>Crash reports are off, that could not be saved, and the next start could read "on": nothing was restored and the run goes on.</summary>
+    ChoiceNotSaved,
+
+    /// <summary>At least one file was restored.</summary>
+    Restart,
+}
+
 /// <summary>Restores settings from a save that did not finish, without turning crash reports on: only the user's own switch does that.</summary>
 public static class SettingsRestore
 {
+    /// <summary>
+    /// Runs the swaps that are on offer (null: none) and says whether the app restarts. When the settings file is not swapped, the
+    /// restart reads it as it is: <paramref name="keepsChoice"/> then saves the settings of this run where needed and says whether crash
+    /// reports that are off stay off. It is asked before the state file is touched, so a "no" leaves everything as it was.
+    /// </summary>
+    public static RestoreResult Run(Func<bool>? settings, Func<bool>? state, Func<bool> keepsChoice)
+    {
+        var restored = settings?.Invoke() == true;
+        if (!restored)
+        {
+            if (state is null) return RestoreResult.NothingRestored;
+            if (!keepsChoice()) return RestoreResult.ChoiceNotSaved;
+        }
+        restored |= state?.Invoke() == true;
+        return restored ? RestoreResult.Restart : RestoreResult.NothingRestored;
+    }
+
+    /// <summary>Runs a swap with saves to <paramref name="path"/> blocked. The block stays when it worked and is taken back when it did not.</summary>
+    public static bool WithSavesBlocked(string path, Func<bool> swap)
+    {
+        var blockedHere = JsonFileStore.BlockWrites(path);
+        var done = false;
+        try { return done = swap(); }
+        finally { if (!done && blockedHere) JsonFileStore.AllowWrites(path); }
+    }
+
+    /// <summary>
+    /// True when crash reports are off now and the next start could have them on: the settings file does not say off. Not while they
+    /// are only off because the file cannot be opened: the choice in it is the user's own.
+    /// </summary>
+    public static bool NextStartMayTurnReportsOn(string path, DeskPalSettings live) =>
+        live.CrashReports == CrashReportingMode.Never && live.CrashChoiceGap != CrashChoiceGap.Locked
+        && JsonFileStore.ReadOnly<DeskPalSettings>(path)?.CrashReports != CrashReportingMode.Never;
+
     /// <summary>
     /// Swaps in a temp file found by <see cref="JsonFileStore.FindNewerTemp{T}"/>. While crash reports are off in
     /// <paramref name="live"/> and the temp has them on, a copy that says off is swapped in instead, in one step, and the temp itself

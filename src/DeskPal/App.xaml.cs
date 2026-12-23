@@ -689,33 +689,39 @@ public partial class App : Application
     {
         if (_stateNoticeShown || _restoring || AppData.OffScreen || _shuttingDown || _stateFile.StatusLine() is not { } line) return;
         _stateNoticeShown = true;
+        ShowDataNotice(Loc.Get("Home_StreakHeader.Text"), Loc.Format(line.Key, line.Args), "state-notice");
+    }
+
+    // A notice about the user's own data, with the way to the data folder.
+    private void ShowDataNotice(string title, string text, string tag)
+    {
         // Without Windows notifications the notice appears in Desk Pal's own card rather than being dropped.
         if (NotificationAvailability.DataNoticeInApp(s_notifications))
         {
             try
             {
                 EnsureCard().ShowNotice(new NudgeCardWindow.Notice(
-                    Loc.Get("Home_StreakHeader.Text"), Loc.Format(line.Key, line.Args),
+                    title, text,
                     Loc.Get("About_DataFolder"), Loc.Get("About_DataFolder_Tip"),
                     () => _ = OffscreenGate.OpenDataFolder()));
-                Logger.Log("state notice shown in the card");
+                Logger.Log(tag + " shown in the card");
             }
-            catch (Exception ex) { Logger.Log("state notice card failed: " + ex.Message); }
+            catch (Exception ex) { Logger.Log(tag + " card failed: " + ex.Message); }
             return;
         }
         try
         {
             var toast = new AppNotificationBuilder()
                 .AddArgument("action", "open-main")
-                .AddText(Loc.Get("Home_StreakHeader.Text"))
-                .AddText(Loc.Format(line.Key, line.Args))
+                .AddText(title)
+                .AddText(text)
                 .AddButton(new AppNotificationButton(Loc.Get("About_DataFolder")).AddArgument("action", "open-data-folder"))
                 .BuildNotification();
-            toast.Tag = "state-notice";
-            toast.Group = "state-notice";
+            toast.Tag = tag;
+            toast.Group = tag;
             ShowToast(toast);
         }
-        catch (Exception ex) { Logger.Log("state notice failed: " + ex.Message); }
+        catch (Exception ex) { Logger.Log(tag + " failed: " + ex.Message); }
     }
 
     private async void PresentAsync(Nudge nudge)
@@ -1097,19 +1103,43 @@ public partial class App : Application
     // The previous files become .bak copies (nothing is deleted). Saving is blocked while Desk Pal restarts so the restored files are not overwritten.
     private void RestoreUnsavedChanges()
     {
-        var restored = false;
+        if (_restoring || _shuttingDown) return;
         var s = SettingsTempToRestore();
         var t = StateTempToRestore();
         if (s is null && t is null) return; // nothing to restore any more: no restart
+        var result = RestoreResult.NothingRestored;
         _restoring = true;
-        if (s is not null) { JsonFileStore.BlockWrites(AppData.SettingsPath); restored |= SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings); }
-        if (t is not null) { JsonFileStore.BlockWrites(AppData.StatePath); restored |= JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t); }
-        Logger.Log("restore unsaved changes: " + restored);
+        try
+        {
+            result = SettingsRestore.Run(
+                s is null ? null : () => SettingsRestore.WithSavesBlocked(AppData.SettingsPath, () => SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings)),
+                t is null ? null : () => SettingsRestore.WithSavesBlocked(AppData.StatePath, () => JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t)),
+                KeepsCrashChoiceAfterRestart);
+        }
+        finally { _restoring = result == RestoreResult.Restart; }
+        Logger.Log("restore unsaved changes: " + result);
+        if (result != RestoreResult.Restart)
+        {
+            var key = result == RestoreResult.ChoiceNotSaved ? "Restore_ChoiceNotSaved" : "Restore_Nothing";
+            _hub.RestoreFailedKey = key;
+            _hub.RaiseChanged(); // Home says it in the restore bar; a change that came in meanwhile is carried out now
+            ShowDataNotice(Loc.Get("Restore_Button"), Loc.Get(key), "restore-failed");
+            return;
+        }
         // The restored choice counts from now on: what still waits must not go out on the way to the restart.
         if (s is not null && new SettingsFile(AppData.SettingsPath, TimeProvider.System).Load().CrashReports == CrashReportingMode.Never) CrashReporting.TurnOff();
         JsonFileStore.BlockWrites(AppData.SettingsPath);
         JsonFileStore.BlockWrites(AppData.StatePath);
         Shutdown(true, []);
+    }
+
+    // The settings file stays as it is and the restart reads it: what is only in memory is saved first. False when crash reports are
+    // off and the next start could still have them on.
+    private bool KeepsCrashChoiceAfterRestart()
+    {
+        bool AtRisk() => !_settingsFile.IsNewerVersion && SettingsRestore.NextStartMayTurnReportsOn(AppData.SettingsPath, _settings);
+        if ((_hub.SaveBlocked || AtRisk()) && !_hub.ResumeSettings()) _hub.Commit(reminders: false);
+        return !AtRisk();
     }
 
     private async Task RefreshProAsync(bool force)

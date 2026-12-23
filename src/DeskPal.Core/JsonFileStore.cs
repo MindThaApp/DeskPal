@@ -192,8 +192,11 @@ public static class JsonFileStore
         }
     }
 
-    /// <summary>Stops Save writing this path for the rest of the run (used while the app restarts to swap in a restored file).</summary>
-    public static void BlockWrites(string path) => Protected[Key(path)] = 0;
+    /// <summary>Stops Save writing this path (used while the app restarts to swap in a restored file). True when it could write it until now.</summary>
+    public static bool BlockWrites(string path) => Protected.TryAdd(Key(path), 0);
+
+    /// <summary>Takes back a <see cref="BlockWrites"/> that returned true. Never for a path that was blocked before: that file could not be read.</summary>
+    internal static void AllowWrites(string path) => Protected.TryRemove(Key(path), out _);
 
     // The newest write time of the main file and its .bak: a temp older than both is stale, even when the main file is missing.
     private static DateTime Baseline(string path)

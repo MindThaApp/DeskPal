@@ -932,7 +932,7 @@ public sealed partial class HomePage : Page, IDisposable
             SaveFolderLink);
 
         RestoreBar.Title = Loc.Get("Restore_Title");
-        NoticeBar.SetContent(RestoreBar, Loc.Get("Restore_Body"));
+        NoticeBar.SetContent(RestoreBar, Loc.Get(_restoreTextKey));
         RestoreButton.Content = Loc.Get("Restore_Button");
         ToolTipService.SetToolTip(RestoreButton, Loc.Get("Restore_Button"));
         AutomationProperties.SetName(RestoreButton, Loc.Get("Restore_Button"));
@@ -949,6 +949,8 @@ public sealed partial class HomePage : Page, IDisposable
         AutomationProperties.SetHelpText(NextUpSettingsButton, Loc.Get("Home_OpenSettingsTip"));
     }
 
+    private string _restoreTextKey = "Restore_Body";
+
     private void RefreshStatusBars()
     {
         if (!_ctx.Hub.TrayIconFailed) _trayBarDismissed = false;
@@ -963,6 +965,12 @@ public sealed partial class HomePage : Page, IDisposable
 
         var pendingRestore = _ctx.Hub.HasPendingRestore?.Invoke() == true;
         var showRestore = pendingRestore && !_restoreBarDismissed;
+        // After a try that restored nothing, the bar says so; the button stays, because the file may only have been in use.
+        if (_ctx.Hub.RestoreFailedKey is { } failed && failed != _restoreTextKey)
+        {
+            _restoreTextKey = failed;
+            NoticeBar.SetContent(RestoreBar, Loc.Get(failed));
+        }
         RestoreBar.IsOpen = showRestore;
         RestoreBar.Visibility = showRestore ? Visibility.Visible : Visibility.Collapsed;
     }

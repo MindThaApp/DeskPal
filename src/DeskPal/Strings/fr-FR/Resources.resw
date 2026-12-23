@@ -1715,6 +1715,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Restaurer</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>Rien n'a été restauré. Desk Pal continue avec vos réglages actuels.</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>Rien n'a été restauré : Desk Pal n'a pas pu enregistrer que les rapports d'incident sont désactivés, et un redémarrage pourrait les réactiver.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Saisissez une commande</value>
   </data>

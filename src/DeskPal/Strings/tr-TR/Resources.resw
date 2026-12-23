@@ -1715,6 +1715,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Geri yükle</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>Hiçbir şey geri yüklenmedi. Desk Pal geçerli ayarlarınla çalışmaya devam ediyor.</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>Hiçbir şey geri yüklenmedi: Desk Pal çökme raporlarının kapalı olduğunu kaydedemedi ve yeniden başlatma onları tekrar açabilirdi.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Bir komut yazın</value>
   </data>

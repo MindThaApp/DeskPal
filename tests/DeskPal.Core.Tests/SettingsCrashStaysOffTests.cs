@@ -230,6 +230,77 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
         Assert.DoesNotContain("JsonFileStore.Save(", File.ReadAllText(Path.Combine(TestRepo.Root(), "src", "DeskPal.Core", "SettingsRestore.cs")), StringComparison.Ordinal);
     }
 
+    // --- Restart after a restore, or not ---
+
+    [Theory]
+    // settings and state: null = not on offer, otherwise whether the swap works
+    [InlineData(false, null, true, RestoreResult.NothingRestored)]
+    [InlineData(null, false, true, RestoreResult.NothingRestored)]
+    [InlineData(false, false, true, RestoreResult.NothingRestored)]
+    [InlineData(true, null, false, RestoreResult.Restart)]
+    [InlineData(true, false, false, RestoreResult.Restart)]
+    [InlineData(null, true, true, RestoreResult.Restart)]
+    [InlineData(false, true, true, RestoreResult.Restart)]
+    [InlineData(null, true, false, RestoreResult.ChoiceNotSaved)]
+    [InlineData(false, true, false, RestoreResult.ChoiceNotSaved)]
+    public void TheAppRestarts_OnlyWhenSomethingWasRestored_AndOffStaysOff(bool? settings, bool? state, bool keepsChoice, RestoreResult expected)
+    {
+        var stateTried = false;
+        var result = SettingsRestore.Run(
+            settings is { } s ? () => s : null,
+            state is { } t ? () => { stateTried = true; return t; } : null,
+            () => keepsChoice);
+        Assert.Equal(expected, result);
+        if (expected == RestoreResult.ChoiceNotSaved) Assert.False(stateTried); // nothing is touched then
+    }
+
+    [Fact]
+    public void ARestoreThatFails_BlocksNoSave_HoweverOftenItIsTried()
+    {
+        var (file, live) = StartWith(CrashReportingMode.Never);
+        var temp = Temp(CrashReportingMode.Always, ", \"StretchMinutes\": 60"); // a name twice: this offer never works
+        for (var click = 0; click < 2; click++)
+        {
+            Assert.Equal(RestoreResult.NothingRestored, SettingsRestore.Run(
+                () => SettingsRestore.WithSavesBlocked(SettingsPath, () => SettingsRestore.FromTemp(SettingsPath, temp, live)), null, static () => true));
+            Assert.False(JsonFileStore.IsWriteProtected(SettingsPath));
+        }
+        live.StretchMinutes = 80;
+        Assert.True(Save(file, live));
+        Assert.Equal(80, NextStart().StretchMinutes);
+    }
+
+    [Fact]
+    public void SavesStayBlocked_AfterASwap_AndWhereTheyWereBlockedBefore()
+    {
+        Assert.True(SettingsRestore.WithSavesBlocked(SettingsPath, static () => true));
+        Assert.True(JsonFileStore.IsWriteProtected(SettingsPath));
+        Assert.False(SettingsRestore.WithSavesBlocked(SettingsPath, static () => false));
+        Assert.True(JsonFileStore.IsWriteProtected(SettingsPath));
+    }
+
+    [Fact]
+    public void SwitchedOffButNotSaved_IsARiskUntilTheSaveWorks()
+    {
+        var (file, live) = StartWith(CrashReportingMode.Always);
+        Assert.False(SettingsRestore.NextStartMayTurnReportsOn(SettingsPath, live));
+        live.ChooseCrashReports(on: false);
+        Assert.True(SettingsRestore.NextStartMayTurnReportsOn(SettingsPath, live));
+        Assert.True(Save(file, live));
+        Assert.False(SettingsRestore.NextStartMayTurnReportsOn(SettingsPath, live));
+    }
+
+    [Fact]
+    public void OffOnlyBecauseTheFileIsLocked_IsNoRisk_ButTheUsersOwnOffIs()
+    {
+        JsonFileStore.Save(SettingsPath, New(CrashReportingMode.Always));
+        var live = New(CrashReportingMode.Never);
+        live.CrashChoiceGap = CrashChoiceGap.Locked;
+        Assert.False(SettingsRestore.NextStartMayTurnReportsOn(SettingsPath, live));
+        live.ChooseCrashReports(on: false);
+        Assert.True(SettingsRestore.NextStartMayTurnReportsOn(SettingsPath, live));
+    }
+
     // --- Resets and imports ---
 
     [Fact]

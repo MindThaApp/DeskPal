@@ -1715,6 +1715,12 @@
   <data name="Restore_Button" xml:space="preserve">
     <value>Terugzetten</value>
   </data>
+  <data name="Restore_Nothing" xml:space="preserve">
+    <value>Er is niets teruggezet. Desk Pal gaat verder met je huidige instellingen.</value>
+  </data>
+  <data name="Restore_ChoiceNotSaved" xml:space="preserve">
+    <value>Er is niets teruggezet: Desk Pal kon niet opslaan dat crashrapporten uit staan, en een herstart zou ze weer kunnen aanzetten.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Typ een opdracht</value>
   </data>

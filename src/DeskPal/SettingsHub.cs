@@ -68,6 +68,9 @@ public sealed class SettingsHub
     public Func<bool>? HasPendingRestore { get; set; }
     public Action? RestorePending { get; set; }
 
+    // The text (resource key) that says why the last Restore restored nothing; null when none was tried in this run.
+    public string? RestoreFailedKey { get; set; }
+
     // True when settings could not be read/written cleanly and changes may not persist.
     // A newer file is its own state with its own status line (SettingsFile.StatusLine), not "could not save".
     public bool SaveBlocked { get; private set; }
