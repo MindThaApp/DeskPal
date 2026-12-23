@@ -68,6 +68,8 @@ public sealed class TrayPanelHost
     private double _scale = 1;
     // The tallest the panel may be, in pixels.
     private int _room;
+    // How often the window was really moved or sized since it opened; debug runs log it.
+    private int _moves;
 
     // Panels whose content widens with the text size change this before Show or Relayout.
     public int WidthDip { get => _widthDip; set => _widthDip = value; }
@@ -116,6 +118,7 @@ public sealed class TrayPanelHost
     {
         _anchor = anchor;
         _sizing.Open();
+        _moves = 0;
         _controller.Show(Layout);
     }
 
@@ -206,7 +209,13 @@ public sealed class TrayPanelHost
         }
         x = Math.Max(work.Left + gap, Math.Min(x, work.Right - w - gap));
         y = PanelFit.Vertical(wanted, work.Top, work.Bottom, gap, y).Top;
-        _window.AppWindow.MoveAndResize(new RectInt32(x, y, w, h));
+        var window = _window.AppWindow;
+        if (window.Position.X != x || window.Position.Y != y || window.Size.Width != w || window.Size.Height != h)
+        {
+            window.MoveAndResize(new RectInt32(x, y, w, h));
+            _moves++;
+            if (AppData.IsDebugRun) Logger.Log($"panel move {_moves} since opening, {_window.GetType().Name}: {x},{y} {w}x{h}");
+        }
         return new PanelPlacement(new RectInt32(x, y, w, h),
             new RectInt32(work.Left, work.Top, work.Right - work.Left, work.Bottom - work.Top), edge, scale,
             new RectInt32(anchor.Left, anchor.Top, anchor.Right - anchor.Left, anchor.Bottom - anchor.Top));
