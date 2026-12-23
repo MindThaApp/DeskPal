@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using DeskPal.Core;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Portal.Shell.Flyouts;
@@ -128,7 +129,8 @@ public sealed class TrayPanelHost
         var gap = (int)Math.Round(GapDip * scale);
         var w = (int)Math.Round(_widthDip * scale);
         if (w > work.Right - work.Left - 2 * gap) w = work.Right - work.Left - 2 * gap;
-        var h = Math.Min((int)Math.Ceiling(_root.DesiredSize.Height * scale), work.Bottom - work.Top - 2 * gap);
+        var fit = PanelFit.Vertical(_root.DesiredSize.Height, scale, work.Top, work.Bottom, gap, 0);
+        var h = fit.Height;
         var cx = (anchor.Left + anchor.Right) / 2;
         var cy = (anchor.Top + anchor.Bottom) / 2;
         var mon = info.Monitor;
@@ -154,7 +156,7 @@ public sealed class TrayPanelHost
             default: x = work.Left + gap; y = cy - h / 2; break;
         }
         x = Math.Max(work.Left + gap, Math.Min(x, work.Right - w - gap));
-        y = Math.Max(work.Top + gap, Math.Min(y, work.Bottom - h - gap));
+        y = PanelFit.Vertical(_root.DesiredSize.Height, scale, work.Top, work.Bottom, gap, y).Top;
         _window.AppWindow.MoveAndResize(new RectInt32(x, y, w, h));
         var placement = new PanelPlacement(new RectInt32(x, y, w, h),
             new RectInt32(work.Left, work.Top, work.Right - work.Left, work.Bottom - work.Top), edge, scale,
