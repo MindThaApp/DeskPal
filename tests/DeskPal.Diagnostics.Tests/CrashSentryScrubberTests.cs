@@ -9,6 +9,7 @@ using Sentry.Protocol.Envelopes;
 
 namespace DeskPal.Diagnostics.Tests;
 
+[Collection(SentrySdkCollection.Name)]
 public sealed class CrashSentryScrubberTests
 {
     private static CrashReportRedactor MakeRedactor() =>
@@ -322,14 +323,14 @@ public sealed class CrashSentryScrubberTests
         try
         {
             var transport = new MemoryTransport();
-            using (StartSdk(CrashReportCache.Folder(root), transport)) await SentrySdk.FlushAsync(TimeSpan.FromSeconds(3));
+            using (StartSdk(CrashReportCache.Folder(root), transport)) await SentrySendHarness.Flush(3);
             Assert.Empty(transport.Sent);
 
             using (StartSdk(CrashReportCache.Folder(root), transport))
             {
                 var inner = new IOException(@"Cannot open C:\Users\Alice\x.pdf") { HelpLink = "file:///C:/Users/Alice/help.htm" };
                 SentrySdk.CaptureException(new AggregateException(@"Failed at D:\Bella Jones\y", inner));
-                await SentrySdk.FlushAsync(TimeSpan.FromSeconds(3));
+                await SentrySendHarness.Flush(3);
             }
             var report = Assert.Single(transport.Sent);
             Assert.Contains("System.IO.IOException", report);
@@ -357,7 +358,7 @@ public sealed class CrashSentryScrubberTests
             }))
             {
                 SentrySdk.CaptureException(new IOException(@"Cannot open C:\Users\Alice\x.pdf"));
-                await SentrySdk.FlushAsync(TimeSpan.FromSeconds(1));
+                await SentrySendHarness.Flush(1);
             }
             Assert.NotEmpty(Directory.EnumerateFiles(oldFolder, "*.envelope", SearchOption.AllDirectories));
 
@@ -367,7 +368,7 @@ public sealed class CrashSentryScrubberTests
             using (StartSdk(CrashReportCache.Folder(root), transport))
             {
                 await Task.Delay(1000);
-                await SentrySdk.FlushAsync(TimeSpan.FromSeconds(3));
+                await SentrySendHarness.Flush(3);
             }
             Assert.Empty(transport.Sent);
             Assert.False(Directory.Exists(oldFolder));

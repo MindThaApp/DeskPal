@@ -66,4 +66,7 @@ internal static class SentrySendHarness
     {
         for (var i = 0; i < count; i++) SentrySdk.CaptureException(new InvalidOperationException("report " + i));
     }
+
+    // Never "await SentrySdk.FlushAsync()": what follows would run on the library's own sending thread, where closing sends nothing.
+    public static Task Flush(int seconds) => Task.Run(() => SentrySdk.Flush(TimeSpan.FromSeconds(seconds)));
 }

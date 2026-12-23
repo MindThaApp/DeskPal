@@ -116,7 +116,7 @@ public sealed class CrashSendGateTests
         using (SentrySendHarness.Start(new CrashSendGate(after), cache))
         {
             SentrySendHarness.Report(1);
-            await SentrySdk.FlushAsync(TimeSpan.FromSeconds(5));
+            await SentrySendHarness.Flush(5);
         }
         Assert.Equal(1, after.Requests);
     }

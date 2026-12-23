@@ -76,7 +76,7 @@ public sealed class CrashSwitchOffTests
         using (StartSdk(second, root.Cache))
         {
             SentrySendHarness.Report(1);
-            await SentrySdk.FlushAsync(TimeSpan.FromSeconds(5));
+            await SentrySendHarness.Flush(5);
         }
         Assert.Equal([0, 1], networks.Select(static n => n.Requests));
     }
