@@ -1710,13 +1710,13 @@
     <value>Je laatste wijzigingen terugzetten?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>Een opslag is vorige keer niet voltooid en er is een nieuwere kopie van je instellingen bewaard. Terugzetten? Desk Pal start opnieuw.</value>
+    <value>Een opslag is vorige keer niet voltooid en er is een nieuwere kopie van je gegevens bewaard. Terugzetten? Desk Pal start opnieuw.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Terugzetten</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Er is niets teruggezet. Desk Pal gaat verder met je huidige instellingen. Je kunt het opnieuw proberen.</value>
+    <value>Er is niets teruggezet: Desk Pal kon {0} niet vervangen. Het bestand is misschien alleen-lezen of geopend in een andere app. Controleer dat en probeer het opnieuw.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Er is niets teruggezet: Desk Pal kon niet opslaan dat crashrapporten uit staan, en een herstart zou ze weer kunnen aanzetten.</value>

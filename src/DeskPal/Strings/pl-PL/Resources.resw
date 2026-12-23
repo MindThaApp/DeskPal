@@ -1710,13 +1710,13 @@
     <value>Przywrócić ostatnie zmiany?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>Ostatnio zapis nie został ukończony i zachowano nowszą kopię ustawień. Przywrócić ją? Desk Pal uruchomi się ponownie.</value>
+    <value>Ostatnio zapis nie został ukończony i zachowano nowszą kopię danych. Przywrócić ją? Desk Pal uruchomi się ponownie.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Przywróć</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Niczego nie przywrócono. Desk Pal działa dalej z bieżącymi ustawieniami. Możesz spróbować ponownie.</value>
+    <value>Niczego nie przywrócono: Desk Pal nie mógł zastąpić pliku {0}. Plik może być tylko do odczytu lub otwarty w innej aplikacji. Sprawdź to i spróbuj ponownie.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Niczego nie przywrócono: Desk Pal nie mógł zapisać, że raporty o awariach są wyłączone, a ponowne uruchomienie mogłoby je znów włączyć.</value>

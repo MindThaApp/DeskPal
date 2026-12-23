@@ -1710,13 +1710,13 @@
     <value>Restore your latest changes?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>A save didn't finish last time, and a newer copy of your settings was kept. Restore it? Desk Pal will restart.</value>
+    <value>A save didn't finish last time, and a newer copy of your data was kept. Restore it? Desk Pal will restart.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Restore</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Nothing was restored. Desk Pal keeps running with your current settings. You can try again.</value>
+    <value>Nothing was restored: Desk Pal couldn't replace {0}. The file may be read-only or open in another app. Check that, then try again.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Nothing was restored: Desk Pal couldn't save that crash reports are off, and a restart could turn them back on.</value>

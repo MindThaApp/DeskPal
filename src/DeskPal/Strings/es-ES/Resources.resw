@@ -1710,13 +1710,13 @@
     <value>¿Restaurar tus últimos cambios?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>La última vez no terminó un guardado y se conservó una copia más reciente de tus ajustes. ¿Restaurarla? Desk Pal se reiniciará.</value>
+    <value>La última vez no terminó un guardado y se conservó una copia más reciente de tus datos. ¿Restaurarla? Desk Pal se reiniciará.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Restaurar</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>No se restauró nada. Desk Pal sigue funcionando con tus ajustes actuales. Puedes volver a intentarlo.</value>
+    <value>No se restauró nada: Desk Pal no pudo reemplazar {0}. Puede que el archivo sea de solo lectura o esté abierto en otra aplicación. Compruébalo y vuelve a intentarlo.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>No se restauró nada: Desk Pal no pudo guardar que los informes de errores están desactivados, y un reinicio podría volver a activarlos.</value>

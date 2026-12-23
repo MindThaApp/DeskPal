@@ -1706,13 +1706,13 @@
     <value>要還原你最近的變更嗎？</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>上次有一次儲存沒有完成，並保留了較新的設定副本。要還原嗎？Desk Pal 將重新啟動。</value>
+    <value>上次有一次儲存沒有完成，並保留了較新的資料副本。要還原嗎？Desk Pal 將重新啟動。</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>還原</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>未還原任何內容。Desk Pal 會繼續使用你目前的設定執行。你可以再試一次。</value>
+    <value>未還原任何內容：Desk Pal 無法取代 {0}。該檔案可能是唯讀，或正在其他應用程式中開啟。請檢查後再試一次。</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>未還原任何內容：Desk Pal 無法儲存「當機報告已關閉」這個選擇，重新啟動可能會再次開啟它。</value>

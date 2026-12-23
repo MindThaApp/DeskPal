@@ -1706,13 +1706,13 @@
     <value>Pulihkan perubahan terbaru Anda?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>Penyimpanan terakhir tidak selesai dan salinan pengaturan yang lebih baru tersimpan. Pulihkan? Desk Pal akan dimulai ulang.</value>
+    <value>Penyimpanan terakhir tidak selesai dan salinan data Anda yang lebih baru tersimpan. Pulihkan? Desk Pal akan dimulai ulang.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Pulihkan</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Tidak ada yang dipulihkan. Desk Pal tetap berjalan dengan pengaturan Anda saat ini. Anda dapat mencoba lagi.</value>
+    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat mengganti {0}. File mungkin hanya-baca atau sedang dibuka di aplikasi lain. Periksa hal itu, lalu coba lagi.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan bahwa laporan error nonaktif, dan memulai ulang bisa mengaktifkannya lagi.</value>

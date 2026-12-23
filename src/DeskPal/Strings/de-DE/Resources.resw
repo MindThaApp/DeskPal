@@ -1710,13 +1710,13 @@
     <value>Letzte Änderungen wiederherstellen?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>Ein Speichervorgang wurde beim letzten Mal nicht abgeschlossen, und eine neuere Kopie Ihrer Einstellungen blieb erhalten. Wiederherstellen? Desk Pal wird neu gestartet.</value>
+    <value>Ein Speichervorgang wurde beim letzten Mal nicht abgeschlossen, und eine neuere Kopie Ihrer Daten blieb erhalten. Wiederherstellen? Desk Pal wird neu gestartet.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Wiederherstellen</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Es wurde nichts wiederhergestellt. Desk Pal läuft mit Ihren aktuellen Einstellungen weiter. Sie können es erneut versuchen.</value>
+    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte {0} nicht ersetzen. Die Datei ist möglicherweise schreibgeschützt oder in einer anderen App geöffnet. Prüfen Sie das und versuchen Sie es dann erneut.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Es wurde nichts wiederhergestellt: Desk Pal konnte nicht speichern, dass Absturzberichte aus sind, und ein Neustart könnte sie wieder einschalten.</value>

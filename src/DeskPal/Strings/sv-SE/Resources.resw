@@ -1706,13 +1706,13 @@
     <value>Återställa dina senaste ändringar?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>En sparning blev inte klar förra gången och en nyare kopia av dina inställningar finns kvar. Återställa den? Desk Pal startar om.</value>
+    <value>En sparning blev inte klar förra gången och en nyare kopia av dina data finns kvar. Återställa den? Desk Pal startar om.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Återställ</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Inget återställdes. Desk Pal fortsätter med dina nuvarande inställningar. Du kan försöka igen.</value>
+    <value>Inget återställdes: Desk Pal kunde inte ersätta {0}. Filen kan vara skrivskyddad eller öppen i en annan app. Kontrollera det och försök igen.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Inget återställdes: Desk Pal kunde inte spara att kraschrapporter är av, och en omstart skulle kunna slå på dem igen.</value>

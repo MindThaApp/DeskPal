@@ -1710,13 +1710,13 @@
     <value>Son değişiklikleriniz geri yüklensin mi?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>Geçen sefer bir kayıt tamamlanmadı ve ayarlarınızın daha yeni bir kopyası saklandı. Geri yüklensin mi? Desk Pal yeniden başlayacak.</value>
+    <value>Geçen sefer bir kayıt tamamlanmadı ve verilerinizin daha yeni bir kopyası saklandı. Geri yüklensin mi? Desk Pal yeniden başlayacak.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Geri yükle</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Hiçbir şey geri yüklenmedi. Desk Pal geçerli ayarlarınızla çalışmaya devam ediyor. Yeniden deneyebilirsiniz.</value>
+    <value>Hiçbir şey geri yüklenmedi: Desk Pal {0} dosyasını değiştiremedi. Dosya salt okunur veya başka bir uygulamada açık olabilir. Bunu kontrol edip yeniden deneyin.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Hiçbir şey geri yüklenmedi: Desk Pal çökme raporlarının kapalı olduğunu kaydedemedi ve yeniden başlatma onları tekrar açabilirdi.</value>

@@ -1710,13 +1710,13 @@
     <value>最新の変更を復元しますか?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>前回、保存が完了せず、より新しい設定のコピーが残っていました。復元しますか? Desk Pal は再起動します。</value>
+    <value>前回、保存が完了せず、より新しいデータのコピーが残っていました。復元しますか? Desk Pal は再起動します。</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>復元</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>何も復元されませんでした。Desk Pal は現在の設定のまま動作を続けます。もう一度試すことができます。</value>
+    <value>何も復元されませんでした。Desk Pal は {0} を置き換えられませんでした。ファイルが読み取り専用か、別のアプリで開かれている可能性があります。確認してから、もう一度お試しください。</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>何も復元されませんでした。クラッシュレポートがオフであることを保存できず、再起動すると再びオンになる可能性があるためです。</value>

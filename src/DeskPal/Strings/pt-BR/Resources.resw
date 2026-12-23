@@ -1710,13 +1710,13 @@
     <value>Restaurar suas últimas alterações?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>Um salvamento não terminou da última vez e uma cópia mais recente das suas configurações foi mantida. Restaurá-la? O Desk Pal será reiniciado.</value>
+    <value>Um salvamento não terminou da última vez e uma cópia mais recente dos seus dados foi mantida. Restaurá-la? O Desk Pal será reiniciado.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Restaurar</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Nada foi restaurado. O Desk Pal continua com as suas configurações atuais. Você pode tentar de novo.</value>
+    <value>Nada foi restaurado: o Desk Pal não conseguiu substituir {0}. O arquivo pode ser somente leitura ou estar aberto em outro aplicativo. Verifique isso e tente de novo.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Nada foi restaurado: o Desk Pal não conseguiu salvar que os relatórios de falhas estão desativados, e uma reinicialização poderia ativá-los de novo.</value>

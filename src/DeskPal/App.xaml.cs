@@ -1094,7 +1094,7 @@ public partial class App : Application
     {
         if (AppData.IsDebugRun) return false;
         var offer = (SettingsTempToRestore(), StateTempToRestore());
-        if (offer != _failedOffer) _hub.RestoreFailedKey = null;
+        if (offer != _failedOffer) _hub.RestoreFailed = null;
         return offer is not (null, null);
     }
 
@@ -1164,18 +1164,11 @@ public partial class App : Application
             Shutdown(true, []);
             return;
         }
-        var key = result switch
-        {
-            RestoreResult.ChoiceNotSaved => "Restore_ChoiceNotSaved",
-            RestoreResult.SettingsNotSaved => "Restore_SettingsNotSaved",
-            RestoreResult.StateNotSaved => "Restore_StateNotSaved",
-            RestoreResult.SettingsOnly => "Restore_SettingsOnly",
-            _ => "Restore_Nothing",
-        };
+        var failure = new RestoreFailure(result, s is not null ? AppData.SettingsPath : AppData.StatePath);
         _failedOffer = (SettingsTempToRestore(), StateTempToRestore());
-        _hub.RestoreFailedKey = key;
+        _hub.RestoreFailed = failure;
         _hub.RaiseChanged(); // Home says it in the restore bar; a change that came in meanwhile is carried out now
-        ShowDataNotice(Loc.Get("Restore_Button"), Loc.Get(key), "restore-failed");
+        ShowDataNotice(Loc.Get("Restore_Button"), Loc.Format(failure.Key, failure.Args), "restore-failed");
     }
 
     private bool SaveSettingsBeforeRestore()

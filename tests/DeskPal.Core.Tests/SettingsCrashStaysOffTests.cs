@@ -290,6 +290,36 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
         Assert.Equal((expected, steps), (result, string.Join(", ", log)));
     }
 
+    // --- What Home says after a try that did not work ---
+
+    [Fact]
+    public void AFailedSwap_NamesTheFile_AndEveryFailureHasItsOwnTextInEveryLanguage()
+    {
+        var failures = Enum.GetValues<RestoreResult>().Where(static r => r != RestoreResult.Restart).Select(r => new RestoreFailure(r, SettingsPath)).ToList();
+        Assert.Equal(failures.Count, failures.Select(static f => f.Key).Distinct().Count());
+        Assert.Equal("settings.json", Assert.Single(failures.Single(static f => f.Result == RestoreResult.NothingRestored).Args));
+        foreach (var dir in Directory.GetDirectories(TestRepo.App("Strings")))
+        {
+            var strings = System.Xml.Linq.XDocument.Load(Path.Combine(dir, "Resources.resw")).Root!.Elements("data").ToLookup(e => (string)e.Attribute("name")!, e => (string)e.Element("value")!);
+            foreach (var f in failures) Assert.Equal(f.Args.Length == 1, Assert.Single(strings[f.Key]).Contains("{0}", StringComparison.Ordinal));
+        }
+    }
+
+    [Fact]
+    public void TurningReportsOn_EndsOnlyTheFailureAboutThatChoice()
+    {
+        var choice = new RestoreFailure(RestoreResult.ChoiceNotSaved, SettingsPath);
+        var other = new RestoreFailure(RestoreResult.SettingsNotSaved, SettingsPath);
+        Assert.Null(RestoreFailure.AfterChoice(choice, on: true));
+        Assert.Same(choice, RestoreFailure.AfterChoice(choice, on: false));
+        Assert.Same(other, RestoreFailure.AfterChoice(other, on: true));
+    }
+
+    // A closed bar opens again after a second failure with the same reason: each try is a new object, and Home compares references.
+    [Fact]
+    public void Home_SeesASecondFailureWithTheSameReason() =>
+        Assert.Contains("!ReferenceEquals(_ctx.Hub.RestoreFailed, _restoreFailed)", TestRepo.ReadApp("HomePage.xaml.cs"), StringComparison.Ordinal);
+
     // --- The same with real files ---
 
     private string StatePath => Path.Combine(_dir, "state.json");
@@ -330,7 +360,7 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     private int StateAtNextStart() => new StateFile(StatePath, TimeProvider.System).Load().CarePoints;
 
     private Dictionary<string, string> Everything() =>
-        Directory.GetFiles(_dir).ToDictionary(f => Path.GetFileName(f), File.ReadAllText);
+        Directory.GetFiles(_dir).ToDictionary(f => Path.GetFileName(f), f => File.ReadAllText(f));
 
     private bool KeptCopy(string file, string text) =>
         Directory.GetFiles(_dir, file + ".before-restore-*").Any(f => File.ReadAllText(f).Contains(text, StringComparison.Ordinal));

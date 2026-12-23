@@ -1706,13 +1706,13 @@
     <value>Khôi phục các thay đổi mới nhất?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>Lần trước có một lần lưu chưa hoàn tất và một bản sao cài đặt mới hơn đã được giữ lại. Khôi phục không? Desk Pal sẽ khởi động lại.</value>
+    <value>Lần trước có một lần lưu chưa hoàn tất và một bản sao dữ liệu mới hơn của bạn đã được giữ lại. Khôi phục không? Desk Pal sẽ khởi động lại.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Khôi phục</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Chưa khôi phục gì. Desk Pal tiếp tục chạy với cài đặt hiện tại của bạn. Bạn có thể thử lại.</value>
+    <value>Chưa khôi phục gì: Desk Pal không thể thay thế {0}. Tệp có thể ở chế độ chỉ đọc hoặc đang mở trong ứng dụng khác. Hãy kiểm tra rồi thử lại.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Chưa khôi phục gì: Desk Pal không thể lưu việc báo cáo sự cố đang tắt, và khởi động lại có thể bật lại chúng.</value>

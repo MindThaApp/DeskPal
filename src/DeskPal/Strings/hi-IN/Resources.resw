@@ -1706,13 +1706,13 @@
     <value>अपने नवीनतम बदलाव वापस लाएँ?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>पिछली बार एक सेव पूरा नहीं हुआ और आपकी सेटिंग्स की एक नई प्रति रखी गई। इसे वापस लाएँ? Desk Pal फिर से शुरू होगा।</value>
+    <value>पिछली बार एक सेव पूरा नहीं हुआ और आपके डेटा की एक नई प्रति रखी गई। इसे वापस लाएँ? Desk Pal फिर से शुरू होगा।</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>वापस लाएँ</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>कुछ भी वापस नहीं लाया गया। Desk Pal आपकी मौजूदा सेटिंग्स के साथ चलता रहेगा। आप फिर से कोशिश कर सकते हैं।</value>
+    <value>कुछ भी वापस नहीं लाया गया: Desk Pal {0} को बदल नहीं सका। फ़ाइल केवल-पढ़ने योग्य हो सकती है या किसी दूसरे ऐप में खुली हो सकती है। इसे जाँचें, फिर दोबारा कोशिश करें।</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>कुछ भी वापस नहीं लाया गया: Desk Pal यह सहेज नहीं सका कि क्रैश रिपोर्ट बंद हैं, और रीस्टार्ट से वे फिर चालू हो सकती थीं।</value>

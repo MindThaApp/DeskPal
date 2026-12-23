@@ -932,7 +932,7 @@ public sealed partial class HomePage : Page, IDisposable
             SaveFolderLink);
 
         RestoreBar.Title = Loc.Get("Restore_Title");
-        NoticeBar.SetContent(RestoreBar, Loc.Get(_restoreTextKey));
+        NoticeBar.SetContent(RestoreBar, RestoreText(_restoreFailed));
         RestoreButton.Content = Loc.Get("Restore_Button");
         ToolTipService.SetToolTip(RestoreButton, Loc.Get("Restore_Button"));
         AutomationProperties.SetName(RestoreButton, Loc.Get("Restore_Button"));
@@ -949,7 +949,9 @@ public sealed partial class HomePage : Page, IDisposable
         AutomationProperties.SetHelpText(NextUpSettingsButton, Loc.Get("Home_OpenSettingsTip"));
     }
 
-    private string _restoreTextKey = "Restore_Body";
+    private RestoreFailure? _restoreFailed;
+
+    private static string RestoreText(RestoreFailure? failed) => failed is null ? Loc.Get("Restore_Body") : Loc.Format(failed.Key, failed.Args);
 
     private void RefreshStatusBars()
     {
@@ -964,14 +966,13 @@ public sealed partial class HomePage : Page, IDisposable
         SaveBlockedBar.Visibility = showSave ? Visibility.Visible : Visibility.Collapsed;
 
         var pendingRestore = _ctx.Hub.HasPendingRestore?.Invoke() == true;
-        // After a try that restored nothing, the bar says so, also when it was closed before; the button stays, because the file may
-        // only have been in use.
-        var restoreText = _ctx.Hub.RestoreFailedKey ?? "Restore_Body";
-        if (restoreText != _restoreTextKey)
+        // After a try that did not work, the bar says so, also when it was closed before and when the reason is the same as last time;
+        // the button stays, because the file may only have been in use.
+        if (!ReferenceEquals(_ctx.Hub.RestoreFailed, _restoreFailed))
         {
-            _restoreTextKey = restoreText;
-            NoticeBar.SetContent(RestoreBar, Loc.Get(restoreText));
-            if (_ctx.Hub.RestoreFailedKey is not null) _restoreBarDismissed = false;
+            _restoreFailed = _ctx.Hub.RestoreFailed;
+            NoticeBar.SetContent(RestoreBar, RestoreText(_restoreFailed));
+            if (_restoreFailed is not null) _restoreBarDismissed = false;
         }
         var showRestore = pendingRestore && !_restoreBarDismissed;
         RestoreBar.IsOpen = showRestore;

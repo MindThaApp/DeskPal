@@ -1710,13 +1710,13 @@
     <value>Ripristinare le ultime modifiche?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>L'ultima volta un salvataggio non è stato completato ed è stata conservata una copia più recente delle impostazioni. Ripristinarla? Desk Pal si riavvierà.</value>
+    <value>L'ultima volta un salvataggio non è stato completato ed è stata conservata una copia più recente dei tuoi dati. Ripristinarla? Desk Pal si riavvierà.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Ripristina</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Non è stato ripristinato nulla. Desk Pal continua con le impostazioni attuali. Puoi riprovare.</value>
+    <value>Non è stato ripristinato nulla: Desk Pal non ha potuto sostituire {0}. Il file potrebbe essere di sola lettura o aperto in un'altra app. Controlla e riprova.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Non è stato ripristinato nulla: Desk Pal non ha potuto salvare che le segnalazioni di arresto anomalo sono disattivate e un riavvio potrebbe riattivarle.</value>

@@ -1706,13 +1706,13 @@
     <value>กู้คืนการเปลี่ยนแปลงล่าสุดหรือไม่</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>ครั้งที่แล้วการบันทึกไม่เสร็จสมบูรณ์ และมีสำเนาการตั้งค่าที่ใหม่กว่าเก็บไว้ กู้คืนหรือไม่ Desk Pal จะรีสตาร์ท</value>
+    <value>ครั้งที่แล้วการบันทึกไม่เสร็จสมบูรณ์ และมีสำเนาข้อมูลของคุณที่ใหม่กว่าเก็บไว้ กู้คืนหรือไม่ Desk Pal จะรีสตาร์ท</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>กู้คืน</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>ไม่มีการกู้คืนใดๆ Desk Pal ยังทำงานต่อด้วยการตั้งค่าปัจจุบันของคุณ คุณลองอีกครั้งได้</value>
+    <value>ไม่มีการกู้คืนใดๆ เพราะ Desk Pal แทนที่ {0} ไม่ได้ ไฟล์อาจเป็นแบบอ่านอย่างเดียวหรือเปิดอยู่ในแอปอื่น โปรดตรวจสอบแล้วลองอีกครั้ง</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>ไม่มีการกู้คืนใดๆ เพราะ Desk Pal บันทึกไม่ได้ว่ารายงานข้อขัดข้องปิดอยู่ และการรีสตาร์ตอาจเปิดรายงานขึ้นอีกครั้ง</value>

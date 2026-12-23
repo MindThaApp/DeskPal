@@ -1706,13 +1706,13 @@
     <value>استعادة أحدث تغييراتك؟</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>لم تكتمل عملية حفظ في المرة السابقة وبقيت نسخة أحدث من إعداداتك. هل تريد استعادتها؟ سيُعاد تشغيل Desk Pal.</value>
+    <value>لم تكتمل عملية حفظ في المرة السابقة وبقيت نسخة أحدث من بياناتك. هل تريد استعادتها؟ سيُعاد تشغيل Desk Pal.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>استعادة</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>لم تتم استعادة أي شيء. يواصل Desk Pal العمل بإعداداتك الحالية. يمكنك المحاولة مرة أخرى.</value>
+    <value>لم تتم استعادة أي شيء: تعذّر على Desk Pal استبدال {0}. قد يكون الملف للقراءة فقط أو مفتوحًا في تطبيق آخر. تحقق من ذلك ثم حاول مرة أخرى.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>لم تتم استعادة أي شيء: تعذّر على Desk Pal حفظ أن تقارير الأعطال متوقفة، وقد تؤدي إعادة التشغيل إلى تفعيلها من جديد.</value>

@@ -1710,13 +1710,13 @@
     <value>要恢复你最近的更改吗？</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>上次有一次保存没有完成，并保留了较新的设置副本。要恢复吗？Desk Pal 将重新启动。</value>
+    <value>上次有一次保存没有完成，并保留了较新的数据副本。要恢复吗？Desk Pal 将重新启动。</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>恢复</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>未恢复任何内容。Desk Pal 将继续使用你当前的设置运行。你可以重试。</value>
+    <value>未恢复任何内容：Desk Pal 无法替换 {0}。该文件可能是只读的，或正在其他应用中打开。请检查后重试。</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>未恢复任何内容：Desk Pal 无法保存“崩溃报告已关闭”这一选择，重新启动可能会再次打开它。</value>
