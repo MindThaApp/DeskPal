@@ -15,33 +15,75 @@ public enum RestoreResult
     /// <summary>The settings of this run could not be saved and a restart could lose them: nothing was restored and the run goes on.</summary>
     SettingsNotSaved,
 
-    /// <summary>At least one file was restored.</summary>
+    /// <summary>The same for the streaks and today's breaks.</summary>
+    StateNotSaved,
+
+    /// <summary>The settings were restored, but the state was not and could not be saved either: no restart, so that nothing is lost.</summary>
+    SettingsOnly,
+
+    /// <summary>What was restored is in place, and nothing else waits to be saved.</summary>
     Restart,
 }
+
+/// <summary>One of the two files, as the app sees it when the user presses Restore.</summary>
+/// <param name="Path">The file.</param>
+/// <param name="Swap">Swaps the offered version in; null when none is on offer. False: the file is as it was.</param>
+/// <param name="Unsaved">True while values of this run are only in memory. Never for a newer file, which is not written.</param>
+/// <param name="Save">Saves the values of this run to the file; true when nothing of it is unsaved any more.</param>
+/// <param name="KeepLive">Writes the values of this run to a copy next to the file (<see cref="SettingsRestore.KeepLive{T}"/>).</param>
+public sealed record RestoreFile(string Path, Func<bool>? Swap, Func<bool> Unsaved, Func<bool> Save, Func<bool> KeepLive);
 
 /// <summary>Restores settings from a save that did not finish, without turning crash reports on: only the user's own switch does that.</summary>
 public static class SettingsRestore
 {
     /// <summary>
-    /// Runs the swaps that are on offer (null: none) and says whether the app restarts. A settings swap that fails ends the try before
-    /// the state file is touched, so both stay on offer. When only the state is on offer, the restart reads the settings file as it is:
-    /// where <paramref name="saveBlocked"/> or <paramref name="choiceAtRisk"/> says so, <paramref name="saveLive"/> saves the settings of
-    /// this run first, and while one of them still says so nothing is restored. A newer settings file, which is never written, is neither.
+    /// Runs the swaps that are on offer and says whether the app restarts. Values of this run that are only in memory are never lost:
+    /// those of a file on offer go to a copy first, those of the other file are saved. All of that comes before the first swap, so a
+    /// refusal leaves both files and both offers as they were. A settings swap that fails ends the try before the state is touched.
+    /// <paramref name="choiceAtRisk"/>: see <see cref="NextStartMayTurnReportsOn"/>.
     /// </summary>
-    public static RestoreResult Run(Func<bool>? settings, Func<bool>? state, Action saveLive, Func<bool> choiceAtRisk, Func<bool> saveBlocked)
+    public static RestoreResult Run(RestoreFile settings, RestoreFile state, Func<bool> choiceAtRisk)
     {
-        if (settings is not null)
+        if (settings.Swap is null && state.Swap is null) return RestoreResult.NothingRestored;
+
+        // Copies come before saves: they change neither file.
+        if (settings.Swap is not null && settings.Unsaved() && !settings.KeepLive()) return RestoreResult.SettingsNotSaved;
+        if (state.Swap is not null && state.Unsaved())
         {
-            if (!settings()) return RestoreResult.NothingRestored;
-            state?.Invoke(); // when this fails, the next start offers it again
-            return RestoreResult.Restart;
+            if (!state.KeepLive()) return RestoreResult.StateNotSaved;
+            // If its swap failed after the settings swap, the state would have to be saved: not possible while the file is in use.
+            if (settings.Swap is not null && !JsonFileStore.CanReplace(state.Path)) return RestoreResult.StateNotSaved;
         }
-        if (state is null) return RestoreResult.NothingRestored;
-        if (saveBlocked() || choiceAtRisk()) saveLive();
-        if (choiceAtRisk()) return RestoreResult.ChoiceNotSaved;
-        if (saveBlocked()) return RestoreResult.SettingsNotSaved;
-        return state() ? RestoreResult.Restart : RestoreResult.NothingRestored;
+        if (settings.Swap is null && (settings.Unsaved() || choiceAtRisk()))
+        {
+            var saved = settings.Save();
+            if (choiceAtRisk()) return RestoreResult.ChoiceNotSaved;
+            if (!saved) return RestoreResult.SettingsNotSaved;
+        }
+        if (state.Swap is null && state.Unsaved() && !state.Save()) return RestoreResult.StateNotSaved;
+
+        if (settings.Swap is null) return state.Swap!() ? RestoreResult.Restart : RestoreResult.NothingRestored;
+        if (!settings.Swap()) return RestoreResult.NothingRestored;
+        if (state.Swap is null || state.Swap()) return RestoreResult.Restart;
+        // Not restored. With nothing unsaved the file is not written, and the next start offers it again.
+        return !state.Unsaved() || state.Save() ? RestoreResult.Restart : RestoreResult.SettingsOnly;
     }
+
+    /// <summary>
+    /// Writes values that are only in memory to "&lt;file&gt;.before-restore-&lt;time&gt;.json" next to <paramref name="path"/>. No existing
+    /// file is touched, and a copy with the same content is used again. False: there is no such copy.
+    /// </summary>
+    public static bool KeepLive<T>(string path, T live) where T : class
+    {
+        try
+        {
+            SettingsFile.KeepBytes(path, Path.GetFileName(path) + BeforeRestore, JsonFileStore.Bytes(live), TimeProvider.System);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException or NotSupportedException) { return false; }
+    }
+
+    internal const string BeforeRestore = ".before-restore-";
 
     /// <summary>Runs a swap with saves to <paramref name="path"/> blocked. The block stays when it worked and is taken back when it did not.</summary>
     public static bool WithSavesBlocked(string path, Func<bool> swap)

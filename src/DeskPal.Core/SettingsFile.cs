@@ -396,10 +396,34 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
     internal static string KeepCopy(string path, string prefix, TimeProvider time)
     {
         var full = System.IO.Path.GetFullPath(path);
+        return Keep(full, prefix, time, earlier => SameBytes(earlier, full), target => File.Copy(full, target, overwrite: false));
+    }
+
+    // The same for content that is only in memory, flushed to disk.
+    internal static string KeepBytes(string path, string prefix, byte[] content, TimeProvider time) =>
+        Keep(System.IO.Path.GetFullPath(path), prefix, time, earlier => SameBytes(earlier, content), target =>
+        {
+            var created = false;
+            try
+            {
+                using var fs = new FileStream(target, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+                created = true;
+                fs.Write(content);
+                fs.Flush(flushToDisk: true);
+            }
+            catch (Exception) when (created)
+            {
+                File.Delete(target); // the half-written file made just above
+                throw;
+            }
+        });
+
+    private static string Keep(string full, string prefix, TimeProvider time, Func<string, bool> same, Action<string> write)
+    {
         var dir = System.IO.Path.GetDirectoryName(full)!;
         // A copy of these exact bytes made earlier is the copy: starting the app or trying again does not add another.
         foreach (var earlier in Directory.EnumerateFiles(dir, prefix + "*.json"))
-            if (SameBytes(earlier, full)) return earlier;
+            if (same(earlier)) return earlier;
         var stem = prefix + time.GetLocalNow().ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
         for (var i = 1; i <= 999; i++)
         {
@@ -407,7 +431,7 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
             if (File.Exists(target)) continue;
             try
             {
-                File.Copy(full, target, overwrite: false);
+                write(target);
                 return target;
             }
             catch (IOException) when (File.Exists(target)) { /* taken between the check and the copy: try the next name */ }
@@ -419,6 +443,12 @@ public sealed class SettingsFile(string path, TimeProvider time, int currentVers
     {
         try { return new FileInfo(a).Length == new FileInfo(b).Length && ReadShared(a).AsSpan().SequenceEqual(ReadShared(b)); }
         // An earlier copy that cannot be read now is no reason to make none.
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    private static bool SameBytes(string file, byte[] content)
+    {
+        try { return new FileInfo(file).Length == content.Length && ReadShared(file).AsSpan().SequenceEqual(content); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
 

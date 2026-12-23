@@ -1724,6 +1724,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>Niczego nie przywrócono: Desk Pal nie mógł zapisać bieżących ustawień, a ponowne uruchomienie mogłoby spowodować ich utratę.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>Niczego nie przywrócono: Desk Pal nie mógł zapisać najnowszych przerw, a ponowne uruchomienie mogłoby spowodować ich utratę.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>Ustawienia przywrócono i zaczną obowiązywać przy następnym uruchomieniu Desk Pal. Desk Pal nie uruchomił się ponownie, ponieważ nie mógł zapisać najnowszych przerw.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Wpisz polecenie</value>
   </data>

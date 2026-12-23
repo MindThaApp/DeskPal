@@ -1724,6 +1724,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>Nada foi restaurado: o Desk Pal não conseguiu salvar as suas configurações atuais, e elas poderiam se perder em uma reinicialização.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>Nada foi restaurado: o Desk Pal não conseguiu salvar as suas pausas mais recentes, e elas poderiam se perder em uma reinicialização.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>As suas configurações foram restauradas e valem a partir da próxima vez que o Desk Pal for iniciado. Ele não foi reiniciado porque não conseguiu salvar as suas pausas mais recentes.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Digite um comando</value>
   </data>

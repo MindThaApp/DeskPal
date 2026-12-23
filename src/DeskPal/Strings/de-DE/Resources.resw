@@ -1724,6 +1724,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>Es wurde nichts wiederhergestellt: Desk Pal konnte Ihre aktuellen Einstellungen nicht speichern, und bei einem Neustart könnten sie verloren gehen.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte Ihre neuesten Pausen nicht speichern, und bei einem Neustart könnten sie verloren gehen.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>Ihre Einstellungen wurden wiederhergestellt und gelten ab dem nächsten Start von Desk Pal. Desk Pal wurde nicht neu gestartet, weil Ihre neuesten Pausen nicht gespeichert werden konnten.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Befehl eingeben</value>
   </data>

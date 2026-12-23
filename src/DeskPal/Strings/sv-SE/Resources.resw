@@ -1720,6 +1720,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>Inget återställdes: Desk Pal kunde inte spara dina nuvarande inställningar, och de skulle kunna gå förlorade vid en omstart.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>Inget återställdes: Desk Pal kunde inte spara dina senaste pauser, och de skulle kunna gå förlorade vid en omstart.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>Dina inställningar återställdes och gäller nästa gång Desk Pal startar. Desk Pal startade inte om, eftersom dina senaste pauser inte kunde sparas.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Skriv ett kommando</value>
   </data>

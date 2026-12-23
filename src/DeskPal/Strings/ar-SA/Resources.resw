@@ -1720,6 +1720,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>لم تتم استعادة أي شيء: تعذّر على Desk Pal حفظ إعداداتك الحالية، وقد تُفقد عند إعادة التشغيل.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>لم تتم استعادة أي شيء: تعذّر على Desk Pal حفظ أحدث استراحاتك، وقد تُفقد عند إعادة التشغيل.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>تمت استعادة إعداداتك وستُطبَّق عند بدء تشغيل Desk Pal في المرة القادمة. لم يُعَد تشغيل Desk Pal لأنه تعذّر عليه حفظ أحدث استراحاتك.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>اكتب أمرًا</value>
   </data>

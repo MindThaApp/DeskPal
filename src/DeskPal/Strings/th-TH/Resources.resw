@@ -1720,6 +1720,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>ไม่มีการกู้คืนใดๆ เพราะ Desk Pal บันทึกการตั้งค่าปัจจุบันของคุณไม่ได้ และการรีสตาร์ทอาจทำให้การตั้งค่าหายไป</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>ไม่มีการกู้คืนใดๆ เพราะ Desk Pal บันทึกการพักล่าสุดของคุณไม่ได้ และการรีสตาร์ทอาจทำให้ข้อมูลนั้นหายไป</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>กู้คืนการตั้งค่าของคุณแล้ว และจะมีผลเมื่อ Desk Pal เริ่มทำงานครั้งถัดไป Desk Pal ยังไม่ได้รีสตาร์ทเพราะบันทึกการพักล่าสุดของคุณไม่ได้</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>พิมพ์คำสั่ง</value>
   </data>

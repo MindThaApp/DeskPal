@@ -1724,6 +1724,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>Hiçbir şey geri yüklenmedi: Desk Pal geçerli ayarlarınızı kaydedemedi ve yeniden başlatma bunların kaybolmasına yol açabilirdi.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>Hiçbir şey geri yüklenmedi: Desk Pal en son molalarınızı kaydedemedi ve yeniden başlatma bunların kaybolmasına yol açabilirdi.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>Ayarlarınız geri yüklendi ve Desk Pal bir sonraki açılışında geçerli olacak. En son molalarınız kaydedilemediği için Desk Pal yeniden başlatılmadı.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Bir komut yazın</value>
   </data>

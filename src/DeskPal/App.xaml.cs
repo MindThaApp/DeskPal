@@ -350,13 +350,13 @@ public partial class App : Application
     // A settings file that was locked at start: tried every 30 seconds, when Settings opens and when Desk Pal closes.
     private void ReloadSettingsIfReadable()
     {
-        if (!_restoring) _hub.ResumeSettings();
+        if (!_settingsRestored) _hub.ResumeSettings();
     }
 
     // On the way out: changes that are only in memory get up to a second more to reach the file.
     private void SaveSettingsForTheLastTime()
     {
-        if (_restoring) return; // the restored file must stay as it is
+        if (_settingsRestored) return; // the restored file must stay as it is
         ReloadSettingsIfReadable();
         for (var i = 0; i < 5 && _settingsFile.IsUnreadable; i++)
         {
@@ -630,13 +630,12 @@ public partial class App : Application
 
     private void SaveState()
     {
+        if (_keepStateFile) return;
         try
         {
             LoadStateAgain();
             if (_stateFile.IsUnreadable) return; // the timer tries again; the counts stay in memory until then
-            var snapshot = _scheduler.Snapshot();
-            snapshot.Ui = _ui;
-            _stateFile.Save(snapshot); // keeps a newer file as it is; the main window's status line says so
+            _stateFile.Save(StateNow()); // keeps a newer file as it is; the main window's status line says so
             _statePending = false;
         }
         catch (Exception ex)
@@ -646,10 +645,20 @@ public partial class App : Application
         }
     }
 
+    private DeskPalState StateNow()
+    {
+        var snapshot = _scheduler.Snapshot();
+        snapshot.Ui = _ui;
+        return snapshot;
+    }
+
+    // True while breaks of this run are only in memory. A newer file is never written, so nothing waits for it.
+    private bool StateUnsaved => !_stateFile.IsNewerVersion && (_statePending || _stateFile.IsUnreadable);
+
     // On the way out, with the windows gone already: breaks that are only in memory get up to a second more to reach the file.
     private void SaveStateForTheLastTime()
     {
-        if (_restoring) return; // the restored file must stay as it is
+        if (_keepStateFile) return; // the restored file, or the one with an offer, must stay as it is
         SaveState();
         for (var i = 0; i < 5 && (_statePending || _stateFile.IsUnreadable); i++)
         {
@@ -665,7 +674,7 @@ public partial class App : Application
     // A state file that was locked at start is tried again before each save; what was counted since is added to it.
     private void LoadStateAgain()
     {
-        if (_restoring || _stateFile.TryLoadAgain() is not { } saved) return;
+        if (_keepStateFile || _stateFile.TryLoadAgain() is not { } saved) return;
         Logger.Log("state file could be read after all; newer version: " + _stateFile.IsNewerVersion);
         _scheduler.Adopt(saved);
         if (saved.Ui is { } ui) _ui.TakeFrom(ui);
@@ -1046,6 +1055,10 @@ public partial class App : Application
 
     private bool _saveNoticeShown;
     private bool _restoring;
+    // The restored settings are in the file: this run must not write it any more.
+    private bool _settingsRestored;
+    // The same for the state file, also when it was not restored, has nothing unsaved and is to be offered again after the restart.
+    private bool _keepStateFile;
 
     // One quiet notice per run when the settings file cannot be written, so changes are not lost without a word.
     // Switching crash reports off is worth telling again: at the next start they would be on.
@@ -1107,7 +1120,7 @@ public partial class App : Application
         catch (Exception ex) { Logger.Log("restore offer failed: " + ex.Message); }
     }
 
-    // The previous files become .bak copies (nothing is deleted). Saving is blocked while Desk Pal restarts so the restored files are not overwritten.
+    // The previous files become .bak copies (nothing is deleted). A restored file is not written again while Desk Pal restarts.
     private void RestoreUnsavedChanges()
     {
         if (_restoring || _shuttingDown) return;
@@ -1115,37 +1128,62 @@ public partial class App : Application
         var t = StateTempToRestore();
         if (s is null && t is null) return; // nothing to restore any more: no restart
         var result = RestoreResult.NothingRestored;
+        var (settingsSwapped, stateSwapped) = (false, false);
         _restoring = true;
         try
         {
             result = SettingsRestore.Run(
-                s is null ? null : () => SettingsRestore.WithSavesBlocked(AppData.SettingsPath, () => SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings)),
-                t is null ? null : () => SettingsRestore.WithSavesBlocked(AppData.StatePath, () => JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t)),
-                saveLive: () => { if (!_hub.ResumeSettings()) _hub.Commit(reminders: false); },
-                choiceAtRisk: () => !_settingsFile.IsNewerVersion && SettingsRestore.NextStartMayTurnReportsOn(AppData.SettingsPath, _settings),
-                saveBlocked: () => _hub.SaveBlocked);
+                new RestoreFile(AppData.SettingsPath,
+                    s is null ? null : () => settingsSwapped = SettingsRestore.WithSavesBlocked(AppData.SettingsPath, () => SettingsRestore.FromTemp(AppData.SettingsPath, s, _settings)),
+                    Unsaved: () => !_settingsFile.IsNewerVersion && _hub.SaveBlocked,
+                    Save: SaveSettingsBeforeRestore,
+                    KeepLive: () => SettingsRestore.KeepLive(AppData.SettingsPath, _settings)),
+                new RestoreFile(AppData.StatePath,
+                    t is null ? null : () => stateSwapped = SettingsRestore.WithSavesBlocked(AppData.StatePath, () => JsonFileStore.RestoreFromTemp<DeskPalState>(AppData.StatePath, t)),
+                    Unsaved: () => StateUnsaved,
+                    Save: () => { SaveState(); return !StateUnsaved; },
+                    KeepLive: () => SettingsRestore.KeepLive(AppData.StatePath, StateNow())),
+                choiceAtRisk: () => !_settingsFile.IsNewerVersion && SettingsRestore.NextStartMayTurnReportsOn(AppData.SettingsPath, _settings));
         }
         finally { _restoring = result == RestoreResult.Restart; }
         Logger.Log("restore unsaved changes: " + result);
-        if (result != RestoreResult.Restart)
+        if (settingsSwapped)
         {
-            var key = result switch
+            _settingsRestored = true;
+            // The restored choice counts from now on: what still waits must not go out on the way to the restart.
+            if (new SettingsFile(AppData.SettingsPath, TimeProvider.System).Load().CrashReports == CrashReportingMode.Never)
             {
-                RestoreResult.ChoiceNotSaved => "Restore_ChoiceNotSaved",
-                RestoreResult.SettingsNotSaved => "Restore_SettingsNotSaved",
-                _ => "Restore_Nothing",
-            };
-            _failedOffer = (SettingsTempToRestore(), StateTempToRestore());
-            _hub.RestoreFailedKey = key;
-            _hub.RaiseChanged(); // Home says it in the restore bar; a change that came in meanwhile is carried out now
-            ShowDataNotice(Loc.Get("Restore_Button"), Loc.Get(key), "restore-failed");
+                _settings.CrashReports = CrashReportingMode.Never;
+                CrashReporting.TurnOff();
+            }
+            JsonFileStore.BlockWrites(AppData.SettingsPath);
+        }
+        if (result == RestoreResult.Restart)
+        {
+            _keepStateFile = stateSwapped || (t is not null && !StateUnsaved);
+            Shutdown(true, []);
             return;
         }
-        // The restored choice counts from now on: what still waits must not go out on the way to the restart.
-        if (s is not null && new SettingsFile(AppData.SettingsPath, TimeProvider.System).Load().CrashReports == CrashReportingMode.Never) CrashReporting.TurnOff();
-        JsonFileStore.BlockWrites(AppData.SettingsPath);
-        JsonFileStore.BlockWrites(AppData.StatePath);
-        Shutdown(true, []);
+        var key = result switch
+        {
+            RestoreResult.ChoiceNotSaved => "Restore_ChoiceNotSaved",
+            RestoreResult.SettingsNotSaved => "Restore_SettingsNotSaved",
+            RestoreResult.StateNotSaved => "Restore_StateNotSaved",
+            RestoreResult.SettingsOnly => "Restore_SettingsOnly",
+            _ => "Restore_Nothing",
+        };
+        _failedOffer = (SettingsTempToRestore(), StateTempToRestore());
+        _hub.RestoreFailedKey = key;
+        _hub.RaiseChanged(); // Home says it in the restore bar; a change that came in meanwhile is carried out now
+        ShowDataNotice(Loc.Get("Restore_Button"), Loc.Get(key), "restore-failed");
+    }
+
+    private bool SaveSettingsBeforeRestore()
+    {
+        // Restored by an earlier try that could not restart: the file stays, and what was changed since goes to a copy.
+        if (_settingsRestored) return SettingsRestore.KeepLive(AppData.SettingsPath, _settings);
+        if (!_hub.ResumeSettings()) _hub.Commit(reminders: false);
+        return !_hub.SaveBlocked;
     }
 
     private async Task RefreshProAsync(bool force)

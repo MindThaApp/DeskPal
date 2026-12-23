@@ -1720,6 +1720,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>Chưa khôi phục gì: Desk Pal không thể lưu cài đặt hiện tại của bạn, và khởi động lại có thể làm mất chúng.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>Chưa khôi phục gì: Desk Pal không thể lưu các lần nghỉ mới nhất của bạn, và khởi động lại có thể làm mất chúng.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>Cài đặt của bạn đã được khôi phục và sẽ áp dụng vào lần khởi động Desk Pal tiếp theo. Desk Pal chưa khởi động lại vì không thể lưu các lần nghỉ mới nhất của bạn.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Nhập lệnh</value>
   </data>

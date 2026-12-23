@@ -1720,6 +1720,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan pengaturan Anda saat ini, dan memulai ulang bisa membuatnya hilang.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan jeda terbaru Anda, dan memulai ulang bisa membuatnya hilang.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>Pengaturan Anda telah dipulihkan dan berlaku saat Desk Pal dimulai berikutnya. Desk Pal tidak dimulai ulang karena tidak dapat menyimpan jeda terbaru Anda.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Ketik perintah</value>
   </data>

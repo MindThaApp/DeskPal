@@ -204,6 +204,30 @@ public static class JsonFileStore
         catch (Exception ex) when (ex is JsonException or NotSupportedException) { return false; }
     }
 
+    // The bytes a save of this value writes.
+    internal static byte[] Bytes<T>(T value) => JsonSerializer.SerializeToUtf8Bytes(value, Options);
+
+    // True when a save could replace the file and its .bak now. They are only opened, with nobody else in them, and nothing is written.
+    internal static bool CanReplace(string path)
+    {
+        foreach (var file in new[] { path, path + ".bak" })
+            for (var attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    using var fs = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+                    break;
+                }
+                catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { break; }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    if (attempt >= 3) return false;
+                    Thread.Sleep(100);
+                }
+            }
+        return true;
+    }
+
     /// <summary>Stops Save writing this path (used while the app restarts to swap in a restored file). True when it could write it until now.</summary>
     public static bool BlockWrites(string path) => Protected.TryAdd(Key(path), 0);
 
@@ -264,7 +288,7 @@ public static class JsonFileStore
                 // Keep both current copies under their own names first: the next save would rotate the .bak away. A copy from an earlier
                 // try that failed is used again.
                 foreach (var file in new[] { path, path + ".bak" })
-                    if (File.Exists(file)) SettingsFile.KeepCopy(file, Path.GetFileName(file) + ".before-restore-", TimeProvider.System);
+                    if (File.Exists(file)) SettingsFile.KeepCopy(file, Path.GetFileName(file) + SettingsRestore.BeforeRestore, TimeProvider.System);
                 if (File.Exists(path)) File.Replace(tmp, path, path + ".bak");
                 else File.Move(tmp, path, overwrite: false);
                 return true;

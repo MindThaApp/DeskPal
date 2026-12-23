@@ -1724,6 +1724,12 @@
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
     <value>Rien n'a été restauré : Desk Pal n'a pas pu enregistrer vos paramètres actuels, et un redémarrage pourrait les faire perdre.</value>
   </data>
+  <data name="Restore_StateNotSaved" xml:space="preserve">
+    <value>Rien n'a été restauré : Desk Pal n'a pas pu enregistrer vos dernières pauses, et un redémarrage pourrait les faire perdre.</value>
+  </data>
+  <data name="Restore_SettingsOnly" xml:space="preserve">
+    <value>Vos paramètres ont été restaurés et s'appliqueront au prochain démarrage de Desk Pal. Il n'a pas redémarré, car il n'a pas pu enregistrer vos dernières pauses.</value>
+  </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Saisissez une commande</value>
   </data>
