@@ -2436,31 +2436,31 @@ Fichier endommagé conservé sous : {1}</value>
     <value>Impossible de rétablir. Rien n'a été modifié.</value>
   </data>
   <data name="Settings_Revert_Line_Changed" xml:space="preserve">
-    <value>Les changements s'appliquent tout de suite. Rétablir revient à l'état à l'ouverture des Réglages.</value>
+    <value>Les changements s'appliquent tout de suite. Rétablir revient à l'état à l'ouverture des Paramètres.</value>
   </data>
   <data name="Settings_Revert_Line_Clean" xml:space="preserve">
     <value>Les changements s'appliquent tout de suite. Rien à rétablir pour l'instant.</value>
   </data>
   <data name="Settings_Revert_Line_Newer" xml:space="preserve">
-    <value>Ces réglages viennent d'un Desk Pal plus récent ; cette version ne les modifie donc pas.</value>
+    <value>Ces paramètres viennent d'un Desk Pal plus récent ; cette version ne les modifie donc pas.</value>
   </data>
   <data name="Settings_Revert_Line_Resumed" xml:space="preserve">
-    <value>Les réglages ont changé avant le redémarrage. Rétablir revient à leur état précédent.</value>
+    <value>Les paramètres ont changé avant le redémarrage. Rétablir revient à leur état précédent.</value>
   </data>
   <data name="Settings_Revert_Line_SaveBlocked" xml:space="preserve">
-    <value>Les réglages ne peuvent pas être enregistrés pour le moment, donc Rétablir est désactivé.</value>
+    <value>Les paramètres ne peuvent pas être enregistrés pour le moment, donc Rétablir est désactivé.</value>
   </data>
   <data name="Settings_Revert_OnlyCrashOff" xml:space="preserve">
     <value>Rien à rétablir. Les rapports d'incident restent désactivés.</value>
   </data>
   <data name="Settings_Revert_ExceptCrashOff" xml:space="preserve">
-    <value>Rétablir remet les réglages comme avant, mais pas tous. Les rapports d'incident restent désactivés.</value>
+    <value>Rétablir remet les paramètres comme avant, mais pas tous. Les rapports d'incident restent désactivés.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Remettre les réglages comme à l'ouverture des Réglages. Certains restent tels quels, par exemple la langue.</value>
+    <value>Remettre les paramètres comme à l'ouverture des Paramètres. Certains restent tels quels, par exemple la langue.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
-    <value>Rétablir est désactivé tant que les réglages ne peuvent pas être enregistrés</value>
+    <value>Rétablir est désactivé tant que les paramètres ne peuvent pas être enregistrés</value>
   </data>
   <data name="Settings_Revert_Tip_Clean" xml:space="preserve">
     <value>Rien n'a encore changé</value>

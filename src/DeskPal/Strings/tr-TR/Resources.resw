@@ -2436,7 +2436,7 @@ Hasarlı dosyanın saklandığı ad: {1}</value>
     <value>Eski haline getirilemedi. Hiçbir şey değişmedi.</value>
   </data>
   <data name="Settings_Revert_Line_Changed" xml:space="preserve">
-    <value>Değişiklikler hemen uygulanır. Eski haline getir, Ayarlar'ı açtığındaki duruma döner.</value>
+    <value>Değişiklikler hemen uygulanır. Eski haline getir, Ayarlar'ı açtığınızdaki duruma döner.</value>
   </data>
   <data name="Settings_Revert_Line_Clean" xml:space="preserve">
     <value>Değişiklikler hemen uygulanır. Henüz geri alınacak bir şey yok.</value>
@@ -2457,7 +2457,7 @@ Hasarlı dosyanın saklandığı ad: {1}</value>
     <value>Eski haline getir, ayarları önceki haline döndürür, ancak hepsini değil. Çökme raporları kapalı kalır.</value>
   </data>
   <data name="Settings_Revert_Tip" xml:space="preserve">
-    <value>Ayarları, Ayarlar'ı açtığındaki haline döndür. Bazıları olduğu gibi kalır, örneğin dil.</value>
+    <value>Ayarları, Ayarlar'ı açtığınızdaki haline döndürün. Bazıları olduğu gibi kalır, örneğin dil.</value>
   </data>
   <data name="Settings_Revert_Tip_Blocked" xml:space="preserve">
     <value>Ayarlar kaydedilemezken Eski haline getir kapalı</value>
