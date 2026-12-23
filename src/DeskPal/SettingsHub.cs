@@ -68,7 +68,8 @@ public sealed class SettingsHub
     public Func<bool>? HasPendingRestore { get; set; }
     public Action? RestorePending { get; set; }
 
-    // The text (resource key) that says why the last Restore restored nothing; null when none was tried in this run.
+    // The text (resource key) that says why the last Restore restored nothing; null when none was tried, after a save that worked
+    // and once the offer is another one or gone.
     public string? RestoreFailedKey { get; set; }
 
     // True when settings could not be read/written cleanly and changes may not persist.
@@ -117,6 +118,7 @@ public sealed class SettingsHub
         if (result == SettingsResumeResult.Resumed) Commit(reminders: true);
         else
         {
+            RestoreFailedKey = null; // a newer file: nothing of this run waits to be saved
             RefreshSaveBlocked();
             RaiseChanged();
         }
@@ -158,6 +160,7 @@ public sealed class SettingsHub
         try { saved = File.Save(Settings) == SettingsSaveResult.Saved; }
         catch (Exception ex) { saved = false; Logger.Log("settings save failed: " + ex.Message); SaveFailed?.Invoke(_turningCrashReportsOff); }
         LastSaveSucceeded = saved;
+        if (saved) RestoreFailedKey = null;
         SaveBlocked = !File.IsNewerVersion && (!saved || JsonFileStore.IsWriteProtected(AppData.SettingsPath));
         if (reminders) _scheduler.ApplySettings();
         Changed?.Invoke();

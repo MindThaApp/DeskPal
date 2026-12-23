@@ -1074,9 +1074,16 @@ public partial class App : Application
 
     private string? StateTempToRestore() => _stateFile.CheckNewer() ? null : JsonFileStore.FindNewerTemp<DeskPalState>(AppData.StatePath);
 
-    private bool HasPendingRestoreFiles() =>
-        !AppData.IsDebugRun && (SettingsTempToRestore() is not null
-                                || StateTempToRestore() is not null);
+    // The offer that the last failed Restore left behind: its text goes when the offer changes or is gone.
+    private (string? Settings, string? State) _failedOffer;
+
+    private bool HasPendingRestoreFiles()
+    {
+        if (AppData.IsDebugRun) return false;
+        var offer = (SettingsTempToRestore(), StateTempToRestore());
+        if (offer != _failedOffer) _hub.RestoreFailedKey = null;
+        return offer is not (null, null);
+    }
 
     // A save that never finished can leave its temp file behind with newer data. Offer to restore it (nothing happens until the user agrees).
     private void OfferRestore()
@@ -1128,6 +1135,7 @@ public partial class App : Application
                 RestoreResult.SettingsNotSaved => "Restore_SettingsNotSaved",
                 _ => "Restore_Nothing",
             };
+            _failedOffer = (SettingsTempToRestore(), StateTempToRestore());
             _hub.RestoreFailedKey = key;
             _hub.RaiseChanged(); // Home says it in the restore bar; a change that came in meanwhile is carried out now
             ShowDataNotice(Loc.Get("Restore_Button"), Loc.Get(key), "restore-failed");

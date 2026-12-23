@@ -964,13 +964,16 @@ public sealed partial class HomePage : Page, IDisposable
         SaveBlockedBar.Visibility = showSave ? Visibility.Visible : Visibility.Collapsed;
 
         var pendingRestore = _ctx.Hub.HasPendingRestore?.Invoke() == true;
-        var showRestore = pendingRestore && !_restoreBarDismissed;
-        // After a try that restored nothing, the bar says so; the button stays, because the file may only have been in use.
-        if (_ctx.Hub.RestoreFailedKey is { } failed && failed != _restoreTextKey)
+        // After a try that restored nothing, the bar says so, also when it was closed before; the button stays, because the file may
+        // only have been in use.
+        var restoreText = _ctx.Hub.RestoreFailedKey ?? "Restore_Body";
+        if (restoreText != _restoreTextKey)
         {
-            _restoreTextKey = failed;
-            NoticeBar.SetContent(RestoreBar, Loc.Get(failed));
+            _restoreTextKey = restoreText;
+            NoticeBar.SetContent(RestoreBar, Loc.Get(restoreText));
+            if (_ctx.Hub.RestoreFailedKey is not null) _restoreBarDismissed = false;
         }
+        var showRestore = pendingRestore && !_restoreBarDismissed;
         RestoreBar.IsOpen = showRestore;
         RestoreBar.Visibility = showRestore ? Visibility.Visible : Visibility.Collapsed;
     }
