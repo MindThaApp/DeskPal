@@ -383,6 +383,7 @@ public partial class App : Application
         if (!_settings.AnimateTray) _anim?.Stop();
         CrashReporting.ApplyInBackground(EffectiveCrashMode());
         UpdateTray();
+        RemoveRestoreToastWithItsOffer();
     }
 
     private void OpenSettings()
@@ -637,6 +638,7 @@ public partial class App : Application
             if (_stateFile.IsUnreadable) return; // the timer tries again; the counts stay in memory until then
             _stateFile.Save(StateNow()); // keeps a newer file as it is; the main window's status line says so
             _statePending = false;
+            RemoveRestoreToastWithItsOffer();
         }
         catch (Exception ex)
         {
@@ -837,9 +839,9 @@ public partial class App : Application
         _ = RemoveToastAsync();
     }
 
-    private static async Task RemoveToastAsync()
+    private static async Task RemoveToastAsync(string tag = ToastTag)
     {
-        try { await AppNotificationManager.Default.RemoveByTagAndGroupAsync(ToastTag, ToastTag); }
+        try { await AppNotificationManager.Default.RemoveByTagAndGroupAsync(tag, tag); }
         catch (Exception ex) { Logger.Log("toast remove failed: " + ex.Message); }
     }
 
@@ -1105,7 +1107,11 @@ public partial class App : Application
         {
             var found = SettingsTempToRestore() is not null
                         || StateTempToRestore() is not null;
-            if (!found) return;
+            if (!found)
+            {
+                RemoveRestoreToast(); // one from an earlier run may still be in the notification centre
+                return;
+            }
             Logger.Log("newer unsaved data found; offering restore");
             var toast = new AppNotificationBuilder()
                 .AddArgument("action", "restore")
@@ -1113,11 +1119,28 @@ public partial class App : Application
                 .AddText(Loc.Get("Restore_Body"))
                 .AddButton(new AppNotificationButton(Loc.Get("Restore_Button")).AddArgument("action", "restore"))
                 .BuildNotification();
-            toast.Tag = "restore";
-            toast.Group = "restore";
+            toast.Tag = RestoreTag;
+            toast.Group = RestoreTag;
             ShowToast(toast);
+            _restoreToastShown = true;
         }
         catch (Exception ex) { Logger.Log("restore offer failed: " + ex.Message); }
+    }
+
+    private const string RestoreTag = "restore";
+    private bool _restoreToastShown;
+
+    // A save makes the file newer than its offer. The toast goes with the last offer, so its button is never there without one.
+    private void RemoveRestoreToastWithItsOffer()
+    {
+        if (!_restoreToastShown || SettingsTempToRestore() is not null || StateTempToRestore() is not null) return;
+        RemoveRestoreToast();
+    }
+
+    private void RemoveRestoreToast()
+    {
+        _restoreToastShown = false;
+        if (s_notifications.ToastsAvailable) _ = RemoveToastAsync(RestoreTag);
     }
 
     // The previous files become .bak copies (nothing is deleted). A restored file is not written again while Desk Pal restarts.
@@ -1126,7 +1149,13 @@ public partial class App : Application
         if (_restoring || _shuttingDown) return;
         var s = SettingsTempToRestore();
         var t = StateTempToRestore();
-        if (s is null && t is null) return; // nothing to restore any more: no restart
+        if (s is null && t is null)
+        {
+            // Nothing to restore any more: no restart, and the toast and the bar on Home go.
+            RemoveRestoreToast();
+            _hub.RaiseChanged();
+            return;
+        }
         var result = RestoreResult.NothingRestored;
         _restoring = true;
         try
