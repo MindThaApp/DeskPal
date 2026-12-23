@@ -44,8 +44,7 @@ internal sealed class CrashReporting
     private static CrashReportingMode _mode = CrashReportingMode.Never;
     // What was asked for last, under ChainGate; _mode follows when its turn comes.
     private static CrashReportingMode? _asked;
-    private static readonly CrashSendSwitch Sender = new(static () =>
-        new CrashSendGate(new HttpClientHandler { AutomaticDecompression = System.Net.DecompressionMethods.All }));
+    private static readonly CrashSendSwitch Sender = new();
     private static bool _shutDown;
 
     // Only our own field: reading it never loads the SDK.
@@ -159,8 +158,9 @@ internal sealed class CrashReporting
             CrashReportRelease.Environment(DevBuild || AppData.IsDebugRun),
             CrashReportCache.Folder(AppData.Dir),
             BeforeSend,
-            RedactBreadcrumb,
-            gate);
+            RedactBreadcrumb);
+        // Last: it wraps what the lines above set.
+        gate.Attach(options);
     });
 
     public static void CaptureCrash(Exception? exception, string source, bool handled)

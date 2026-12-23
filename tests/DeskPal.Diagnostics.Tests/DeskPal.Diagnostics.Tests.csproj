@@ -21,7 +21,7 @@
 
   <ItemGroup>
     <Compile Include="..\..\src\DeskPal\CrashSentryScrubber.cs" Link="CrashSentryScrubber.cs" />
-    <Compile Include="..\..\src\DeskPal\CrashSendGate.cs" Link="CrashSendGate.cs" />
+    <Compile Include="..\..\src\DeskPal\CrashPrivacy\CrashSendGate.cs" Link="CrashPrivacy\CrashSendGate.cs" />
     <Compile Include="..\..\src\DeskPal\CrashSendSwitch.cs" Link="CrashSendSwitch.cs" />
     <ProjectReference Include="..\..\src\DeskPal.Core\DeskPal.Core.csproj" />
   </ItemGroup>

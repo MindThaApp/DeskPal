@@ -1,4 +1,5 @@
 using System.Net;
+using CrashPrivacy;
 using DeskPal.Core;
 using Sentry;
 
@@ -55,11 +56,12 @@ internal static class SentrySendHarness
 {
     public const string Dsn = "https://public@example.invalid/1";
 
-    // The app's own options, with the fake network at the end. Without a cache folder reports wait in memory only.
-    public static IDisposable Start(HttpMessageHandler sender, string? cacheFolder) => SentrySdk.Init(options =>
+    // The app's own options, with the fake network behind the gate. Without a cache folder reports wait in memory only.
+    public static IDisposable Start(CrashSendGate gate, HttpMessageHandler network, string? cacheFolder) => SentrySdk.Init(options =>
     {
         CrashSentryScrubber.ConfigureOptions(options, Dsn, "deskpal@1.3.8", "debug", cacheFolder!, static (e, _) => e, static b => b);
-        options.CreateHttpMessageHandler = () => sender;
+        options.CreateHttpMessageHandler = () => network;
+        gate.Attach(options);
     });
 
     public static void Report(int count)

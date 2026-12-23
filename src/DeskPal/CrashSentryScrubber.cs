@@ -26,8 +26,7 @@ internal static class CrashSentryScrubber
         string environment,
         string cacheDirectoryPath,
         Func<SentryEvent, SentryHint, SentryEvent?> beforeSend,
-        Func<Breadcrumb, Breadcrumb?> beforeBreadcrumb,
-        HttpMessageHandler? sender = null)
+        Func<Breadcrumb, Breadcrumb?> beforeBreadcrumb)
     {
         options.Dsn = dsn;
         options.Debug = false;
@@ -57,8 +56,6 @@ internal static class CrashSentryScrubber
         options.SetBeforeBreadcrumb(beforeBreadcrumb);
         options.SetBeforeSendTransaction(static _ => null);
         options.SetBeforeSendFeedback(static _ => null);
-        // Everything the library sends goes through this one handler.
-        if (sender is not null) options.CreateHttpMessageHandler = () => sender;
     }
 
     internal static SentryEvent? FilterBeforeSend(

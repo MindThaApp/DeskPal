@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using CrashPrivacy;
 using DeskPal.Core;
 using Sentry;
 
@@ -8,18 +9,15 @@ namespace DeskPal.Diagnostics.Tests;
 [Collection(SentrySdkCollection.Name)]
 public sealed class CrashSwitchOffTests
 {
-    private static IDisposable StartSdk(CrashSendGate gate, string cacheFolder) => SentrySdk.Init(options =>
-        CrashSentryScrubber.ConfigureOptions(options, SentrySendHarness.Dsn, "deskpal@1.3.8", "debug", cacheFolder, static (e, _) => e, static b => b, gate));
-
     [Fact]
     public async Task Off_WhileReportsWait_SendsNoneOfThemAndLeavesNoFile()
     {
         using var root = new TempDataRoot();
         var network = new FakeNetwork(hold: true);
-        var sender = new CrashSendSwitch(() => new CrashSendGate(network));
+        var sender = new CrashSendSwitch();
         var gate = sender.Open(sender.Ask(on: true));
         Assert.NotNull(gate);
-        using (StartSdk(gate, root.Cache))
+        using (SentrySendHarness.Start(gate, network, root.Cache))
         {
             SentrySendHarness.Report(6);
             await network.Entered;
@@ -36,18 +34,18 @@ public sealed class CrashSwitchOffTests
     {
         using var root = new TempDataRoot();
         var network = new FakeNetwork();
-        var sender = new CrashSendSwitch(() => new CrashSendGate(network));
+        var sender = new CrashSendSwitch();
         var gate = sender.Open(sender.Ask(on: true));
         Assert.NotNull(gate);
         sender.Ask(on: false);
-        using (StartSdk(gate, root.Cache)) SentrySendHarness.Report(2);
+        using (SentrySendHarness.Start(gate, network, root.Cache)) SentrySendHarness.Report(2);
         Assert.Equal(0, network.Requests);
     }
 
     [Fact]
     public void Off_WhileAStartStillWaitsForItsTurn_CallsThatStartOff()
     {
-        var sender = new CrashSendSwitch(static () => new CrashSendGate(new FakeNetwork()));
+        var sender = new CrashSendSwitch();
         var on = sender.Ask(on: true);
         sender.Ask(on: false);
         Assert.Null(sender.Open(on));
@@ -58,14 +56,10 @@ public sealed class CrashSwitchOffTests
     public async Task OffThenOn_SendsAgainThroughANewGate()
     {
         using var root = new TempDataRoot();
-        var networks = new List<FakeNetwork>();
-        var sender = new CrashSendSwitch(() =>
-        {
-            networks.Add(new FakeNetwork());
-            return new CrashSendGate(networks[^1]);
-        });
+        var (before, after) = (new FakeNetwork(), new FakeNetwork());
+        var sender = new CrashSendSwitch();
         var first = sender.Open(sender.Ask(on: true));
-        var sdk = StartSdk(first!, root.Cache);
+        var sdk = SentrySendHarness.Start(first!, before, root.Cache);
         sender.Ask(on: false);
         var on = sender.Ask(on: true);
         Assert.False(sender.IsOpen); // the running library has a closed gate, so it must not be kept
@@ -73,12 +67,12 @@ public sealed class CrashSwitchOffTests
         var second = sender.Open(on);
         Assert.NotNull(second);
         Assert.NotSame(first, second);
-        using (StartSdk(second, root.Cache))
+        using (SentrySendHarness.Start(second, after, root.Cache))
         {
             SentrySendHarness.Report(1);
             await SentrySendHarness.Flush(5);
         }
-        Assert.Equal([0, 1], networks.Select(static n => n.Requests));
+        Assert.Equal((0, 1), (before.Requests, after.Requests));
     }
 
     [Fact]
@@ -117,6 +111,8 @@ public sealed class CrashSwitchOffTests
         InOrder(Method(code, "public static void Shutdown()"), "StopSdk();", "DropWaiting();");
         // A run with reports off never loads the library: only this method names it, and it is never merged into its caller.
         Assert.Matches(@"MethodImplOptions\.NoInlining\)\]\s+private static IDisposable StartSdk\(CrashSendGate gate\)", code);
+        // The gate goes in last, so it wraps whatever the options hold.
+        Assert.Matches(@"gate\.Attach\(options\);\s+\}\);", code);
     }
 
     [Fact]

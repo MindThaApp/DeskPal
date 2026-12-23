@@ -1,10 +1,12 @@
+using CrashPrivacy;
+
 namespace DeskPal;
 
 /// <summary>
 /// Keeps the <see cref="CrashSendGate"/> of the running crash reporter, so sending can be stopped at once from any thread while the
-/// reporter itself is started and stopped elsewhere. Free of the crash-report library and of the app, so tests use it directly.
+/// reporter itself is started and stopped elsewhere. Never loads the crash-report library, and free of the app, so tests use it directly.
 /// </summary>
-internal sealed class CrashSendSwitch(Func<CrashSendGate> create)
+internal sealed class CrashSendSwitch
 {
     // Held for a few assignments only: nobody ever waits here for a start, a stop or a request.
     private readonly object _sync = new();
@@ -31,6 +33,6 @@ internal sealed class CrashSendSwitch(Func<CrashSendGate> create)
     /// <summary>A new gate for the reporter that is about to start; null when something else was asked for since.</summary>
     public CrashSendGate? Open(int ask)
     {
-        lock (_sync) return ask == _lastAsk ? (_gate = create()) : null;
+        lock (_sync) return ask == _lastAsk ? (_gate = new CrashSendGate()) : null;
     }
 }
