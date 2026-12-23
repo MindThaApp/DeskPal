@@ -5,7 +5,7 @@ using Sentry;
 
 namespace DeskPal.Diagnostics.Tests;
 
-// The order in which the app stops and starts sending. CrashReporting itself needs the app, so its steps are checked in the source.
+// The order in which the app stops and starts sending. What needs the app is checked in the source.
 [Collection(SentrySdkCollection.Name)]
 public sealed class CrashSwitchOffTests
 {
@@ -76,6 +76,96 @@ public sealed class CrashSwitchOffTests
     }
 
     [Fact]
+    public async Task OffThenOn_WhileTheClosingStillRuns_StartsAfterItAndTheNewReporterStays()
+    {
+        using var reporters = new BlockingReporters();
+        reporters.Run.Apply(CrashReportingMode.Always);
+
+        var off = reporters.Run.ApplyInBackground(CrashReportingMode.Never);
+        Assert.True(reporters.Gates[0].IsClosed); // at once, on the caller's thread
+        await reporters.Stopping;
+        var on = reporters.Run.ApplyInBackground(CrashReportingMode.Always);
+        Assert.Equal(["start 1", "stop 1"], reporters.Steps); // the new start waits for its turn
+        reporters.Release();
+        await on.WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.True(off.IsCompleted);
+        Assert.Equal(["start 1", "stop 1", "drop", "start 2"], reporters.Steps);
+        Assert.False(reporters.Gates[1].IsClosed);
+        Assert.True(reporters.Run.TakesReports);
+    }
+
+    [Fact]
+    public async Task OffOnOff_WhileTheFirstClosingStillRuns_EndsOff()
+    {
+        using var reporters = new BlockingReporters();
+        reporters.Run.Apply(CrashReportingMode.Always);
+
+        _ = reporters.Run.ApplyInBackground(CrashReportingMode.Never);
+        await reporters.Stopping;
+        _ = reporters.Run.ApplyInBackground(CrashReportingMode.Always);
+        var last = reporters.Run.ApplyInBackground(CrashReportingMode.Never);
+        reporters.Release();
+        await last.WaitAsync(TimeSpan.FromSeconds(10));
+
+        // The "on" in between was called off before its turn, so it started nothing.
+        Assert.Equal(["start 1", "stop 1", "drop", "drop"], reporters.Steps);
+        Assert.False(reporters.Run.IsRunning);
+        Assert.False(reporters.Run.TakesReports);
+    }
+
+    [Fact]
+    public void AnExitWithReportsOn_LeavesTheGateOpenForWhatWaits()
+    {
+        using var reporters = new BlockingReporters();
+        reporters.Release();
+        reporters.Run.Apply(CrashReportingMode.Always);
+        reporters.Run.Shutdown();
+        Assert.Equal(["start 1", "stop 1"], reporters.Steps);
+        Assert.False(reporters.Gates[0].IsClosed);
+    }
+
+    // Reporters that only note what is done with them. Closing one blocks until Release.
+    private sealed class BlockingReporters : IDisposable
+    {
+        private readonly ManualResetEventSlim _release = new();
+        private readonly TaskCompletionSource _stopping = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private readonly List<string> _steps = [];
+
+        public BlockingReporters() => Run = new(Start, static () => { }, () => Note("drop"), Note);
+
+        public CrashReporterRun Run { get; }
+        public List<CrashSendGate> Gates { get; } = [];
+        public Task Stopping => _stopping.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        public IEnumerable<string> Steps { get { lock (_steps) return _steps.ToList(); } }
+
+        public void Release() => _release.Set();
+
+        // Not disposing the event: a worker may still wait on it when a test failed.
+        public void Dispose() => _release.Set();
+
+        private void Note(string step) { lock (_steps) _steps.Add(step); }
+
+        private IDisposable Start(CrashSendGate gate)
+        {
+            Gates.Add(gate);
+            var number = Gates.Count;
+            Note("start " + number);
+            return new Reporter(() =>
+            {
+                Note("stop " + number);
+                _stopping.TrySetResult();
+                _release.Wait(TimeSpan.FromSeconds(10));
+            });
+        }
+
+        private sealed class Reporter(Action stop) : IDisposable
+        {
+            public void Dispose() => stop();
+        }
+    }
+
+    [Fact]
     public void EveryPlaceWhereTheUserChooses_StopsSendingBeforeTheSave()
     {
         InOrder(Method(Source("SettingsHub.cs"), "public bool ChooseCrashReports(bool on)"),
@@ -95,9 +185,9 @@ public sealed class CrashSwitchOffTests
     [Fact]
     public void AnyChangeToOff_ClosesTheGateBeforeItWaitsForTheWorker()
     {
-        var code = Source("CrashReporting.cs");
-        InOrder(Method(code, "public static void ApplyInBackground(CrashReportingMode mode)"), "Sender.Ask(", "_chain.ContinueWith(");
-        InOrder(Method(code, "public static void Apply(CrashReportingMode mode)"), "Sender.Ask(", "ApplyNow(");
+        var code = Source("CrashReporterRun.cs");
+        InOrder(Method(code, "public Task ApplyInBackground(CrashReportingMode mode)"), "_sender.Ask(", "_chain.ContinueWith(");
+        InOrder(Method(code, "public void Apply(CrashReportingMode mode)"), "_sender.Ask(", "ApplyNow(");
         // The app hands over every change; what is already asked for is known in one place only.
         Assert.Contains("CrashReporting.ApplyInBackground(EffectiveCrashMode());", Method(Source("App.xaml.cs"), "private void OnSettingsChanged()"), StringComparison.Ordinal);
     }
@@ -105,10 +195,11 @@ public sealed class CrashSwitchOffTests
     [Fact]
     public void ApplyNow_StopsThenDeletes_AndOpensANewGateBeforeTheStart()
     {
+        var run = Source("CrashReporterRun.cs");
+        InOrder(Method(run, "private void ApplyNow(CrashReportingMode mode, int ask)"), "_sender.IsOpen) return;", "StopSdk();", "drop();", "_sender.Open(ask)", "start(gate)");
+        InOrder(Method(run, "public void Shutdown()"), "StopSdk();", "drop();");
         var code = Source("CrashReporting.cs");
-        var apply = Method(code, "private static void ApplyNow(CrashReportingMode mode, int ask)");
-        InOrder(apply, "Sender.IsOpen) return;", "StopSdk();", "DropWaiting();", "Sender.Open(ask)", "StartSdk(gate)");
-        InOrder(Method(code, "public static void Shutdown()"), "StopSdk();", "DropWaiting();");
+        Assert.Contains("new(StartSdk, static () => CrashReportCache.RemoveOlder(AppData.Dir), DropWaiting,", code, StringComparison.Ordinal);
         // A run with reports off never loads the library: only this method names it, and it is never merged into its caller.
         Assert.Matches(@"MethodImplOptions\.NoInlining\)\]\s+private static IDisposable StartSdk\(CrashSendGate gate\)", code);
         // The gate goes in last, so it wraps whatever the options hold.
@@ -118,9 +209,9 @@ public sealed class CrashSwitchOffTests
     [Fact]
     public void AStartThatFailed_IsTriedAgainByTheUsersOwnOn_NotByEveryChange()
     {
-        var code = Source("CrashReporting.cs");
-        InOrder(Method(code, "private static void ApplyNow(CrashReportingMode mode, int ask)"), "_startFailed = true;", "_sdk = StartSdk(gate);", "_startFailed = false;");
-        Assert.Contains("if (_startFailed && _asked == CrashReportingMode.Always) _asked = null;", Method(code, "public static void TurnOn()"), StringComparison.Ordinal);
+        var code = Source("CrashReporterRun.cs");
+        InOrder(Method(code, "private void ApplyNow(CrashReportingMode mode, int ask)"), "_startFailed = true;", "_sdk = start(gate);", "_startFailed = false;");
+        Assert.Contains("if (_startFailed && _asked == CrashReportingMode.Always) _asked = null;", Method(code, "public void TurnOn()"), StringComparison.Ordinal);
         InOrder(Method(Source("SettingsHub.cs"), "public bool ChooseCrashReports(bool on)"), "CrashReporting.TurnOn();", "Commit(false)");
         var callers = Directory.EnumerateFiles(AppFolder(), "*.cs", SearchOption.TopDirectoryOnly)
             .Where(static f => File.ReadAllText(f).Contains("CrashReporting.TurnOn()", StringComparison.Ordinal)).Select(Path.GetFileName);

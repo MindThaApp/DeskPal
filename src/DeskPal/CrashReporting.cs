@@ -35,24 +35,15 @@ internal sealed class CrashReporting
 
     public static string ReleaseText => CrashReportRelease.Release(System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3) ?? "0.0.0", BetaTag);
 
-    private static readonly object Gate = new();
-    private static readonly object ChainGate = new();
-    private static Task _chain = Task.CompletedTask;
     private static readonly CrashReportRedactor Redactor = CrashReportRedactor.ForThisPc();
     private static readonly CrashReportOutbox Outbox = new(new PendingCrashReports(Path.Combine(AppData.Dir, "CrashReports", "pending")));
-    private static IDisposable? _sdk;
-    private static CrashReportingMode _mode = CrashReportingMode.Never;
-    // What was asked for last, under ChainGate; _mode follows when its turn comes.
-    private static CrashReportingMode? _asked;
-    // The SDK was asked to start and did not. Only the user's own "on" tries that again (see TurnOn), not every settings change.
-    private static volatile bool _startFailed;
-    private static readonly CrashSendSwitch Sender = new();
-    private static bool _shutDown;
+    // Reports an older build could not send were cleaned with older rules, so they are removed before a start and never go out.
+    private static readonly CrashReporterRun Run = new(StartSdk, static () => CrashReportCache.RemoveOlder(AppData.Dir), DropWaiting, static line => Logger.Log(line));
 
-    // Only our own field: reading it never loads the SDK.
-    public static bool IsRunning => _sdk is not null;
+    // Only a field of the run: reading it never loads the SDK.
+    public static bool IsRunning => Run.IsRunning;
 
-    private static bool TakesReports => IsRunning && Sender.IsOpen && CrashReportGate.StartsReporter(_mode);
+    private static bool TakesReports => Run.TakesReports;
 
     public static int PendingCount => Outbox.Pending.Count;
 
@@ -63,98 +54,16 @@ internal sealed class CrashReporting
         if (!AppData.DebugCrash) ApplyInBackground(CrashReportingMode.Never);
     }
 
-    // The user chose on: call it before saving that. When the last start failed, the change that follows starts the SDK again, although
-    // on was asked for before.
-    public static void TurnOn()
-    {
-        lock (ChainGate)
-            if (_startFailed && _asked == CrashReportingMode.Always) _asked = null;
-    }
+    // The user chose on: call it before saving that.
+    public static void TurnOn() => Run.TurnOn();
 
-    // For a switch flipped on the UI thread: starting and stopping the SDK takes time, so it runs on a worker. Calls run
-    // one after the other in the order made, so the last mode wins. Only the sending stops at once, on the caller's thread.
-    public static void ApplyInBackground(CrashReportingMode mode)
-    {
-        lock (ChainGate)
-        {
-            if (_asked == mode) return;
-            _asked = mode;
-            var ask = Sender.Ask(CrashReportGate.StartsReporter(mode));
-            _chain = _chain.ContinueWith(_ =>
-            {
-                try { ApplyNow(mode, ask); }
-                catch (Exception ex) when (ex is not OutOfMemoryException) { Logger.Log("crash reporting change failed: " + ex.GetType().Name); }
-            }, TaskScheduler.Default);
-        }
-    }
+    // For a switch flipped on the UI thread; see CrashReporterRun.ApplyInBackground.
+    public static void ApplyInBackground(CrashReportingMode mode) => _ = Run.ApplyInBackground(mode);
 
-    public static void Apply(CrashReportingMode mode)
-    {
-        int ask;
-        lock (ChainGate)
-        {
-            _asked = mode;
-            ask = Sender.Ask(CrashReportGate.StartsReporter(mode));
-        }
-        ApplyNow(mode, ask);
-    }
-
-    private static void ApplyNow(CrashReportingMode mode, int ask)
-    {
-        lock (Gate)
-        {
-            if (_shutDown) return;
-            // An SDK whose gate was closed never sends again, so it is not kept.
-            if (_sdk is not null && _mode == mode && Sender.IsOpen) return;
-            _mode = mode;
-            _startFailed = false;
-            StopSdk();
-
-            if (!CrashReportGate.StartsReporter(mode))
-            {
-                DropWaiting();
-                return;
-            }
-
-            // Reports an older build could not send were cleaned with older rules, so they never go out.
-            CrashReportCache.RemoveOlder(AppData.Dir);
-            // The gate is in place before the start, which can already send. None when reports were switched off meanwhile.
-            if (Sender.Open(ask) is not { } gate) return;
-            _startFailed = true; // until it has started, whatever goes wrong
-            try
-            {
-                _sdk = StartSdk(gate);
-                _startFailed = false;
-            }
-            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IOException or UnauthorizedAccessException)
-            {
-                Logger.Log("crash reporting failed to start: " + ex.GetType().Name);
-            }
-        }
-    }
+    public static void Apply(CrashReportingMode mode) => Run.Apply(mode);
 
     // With reports on, the SDK still gets its moment to send what waits.
-    public static void Shutdown()
-    {
-        bool off;
-        lock (ChainGate) off = _asked == CrashReportingMode.Never;
-        lock (Gate)
-        {
-            _shutDown = true;
-            StopSdk();
-            // Switched off just before the exit: the worker had no turn yet, and nothing may wait for the next start.
-            if (off && _mode != CrashReportingMode.Never) DropWaiting();
-        }
-    }
-
-    // Under Gate. Without a closed gate the SDK first sends its queue, for up to ShutdownTimeout.
-    private static void StopSdk()
-    {
-        var sdk = _sdk;
-        _sdk = null;
-        try { sdk?.Dispose(); }
-        catch (Exception ex) when (ex is not OutOfMemoryException) { Logger.Log("crash reporting shutdown failed: " + ex.GetType().Name); }
-    }
+    public static void Shutdown() => Run.Shutdown();
 
     // Nothing kept: what waited for consent and what the SDK had cached go too.
     private static void DropWaiting()
@@ -256,9 +165,9 @@ internal sealed class CrashReporting
         CrashSentryScrubber.FilterBeforeSend(
             evt,
             hint,
-            _mode,
+            Run.Mode,
             Redactor,
-            (consented, serialize) => Outbox.Admit(_mode, consented, serialize),
+            (consented, serialize) => Outbox.Admit(Run.Mode, consented, serialize),
             Serialize);
 
     private static Breadcrumb? RedactBreadcrumb(Breadcrumb crumb) =>

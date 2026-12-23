@@ -1,43 +1,106 @@
+using System.Net;
 using Sentry;
+using Sentry.Extensibility;
+using Sentry.Protocol.Envelopes;
 
 namespace CrashPrivacy;
 
 /// <summary>
-/// Sits between the crash-report library and the network. After <see cref="Close"/> nothing passes any more, for good: a request that
-/// is running is cancelled, and every later one is answered with an empty 200 without touching the network, so the library neither
-/// tries again nor keeps the report. Reports that already wait in its queue are stopped this way too. One gate per start of the
-/// library. Creating and closing a gate never loads the library; only <see cref="Attach"/> does.
+/// The last door before the network. Closing the reporting library first sends what still waits in its queue, and no callback is asked
+/// about those reports again; so a user who switches reports off would still send them. Close this gate first: from then on nothing
+/// more is handed to the network, not what waits and not what comes later, and what is being sent is broken off. Bytes already handed
+/// over can't be called back.
+/// <para>
+/// One gate belongs to one start of the library, with options of its own, and stays closed. Create it before the library starts, so that
+/// it can be closed at any moment: with a cache folder the library may send old reports while it starts. Switching reports on again
+/// starts the library with a new gate.
+/// </para>
+/// <para>
+/// Everything the library sends goes through it, typed feedback too: feedback that still waits is dropped as well. Don't close it when
+/// the app just ends: then what waits should go. Not covered: a background worker of its own that an app gives the library.
+/// </para>
+/// <para>
+/// The order when the user switches reports off: close the gate, close the library, delete the reports kept on disk (the library's cache
+/// folder too: reports can stay in it and would go at the next start), then save the choice. When saving fails, reports stay off for this
+/// run and the user is told.
+/// </para>
 /// </summary>
 internal sealed class CrashSendGate
 {
-    // Not disposed: Close may come at any time, also after the library is gone.
+    // Breaks off what is being sent. Never disposed: a late report may still ask it.
     private readonly CancellationTokenSource _stop = new();
-    private volatile bool _closed;
+    private int _closed;
 
-    public bool IsClosed => _closed;
+    public bool IsClosed => Volatile.Read(ref _closed) != 0;
 
-    /// <summary>The last line of the options callback: everything the library sends then goes through this gate.</summary>
+    /// <summary>
+    /// Puts the gate in front of the network. Call it last in the set-up of the options: a transport or message handler the app sets
+    /// after it would go round it.
+    /// </summary>
     public void Attach(SentryOptions options)
     {
-        var create = options.CreateHttpMessageHandler;
-        var proxy = options.HttpProxy;
-        var decompression = options.DecompressionMethods;
-        options.CreateHttpMessageHandler = () => new Handler(this, create?.Invoke() ?? Default(proxy, decompression));
+        ArgumentNullException.ThrowIfNull(options);
+
+        var createHandler = options.CreateHttpMessageHandler;
+        options.CreateHttpMessageHandler = () => new Handler(this, WithSettings(createHandler?.Invoke() ?? new HttpClientHandler(), options));
+
+        if (options.Transport is { } transport)
+        {
+            options.Transport = new Transport(this, transport);
+        }
     }
 
-    /// <summary>Stops the sending for good, from any thread. May be called again, and before <see cref="Attach"/>.</summary>
+    /// <summary>
+    /// Nothing more is handed to the network. Returns at once and never throws; works on any thread, before <see cref="Attach"/>, after
+    /// the library closed, and more than once.
+    /// </summary>
     public void Close()
     {
-        _closed = true;
-        // The token is cancelled when this returns; what hangs on it runs on a worker, so the caller never waits for a connection.
-        _ = _stop.CancelAsync();
+        if (Interlocked.Exchange(ref _closed, 1) != 0)
+        {
+            return;
+        }
+
+        try
+        {
+            // Not on the caller's thread, which code that waits for this could hold up; and not on the thread pool, which can be busy.
+            new Thread(BreakOff) { IsBackground = true, Name = "Close crash reports" }.Start();
+        }
+        catch (Exception)
+        {
+            // No thread: what is being sent goes on, everything else is stopped.
+        }
     }
 
-    // The library sets these two only on a handler it can see, not on one inside another.
-    private static HttpClientHandler Default(System.Net.IWebProxy? proxy, System.Net.DecompressionMethods decompression)
+    private void BreakOff()
     {
-        var handler = new HttpClientHandler { AutomaticDecompression = decompression };
-        if (proxy is not null) handler.Proxy = proxy;
+        try
+        {
+            _stop.Cancel();
+        }
+        catch (Exception)
+        {
+            // An error of code that was told to stop; the gate is closed all the same.
+        }
+    }
+
+    // The library gives its proxy and decompression settings to an HttpClientHandler, its own or the app's; behind the gate it can't see it.
+    private static HttpMessageHandler WithSettings(HttpMessageHandler handler, SentryOptions options)
+    {
+        if (handler is HttpClientHandler client)
+        {
+            if (options.HttpProxy is { } proxy && client.SupportsProxy)
+            {
+                client.Proxy = proxy;
+                client.UseProxy = true;
+            }
+
+            if (client.SupportsAutomaticDecompression)
+            {
+                client.AutomaticDecompression = options.DecompressionMethods;
+            }
+        }
+
         return handler;
     }
 
@@ -45,24 +108,62 @@ internal sealed class CrashSendGate
     {
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            if (gate._closed) return Swallowed(request);
+            if (gate.IsClosed)
+            {
+                return Dropped(request);
+            }
+
             using var either = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, gate._stop.Token);
-            try { return await base.SendAsync(request, either.Token).ConfigureAwait(false); }
-            catch (Exception ex) when (IsOurStop(ex, cancellationToken)) { return Swallowed(request); }
+            try
+            {
+                return await base.SendAsync(request, either.Token).ConfigureAwait(false);
+            }
+            catch (Exception) when (gate.IsClosed)
+            {
+                return Dropped(request);
+            }
         }
 
         protected override HttpResponseMessage Send(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            if (gate._closed) return Swallowed(request);
+            if (gate.IsClosed)
+            {
+                return Dropped(request);
+            }
+
             using var either = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, gate._stop.Token);
-            try { return base.Send(request, either.Token); }
-            catch (Exception ex) when (IsOurStop(ex, cancellationToken)) { return Swallowed(request); }
+            try
+            {
+                return base.Send(request, either.Token);
+            }
+            catch (Exception) when (gate.IsClosed)
+            {
+                return Dropped(request);
+            }
         }
 
-        private bool IsOurStop(Exception ex, CancellationToken callers) =>
-            gate._closed && !callers.IsCancellationRequested && ex is not OutOfMemoryException;
+        // Answered as if it arrived: after an error the library would keep the report and try again later.
+        private static HttpResponseMessage Dropped(HttpRequestMessage request) =>
+            new(HttpStatusCode.OK) { RequestMessage = request, Content = new StringContent("{}") };
+    }
 
-        private static HttpResponseMessage Swallowed(HttpRequestMessage request) =>
-            new(System.Net.HttpStatusCode.OK) { RequestMessage = request, Content = new ByteArrayContent([]) };
+    private sealed class Transport(CrashSendGate gate, ITransport inner) : ITransport
+    {
+        public async Task SendEnvelopeAsync(Envelope envelope, CancellationToken cancellationToken = default)
+        {
+            if (gate.IsClosed)
+            {
+                return;
+            }
+
+            using var either = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, gate._stop.Token);
+            try
+            {
+                await inner.SendEnvelopeAsync(envelope, either.Token).ConfigureAwait(false);
+            }
+            catch (Exception) when (gate.IsClosed)
+            {
+            }
+        }
     }
 }
