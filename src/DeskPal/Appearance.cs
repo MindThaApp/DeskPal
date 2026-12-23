@@ -227,7 +227,7 @@ internal static class Appearance
         _ => 8,
     };
 
-    private static bool HighContrast()
+    internal static bool HighContrast()
     {
         try { return new AccessibilitySettings().HighContrast; } catch { return false; }
     }
@@ -574,7 +574,7 @@ internal static class Appearance
     [DllImport("user32.dll")] private static extern uint GetSysColor(int index);
 
     // The Windows contrast theme's own colours (COLOR_HIGHLIGHT, COLOR_HIGHLIGHTTEXT, COLOR_HOTLIGHT, ...).
-    private static Windows.UI.Color SystemColour(string name)
+    internal static Windows.UI.Color SystemColour(string name)
     {
         var index = name switch
         {

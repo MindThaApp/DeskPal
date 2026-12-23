@@ -15,6 +15,7 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
     private const string ChevronDown = "";
     private const string ChevronUp = "";
 
+    private (object Hover, object Pressed)? _softHover;
     private readonly TrayContext _ctx;
     private readonly TrayPanelHost _host;
     private readonly Button _resume;
@@ -34,6 +35,10 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
         _ctx = ctx;
         InitializeComponent();
         Appearance.Register(this, Root, Appearance.Role.Surface);
+        ApplyRowHighlight();
+        Action onAppearance = () => TickGuard.Run("tray-menu-highlight", ApplyRowHighlight);
+        Appearance.Applied += onAppearance;
+        Closed += (_, _) => Appearance.Applied -= onAppearance;
 
         AddRow("", Loc.Get("Tray_Open"), () => _ctx.OpenMain(null), bold: true);
         _stretchNow = AddRow("", Loc.Get("Tray_StretchNow"), () => _ctx.Scheduler.Execute(new TestNudgeCommand())).Button;
@@ -64,6 +69,27 @@ public sealed partial class TrayMenuWindow : LightDismissWindow
         Action onHubChanged = () => TickGuard.Run("tray-menu-settings", () => { if (_host.IsOpen) Refresh(); });
         _ctx.Hub.Changed += onHubChanged;
         Closed += (_, _) => _ctx.Hub.Changed -= onHubChanged;
+    }
+
+    // Under High Contrast the hovered and pressed row is filled with the system Highlight colours (the soft fill is the
+    // window colour there, so the row would not change at all).
+    private void ApplyRowHighlight()
+    {
+        _softHover ??= (Root.Resources["ButtonBackgroundPointerOver"], Root.Resources["ButtonBackgroundPressed"]);
+        if (!Appearance.HighContrast())
+        {
+            Root.Resources["ButtonBackgroundPointerOver"] = _softHover.Value.Hover;
+            Root.Resources["ButtonBackgroundPressed"] = _softHover.Value.Pressed;
+            Root.Resources.Remove("ButtonForegroundPointerOver");
+            Root.Resources.Remove("ButtonForegroundPressed");
+            return;
+        }
+        var fill = new SolidColorBrush(Appearance.SystemColour("SystemColorHighlightColor"));
+        var text = new SolidColorBrush(Appearance.SystemColour("SystemColorHighlightTextColor"));
+        Root.Resources["ButtonBackgroundPointerOver"] = fill;
+        Root.Resources["ButtonBackgroundPressed"] = fill;
+        Root.Resources["ButtonForegroundPointerOver"] = text;
+        Root.Resources["ButtonForegroundPressed"] = text;
     }
 
     public bool IsOpen => _host.IsOpen;
