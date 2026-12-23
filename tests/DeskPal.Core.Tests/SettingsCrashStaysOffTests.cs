@@ -247,9 +247,10 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     // settings and state: null = not on offer, otherwise whether the swap works. Then what is unsaved, and whether saves and copies work.
     [InlineData(null, null, true, true, true, true, RestoreResult.NothingRestored, "")]
     // only the settings are on offer
-    [InlineData(true, null, false, false, false, false, RestoreResult.Restart, "settings swap")]
-    [InlineData(false, null, false, false, true, true, RestoreResult.NothingRestored, "settings swap")]
-    [InlineData(true, null, true, false, true, true, RestoreResult.Restart, "settings copy, settings swap")]
+    [InlineData(true, null, false, false, true, false, RestoreResult.Restart, "state save, settings swap")] // the state is saved, counted as unsaved or not
+    [InlineData(true, null, false, false, false, true, RestoreResult.StateNotSaved, "state save")]
+    [InlineData(false, null, false, false, true, true, RestoreResult.NothingRestored, "state save, settings swap")]
+    [InlineData(true, null, true, false, true, true, RestoreResult.Restart, "settings copy, state save, settings swap")]
     [InlineData(true, null, true, false, true, false, RestoreResult.SettingsNotSaved, "settings copy")]
     [InlineData(true, null, false, true, true, true, RestoreResult.Restart, "state save, settings swap")]
     [InlineData(true, null, false, true, false, true, RestoreResult.StateNotSaved, "state save")]
@@ -285,7 +286,7 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     [Theory]
     [InlineData(null, true, false, RestoreResult.Restart, "state copy, settings save, state swap")] // the save took the risk away
     [InlineData(null, true, true, RestoreResult.ChoiceNotSaved, "state copy, settings save")]
-    [InlineData(true, null, true, RestoreResult.Restart, "settings swap")] // the swap itself keeps reports off
+    [InlineData(true, null, true, RestoreResult.Restart, "state save, settings swap")] // the swap itself keeps reports off
     public void SwitchedOffAndNotSaved_IsSavedFirst_WhereTheSettingsAreNotSwapped(bool? settings, bool? state, bool stillAtRisk, RestoreResult expected, string steps)
     {
         var log = new List<string>();
