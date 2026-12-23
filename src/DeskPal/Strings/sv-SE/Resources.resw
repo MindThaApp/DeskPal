@@ -1712,16 +1712,16 @@
     <value>Återställ</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Inget återställdes: Desk Pal kunde inte ersätta {0}. Filen kan vara skrivskyddad eller öppen i en annan app. Kontrollera det och försök igen.</value>
+    <value>Inget återställdes: Desk Pal kunde inte ersätta {0}. Filen kan vara skrivskyddad eller öppen i en annan app, eller så är disken full. Kontrollera det och försök igen.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Inget återställdes: Desk Pal kunde inte spara att kraschrapporter är av, och en omstart skulle kunna slå på dem igen.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>Inget återställdes: Desk Pal kunde inte spara dina nuvarande inställningar, och de skulle kunna gå förlorade vid en omstart.</value>
+    <value>Inget återställdes: Desk Pal kunde inte spara dina nuvarande inställningar ({0}), och de skulle kunna gå förlorade vid en omstart. Filen kan vara skrivskyddad eller öppen i en annan app, eller så är disken full. Kontrollera det och försök igen.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>Inget återställdes: Desk Pal kunde inte spara dina senaste pauser, och de skulle kunna gå förlorade vid en omstart.</value>
+    <value>Inget återställdes: Desk Pal kunde inte spara dina senaste pauser ({0}), och de skulle kunna gå förlorade vid en omstart. Filen kan vara skrivskyddad eller öppen i en annan app, eller så är disken full. Kontrollera det och försök igen.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Skriv ett kommando</value>

@@ -1716,16 +1716,16 @@
     <value>Terugzetten</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Er is niets teruggezet: Desk Pal kon {0} niet vervangen. Het bestand is misschien alleen-lezen of geopend in een andere app. Controleer dat en probeer het opnieuw.</value>
+    <value>Er is niets teruggezet: Desk Pal kon {0} niet vervangen. Het bestand is misschien alleen-lezen of geopend in een andere app, of de schijf is vol. Controleer dat en probeer het opnieuw.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Er is niets teruggezet: Desk Pal kon niet opslaan dat crashrapporten uit staan, en een herstart zou ze weer kunnen aanzetten.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>Er is niets teruggezet: Desk Pal kon je huidige instellingen niet opslaan, en bij een herstart zouden ze verloren kunnen gaan.</value>
+    <value>Er is niets teruggezet: Desk Pal kon je huidige instellingen ({0}) niet opslaan, en bij een herstart zouden ze verloren kunnen gaan. Het bestand is misschien alleen-lezen of geopend in een andere app, of de schijf is vol. Controleer dat en probeer het opnieuw.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>Er is niets teruggezet: Desk Pal kon je nieuwste pauzes niet opslaan, en bij een herstart zouden ze verloren kunnen gaan.</value>
+    <value>Er is niets teruggezet: Desk Pal kon je laatste pauzes ({0}) niet opslaan, en bij een herstart zouden ze verloren kunnen gaan. Het bestand is misschien alleen-lezen of geopend in een andere app, of de schijf is vol. Controleer dat en probeer het opnieuw.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Typ een opdracht</value>

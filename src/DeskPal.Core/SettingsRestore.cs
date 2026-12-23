@@ -26,7 +26,7 @@ public enum RestoreResult
 /// Why the last Restore did not end in a restart, as Home says it: a resource key and the name of the file it is about. Each try makes
 /// a new one, so a view that compares references sees a second failure with the same text too.
 /// </summary>
-public sealed class RestoreFailure(RestoreResult result, string swappedFile)
+public sealed class RestoreFailure(RestoreResult result, string settingsPath, string statePath, bool settingsOffered)
 {
     public RestoreResult Result { get; } = result;
 
@@ -38,8 +38,14 @@ public sealed class RestoreFailure(RestoreResult result, string swappedFile)
         _ => "Restore_Nothing",
     };
 
-    /// <summary>The file whose swap was tried first; only "Restore_Nothing" names it.</summary>
-    public object[] Args { get; } = result == RestoreResult.NothingRestored ? [Path.GetFileName(swappedFile)] : [];
+    /// <summary>The file that could not be saved, or the one whose swap was tried first.</summary>
+    public object[] Args { get; } = result switch
+    {
+        RestoreResult.ChoiceNotSaved => [],
+        RestoreResult.SettingsNotSaved => [Path.GetFileName(settingsPath)],
+        RestoreResult.StateNotSaved => [Path.GetFileName(statePath)],
+        _ => [Path.GetFileName(settingsOffered ? settingsPath : statePath)],
+    };
 
     /// <summary>The same after the user's own switch for crash reports: turned on, there is no switched-off choice left to save.</summary>
     public static RestoreFailure? AfterChoice(RestoreFailure? failure, bool on) =>

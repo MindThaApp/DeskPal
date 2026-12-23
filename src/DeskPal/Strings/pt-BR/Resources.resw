@@ -1716,16 +1716,16 @@
     <value>Restaurar</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Nada foi restaurado: o Desk Pal não conseguiu substituir {0}. O arquivo pode ser somente leitura ou estar aberto em outro aplicativo. Verifique isso e tente de novo.</value>
+    <value>Nada foi restaurado: o Desk Pal não conseguiu substituir {0}. O arquivo pode ser somente leitura ou estar aberto em outro aplicativo, ou o disco pode estar cheio. Verifique isso e tente de novo.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Nada foi restaurado: o Desk Pal não conseguiu salvar que os relatórios de falhas estão desativados, e uma reinicialização poderia ativá-los de novo.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>Nada foi restaurado: o Desk Pal não conseguiu salvar as suas configurações atuais, e elas poderiam se perder em uma reinicialização.</value>
+    <value>Nada foi restaurado: o Desk Pal não conseguiu salvar as suas configurações atuais ({0}), e elas poderiam se perder em uma reinicialização. O arquivo pode ser somente leitura ou estar aberto em outro aplicativo, ou o disco pode estar cheio. Verifique isso e tente de novo.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>Nada foi restaurado: o Desk Pal não conseguiu salvar as suas pausas mais recentes, e elas poderiam se perder em uma reinicialização.</value>
+    <value>Nada foi restaurado: o Desk Pal não conseguiu salvar as suas pausas mais recentes ({0}), e elas poderiam se perder em uma reinicialização. O arquivo pode ser somente leitura ou estar aberto em outro aplicativo, ou o disco pode estar cheio. Verifique isso e tente de novo.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Digite um comando</value>

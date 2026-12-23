@@ -1716,16 +1716,16 @@
     <value>Geri yükle</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Hiçbir şey geri yüklenmedi: Desk Pal {0} dosyasını değiştiremedi. Dosya salt okunur veya başka bir uygulamada açık olabilir. Bunu kontrol edip yeniden deneyin.</value>
+    <value>Hiçbir şey geri yüklenmedi: Desk Pal {0} dosyasını değiştiremedi. Dosya salt okunur veya başka bir uygulamada açık olabilir ya da disk dolu olabilir. Bunu kontrol edip yeniden deneyin.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Hiçbir şey geri yüklenmedi: Desk Pal çökme raporlarının kapalı olduğunu kaydedemedi ve yeniden başlatma onları tekrar açabilirdi.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>Hiçbir şey geri yüklenmedi: Desk Pal geçerli ayarlarınızı kaydedemedi ve yeniden başlatma bunların kaybolmasına yol açabilirdi.</value>
+    <value>Hiçbir şey geri yüklenmedi: Desk Pal geçerli ayarlarınızı ({0}) kaydedemedi ve yeniden başlatma bunların kaybolmasına yol açabilirdi. Dosya salt okunur veya başka bir uygulamada açık olabilir ya da disk dolu olabilir. Bunu kontrol edip yeniden deneyin.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>Hiçbir şey geri yüklenmedi: Desk Pal en son molalarınızı kaydedemedi ve yeniden başlatma bunların kaybolmasına yol açabilirdi.</value>
+    <value>Hiçbir şey geri yüklenmedi: Desk Pal en son molalarınızı ({0}) kaydedemedi ve yeniden başlatma bunların kaybolmasına yol açabilirdi. Dosya salt okunur veya başka bir uygulamada açık olabilir ya da disk dolu olabilir. Bunu kontrol edip yeniden deneyin.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Bir komut yazın</value>

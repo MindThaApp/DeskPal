@@ -1192,7 +1192,7 @@ public partial class App : Application
             Shutdown(true, []);
             return;
         }
-        var failure = new RestoreFailure(result, s is not null ? AppData.SettingsPath : AppData.StatePath);
+        var failure = new RestoreFailure(result, AppData.SettingsPath, AppData.StatePath, settingsOffered: s is not null);
         _failedOffer = (SettingsTempToRestore(), StateTempToRestore());
         _hub.RestoreFailed = failure;
         _hub.RaiseChanged(); // Home says it in the restore bar; a change that came in meanwhile is carried out now

@@ -1716,16 +1716,16 @@
     <value>Ripristina</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Non è stato ripristinato nulla: Desk Pal non ha potuto sostituire {0}. Il file potrebbe essere di sola lettura o aperto in un'altra app. Controlla e riprova.</value>
+    <value>Non è stato ripristinato nulla: Desk Pal non ha potuto sostituire {0}. Il file potrebbe essere di sola lettura o aperto in un'altra app, oppure il disco potrebbe essere pieno. Controlla e riprova.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Non è stato ripristinato nulla: Desk Pal non ha potuto salvare che le segnalazioni di arresto anomalo sono disattivate e un riavvio potrebbe riattivarle.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>Non è stato ripristinato nulla: Desk Pal non ha potuto salvare le impostazioni attuali e un riavvio potrebbe farle perdere.</value>
+    <value>Non è stato ripristinato nulla: Desk Pal non ha potuto salvare le impostazioni attuali ({0}) e un riavvio potrebbe farle perdere. Il file potrebbe essere di sola lettura o aperto in un'altra app, oppure il disco potrebbe essere pieno. Controlla e riprova.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>Non è stato ripristinato nulla: Desk Pal non ha potuto salvare le pause più recenti e un riavvio potrebbe farle perdere.</value>
+    <value>Non è stato ripristinato nulla: Desk Pal non ha potuto salvare le pause più recenti ({0}) e un riavvio potrebbe farle perdere. Il file potrebbe essere di sola lettura o aperto in un'altra app, oppure il disco potrebbe essere pieno. Controlla e riprova.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Digita un comando</value>

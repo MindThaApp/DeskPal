@@ -295,11 +295,13 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     // --- What Home says after a try that did not work ---
 
     [Fact]
-    public void AFailedSwap_NamesTheFile_AndEveryFailureHasItsOwnTextInEveryLanguage()
+    public void AFailure_NamesItsFile_AndEveryFailureHasItsOwnTextInEveryLanguage()
     {
-        var failures = Enum.GetValues<RestoreResult>().Where(static r => r != RestoreResult.Restart).Select(r => new RestoreFailure(r, SettingsPath)).ToList();
+        var failures = Enum.GetValues<RestoreResult>().Where(static r => r != RestoreResult.Restart).Select(r => new RestoreFailure(r, SettingsPath, StatePath, settingsOffered: true)).ToList();
         Assert.Equal(failures.Count, failures.Select(static f => f.Key).Distinct().Count());
-        Assert.Equal("settings.json", Assert.Single(failures.Single(static f => f.Result == RestoreResult.NothingRestored).Args));
+        string FileOf(RestoreResult result, bool settingsOffered) => (string)Assert.Single(new RestoreFailure(result, SettingsPath, StatePath, settingsOffered).Args);
+        Assert.Equal(("settings.json", "state.json"), (FileOf(RestoreResult.NothingRestored, true), FileOf(RestoreResult.NothingRestored, false)));
+        Assert.Equal(("settings.json", "state.json"), (FileOf(RestoreResult.SettingsNotSaved, false), FileOf(RestoreResult.StateNotSaved, true)));
         foreach (var dir in Directory.GetDirectories(TestRepo.App("Strings")))
         {
             var strings = System.Xml.Linq.XDocument.Load(Path.Combine(dir, "Resources.resw")).Root!.Elements("data").ToLookup(e => (string)e.Attribute("name")!, e => (string)e.Element("value")!);
@@ -310,8 +312,8 @@ public sealed class SettingsCrashStaysOffTests : IDisposable
     [Fact]
     public void TurningReportsOn_EndsOnlyTheFailureAboutThatChoice()
     {
-        var choice = new RestoreFailure(RestoreResult.ChoiceNotSaved, SettingsPath);
-        var other = new RestoreFailure(RestoreResult.SettingsNotSaved, SettingsPath);
+        var choice = new RestoreFailure(RestoreResult.ChoiceNotSaved, SettingsPath, StatePath, settingsOffered: false);
+        var other = new RestoreFailure(RestoreResult.SettingsNotSaved, SettingsPath, StatePath, settingsOffered: false);
         Assert.Null(RestoreFailure.AfterChoice(choice, on: true));
         Assert.Same(choice, RestoreFailure.AfterChoice(choice, on: false));
         Assert.Same(other, RestoreFailure.AfterChoice(other, on: true));

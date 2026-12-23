@@ -1712,16 +1712,16 @@
     <value>Pulihkan</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat mengganti {0}. File mungkin hanya-baca atau sedang dibuka di aplikasi lain. Periksa hal itu, lalu coba lagi.</value>
+    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat mengganti {0}. File mungkin hanya-baca atau sedang dibuka di aplikasi lain, atau disk mungkin penuh. Periksa hal itu, lalu coba lagi.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan bahwa laporan error nonaktif, dan memulai ulang bisa mengaktifkannya lagi.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan pengaturan Anda saat ini, dan memulai ulang bisa membuatnya hilang.</value>
+    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan pengaturan Anda saat ini ({0}), dan memulai ulang bisa membuatnya hilang. File mungkin hanya-baca atau sedang dibuka di aplikasi lain, atau disk mungkin penuh. Periksa hal itu, lalu coba lagi.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan jeda terbaru Anda, dan memulai ulang bisa membuatnya hilang.</value>
+    <value>Tidak ada yang dipulihkan: Desk Pal tidak dapat menyimpan jeda terbaru Anda ({0}), dan memulai ulang bisa membuatnya hilang. File mungkin hanya-baca atau sedang dibuka di aplikasi lain, atau disk mungkin penuh. Periksa hal itu, lalu coba lagi.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Ketik perintah</value>

@@ -1712,16 +1712,16 @@
     <value>Khôi phục</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Chưa khôi phục gì: Desk Pal không thể thay thế {0}. Tệp có thể ở chế độ chỉ đọc hoặc đang mở trong ứng dụng khác. Hãy kiểm tra rồi thử lại.</value>
+    <value>Chưa khôi phục gì: Desk Pal không thể thay thế {0}. Tệp có thể ở chế độ chỉ đọc hoặc đang mở trong ứng dụng khác, hoặc ổ đĩa có thể đã đầy. Hãy kiểm tra rồi thử lại.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Chưa khôi phục gì: Desk Pal không thể lưu việc báo cáo sự cố đang tắt, và khởi động lại có thể bật lại chúng.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>Chưa khôi phục gì: Desk Pal không thể lưu cài đặt hiện tại của bạn, và khởi động lại có thể làm mất chúng.</value>
+    <value>Chưa khôi phục gì: Desk Pal không thể lưu cài đặt hiện tại của bạn ({0}), và khởi động lại có thể làm mất chúng. Tệp có thể ở chế độ chỉ đọc hoặc đang mở trong ứng dụng khác, hoặc ổ đĩa có thể đã đầy. Hãy kiểm tra rồi thử lại.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>Chưa khôi phục gì: Desk Pal không thể lưu các lần nghỉ mới nhất của bạn, và khởi động lại có thể làm mất chúng.</value>
+    <value>Chưa khôi phục gì: Desk Pal không thể lưu các lần nghỉ mới nhất của bạn ({0}), và khởi động lại có thể làm mất chúng. Tệp có thể ở chế độ chỉ đọc hoặc đang mở trong ứng dụng khác, hoặc ổ đĩa có thể đã đầy. Hãy kiểm tra rồi thử lại.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Nhập lệnh</value>

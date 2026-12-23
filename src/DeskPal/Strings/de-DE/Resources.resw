@@ -1710,22 +1710,22 @@
     <value>Letzte Änderungen wiederherstellen?</value>
   </data>
   <data name="Restore_Body" xml:space="preserve">
-    <value>Ein Speichervorgang wurde beim letzten Mal nicht abgeschlossen, und eine neuere Kopie Ihrer Daten blieb erhalten. Wiederherstellen? Desk Pal wird neu gestartet.</value>
+    <value>Ein Speichervorgang wurde beim letzten Mal nicht abgeschlossen, und eine neuere Kopie deiner Daten blieb erhalten. Wiederherstellen? Desk Pal wird neu gestartet.</value>
   </data>
   <data name="Restore_Button" xml:space="preserve">
     <value>Wiederherstellen</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte {0} nicht ersetzen. Die Datei ist möglicherweise schreibgeschützt oder in einer anderen App geöffnet. Prüfen Sie das und versuchen Sie es dann erneut.</value>
+    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte {0} nicht ersetzen. Die Datei ist möglicherweise schreibgeschützt oder in einer anderen App geöffnet, oder der Datenträger ist voll. Prüfe das und versuche es dann erneut.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>Es wurde nichts wiederhergestellt: Desk Pal konnte nicht speichern, dass Absturzberichte aus sind, und ein Neustart könnte sie wieder einschalten.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte Ihre aktuellen Einstellungen nicht speichern, und bei einem Neustart könnten sie verloren gehen.</value>
+    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte deine aktuellen Einstellungen ({0}) nicht speichern, und bei einem Neustart könnten sie verloren gehen. Die Datei ist möglicherweise schreibgeschützt oder in einer anderen App geöffnet, oder der Datenträger ist voll. Prüfe das und versuche es dann erneut.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte Ihre neuesten Pausen nicht speichern, und bei einem Neustart könnten sie verloren gehen.</value>
+    <value>Es wurde nichts wiederhergestellt: Desk Pal konnte deine neuesten Pausen ({0}) nicht speichern, und bei einem Neustart könnten sie verloren gehen. Die Datei ist möglicherweise schreibgeschützt oder in einer anderen App geöffnet, oder der Datenträger ist voll. Prüfe das und versuche es dann erneut.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Befehl eingeben</value>

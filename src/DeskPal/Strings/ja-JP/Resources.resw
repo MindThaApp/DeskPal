@@ -1716,16 +1716,16 @@
     <value>復元</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>何も復元されませんでした。Desk Pal は {0} を置き換えられませんでした。ファイルが読み取り専用か、別のアプリで開かれている可能性があります。確認してから、もう一度お試しください。</value>
+    <value>何も復元されませんでした。Desk Pal は {0} を置き換えられませんでした。ファイルが読み取り専用か、別のアプリで開かれているか、ディスクの空き容量が不足している可能性があります。確認してから、もう一度お試しください。</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>何も復元されませんでした。クラッシュレポートがオフであることを保存できず、再起動すると再びオンになる可能性があるためです。</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>何も復元されませんでした。現在の設定を保存できず、再起動すると失われる可能性があるためです。</value>
+    <value>何も復元されませんでした。現在の設定（{0}）を保存できず、再起動すると失われる可能性があるためです。ファイルが読み取り専用か、別のアプリで開かれているか、ディスクの空き容量が不足している可能性があります。確認してから、もう一度お試しください。</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>何も復元されませんでした。最新の休憩を保存できず、再起動すると失われる可能性があるためです。</value>
+    <value>何も復元されませんでした。最新の休憩（{0}）を保存できず、再起動すると失われる可能性があるためです。ファイルが読み取り専用か、別のアプリで開かれているか、ディスクの空き容量が不足している可能性があります。確認してから、もう一度お試しください。</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>コマンドを入力</value>

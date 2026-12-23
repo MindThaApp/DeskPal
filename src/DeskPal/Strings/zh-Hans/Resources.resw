@@ -1716,16 +1716,16 @@
     <value>恢复</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>未恢复任何内容：Desk Pal 无法替换 {0}。该文件可能是只读的，或正在其他应用中打开。请检查后重试。</value>
+    <value>未恢复任何内容：Desk Pal 无法替换 {0}。该文件可能是只读的，或正在其他应用中打开，也可能是磁盘已满。请检查后重试。</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>未恢复任何内容：Desk Pal 无法保存“崩溃报告已关闭”这一选择，重新启动可能会再次打开它。</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>未恢复任何内容：Desk Pal 无法保存你当前的设置，重新启动可能会丢失这些设置。</value>
+    <value>未恢复任何内容：Desk Pal 无法保存你当前的设置（{0}），重新启动可能会丢失这些设置。该文件可能是只读的，或正在其他应用中打开，也可能是磁盘已满。请检查后重试。</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>未恢复任何内容：Desk Pal 无法保存你最近的休息，重新启动可能会丢失这些记录。</value>
+    <value>未恢复任何内容：Desk Pal 无法保存你最近的休息（{0}），重新启动可能会丢失这些记录。该文件可能是只读的，或正在其他应用中打开，也可能是磁盘已满。请检查后重试。</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>输入命令</value>

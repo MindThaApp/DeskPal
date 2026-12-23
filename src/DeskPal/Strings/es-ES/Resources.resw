@@ -1716,16 +1716,16 @@
     <value>Restaurar</value>
   </data>
   <data name="Restore_Nothing" xml:space="preserve">
-    <value>No se restauró nada: Desk Pal no pudo reemplazar {0}. Puede que el archivo sea de solo lectura o esté abierto en otra aplicación. Compruébalo y vuelve a intentarlo.</value>
+    <value>No se restauró nada: Desk Pal no pudo reemplazar {0}. Puede que el archivo sea de solo lectura o esté abierto en otra aplicación, o que el disco esté lleno. Compruébalo y vuelve a intentarlo.</value>
   </data>
   <data name="Restore_ChoiceNotSaved" xml:space="preserve">
     <value>No se restauró nada: Desk Pal no pudo guardar que los informes de errores están desactivados, y un reinicio podría volver a activarlos.</value>
   </data>
   <data name="Restore_SettingsNotSaved" xml:space="preserve">
-    <value>No se restauró nada: Desk Pal no pudo guardar tus ajustes actuales, y podrían perderse al reiniciar.</value>
+    <value>No se restauró nada: Desk Pal no pudo guardar tus ajustes actuales ({0}), y podrían perderse al reiniciar. Puede que el archivo sea de solo lectura o esté abierto en otra aplicación, o que el disco esté lleno. Compruébalo y vuelve a intentarlo.</value>
   </data>
   <data name="Restore_StateNotSaved" xml:space="preserve">
-    <value>No se restauró nada: Desk Pal no pudo guardar tus últimas pausas, y podrían perderse al reiniciar.</value>
+    <value>No se restauró nada: Desk Pal no pudo guardar tus últimas pausas ({0}), y podrían perderse al reiniciar. Puede que el archivo sea de solo lectura o esté abierto en otra aplicación, o que el disco esté lleno. Compruébalo y vuelve a intentarlo.</value>
   </data>
   <data name="Palette_Search" xml:space="preserve">
     <value>Escribe un comando</value>
